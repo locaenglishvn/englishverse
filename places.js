@@ -220,7 +220,7 @@ const CITY = [
   // 30/11: nhiệm vụ danh nhân – Grand Archive (nhà The Knowledge Collector, ô đất cũ "Verse Hotel") + Đền Danh Nhân (cả ô phía nam, chỗ cũ nhà ga + hồ)
   { id: "archive", name: "Grand Archive", type: "archive", x: 34, z: 1, w: 30, d: 18, door: "west", exterior: "archive", layout: "archivehall", size: { w: 32, d: 44, h: 14 },
     color: 0xe9dcc0, roof: 0x3d4f5c, awning: 0x2f5d3a, floor: 0x6b4a32, wall: 0xe9dcc0, goods: [], keeper: null, sells: [] },
-  { id: "scholars", name: "Hall of Scholars", type: "hall of scholars", x: 0, z: 131, w: 34, d: 19, door: "north", exterior: "scholarhall", layout: "scholarhall", size: { w: 44, d: 60, h: 12 },
+  { id: "scholars", name: "Hall of Scholars", type: "hall of scholars", x: 0, z: 112, w: 56, d: 56, door: "north", exterior: "scholarhall", layout: "scholarhall", size: { w: 60, d: 60, h: 18 },
     color: 0xd9a441, roof: 0x6e3326, awning: 0x9b1c1c, floor: 0x7a3b2a, wall: 0xd9a441, goods: [], keeper: null, sells: [] }
 ];
 
@@ -1185,21 +1185,21 @@ const VOCAB = {
   ],
   // ĐỀN DANH NHÂN (30/11): 24 món, thứ tự khớp chỗ bày trong parts/interiors/scholars.js
   scholars: [
-    // gian giữa (hall)
-    { w: "red lantern",      pic: "🏮", pos: "noun", kind: "thing",     at: "hall", say: "It's a red lantern.",        ex: "A red lantern hangs from the ceiling." },
+    // đường hầm + sân giữa + khán đài (hall)
     { w: "red carpet",       pic: "🟥", pos: "noun", kind: "thing",     at: "hall", say: "It's a red carpet.",         ex: "Walk on the red carpet to the light." },
-    { w: "pillar",           pic: "🏛️", pos: "noun", kind: "thing",     at: "hall", say: "It's a pillar.",             ex: "The tall red pillar holds up the roof." },
-    { w: "wooden beam",      pic: "🪵", pos: "noun", kind: "thing",     at: "hall", say: "It's a wooden beam.",        ex: "There are wooden beams on the ceiling." },
-    { w: "floor tile",       pic: "🟫", pos: "noun", kind: "thing",     at: "hall", say: "It's a floor tile.",         ex: "Each floor tile is made of red clay." },
-    { w: "drum",             pic: "🥁", pos: "noun", kind: "thing",     at: "hall", say: "It's a drum.",               ex: "Long ago, students heard the drum before class." },
-    { w: "wooden door",      pic: "🚪", pos: "noun", kind: "thing",     at: "hall", say: "It's a wooden door.",        ex: "Open the big wooden door, please." },
-    // các gian tượng (statues)
+    { w: "seat",             pic: "💺", pos: "noun", kind: "furniture", at: "hall", say: "It's a seat.",               ex: "Please take a seat and watch." },
+    { w: "floor tile",       pic: "🟫", pos: "noun", kind: "thing",     at: "hall", say: "It's a floor tile.",         ex: "Each floor tile has an old pattern." },
+    { w: "drum",             pic: "🥁", pos: "noun", kind: "thing",     at: "hall", say: "It's a drum.",               ex: "This bronze drum is very, very old." },
+    { w: "glass door",       pic: "🚪", pos: "noun", kind: "thing",     at: "hall", say: "It's a glass door.",         ex: "Push the glass door to go out." },
+    { w: "star",             pic: "⭐", pos: "noun", kind: "thing",     at: "hall", say: "It's a star.",               ex: "There is a big star in the middle of the drum." },
+    { w: "pattern",          pic: "🌀", pos: "noun", kind: "thing",     at: "hall", say: "It's a pattern.",            ex: "Look at the pattern of birds and people." },
+    // các tượng danh nhân (statues)
     { w: "name plate",       pic: "🏷️", pos: "noun", kind: "thing",     at: "statues", say: "It's a name plate.",      ex: "The name plate says who this great mind is." },
-    { w: "plaque",           pic: "🪧", pos: "noun", kind: "thing",     at: "statues", say: "It's a plaque.",          ex: "Read the plaque under the statue." },
+    { w: "plaque",           pic: "🪧", pos: "noun", kind: "thing",     at: "statues", say: "It's a plaque.",          ex: "Read the plaque above the door." },
     { w: "banner",           pic: "🎌", pos: "noun", kind: "thing",     at: "statues", say: "It's a banner.",          ex: "The banner says Chapter One." },
     { w: "spirit",           pic: "👻", pos: "noun", kind: "thing",     at: "statues", say: "It's a spirit.",          ex: "The spirit forgot its name. Can you help?" },
-    { w: "crane",            pic: "🦩", pos: "noun", kind: "thing",     at: "statues", say: "It's a crane.",           ex: "The bronze crane stands on a turtle." },
-    { w: "turtle",           pic: "🐢", pos: "noun", kind: "thing",     at: "statues", say: "It's a turtle.",          ex: "In Viet Nam, the turtle means a long life." },
+    { w: "frog",             pic: "🐸", pos: "noun", kind: "thing",     at: "statues", say: "It's a frog.",            ex: "Four little frogs sit on the drum." },
+    { w: "bronze bird",      pic: "🐦", pos: "noun", kind: "thing",     at: "statues", say: "It's a bronze bird.",     ex: "The bronze bird has a long beak." },
     { w: "stone tablet",     pic: "🪦", pos: "noun", kind: "thing",     at: "statues", say: "It's a stone tablet.",    ex: "Great names are on the stone tablet." },
     // đài ánh sáng (light)
     { w: "light beam",       pic: "🔦", pos: "noun", kind: "thing",     at: "light", say: "It's a light beam.",        ex: "A light beam comes down from the sky." },

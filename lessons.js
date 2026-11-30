@@ -2801,7 +2801,7 @@ const LESSONS = [
   ]
 },
 {
-  name: "Mr. Tuan – Hall Keeper", color: 0x9b1c1c, place: "scholars", x: 4, z: 23,
+  name: "Mr. Tuan – Hall Keeper", color: 0x9b1c1c, place: "scholars", x: 2.6, z: 22.5,
   steps: [
     { say: "Welcome to the Hall of Scholars. Please walk quietly here.",
       card: { w: "quietly", pic: "🤫", ex: "Please walk quietly." },
@@ -2825,7 +2825,7 @@ const LESSONS = [
   ]
 },
 {
-  name: "Ms. Jade – Guide", color: 0x2f9e44, place: "scholars", x: -4.8, z: 9,
+  name: "Ms. Jade – Guide", color: 0x2f9e44, place: "scholars", x: -9.9, z: 10.6,
   steps: [
     { say: "Look at this chapter. These great minds made everyday life better.",
       card: { w: "better", pic: "👍", ex: "They made life better." },
@@ -2849,7 +2849,7 @@ const LESSONS = [
   ]
 },
 {
-  name: "Khoa – Student", color: 0x1c7ed6, place: "scholars", x: -15, z: 23.4,
+  name: "Khoa – Student", color: 0x1c7ed6, place: "scholars", x: -6.4, z: 15.4,
   steps: [
     { say: "Hi! I'm writing my name with an ink brush. It's hard!",
       card: { w: "hard", pic: "😣", ex: "Writing with a brush is hard." },
@@ -2873,7 +2873,7 @@ const LESSONS = [
   ]
 },
 {
-  name: "Mrs. Thu – Historian", color: 0x7048e8, place: "scholars", x: 3.6, z: -16.6, minLv: 5,
+  name: "Mrs. Thu – Historian", color: 0x7048e8, place: "scholars", x: 0, z: -5.2, minLv: 5,
   steps: [
     { say: "This light comes from the Babel Tower. It calls the great minds back to our city.",
       card: { w: "call back", pic: "📣", ex: "The light calls them back." },
