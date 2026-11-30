@@ -1021,6 +1021,7 @@ function allCards() {   // mọi thẻ trong game: { id, type, w, pic, ex, from,
   LESSONS.forEach(L => { const from = npcInfo(L.name).short; L.steps.forEach(s => {
     if (s.card) CARDS.push(Object.assign({ id: "p:" + s.card.w, type: "p", from, place: L.place }, s.card));
     if (s.q) CARDS.push(Object.assign({ id: "q:" + s.q.w, type: "q", from, place: L.place }, s.q)); }); });
+  if (typeof QUESTS !== "undefined") Object.keys(QUESTS).forEach(k => { const q = QUESTS[k]; if (q.card && hasCard("p:" + q.card)) CARDS.push({ id: "p:" + q.card, type: "p", w: q.card, ex: q.card, pic: ((typeof SKILLS !== "undefined" && SKILLS[q.skill]) || {}).icon || "🎴", from: q.show, know: true }); });   // thẻ kiến thức danh nhân (nhận sau KNOW_N lần dùng chiêu – parts/combat/engine.js)
   Object.keys(typeof VOCAB !== "undefined" ? VOCAB : {}).forEach(pl => VOCAB[pl].forEach(v => CARDS.some(c => c.id === "v:" + v.w) || CARDS.push(Object.assign({ id: "v:" + v.w, type: "v", from: (CITY.find(c => c.id === pl) || {}).name || pl, place: pl }, v))));
   return CARDS;
 }

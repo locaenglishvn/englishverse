@@ -228,6 +228,7 @@ function initCombat() {
       if (other && !save.items[other]) save.items[other] = 1;
       C.weapons = [cur, null]; C.wIdx = 0; }
   }
+  C.know = C.know || {};   // số lần đã nói câu kiến thức của từng chiêu danh nhân (KNOW_N lần đầu bắt buộc)
   C.deck = C.deck || {}; CHALLENGES.forEach(c => C.deck[c.t] = C.deck[c.t] || { n: 0, good: 0 });
   registerWeapons();
   if (!C.starter) { C.starter = true; addItem(save.items, BAG_SIZE, "w_rhythm1"); C.weapons = ["w_power1", null]; C.wIdx = 0; C.wOne = true; }   // quà tân thủ
@@ -518,8 +519,8 @@ function startCast(id, btn, silent) {   // silent: đang giữ nút để nói �
   const target = nearestMon(S.kind === "aoe" ? 8 : 11);
   if (!target && S.kind !== "aoe" && S.kind !== "self") { flash("🎯 No monster nearby / Không có quái gần đây"); return; }
   CB.mp -= S.mana;
-  const task = drawTask(Math.min(5, Math.ceil(skillRank(id) / 2)));
-  CB.cast = { id, S, task, target, limit: 10, left: 10, rec: false };
+  const kt = knowTask(id), task = kt || drawTask(Math.min(5, Math.ceil(skillRank(id) / 2))), lim = kt ? 15 : 10;
+  CB.cast = { id, S, task, target, limit: lim, left: lim, rec: false };
   showCard(); if (!silent) speak(task.speak);
 }
 const TASK_COL = { repeat: "#3fa3ff", answer: "#3fd68c", build: "#ff8a2a", name: "#ff5a5f", ask: "#b07cff", listen: "#22b8cf", fill: "#e64980", sounds: "#f59f00", reply: "#20c997", mistake: "#fa5252", grammar: "#4c6ef5", describe: "#fab005" };
@@ -544,7 +545,26 @@ function viLine(k) {
   const b = document.createElement("button"); b.className = "ev-btn alt"; b.style.cssText = "font-size:11px;padding:1px 8px"; b.textContent = "VI";
   b.onpointerdown = e => { e.stopPropagation(); el.textContent = k.vi; }; el.appendChild(b);
 }
-function reroll() { if (!CB.cast || performance.now() < CB.rerollAt || CB.mp < 10) return; CB.mp -= 10; CB.rerollAt = performance.now() + 20000; CB.cast.task = drawTask(Math.min(5, Math.ceil(skillRank(CB.cast.id) / 2)), CB.cast.task.type); CB.cast.left = CB.cast.limit; showCard(); speak(CB.cast.task.speak); }
+/* CÂU KIẾN THỨC DANH NHÂN (chủ dự án chốt 30/11): mỗi chiêu danh nhân có 1 câu kiến thức (card trong quests.js).
+   KNOW_N lần đầu dùng chiêu: bắt buộc nói đúng câu đó (không tính sao, không đổi đề). Đủ KNOW_N lần → câu thành 1 THẺ CÂU NÓI thường
+   trong Sổ thẻ / Voice Deck (id "p:<câu>", tính sao theo quy tắc cũ, không vướng hạn mức thẻ). */
+const KNOW_N = 10;
+function knowOf(id) {
+  const S = SKILLS[id]; if (!S || !S.src || typeof QUESTS === "undefined") return null;
+  for (const k in QUESTS) { const q = QUESTS[k]; if (q.who === S.src.who && q.card) return { text: q.card, who: q.show, pic: S.icon }; }
+  return null;
+}
+function knowTask(id) {
+  const K = knowOf(id), n = (save.combat.know || {})[id] || 0; if (!K || n >= KNOW_N) return null;
+  return { type: "repeat", know: true, show: K.pic + " “" + K.text + "”", speak: K.text, target: K.text, card: null, hint: "🎴 Knowledge " + (n + 1) + "/" + KNOW_N + " · " + K.who };
+}
+function knowDone(id) {   // nói xong 1 lần câu kiến thức; lần thứ KNOW_N → nhận thẻ
+  const C = save.combat, n = C.know[id] = (C.know[id] || 0) + 1; if (n !== KNOW_N) return;
+  const K = knowOf(id), cid = "p:" + K.text; if (hasCard(cid)) return;
+  owned.push(cid); saveCards(); updateCardCount(); CARDS = null;
+  setTimeout(() => flash("🎴 NEW KNOWLEDGE CARD!<div style='font-size:15px;font-weight:600;margin-top:4px'>" + K.text + "</div><div style='font-size:12px;font-weight:400'>" + K.who + " · Thẻ kiến thức đã vào Sổ thẻ – luyện để lên ⭐</div>", 3600), 700);
+}
+function reroll() { if (!CB.cast || CB.cast.task.know || performance.now() < CB.rerollAt || CB.mp < 10) return; CB.mp -= 10; CB.rerollAt = performance.now() + 20000; CB.cast.task = drawTask(Math.min(5, Math.ceil(skillRank(CB.cast.id) / 2)), CB.cast.task.type); CB.cast.left = CB.cast.limit; showCard(); speak(CB.cast.task.speak); }
 function endCast(silent) { CB.cast = null; $("cbCard") && ($("cbCard").style.display = "none"); }
 function resoOn(type) { const w = curWeapon(); return !!(w && w.weapon.reso === type); }
 
@@ -646,10 +666,11 @@ function resolveCast(alts, err) {
   endCast();
   if (err === "not-allowed" || err === "service-not-allowed") { CB.mp += c.S.mana; flash("🎤 Hãy cho phép micro để tung chiêu"); return; }
   if (!alts.length && err !== "timeout") { CB.mp += c.S.mana; popText("🔇", player.position, "#868e96"); return; }   // không nghe thấy gì: không phạt
-  const acc = grade(c.task, alts), st = save.combat.deck[c.task.type] = save.combat.deck[c.task.type] || { n: 0, good: 0 }; st.n++;
+  const acc = grade(c.task, alts), st = c.task.know ? { n: 0, good: 0 } : (save.combat.deck[c.task.type] = save.combat.deck[c.task.type] || { n: 0, good: 0 }); st.n++;   // câu kiến thức: không tính vào thống kê loại bài
   if (c.task.listen || c.task.type === "fill") setTimeout(() => flash("📝 " + c.task.target, 2200), 300);   // cho thấy câu đúng sau khi nói (noticing) if (acc >= 0.7) st.good++;
   if (acc === 0) { CB.mp += c.S.mana / 2; popText("Miss", player.position, "#868e96"); CB.cd[c.id] = 1; return; }
   popText(acc === 1 ? "Perfect!" : acc >= 0.7 ? "Good!" : "Weak", player.position, acc === 1 ? "#f08c00" : acc >= 0.7 ? "#2f9e44" : "#868e96");
+  if (c.task.know) knowDone(c.id);   // câu kiến thức: đếm lần (không tính sao)
   if (acc >= 0.7) { spokeOk(); if (c.task.card) practice(c.task.card); gainXp(4); harmonyStep(c.task.type); }
   c.duet = typeof teamOnCast === "function" ? teamOnCast() : 1;
   CB.cd[c.id] = c.S.cd * (1 - 0.04 * pr("quick_tongue")) * (performance.now() < CB.buff.hasteUntil ? 0.5 : 1); castSkill(c, acc);

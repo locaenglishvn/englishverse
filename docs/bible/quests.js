@@ -50,7 +50,7 @@ window.QUEST_PLAN = {
   items: [
     ["💎 Mảnh Tri Thức", "3 mảnh / nhiệm vụ, mỗi mảnh 1 dòng sự thật tiếng Anh. Mọi mảnh đều cất giữ, trao đổi, bán được; mảnh ★ (boss / quái hiếm) hiếm hơn nên giá cao hơn."],
     ["📄 Trang Ghi Chép", "Collector tổng kết sau NÓI; kiểu riêng từng danh nhân (giấy da, phim X-quang, bản vẽ, thẻ đục lỗ…). Đưa cho danh nhân rồi được nhận lại bản sao đóng khung để treo ở nhà."],
-    ["🎴 Thẻ Kiến Thức", "Câu tiếng Anh của chiêu, vào bộ câu đánh quái (10 lần đầu luôn hiện, sau đó ôn cách quãng)."],
+    ["🎴 Thẻ Kiến Thức", "Câu tiếng Anh của chiêu: 10 lần đầu dùng chiêu bắt buộc nói câu này (không tính sao); đủ 10 lần thì thành 1 thẻ câu nói thường trong Sổ thẻ / Voice Deck, tính sao như thẻ khác (chốt 30/11)."],
     ["🎁 Quà danh nhân (ngẫu nhiên)", "Mỗi danh nhân 1 bảng quà: đồ trưng bày (mô hình, tượng nhỏ, dụng cụ), trang phục theo chủ đề (mũ Einstein, áo choàng Nightingale), hiếm (★) là bản vàng. Rơi ngẫu nhiên → lý do khoe và đổi."],
     ["🧰 Dụng cụ thí nghiệm", "Kính lúp, lăng kính, bàn tính, kính hiển vi, la bàn, kính thiên văn: lấy qua nhiệm vụ, đặt trưng bày ở nhà, một số dùng được ngoài đời game (soi lá, ngắm sao)."],
     ["📘 Sổ Tri Thức", "Mỗi danh nhân 1 trang tự động ghép: ảnh thí nghiệm của mình, giọng mình nói câu kết quả, điểm phát âm, ngày hoàn thành, bài đọc hồi ức để đọc lại."]
