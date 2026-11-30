@@ -216,19 +216,23 @@ const CITY = [
   { id: "cinema", name: "Star Cinema", type: "cinema", x: 85, z: 18, w: 12, d: 12, door: "north", model: "building_H", scale: 6, layout: "cinema",
     color: 0x343a40, roof: 0x212529, awning: 0xfab005, floor: 0x5c1a1a, wall: 0x3b2f2a, goods: ["🎬", "🍿", "🎟️", "🥤", "🎥", "⭐"],
     keeper: { name: "Jack – Ticket Seller", color: 0xfab005, greet: "Hi! The movie starts at seven. Would you like some popcorn?", hint: "Can I have some popcorn, please?" },
-    sells: ["popcorn", "water"] }
+    sells: ["popcorn", "water"] },
+  // 30/11: nhiệm vụ danh nhân – Grand Archive (nhà The Knowledge Collector, ô đất cũ "Verse Hotel") + Đền Danh Nhân (cả ô phía nam, chỗ cũ nhà ga + hồ)
+  { id: "archive", name: "Grand Archive", type: "archive", x: 34, z: 1, w: 30, d: 18, door: "west", exterior: "archive", layout: "archivehall", size: { w: 32, d: 44, h: 14 },
+    color: 0xe9dcc0, roof: 0x3d4f5c, awning: 0x2f5d3a, floor: 0x6b4a32, wall: 0xe9dcc0, goods: [], keeper: null, sells: [] },
+  { id: "scholars", name: "Hall of Scholars", type: "hall of scholars", x: 0, z: 131, w: 34, d: 19, door: "north", exterior: "scholarhall", layout: "scholarhall", size: { w: 44, d: 60, h: 12 },
+    color: 0xd9a441, roof: 0x6e3326, awning: 0x9b1c1c, floor: 0x7a3b2a, wall: 0xd9a441, goods: [], keeper: null, sells: [] }
 ];
 
 /* ĐỊA ĐIỂM NGOÀI TRỜI (không có nhà, đi thẳng vào): x, z = tâm khu; keys = từ khóa khi hỏi "Where is …?" */
 const SPOTS = [
-  { id: "busstop",  name: "Bus Stop",    type: "busstop",  x: 22, z: 72, keys: ["bus"] },
+  { id: "busstop",  name: "Bus Stop",    type: "busstop",  x: 104, z: -97, keys: ["bus"] },   // 30/11: dời theo nhà ga lên khu công nghiệp
   { id: "market",   name: "Wet Market",  type: "market",   x: 120, z: 6,   keys: ["market", "fruit"] },
   { id: "zoo",      name: "City Zoo",    type: "zoo",      x: 80, z: 80,   keys: ["zoo", "animal"] },
   { id: "farm",     name: "Green Farm",  type: "farm",     x: -80, z: 80,   keys: ["farm", "vegetable"] },
   { id: "stadium",  name: "Stadium",     type: "stadium",  x: 0, z: -110,  keys: ["stadium", "sport", "football"] },
   { id: "power",    name: "Power Plant", type: "power",    x: 75, z: -120,  keys: ["power", "electric"] },
   { id: "park",     name: "Misty Park",  type: "park",     x: 125, z: 82,   keys: ["park", "ghost", "misty"] },
-  { id: "lake",     name: "Verse Lake",  type: "lake",     x: 0,   z: 128,  keys: ["lake", "water"] },
   { id: "airfield", name: "Airfield",    type: "airfield", x: 125, z: -125,  keys: ["airfield", "airport", "plane"] }
 ];
 
@@ -243,7 +247,7 @@ const ZONES = [
   { id: "industry", name: "Industrial Park",   vi: "Khu công nghiệp",       x0: 50,  x1: 150,  z0: -150, z1: -66,  color: "#d6d6d6" },
   { id: "living",   name: "Maple Town",        vi: "Khu dân cư & công cộng", x0: -150, x1: -50, z0: -60,  z1: 60,   color: "#e8dcc8" },
   { id: "market",   name: "Market District",   vi: "Khu thương mại, dịch vụ", x0: 50, x1: 150,  z0: -60,  z1: 60,   color: "#f5d9c8" },
-  { id: "transit",  name: "Station Square",    vi: "Khu nhà ga, hồ",        x0: -44, x1: 44,   z0: 66,   z1: 150,  color: "#cfe3f1" },
+  { id: "transit",  name: "Hall of Scholars",  vi: "Đền Danh Nhân",         x0: -44, x1: 44,   z0: 66,   z1: 150,  color: "#e6d7b8" },   // 30/11: cả ô dành cho Đền Danh Nhân (nhà ga dời lên khu công nghiệp)
   { id: "arena",    name: "Verse Arena",       vi: "Đảo đấu trường",        x0: -310, x1: -210, z0: -80, z1: 80,   color: "#e9dcc0" },
   { id: "farm",     name: "Green Fields",      vi: "Khu nông nghiệp",       x0: -150, x1: -50, z0: 66,   z1: 150,  color: "#d9ecb0" },
   { id: "nature",   name: "Wild Woods",        vi: "Khu thiên nhiên",       x0: 50,  x1: 150,  z0: 66,   z1: 150,  color: "#b9e0a5" }
@@ -257,7 +261,7 @@ const METRO = [
   { zone: "industry", name: "Industrial Park", x: 94,   z: -74 },
   { zone: "living",   name: "Maple Town",      x: -94,  z: 8 },
   { zone: "market",   name: "Market Street",   x: 106,  z: 8 },
-  { zone: "transit",  name: "Central Station", x: -14,  z: 72, door: "north" },
+  { zone: "transit",  name: "Scholars Gate",   x: -30,  z: 71, door: "north" },
   { zone: "arena",    name: "Verse Arena",     x: -224, z: 10, door: "east" },
   { zone: "farm",     name: "Green Fields",    x: -106, z: 70, door: "north" },
   { zone: "nature",   name: "Wild Woods",      x: 106,  z: 70, door: "north" }
@@ -265,13 +269,11 @@ const METRO = [
 
 /* Ô ĐẤT CHỜ XÂY: hiện hàng rào + bảng "Coming soon". big = công trình công cộng lớn (có cần cẩu). door = mặt tiền quay hướng nào */
 const LOTS = [
-  { name: "Verse Hotel",      x: 33,   z: 0,    w: 18, d: 16, door: "west",  big: true },
   { name: "Sports Center",    x: 30,   z: -93,  w: 16, d: 14, door: "west",  big: true },
   { name: "Swimming Pool",    x: 32,   z: -126, w: 14, d: 12, door: "west",  big: true },
   { name: "Tech Park",        x: -125, z: -112, w: 20, d: 16, door: "south", big: true },
   { name: "Robotics Lab",     x: -75,  z: -87,  w: 12, d: 12, door: "north" },
   { name: "Space Center",     x: -125, z: -87,  w: 16, d: 12, door: "north", big: true },
-  { name: "Factory",          x: 125,  z: -86,  w: 20, d: 16, door: "north", big: true },
   { name: "House",            x: -140, z: -14,  w: 10, d: 10, door: "south" },
   { name: "House",            x: -110, z: -14,  w: 10, d: 10, door: "south" },
   { name: "House",            x: -140, z: 14,   w: 10, d: 10, door: "north" },
@@ -288,8 +290,7 @@ const LOTS = [
   { name: "Quiz Tower",       x: -240, z: -52, w: 16, d: 14, door: "east",  big: true },
   { name: "Word Race",        x: -240, z: 52,  w: 16, d: 14, door: "east",  big: true },
   { name: "Treasure Hunt",    x: -290, z: -55, w: 18, d: 14, door: "south", big: true },
-  { name: "Team Battle",      x: -290, z: 55,  w: 18, d: 14, door: "north", big: true },
-  { name: "Bus Terminal",     x: 34,   z: 84,   w: 14, d: 10, door: "north" }
+  { name: "Team Battle",      x: -290, z: 55,  w: 18, d: 14, door: "north", big: true }
 ];
 
 /* NPC ĐI TUẦN / TRỰC GÁC (không nói chuyện được, chỉ chào khi mình đi ngang)
@@ -1151,5 +1152,66 @@ const VOCAB = {
     { w: "PIN pad",          pic: "💳", pos: "noun", kind: "machine", at: "cashier", say: "It's a PIN pad.",          ex: "Type your PIN on the PIN pad." },
     { w: "receipt printer",  pic: "🧾", pos: "noun", kind: "machine", at: "cashier", say: "It's a receipt printer.",  ex: "The receipt printer gives you a bill." },
     { w: "warranty card",    pic: "📄", pos: "noun", kind: "thing",   at: "cashier", say: "It's a warranty card.",    ex: "Keep the warranty card for two years." }
+  ],
+  // GRAND ARCHIVE (30/11): kho lưu trữ cổ của The Knowledge Collector – 23 món, thứ tự khớp chỗ bày trong parts/interiors/archive.js
+  archive: [
+    // gian kệ (stacks)
+    { w: "rolling ladder",   pic: "🪜", pos: "noun", kind: "furniture", at: "stacks", say: "It's a rolling ladder.",   ex: "Climb the rolling ladder to reach the top shelf." },
+    { w: "book cart",        pic: "🛒", pos: "noun", kind: "thing",     at: "stacks", say: "It's a book cart.",        ex: "Put the old books on the book cart." },
+    { w: "archive box",      pic: "🗃️", pos: "noun", kind: "thing",     at: "stacks", say: "It's an archive box.",     ex: "The old letters are in an archive box." },
+    { w: "index card",       pic: "🗂️", pos: "noun", kind: "thing",     at: "stacks", say: "It's an index card.",      ex: "The index card tells you where the book is." },
+    { w: "blank page",       pic: "📃", pos: "noun", kind: "thing",     at: "stacks", say: "It's a blank page.",       ex: "Oblivia erased the words. Now it is a blank page." },
+    { w: "torn page",        pic: "📄", pos: "noun", kind: "thing",     at: "stacks", say: "It's a torn page.",        ex: "Be careful with the torn page." },
+    { w: "bookworm",         pic: "🐛", pos: "noun", kind: "thing",     at: "stacks", say: "It's a bookworm.",         ex: "My sister reads all day. She is a bookworm!" },
+    // bàn làm việc của Collector (study)
+    { w: "scroll",           pic: "📜", pos: "noun", kind: "thing",     at: "study", say: "It's a scroll.",            ex: "Open the scroll and read the old story." },
+    { w: "quill",            pic: "🪶", pos: "noun", kind: "tool",      at: "study", say: "It's a quill.",             ex: "People wrote with a quill a long time ago." },
+    { w: "ink bottle",       pic: "🫙", pos: "noun", kind: "thing",     at: "study", say: "It's an ink bottle.",       ex: "Dip the quill into the ink bottle." },
+    { w: "wax seal",         pic: "🔴", pos: "noun", kind: "thing",     at: "study", say: "It's a wax seal.",          ex: "The letter has a red wax seal." },
+    { w: "parchment",        pic: "📜", pos: "noun", kind: "thing",     at: "study", say: "It's parchment.",           ex: "This old map is on parchment." },
+    { w: "hourglass",        pic: "⏳", pos: "noun", kind: "thing",     at: "study", say: "It's an hourglass.",        ex: "The sand in the hourglass falls slowly." },
+    { w: "old map",          pic: "🗺️", pos: "noun", kind: "thing",     at: "study", say: "It's an old map.",          ex: "The old map shows a hidden city." },
+    { w: "compass",          pic: "🧭", pos: "noun", kind: "tool",      at: "study", say: "It's a compass.",           ex: "A compass always points north." },
+    // trạm thí nghiệm (lab)
+    { w: "balance scale",    pic: "⚖️", pos: "noun", kind: "tool",      at: "lab", say: "It's a balance scale.",       ex: "Which side is heavier on the balance scale?" },
+    { w: "weight",           pic: "🏋️", pos: "noun", kind: "thing",     at: "lab", say: "It's a weight.",              ex: "Put one more weight on the scale." },
+    { w: "measuring jug",    pic: "🥛", pos: "noun", kind: "tool",      at: "lab", say: "It's a measuring jug.",       ex: "Fill the measuring jug with water." },
+    { w: "measuring tape",   pic: "📏", pos: "noun", kind: "tool",      at: "lab", say: "It's a measuring tape.",      ex: "Use the measuring tape. How long is the boat?" },
+    { w: "oil lamp",         pic: "🪔", pos: "noun", kind: "thing",     at: "lab", say: "It's an oil lamp.",           ex: "Before electricity, people used an oil lamp." },
+    // cầu thang lên phòng Codebreak (stairs)
+    { w: "spiral staircase", pic: "🌀", pos: "noun", kind: "thing",     at: "stairs", say: "It's a spiral staircase.", ex: "The spiral staircase goes up and up." },
+    { w: "padlock",          pic: "🔒", pos: "noun", kind: "thing",     at: "stairs", say: "It's a padlock.",          ex: "The door has a big padlock." },
+    { w: "handrail",         pic: "🦯", pos: "noun", kind: "thing",     at: "stairs", say: "It's a handrail.",         ex: "Hold the handrail on the stairs." }
+  ],
+  // ĐỀN DANH NHÂN (30/11): 24 món, thứ tự khớp chỗ bày trong parts/interiors/scholars.js
+  scholars: [
+    // gian giữa (hall)
+    { w: "red lantern",      pic: "🏮", pos: "noun", kind: "thing",     at: "hall", say: "It's a red lantern.",        ex: "A red lantern hangs from the ceiling." },
+    { w: "red carpet",       pic: "🟥", pos: "noun", kind: "thing",     at: "hall", say: "It's a red carpet.",         ex: "Walk on the red carpet to the light." },
+    { w: "pillar",           pic: "🏛️", pos: "noun", kind: "thing",     at: "hall", say: "It's a pillar.",             ex: "The tall red pillar holds up the roof." },
+    { w: "wooden beam",      pic: "🪵", pos: "noun", kind: "thing",     at: "hall", say: "It's a wooden beam.",        ex: "There are wooden beams on the ceiling." },
+    { w: "floor tile",       pic: "🟫", pos: "noun", kind: "thing",     at: "hall", say: "It's a floor tile.",         ex: "Each floor tile is made of red clay." },
+    { w: "drum",             pic: "🥁", pos: "noun", kind: "thing",     at: "hall", say: "It's a drum.",               ex: "Long ago, students heard the drum before class." },
+    { w: "wooden door",      pic: "🚪", pos: "noun", kind: "thing",     at: "hall", say: "It's a wooden door.",        ex: "Open the big wooden door, please." },
+    // các gian tượng (statues)
+    { w: "name plate",       pic: "🏷️", pos: "noun", kind: "thing",     at: "statues", say: "It's a name plate.",      ex: "The name plate says who this great mind is." },
+    { w: "plaque",           pic: "🪧", pos: "noun", kind: "thing",     at: "statues", say: "It's a plaque.",          ex: "Read the plaque under the statue." },
+    { w: "banner",           pic: "🎌", pos: "noun", kind: "thing",     at: "statues", say: "It's a banner.",          ex: "The banner says Chapter One." },
+    { w: "spirit",           pic: "👻", pos: "noun", kind: "thing",     at: "statues", say: "It's a spirit.",          ex: "The spirit forgot its name. Can you help?" },
+    { w: "crane",            pic: "🦩", pos: "noun", kind: "thing",     at: "statues", say: "It's a crane.",           ex: "The bronze crane stands on a turtle." },
+    { w: "turtle",           pic: "🐢", pos: "noun", kind: "thing",     at: "statues", say: "It's a turtle.",          ex: "In Viet Nam, the turtle means a long life." },
+    { w: "stone tablet",     pic: "🪦", pos: "noun", kind: "thing",     at: "statues", say: "It's a stone tablet.",    ex: "Great names are on the stone tablet." },
+    // đài ánh sáng (light)
+    { w: "light beam",       pic: "🔦", pos: "noun", kind: "thing",     at: "light", say: "It's a light beam.",        ex: "A light beam comes down from the sky." },
+    { w: "glowing book",     pic: "📖", pos: "noun", kind: "thing",     at: "light", say: "It's a glowing book.",      ex: "The glowing book flies in the light." },
+    { w: "firefly",          pic: "✨", pos: "noun", kind: "thing",     at: "light", say: "It's a firefly.",           ex: "Each firefly here carries a letter." },
+    { w: "crystal",          pic: "💎", pos: "noun", kind: "thing",     at: "light", say: "It's a crystal.",           ex: "The crystal shines in the light." },
+    { w: "lotus",            pic: "🪷", pos: "noun", kind: "plant",     at: "light", say: "It's a lotus.",             ex: "The lotus grows in the water." },
+    // góc thư pháp (desk)
+    { w: "ink brush",        pic: "🖌️", pos: "noun", kind: "tool",      at: "desk", say: "It's an ink brush.",         ex: "He writes with an ink brush." },
+    { w: "inkstone",         pic: "⚫", pos: "noun", kind: "tool",      at: "desk", say: "It's an inkstone.",          ex: "Make the ink on the inkstone." },
+    { w: "rice paper",       pic: "📄", pos: "noun", kind: "thing",     at: "desk", say: "It's rice paper.",           ex: "Write your name on the rice paper." },
+    { w: "wall scroll",      pic: "📜", pos: "noun", kind: "thing",     at: "desk", say: "It's a wall scroll.",        ex: "The wall scroll says Learn, Ask, Share." },
+    { w: "calligraphy",      pic: "✒️", pos: "noun", kind: "thing",     at: "desk", say: "It's calligraphy.",          ex: "Calligraphy is the art of beautiful writing." }
   ]
 };

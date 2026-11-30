@@ -263,7 +263,7 @@ const LESSONS = [
   ]
 },
 {
-  name: "Mr. Tan – Bus Driver", color: 0xf59f00, x: 26, z: 74.5,
+  name: "Mr. Tan – Bus Driver", color: 0xf59f00, x: 108, z: -94.5,
   steps: [
     { say: "Hello! Where are you going?",
       card: { w: "bus", pic: "🚌", ex: "Does this bus go to the zoo?" },
@@ -2702,6 +2702,198 @@ const LESSONS = [
         { t: "Help me, please!", ok: true,  fb: "Perfect! Welcome to the wild lands. +10" },
         { t: "I like the fog.",  ok: false, fb: "Sương mù không phải bạn đâu! Thử “Help me, please!” nhé." },
         { t: "Please help, me.", ok: false, fb: "Gần đúng rồi! Thứ tự đúng là “Help me, please!”." } ] }
+  ]
+},
+{
+  name: "The Knowledge Collector – Archive Keeper", color: 0x2f5d3a, place: "archive", x: 0, z: -14.6, model: "collector",
+  steps: [
+    { say: "Ah, a new Voice! Welcome to the Grand Archive. I am the Knowledge Collector.",
+      card: { w: "Nice to meet you.", pic: "🤝", ex: "Nice to meet you, Mr. Collector." },
+      choices: [
+        { t: "Nice to meet you!", ok: true , fb: "Lovely! Polite and friendly. +10" },
+        { t: "I am nice to meet you.", ok: false, fb: "Almost! Just say “Nice to meet you!”" },
+        { t: "Goodbye!", ok: false, fb: "Bạn vừa mới tới mà! Hãy chào “Nice to meet you!”" } ] },
+    { say: "Look at these books. General Oblivia erased science. The pages are empty!",
+      card: { w: "empty", pic: "📃", ex: "The pages are empty." },
+      q: { w: "What happened?", pic: "❓", ex: "What happened to the books?" },
+      choices: [
+        { t: "Oh no! What happened?", ok: true , fb: "Good question! +10" },
+        { t: "The pages is empty.", ok: false, fb: "Pages = nhiều trang → dùng “are”: “The pages are empty.”" },
+        { t: "I like empty books.", ok: false, fb: "Sách trống là chuyện buồn đấy! Thử hỏi “What happened?”" } ] },
+    { say: "The great minds are in the Hall of Scholars. They forgot everything. Will you help them remember?",
+      card: { w: "remember", pic: "💭", ex: "Help them remember." },
+      choices: [
+        { t: "Yes, I will help them!", ok: true , fb: "Wonderful! Go to the Hall of Scholars, south of the plaza. +10" },
+        { t: "Yes, I help will them.", ok: false, fb: "Word order: “I will help them.”" },
+        { t: "No, I am busy.", ok: false, fb: "Họ cần bạn lắm! Thử “Yes, I will help them!”" } ] }
+  ]
+},
+{
+  name: "Ms. Page – Archivist", color: 0x3b4f7a, place: "archive", x: -2.2, z: 5,
+  steps: [
+    { say: "Hello! Can I help you find a book?",
+      card: { w: "Can I help you?", pic: "🙋", ex: "Can I help you find a book?" },
+      choices: [
+        { t: "Yes, please. I'm looking for a science book.", ok: true , fb: "Perfect! +10" },
+        { t: "Yes, I find book science.", ok: false, fb: "Say “I'm looking for a science book.”" },
+        { t: "I am a book.", ok: false, fb: "Haha, you are not a book! Try “I'm looking for…”" } ] },
+    { say: "Science books are on the left. But be careful, many pages are blank.",
+      card: { w: "on the left", pic: "⬅️", ex: "The science books are on the left." },
+      q: { w: "Where are…?", pic: "📍", ex: "Where are the science books?" },
+      choices: [
+        { t: "Thank you. I'll be careful.", ok: true , fb: "Great! +10" },
+        { t: "Thank you. I careful.", ok: false, fb: "Thiếu động từ: “I'll be careful.”" },
+        { t: "On the right?", ok: false, fb: "She said on the LEFT. Listen again :)" } ] },
+    { say: "Please return the books on time. The Archive closes at six.",
+      card: { w: "on time", pic: "⏰", ex: "Please return the books on time." },
+      choices: [
+        { t: "OK, I will return them on time.", ok: true , fb: "Thank you! +10" },
+        { t: "OK, I will return they on time.", ok: false, fb: "Sau động từ dùng “them”: “return them”." },
+        { t: "At six o'clock morning.", ok: false, fb: "The Archive closes at six in the evening. Just say OK!" } ] }
+  ]
+},
+{
+  name: "Sami – Apprentice", color: 0xe8590c, place: "archive", x: -7.4, z: -13,
+  steps: [
+    { say: "Hi! I'm Sami. I help the Collector. Do you like experiments?",
+      card: { w: "experiment", pic: "🧪", ex: "I like science experiments." },
+      choices: [
+        { t: "Yes, I love experiments!", ok: true , fb: "Me too! +10" },
+        { t: "Yes, I am love experiments.", ok: false, fb: "Bỏ “am”: “I love experiments.”" },
+        { t: "I don't know he.", ok: false, fb: "Hmm, try “Yes, I love experiments!”" } ] },
+    { say: "Look! This boat is in the water. I put a toy elephant in the boat, and the boat goes down.",
+      card: { w: "heavy", pic: "🐘", ex: "The elephant is very heavy." },
+      q: { w: "Why does…?", pic: "🤔", ex: "Why does the boat go down?" },
+      choices: [
+        { t: "Why does the boat go down?", ok: true , fb: "Great question! +10" },
+        { t: "Why the boat go down?", ok: false, fb: "Thêm “does”: “Why does the boat go down?”" },
+        { t: "The boat is a fish.", ok: false, fb: "Haha! Ask “Why does the boat go down?”" } ] },
+    { say: "Because the elephant is heavy! Long ago, a clever man weighed an elephant like this.",
+      card: { w: "clever", pic: "💡", ex: "He was a very clever man." },
+      choices: [
+        { t: "Wow! He was very clever.", ok: true , fb: "Yes! Ask the Collector about him. +10" },
+        { t: "Wow! He is very clever yesterday.", ok: false, fb: "Chuyện quá khứ → “He was very clever.”" },
+        { t: "Elephants can fly.", ok: false, fb: "Not this one! Say “He was very clever.”" } ] }
+  ]
+},
+{
+  name: "Dr. Quill – Restorer", color: 0x7a2f4f, place: "archive", x: 2.4, z: -5, minLv: 5,
+  steps: [
+    { say: "Shh… I am fixing a torn page. It is very old and very thin.",
+      card: { w: "thin", pic: "📄", ex: "This old page is very thin." },
+      choices: [
+        { t: "Sorry! I will be quiet.", ok: true , fb: "Thank you. +10" },
+        { t: "Sorry! I will quiet.", ok: false, fb: "Thiếu “be”: “I will be quiet.”" },
+        { t: "LOUDER, PLEASE!", ok: false, fb: "Shh! Thư viện cần yên lặng. Try “I will be quiet.”" } ] },
+    { say: "This page is three hundred years old. It is older than this building!",
+      card: { w: "older than", pic: "⏳", ex: "The page is older than the building." },
+      q: { w: "How old…?", pic: "🎂", ex: "How old is this page?" },
+      choices: [
+        { t: "Really? It is older than my grandma!", ok: true , fb: "Haha, much older! +10" },
+        { t: "Really? It is more old than my grandma!", ok: false, fb: "Old → older (không dùng “more old”)." },
+        { t: "It is three hundred years young.", ok: false, fb: "Funny! But we say “years old”." } ] },
+    { say: "When we find the lost words, I can write them again. Can you help me look?",
+      card: { w: "look for", pic: "🔎", ex: "Let's look for the lost words." },
+      choices: [
+        { t: "Of course! Let's look for them together.", ok: true , fb: "Wonderful! +10" },
+        { t: "Of course! Let's look them for together.", ok: false, fb: "Đúng thứ tự: “look for them”." },
+        { t: "I lost my words.", ok: false, fb: "Hmm, try “Let's look for them together.”" } ] }
+  ]
+},
+{
+  name: "Mr. Tuan – Hall Keeper", color: 0x9b1c1c, place: "scholars", x: 4, z: 23,
+  steps: [
+    { say: "Welcome to the Hall of Scholars. Please walk quietly here.",
+      card: { w: "quietly", pic: "🤫", ex: "Please walk quietly." },
+      choices: [
+        { t: "OK. I will walk quietly.", ok: true , fb: "Thank you! +10" },
+        { t: "OK. I will walk quiet.", ok: false, fb: "Đi thế nào? → “quietly” (trạng từ có -ly)." },
+        { t: "Let's run and shout!", ok: false, fb: "Not here, please! Say “I will walk quietly.”" } ] },
+    { say: "These statues are great minds from all over the world. Some of them are from Viet Nam.",
+      card: { w: "all over the world", pic: "🌍", ex: "Great minds come from all over the world." },
+      q: { w: "Who is…?", pic: "🧑‍🏫", ex: "Who is this statue?" },
+      choices: [
+        { t: "Who is this statue?", ok: true , fb: "Good question! +10" },
+        { t: "Who this statue is?", ok: false, fb: "Câu hỏi: “Who is this statue?”" },
+        { t: "How much is this statue?", ok: false, fb: "It is not for sale :) Ask “Who is…?”" } ] },
+    { say: "Nobody knows now. Their memories are gone. Talk to the Knowledge Collector in the Grand Archive.",
+      card: { w: "memory", pic: "💭", ex: "Their memories are gone." },
+      choices: [
+        { t: "OK. Where is the Grand Archive?", ok: true , fb: "Next to the plaza, opposite the cafe. +10" },
+        { t: "OK. Where the Grand Archive is?", ok: false, fb: "Hỏi đường: “Where is the Grand Archive?”" },
+        { t: "I have no memory.", ok: false, fb: "Haha! Ask “Where is the Grand Archive?”" } ] }
+  ]
+},
+{
+  name: "Ms. Jade – Guide", color: 0x2f9e44, place: "scholars", x: -4.8, z: 9,
+  steps: [
+    { say: "Look at this chapter. These great minds made everyday life better.",
+      card: { w: "better", pic: "👍", ex: "They made life better." },
+      choices: [
+        { t: "How did they make life better?", ok: true , fb: "Great question! +10" },
+        { t: "How they made life better?", ok: false, fb: "Thêm “did”: “How did they make life better?”" },
+        { t: "Life is a banana.", ok: false, fb: "Hmm? Ask “How did they make life better?”" } ] },
+    { say: "One gave us the toothbrush. One gave us the bandage. And one taught us to wash our hands!",
+      card: { w: "wash your hands", pic: "🧼", ex: "Wash your hands with soap." },
+      q: { w: "Do you…?", pic: "🙋", ex: "Do you wash your hands before lunch?" },
+      choices: [
+        { t: "I wash my hands before lunch.", ok: true , fb: "Good habit! +10" },
+        { t: "I wash my hand before lunch.", ok: false, fb: "Hai bàn tay → “hands”." },
+        { t: "I wash my lunch.", ok: false, fb: "Haha, wash your HANDS, not your lunch!" } ] },
+    { say: "Great! When a statue turns gold, its memory is back.",
+      card: { w: "gold", pic: "🥇", ex: "The statue turns gold." },
+      choices: [
+        { t: "I want to make them all gold!", ok: true , fb: "That's the spirit! +10" },
+        { t: "I want make them all gold!", ok: false, fb: "Want TO: “I want to make…”" },
+        { t: "Gold is my favorite food.", ok: false, fb: "Not food :) Try “I want to make them all gold!”" } ] }
+  ]
+},
+{
+  name: "Khoa – Student", color: 0x1c7ed6, place: "scholars", x: -15, z: 23.4,
+  steps: [
+    { say: "Hi! I'm writing my name with an ink brush. It's hard!",
+      card: { w: "hard", pic: "😣", ex: "Writing with a brush is hard." },
+      choices: [
+        { t: "Can I try, too?", ok: true , fb: "Sure! +10" },
+        { t: "Can I tries, too?", ok: false, fb: "Sau “can” dùng động từ nguyên mẫu: “Can I try?”" },
+        { t: "Your name is ugly.", ok: false, fb: "Hãy nói lịch sự nhé! Try “Can I try, too?”" } ] },
+    { say: "Sure! Hold the brush like this. Write slowly.",
+      card: { w: "slowly", pic: "🐌", ex: "Write slowly and carefully." },
+      choices: [
+        { t: "Like this? Slowly and carefully?", ok: true , fb: "Yes, perfect! +10" },
+        { t: "Like this? Slow and careful write?", ok: false, fb: "Say “slowly and carefully”." },
+        { t: "I write fast fast fast!", ok: false, fb: "Slow down :) Try “slowly and carefully”." } ] },
+    { say: "Wow, beautiful! Who is your favorite great mind?",
+      card: { w: "favorite", pic: "⭐", ex: "My favorite scientist is Marie Curie." },
+      q: { w: "Who is your favorite…?", pic: "⭐", ex: "Who is your favorite scientist?" },
+      choices: [
+        { t: "My favorite is Isaac Newton.", ok: true , fb: "Cool choice! +10" },
+        { t: "My favorite are Isaac Newton.", ok: false, fb: "Một người → “is”." },
+        { t: "My favorite is pizza.", ok: false, fb: "Pizza is yummy, but it is not a scientist!" } ] }
+  ]
+},
+{
+  name: "Mrs. Thu – Historian", color: 0x7048e8, place: "scholars", x: 3.6, z: -16.6, minLv: 5,
+  steps: [
+    { say: "This light comes from the Babel Tower. It calls the great minds back to our city.",
+      card: { w: "call back", pic: "📣", ex: "The light calls them back." },
+      choices: [
+        { t: "Why did they leave?", ok: true , fb: "Good question! +10" },
+        { t: "Why they left?", ok: false, fb: "Thêm “did”: “Why did they leave?”" },
+        { t: "Turn off the light, please.", ok: false, fb: "Không tắt được đâu! Ask “Why did they leave?”" } ] },
+    { say: "General Oblivia erased science from people's minds. Without science, there is no medicine and no electricity.",
+      card: { w: "without", pic: "🚫", ex: "Without electricity, there is no light." },
+      q: { w: "What happens without…?", pic: "🤔", ex: "What happens without medicine?" },
+      choices: [
+        { t: "That's terrible! We need science.", ok: true , fb: "Yes, we do! +10" },
+        { t: "That's terrible! We needs science.", ok: false, fb: "We → need (không thêm s)." },
+        { t: "No electricity? Great, no homework!", ok: false, fb: "Haha! But no lights and no fridge, too…" } ] },
+    { say: "Each great mind you help gives you a new skill. Knowledge is power!",
+      card: { w: "Knowledge is power.", pic: "💪", ex: "Knowledge is power." },
+      choices: [
+        { t: "Knowledge is power!", ok: true , fb: "Exactly! +10" },
+        { t: "Knowledge are power!", ok: false, fb: "Knowledge (không đếm được) → “is”." },
+        { t: "Power is pizza!", ok: false, fb: "Try “Knowledge is power!”" } ] }
   ]
 }
 ];

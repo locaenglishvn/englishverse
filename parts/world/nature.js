@@ -19,6 +19,7 @@ const NATURE = (function () {
     palm: () => [pick(["PalmTree_1", "PalmTree_3", "PalmTree_4"]), null],   // biển
     city: () => [pick(TREES), null],   // thành phố
     cpalm: () => [pick(["PalmTree_1", "PalmTree_3", "PalmTree_4"]), null],   // cây quanh toà nhà (bigTree trong ngoại thất)
+    cblossom: () => [pick(TREES), "pink"],   // cây hoa đào (khuôn viên Đền Danh Nhân)
     cbush: () => [pick(["Bush_1", "Bush_2", "BushBerries_1"]), null], cflower: () => ["Flowers", null]   // bồn hoa quảng trường
   };
   const NOPUFF = /^Cactus/;   // xương rồng giữ dáng gai, không làm mềm
