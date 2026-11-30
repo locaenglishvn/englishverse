@@ -199,6 +199,56 @@ const LESSONS = [
         { t: "Because plant air.", ok: false, fb: "Try “Because plants give us fresh air.”" } ] }
   ]
 },
+/* ===== MẶT TRĂNG (rift-moon.js, 01/12): 2 NPC ngoài trời, toạ độ thế giới (tâm khu = 2300, 0) ===== */
+{
+  name: "Astro Rey – Moon Guide", color: 0xf1f3f5, x: 2304.5, z: 5.5,
+  steps: [
+    { say: "Welcome to the Moon! Look up. Can you see the Earth?",
+      card: { w: "Earth", pic: "🌍", ex: "I can see the Earth in the sky." },
+      choices: [
+        { t: "Yes, I can see the Earth!", ok: true, fb: "Yes! It is blue and beautiful. +10" },
+        { t: "Yes, I can see a banana.", ok: false, fb: "Haha! Look up: it’s the blue Earth." },
+        { t: "I see can Earth.", ok: false, fb: "Say “I can see the Earth.”" } ] },
+    { say: "There is no air on the Moon. What do we wear to breathe?",
+      q: { w: "What do we wear…?", pic: "🧑‍🚀", ex: "What do we wear on the Moon?" },
+      card: { w: "space suit", pic: "🧑‍🚀", ex: "We wear a space suit on the Moon." },
+      choices: [
+        { t: "We wear a space suit.", ok: true, fb: "Right! The suit gives us air. +10" },
+        { t: "We wear a swimsuit.", ok: false, fb: "Not a swimsuit :) Try “space suit.”" },
+        { t: "Wear we suit space.", ok: false, fb: "Say “We wear a space suit.”" } ] },
+    { say: "The Moon is light, so we can jump very high! How high can you jump?",
+      q: { w: "How high can you…?", pic: "🦘", ex: "How high can you jump?" },
+      card: { w: "jump high", pic: "🦘", ex: "I can jump very high on the Moon." },
+      choices: [
+        { t: "I can jump very high here!", ok: true, fb: "Yes! Gravity is small here. +10" },
+        { t: "I can swim high.", ok: false, fb: "Jump, not swim :)" },
+        { t: "I jumping high Moon.", ok: false, fb: "Say “I can jump high.”" } ] }
+  ]
+},
+{
+  name: "Dr. Selene – Moon Scientist", color: 0x7048e8, x: 2311.5, z: -1,
+  steps: [
+    { say: "Look at the footprints. They stay here for a very long time. Why?",
+      card: { w: "There is no wind.", pic: "💨", ex: "There is no wind on the Moon." },
+      choices: [
+        { t: "Because there is no wind.", ok: true, fb: "Exactly! Nothing moves the dust. +10" },
+        { t: "Because the Moon is hot soup.", ok: false, fb: "Haha, no! Think about wind." },
+        { t: "Because wind is many.", ok: false, fb: "Try “Because there is no wind.”" } ] },
+    { say: "Good! Is there any air on the Moon?",
+      q: { w: "Is there any…?", pic: "❓", ex: "Is there any air on the Moon?" },
+      card: { w: "There is no air.", pic: "🚫", ex: "There is no air on the Moon." },
+      choices: [
+        { t: "No, there isn’t any air.", ok: true, fb: "Correct! +10" },
+        { t: "Yes, there is air tea.", ok: false, fb: "Haha! No air on the Moon." },
+        { t: "No air there is not.", ok: false, fb: "Say “There isn’t any air.”" } ] },
+    { say: "From the Moon, the Earth looks small and blue. What do you think?",
+      card: { w: "beautiful", pic: "🌍", ex: "The Earth looks small and beautiful." },
+      choices: [
+        { t: "It looks small and beautiful.", ok: true, fb: "Lovely answer! +10" },
+        { t: "It looks like a pizza.", ok: false, fb: "Haha! It is blue and round." },
+        { t: "Beautiful small looks it.", ok: false, fb: "Say “It looks beautiful.”" } ] }
+  ]
+},
 /* ===== CODEBREAK ROOM (Phòng máy Codebreak, tầng trên Grand Archive, 01/12 – 26 × 30 m) ===== */
 {
   name: "Ms. Kira – Codebreaker", color: 0x2f9e44, place: "codebreak", x: 5.2, z: 5.4,

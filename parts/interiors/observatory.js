@@ -109,7 +109,9 @@ const OBS_HALL = (function () {
     const moon = new THREE.Mesh(new THREE.CircleGeometry(1.5, 40), new THREE.MeshBasicMaterial({ map: moonT, transparent: true })); moon.position.set(GX, 2.6, GZ + 0.02); g.add(moon);
     const gate = new THREE.Mesh(new THREE.TorusGeometry(1.75, 0.18, 8, 48), new THREE.MeshBasicMaterial({ color: 0x74c0fc })); gate.position.set(GX, 2.6, GZ); gate.userData.flag = true; g.add(gate);
     lb(g, 4.2, 0.3, 1.2, NAVY, GX, 0.15, GZ + 0.3); S.push({ x: GX, z: GZ + 0.2, hw: 2.1, hd: 0.7 });
-    const gt = textPlate("MOON GATE · coming soon", 3.4, 0.42, "#1b2a4a", "#ffd43b"); gt.position.set(GX, 4.75, GZ); g.add(gt);
+    const gt = textPlate("MOON GATE", 3.4, 0.42, "#1b2a4a", "#ffd43b"); gt.position.set(GX, 4.75, GZ); g.add(gt);
+    // nút "🌕 Go to the Moon" trước cổng: ra khỏi nhà rồi sang bản đồ Mặt Trăng (parts/world/rift-moon.js, RIFTS.enter) – không khoá cấp
+    P.room.spots = (P.room.spots || []).concat([{ x: GX, z: GZ + 2.2, label: "🌕 Go to the Moon", fn: () => { if (typeof RIFTS === "undefined" || !RIFTS.enter) return; exitRoom(); RIFTS.enter("moon"); } }]);
     // ---- SẢNH (gần cửa): quầy thông tin bên phải ----
     const IX = cx + 6, IZ = cz + HD - 3.5;
     lb(g, 3, 1, 0.8, NAVY, IX, 0.5, IZ); lb(g, 3.2, 0.08, 1, 0x4dabf7, IX, 1.04, IZ); S.push({ x: IX, z: IZ, hw: 1.6, hd: 0.5 });
