@@ -320,6 +320,27 @@ Verse City chia **9 khu như bàn cờ 3 × 3** (dữ liệu `ZONES`, `METRO`, `
 
 ## 6. Việc tiếp theo (theo thứ tự đề xuất) – cập nhật 30/11 khi bàn giao sang phiên mới
 
+### 🔁 BÀN GIAO PHIÊN 30/11 (nhánh `claude/adoring-hawking-l2ogcc`, đã gộp `main` tới PR #106) – ĐỌC PHẦN NÀY TRƯỚC
+**Đã xong trong phiên:** Grand Archive + The Knowledge Collector (Tripo) · Đền Danh Nhân trống đồng (bậc thang, hành lang 32 m, 36 tượng, 19 bia rùa Tripo, bảng chương gỗ chạm) · nhà ga dời lên khu công nghiệp · hệ thống nhiệm vụ 7 nhịp (`quests.js` + `parts/quests/quest.js`) · **đủ 36 nhiệm vụ 4 chương** · mảnh rơi gắn đúng quái thiết kế (`QUEST_MON`). Tripo còn **460 credit**. Chi tiết từng chặng: các mục "PHIÊN 30/11" bên dưới.
+
+**Chủ dự án chốt cuối phiên (30/11) – việc phiên sau, theo thứ tự:**
+1. **DỰNG ĐỦ CÁC NƠI CÒN THIẾU, rồi trả nhiệm vụ về đúng NPC / đúng nơi theo thiết kế** (`docs/bible/quests.js`). ❗ KHÔNG đổi sang "hỏi NPC ở nơi đang có" – chủ dự án nói vậy là không hợp lý về logic. Claude TỰ CHỦ thiết kế các nơi này (ngoại thất + nội thất + NPC đúng nghề + từ vựng), làm đẹp như Grand Archive / Đền:
+   - **Science Lab** (đang chỉ là phòng mẫu 1 NPC, Tech Valley) → phòng thí nghiệm thật: đĩa nuôi khuẩn, nhiệt kế, ống thuỷ tinh, găng tay, nước cất… (Pasteur, Fleming, Curie, Mendeleev, Röntgen, Einstein).
+   - **Xưởng Phát Minh** (Invention Workshop, gộp mọi lắp ráp chương 3) → Edison (pin), Tesla (cuộn dây), Carrier (ống đồng), Armstrong (bình ô-xy).
+   - **Vườn Khoa Học** (Science Garden) → Mendel (đậu trắng), Lãn Ông (sả, tía tô), cây thuốc.
+   - **Đài Thiên Văn** (+ bản đồ Mặt Trăng) → Galileo (ống đồng), Hubble (kính ảnh), Armstrong (mũ du hành, nhảy cao ×6).
+   - **Phòng máy Codebreak** (tầng trên Grand Archive, cầu thang xoắn đã có, đang khoá Lv.74) → Ada (thẻ đục lỗ), Baran (bản đồ trạm), Turing.
+   - Chỗ khác trong thiết kế chưa có: **mỏ ở Sunset Canyon** (Curie – quặng, Stephenson – than), **nhạc công quảng trường** (Ada – bản nhạc), **rạp chiếu Star Cinema** bên trong (Hedy – cuộn phim), **tiệm âm nhạc** (Hedy – cuộn giấy piano), **bác nông dân Maple Highlands** (Pasteur – sữa), **giếng làng** (Leeuwenhoek – nước), tiệm tạp hoá (Wright – bánh xe đạp, Hubble – bóng bay).
+   - Danh sách nhiệm vụ đang dùng NPC thay thế TẠM (phải trả về): Leeuwenhoek (Zoe), Pasteur (Farmer Joe, Mr. Carter), Fleming (Ada – bệnh viện), Mendel (Mr. Kha), Lãn Ông (Grandma Tam), Tôn Thất Tùng (Ms. Stella), Curie (Eli), Mendeleev (nước – Dr. Nova OK khi Lab xong), Edison (Hank), Tesla (Eli), Carrier (Hank), Baird (Jake), Benz (Megan), Stephenson (Mr. Tan, than ở nhà ga), Wright (Captain Sky, Jake), Galileo (Captain Orion), Hubble (Ms. Stella, Tony), Armstrong (Captain Orion, Captain Sky), Ada (thẻ ở Archive, Ruby), Hedy (Mrs. Rose, Mrs. Molly), Baran (bản đồ ở Archive). Sửa trong `quests.js` (`npc`, `place`, `rx/rz`).
+   - Thêm 3 nơi mới vào quy hoạch (ô 🚧 trong `LOTS`: Tech Park, Robotics Lab, Space Center ở Tech Valley hợp cho Xưởng / Đài Thiên Văn) – vị trí Claude tự quyết, báo lại.
+2. **Kiến thức danh nhân lúc đánh quái** (chủ dự án chốt lại, THAY cách cũ "ôn 1/3/7/14 ngày"): mỗi chiêu danh nhân có 1 câu kiến thức (`card` trong sổ tay). **10 lần đầu dùng chiêu: bắt buộc nói câu kiến thức, KHÔNG tính sao.** Sau 10 lần, câu đó **trở thành 1 thẻ sưu tầm bình thường** trong Sổ thẻ / Voice Deck và tính sao theo **quy tắc sao cũ** (như thẻ khác, PR #26) – không có lịch ôn cố định.
+3. **Mô hình quái thiết kế** (chủ dự án sẽ tự làm): đặt file GLB tên = mã quái trong `QUEST_MON` (vd `puffer-pop`) vào `GLB` của `parts/combat/models.js` → mảnh tự rơi. Quái khu văn hoá: đặt `M.design = mã`. Khi đủ quái: cân nhắc tắt `QUEST_SOON_COPY` (hiện Collector đưa bản sao mảnh cho quái chưa có).
+4. Sau đó: cổng cấp Lv.21 / 37 / 53 / 93 (bắt buộc xong chương), trao đổi mảnh giữa người chơi, Nhà Của Tôi + Sổ Tri Thức.
+
+**Cần chủ dự án duyệt:** nội dung lịch sử 36 bài đọc trong `quests.js` (nhất là Hải Thượng Lãn Ông, Tôn Thất Tùng, các ngày tháng / con số).
+**Công cụ thử:** chơi thử tự động nhiệm vụ = script Playwright gọi `QUEST.accept / onStatue / plan().spot.fn()` và bấm nút trong `#qOver` (máy thử chậm: phải CHỜ trạng thái `save.quests` đổi rồi mới bấm tiếp, đừng chờ cố định).
+
+
 ### 🔄 PHIÊN 30/11 – Việc 2 (chặng 3): ĐỦ 36 NHIỆM VỤ 4 CHƯƠNG + gắn mảnh vào QUÁI THIẾT KẾ
 - **Chủ dự án chốt (30/11):** mảnh rơi gắn đúng quái thiết kế (sổ tay), KHÔNG gắn tạm quái chung; làm sẵn nhiệm vụ cả 4 chương, đủ cấp thì qua chương.
 - **`quests.js`: đủ 36 danh nhân** (Chương 1: 11 · Chương 2: 8 · Chương 3: 8 · Chương 4: 9). Thêm `g: "they"` cho anh em Wright, vợ chồng Benz. Chỗ thiết kế cũ dùng nơi chưa có (Vườn Khoa Học, Xưởng Phát Minh, Đài Thiên Văn, Phòng máy Codebreak, tiệm âm nhạc) → đổi sang NPC / nơi đang có.
