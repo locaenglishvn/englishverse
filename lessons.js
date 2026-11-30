@@ -99,6 +99,8 @@ const LESSONS = [
         { t: "I like cartoons and space movies.", ok: true,  fb: "Great taste! +10" },
         { t: "I likes cartoons.",                 ok: false, fb: "“I” đi với “like” (không có s)." },
         { t: "Movies like me.",                   ok: false, fb: "Hãy nói: “I like cartoons.”" } ] }
+  ]
+},
 {
   name: "Gus – Gardener", color: 0x2f9e44, place: "garden", x: -4, z: 4,
   steps: [

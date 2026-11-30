@@ -365,7 +365,7 @@ const VOCAB = {
     // thẻ đục lỗ & máy bánh răng (cards)
     { w: "punch card",       pic: "🎫", pos: "noun", kind: "thing",   at: "cards", say: "It's a punch card.",       ex: "The holes in a punch card tell the machine what to do." },
     { w: "loom",             pic: "🧶", pos: "noun", kind: "machine", at: "cards", say: "It's a loom.",             ex: "The loom makes cloth with a pattern." },
-    { w: "gear",             pic: "⚙️", pos: "noun", kind: "thing",   at: "cards", say: "It's a gear.",             ex: "One gear turns the next gear." },
+    { w: "brass gear",       pic: "⚙️", pos: "noun", kind: "thing",   at: "cards", say: "It's a brass gear.",       ex: "One brass gear turns the next one." },
     { w: "crank",            pic: "🔃", pos: "noun", kind: "thing",   at: "cards", say: "It's a crank.",            ex: "Turn the crank to start the machine." },
     { w: "card punch",       pic: "🕳️", pos: "noun", kind: "machine", at: "cards", say: "It's a card punch.",       ex: "The card punch makes small holes." },
     { w: "stack of cards",   pic: "🗂️", pos: "noun", kind: "thing",   at: "cards", say: "It's a stack of cards.",   ex: "Keep the stack of cards in order." },

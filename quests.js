@@ -496,9 +496,9 @@ const QUESTS = {
       g_men_pot: ["🪴", "Pea plant pot", 40, "uncommon", "A gift from Gregor Mendel."], g_men_book: ["📗", "Garden notebook", 40, "uncommon", "A gift from Gregor Mendel."], g_men_gold: ["🌸", "★ Golden pea flower", 150, "epic", "A rare gift from Gregor Mendel."] },
     find: [
       { item: "q_men_purple", how: "ask", npc: "Aunt Lan – Fruit Seller", label: "💬 Ask for seeds", lines: ["Pea seeds? These ones grow purple flowers.", "Plant them in the sun!"], vi: "Cô Lan bán trái cây đưa bạn hạt đậu hoa tím." },
-      { item: "q_men_white", how: "ask", npc: "Mr. Kha – Plant Seller", place: "cafe", label: "💬 Ask for seeds", lines: ["These seeds grow white flowers.", "Plants are like families. Children look like their parents!"], vi: "Chú Kha bán cây ở quán cà phê đưa bạn hạt đậu hoa trắng." },
+      { item: "q_men_white", how: "pick", place: "garden", rx: -5.8, rz: -13, area: "Science Garden", label: "⚪ Pick white pea seeds", lines: ["These pea plants have white flowers.", "Plants are like families. Children look like their parents!"], vi: "Bạn hái hạt đậu hoa trắng ở luống đậu, Vườn Khoa Học." },
       { item: "q_men_pollen", how: "drop", mon: "rain-dragonfly" } ],
-    make: { at: "lab", kind: "sort", title: "From parents, or learned?", ask: "Do you get it from your parents, or do you learn it?", bins: [["👪", "From my parents"], ["📚", "I learn it"]], done: "Children get some features from their parents. Other things we learn!",
+    make: { at: "garden", kind: "sort", title: "From parents, or learned?", ask: "Do you get it from your parents, or do you learn it?", bins: [["👪", "From my parents"], ["📚", "I learn it"]], done: "Children get some features from their parents. Other things we learn!",
       items: [["👁️", "the colour of your eyes", 0], ["💇", "the colour of your hair", 0], ["👃", "the shape of your nose", 0], ["🗣️", "speaking English", 1], ["🚲", "riding a bike", 1], ["🎹", "playing the piano", 1]] },
     say: "Children get features from their parents.", sayVi: "Con cái thừa hưởng đặc điểm từ bố mẹ.", sayWrong: ["Children gets feature from their parent.", "Parents get children from features."],
     note: "q_men_note", teach: { thanks: "Purple and white… parents and children… Yes! My peas!" },
@@ -526,9 +526,9 @@ const QUESTS = {
       g_lan_pot: ["🫖", "Herb teapot", 40, "uncommon", "A gift from Hai Thuong Lan Ong."], g_lan_book: ["📜", "Medicine book copy", 40, "uncommon", "A gift from Hai Thuong Lan Ong."], g_lan_gold: ["🗄️", "★ Wooden medicine cabinet", 150, "epic", "A rare gift from Hai Thuong Lan Ong."] },
     find: [
       { item: "q_lan_ginger", how: "ask", npc: "Aunt Lan – Fruit Seller", label: "💬 Ask for ginger", lines: ["Ginger! My grandma makes ginger tea for a cold.", "Here, take a piece."], vi: "Cô Lan đưa bạn một củ gừng." },
-      { item: "q_lan_grass", how: "ask", npc: "Grandma Tam – Customer", place: "bakery", label: "💬 Ask about herbs", lines: ["Lemongrass grows in my garden.", "We use it for cooking and for steam baths."], vi: "Bà Tâm ở tiệm bánh mì đưa bạn bó sả." },
+      { item: "q_lan_grass", how: "pick", place: "garden", rx: 5.8, rz: -14.4, area: "Science Garden", label: "🌿 Pick lemongrass and perilla", lines: ["You pick some lemongrass and perilla leaves.", "People use them for cooking and for steam baths."], vi: "Bạn hái sả và tía tô ở vườn thuốc nam, Vườn Khoa Học." },
       { item: "q_lan_pot", how: "drop", mon: "mud-buffalo" } ],
-    make: { at: "lab", kind: "sort", title: "Herb tea, or see a doctor?", ask: "Is herb tea enough, or must you see a doctor?", bins: [["🫖", "Herb tea is OK"], ["🏥", "See a doctor"]], done: "Herbs can help small problems. For big problems, always see a doctor!",
+    make: { at: "garden", kind: "sort", title: "Herb tea, or see a doctor?", ask: "Is herb tea enough, or must you see a doctor?", bins: [["🫖", "Herb tea is OK"], ["🏥", "See a doctor"]], done: "Herbs can help small problems. For big problems, always see a doctor!",
       items: [["🤧", "a small cold", 0], ["😮‍💨", "a little sore throat", 0], ["🥵", "a high fever for three days", 1], ["🦴", "a broken arm", 1], ["🩸", "a deep cut", 1], ["🥶", "feeling a bit cold", 0]] },
     say: "Ginger and lemongrass are good for a cold.", sayVi: "Gừng và sả tốt cho người bị cảm.", sayWrong: ["Ginger and lemongrass is good for a cold.", "A cold is good for ginger."],
     note: "q_lan_note", teach: { thanks: "Ginger, lemongrass, my village… Yes! I remember my patients!" },
