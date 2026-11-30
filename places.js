@@ -229,7 +229,10 @@ const CITY = [
   { id: "archive", name: "Grand Archive", type: "archive", x: 34, z: 1, w: 30, d: 18, door: "west", exterior: "archive", layout: "archivehall", size: { w: 32, d: 44, h: 14 },
     color: 0xe9dcc0, roof: 0x3d4f5c, awning: 0x2f5d3a, floor: 0x6b4a32, wall: 0xe9dcc0, goods: [], keeper: null, sells: [] },
   { id: "scholars", name: "Hall of Scholars", type: "hall of scholars", x: 0, z: 112, w: 56, d: 56, door: "north", exterior: "scholarhall", layout: "scholarhall", size: { w: 108, d: 108, h: 22 },
-    color: 0xd9a441, roof: 0x6e3326, awning: 0x9b1c1c, floor: 0x7a3b2a, wall: 0xd9a441, goods: [], keeper: null, sells: [] }
+    color: 0xd9a441, roof: 0x6e3326, awning: 0x9b1c1c, floor: 0x7a3b2a, wall: 0xd9a441, goods: [], keeper: null, sells: [] },
+  // 30/11: nhiệm vụ danh nhân chương 3 – Xưởng Phát Minh (ô đất cũ "Tech Park"): xưởng gạch đỏ mái răng cưa, lắp ráp phát minh của Edison, Tesla, Carrier, Armstrong…
+  { id: "invent", name: "Invention Workshop", type: "invention workshop", x: -125, z: -112, w: 20, d: 16, door: "south", exterior: "inventshop", layout: "inventhall", size: { w: 32, d: 40, h: 10 },
+    color: 0x9a4a37, roof: 0x4c5560, awning: 0xc9a227, floor: 0x6e5a46, wall: 0x9a4a37, goods: [], keeper: null, sells: [] }
 ];
 
 /* ĐỊA ĐIỂM NGOÀI TRỜI (không có nhà, đi thẳng vào): x, z = tâm khu; keys = từ khóa khi hỏi "Where is …?" */
@@ -279,7 +282,6 @@ const METRO = [
 const LOTS = [
   { name: "Sports Center",    x: 30,   z: -93,  w: 16, d: 14, door: "west",  big: true },
   { name: "Swimming Pool",    x: 32,   z: -126, w: 14, d: 12, door: "west",  big: true },
-  { name: "Tech Park",        x: -125, z: -112, w: 20, d: 16, door: "south", big: true },
   { name: "Robotics Lab",     x: -75,  z: -87,  w: 12, d: 12, door: "north" },
   { name: "Space Center",     x: -125, z: -87,  w: 16, d: 12, door: "north", big: true },
   { name: "House",            x: -140, z: -14,  w: 10, d: 10, door: "south" },
@@ -528,7 +530,7 @@ const VOCAB = {
     // lối vào, trần
     { w: "mailbox",          pic: "📫", pos: "noun", kind: "thing",   at: "door", say: "It's a mailbox.",          ex: "Put your letter in the mailbox." },
     { w: "ATM",              pic: "🏧", pos: "noun", kind: "machine", at: "door", say: "It's an ATM.",             ex: "I take money from the ATM." },
-    { w: "fan",              pic: "🪭", pos: "noun", kind: "machine", at: "ceiling", say: "It's a fan.",           ex: "The fan keeps us cool." },
+    { w: "fan",              pic: "🌪️", pos: "noun", kind: "machine", at: "ceiling", say: "It's a fan.",           ex: "The fan keeps us cool." },
     { w: "lamp",             pic: "💡", pos: "noun", kind: "thing",   at: "ceiling", say: "It's a lamp.",          ex: "The lamps hang from the ceiling." },
     { w: "arch",             pic: "🌉", pos: "noun", kind: "thing",   at: "ceiling", say: "It's an arch.",         ex: "The green arches are very old." }
   ],
@@ -1190,6 +1192,41 @@ const VOCAB = {
     { w: "spiral staircase", pic: "🌀", pos: "noun", kind: "thing",     at: "stairs", say: "It's a spiral staircase.", ex: "The spiral staircase goes up and up." },
     { w: "padlock",          pic: "🔒", pos: "noun", kind: "thing",     at: "stairs", say: "It's a padlock.",          ex: "The door has a big padlock." },
     { w: "handrail",         pic: "🦯", pos: "noun", kind: "thing",     at: "stairs", say: "It's a handrail.",         ex: "Hold the handrail on the stairs." }
+  ],
+  // XƯỞNG PHÁT MINH (30/11): 28 món, thứ tự khớp chỗ bày trong parts/interiors/invent.js (mỗi khu đúng thứ tự chỗ bày)
+  invent: [
+    // bàn điện (electric)
+    { w: "battery pack", pic: "🔋", pos: "noun", kind: "thing", at: "electric", say: "It's a battery pack.", ex: "The battery pack gives power to the lamp." },
+    { w: "light switch", pic: "💡", pos: "noun", kind: "thing", at: "electric", say: "It's a light switch.", ex: "Push the light switch to turn on the lamp." },
+    { w: "copper wire", pic: "🧵", pos: "noun", kind: "thing", at: "electric", say: "It's copper wire.", ex: "Electricity runs through the copper wire." },
+    { w: "filament", pic: "🌟", pos: "noun", kind: "thing", at: "electric", say: "It's a filament.", ex: "The thin filament glows inside the bulb." },
+    { w: "hand generator", pic: "🔌", pos: "noun", kind: "machine", at: "electric", say: "It's a hand generator.", ex: "Turn the handle of the hand generator." },
+    { w: "wire coil", pic: "🌀", pos: "noun", kind: "thing", at: "electric", say: "It's a wire coil.", ex: "A wire coil can make a magnet." },
+    { w: "spark", pic: "⚡", pos: "noun", kind: "thing", at: "electric", say: "It's a spark.", ex: "Look! A blue spark jumps from the coil." },
+    // bàn máy & di chuyển (engine)
+    { w: "steam engine", pic: "🚂", pos: "noun", kind: "machine", at: "engine", say: "It's a steam engine.", ex: "The steam engine makes the wheel go round." },
+    { w: "gear", pic: "⚙️", pos: "noun", kind: "thing", at: "engine", say: "It's a gear.", ex: "One gear turns the next gear." },
+    { w: "crank handle", pic: "🔧", pos: "noun", kind: "tool", at: "engine", say: "It's a crank handle.", ex: "Turn the crank handle with your hand." },
+    { w: "propeller", pic: "🌪️", pos: "noun", kind: "thing", at: "engine", say: "It's a propeller.", ex: "The wooden propeller spins very fast." },
+    { w: "bicycle wheel", pic: "🚲", pos: "noun", kind: "thing", at: "engine", say: "It's a bicycle wheel.", ex: "The bicycle wheel has many thin spokes." },
+    { w: "toy train", pic: "🚆", pos: "noun", kind: "thing", at: "engine", say: "It's a toy train.", ex: "The toy train runs around the track." },
+    { w: "biplane", pic: "🛩️", pos: "noun", kind: "thing", at: "engine", say: "It's a biplane.", ex: "A biplane has two pairs of wings." },
+    // làm lạnh & không gian (cooling)
+    { w: "copper pipe", pic: "🟠", pos: "noun", kind: "thing", at: "cooling", say: "It's a copper pipe.", ex: "Cold water runs through the copper pipe." },
+    { w: "cooling fan", pic: "🌬️", pos: "noun", kind: "machine", at: "cooling", say: "It's a cooling fan.", ex: "The cooling fan blows cool air." },
+    { w: "cooling unit", pic: "❄️", pos: "noun", kind: "machine", at: "cooling", say: "It's a cooling unit.", ex: "The old cooling unit makes the room cold." },
+    { w: "ice block", pic: "🧊", pos: "noun", kind: "thing", at: "cooling", say: "It's an ice block.", ex: "The ice block melts in the sun." },
+    { w: "pressure gauge", pic: "⏲️", pos: "noun", kind: "tool", at: "cooling", say: "It's a pressure gauge.", ex: "Read the pressure gauge before you open the valve." },
+    { w: "oxygen tank", pic: "🫧", pos: "noun", kind: "thing", at: "cooling", say: "It's an oxygen tank.", ex: "Divers and pilots carry an oxygen tank." },
+    { w: "space helmet", pic: "👨‍🚀", pos: "noun", kind: "thing", at: "cooling", say: "It's a space helmet.", ex: "An astronaut wears a space helmet." },
+    // bàn thợ & bản vẽ (tools)
+    { w: "vise", pic: "🗜️", pos: "noun", kind: "tool", at: "tools", say: "It's a vise.", ex: "The vise holds the metal tight." },
+    { w: "soldering iron", pic: "🔥", pos: "noun", kind: "tool", at: "tools", say: "It's a soldering iron.", ex: "Be careful! The soldering iron is very hot." },
+    { w: "pliers", pic: "🪛", pos: "noun", kind: "tool", at: "tools", say: "They're pliers.", ex: "Hold the thin wire with the pliers." },
+    { w: "hammer", pic: "🔨", pos: "noun", kind: "tool", at: "tools", say: "It's a hammer.", ex: "Hit the nail with the hammer." },
+    { w: "saw", pic: "🪚", pos: "noun", kind: "tool", at: "tools", say: "It's a saw.", ex: "Cut the wood with the saw." },
+    { w: "anvil", pic: "⚒️", pos: "noun", kind: "tool", at: "tools", say: "It's an anvil.", ex: "The smith hits hot iron on the anvil." },
+    { w: "blueprint", pic: "📘", pos: "noun", kind: "thing", at: "tools", say: "It's a blueprint.", ex: "The blueprint shows how to build the machine." }
   ],
   // ĐỀN DANH NHÂN (30/11): 24 món, thứ tự khớp chỗ bày trong parts/interiors/scholars.js
   scholars: [

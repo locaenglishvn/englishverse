@@ -2895,5 +2895,101 @@ const LESSONS = [
         { t: "Knowledge are power!", ok: false, fb: "Knowledge (không đếm được) → “is”." },
         { t: "Power is pizza!", ok: false, fb: "Try “Knowledge is power!”" } ] }
   ]
+},
+{
+  name: "Walter – Electrician", color: 0x2b6cb0, place: "invent", x: -1.2, z: -12.0,
+  steps: [
+    { say: "Hello! This lamp does not work. I think the battery is old.",
+      card: { w: "old battery", pic: "🔋", ex: "The lamp has an old battery." },
+      choices: [
+        { t: "Let's try a new battery.", ok: true , fb: "Good idea! +10" },
+        { t: "We try new battery.", ok: false, fb: "Dùng “Let's try…” để rủ nhau thử, và thêm “a”: a new battery." },
+        { t: "I like the battery sandwich.", ok: false, fb: "Haha! Battery không ăn được đâu. Thử “Let's try a new battery.”" } ] },
+    { say: "A battery has two ends, plus and minus. Connect them with a wire.",
+      card: { w: "connect", pic: "🔌", ex: "Connect the wire to the battery." },
+      q: { w: "What is … for?", pic: "🤔", ex: "What is this wire for?" },
+      choices: [
+        { t: "OK. Then electricity can go around.", ok: true , fb: "Yes, it goes around the circle! +10" },
+        { t: "OK. Then electricity can goes around.", ok: false, fb: "Sau “can” dùng động từ nguyên mẫu: “can go”." },
+        { t: "OK. I connect the lamp to my shoe.", ok: false, fb: "Haha, đừng nhé! Dây nối pin với bóng đèn." } ] },
+    { say: "Now push the switch. Look! The bulb is on!",
+      card: { w: "turn on", pic: "💡", ex: "Turn on the light, please." },
+      choices: [
+        { t: "Wow, the bulb is bright!", ok: true , fb: "It is! +10" },
+        { t: "Wow, the bulb is brightly!", ok: false, fb: "Sau “is” dùng tính từ: “bright”." },
+        { t: "Wow, the bulb is eat!", ok: false, fb: "“Eat” là ăn. Thử “The bulb is bright!”" } ] }
+  ]
+},
+{
+  name: "Tessa – Coil Engineer", color: 0x7048e8, place: "invent", x: -10.0, z: -9.0,
+  steps: [
+    { say: "This is a coil of copper wire. Electricity makes it a magnet!",
+      card: { w: "magnet", pic: "🧲", ex: "A magnet pulls iron." },
+      choices: [
+        { t: "A magnet? Can I try it?", ok: true , fb: "Sure, but be careful! +10" },
+        { t: "A magnet? I can to try?", ok: false, fb: "Sau “can” không có “to”: “Can I try it?”" },
+        { t: "A magnet is my friend name.", ok: false, fb: "Haha! Nam châm chưa là bạn đâu. Thử “Can I try it?”" } ] },
+    { say: "Be careful. A small spark can be hot, but it is safe if you stay back.",
+      card: { w: "safe", pic: "🛡️", ex: "Stay back. Be safe!" },
+      q: { w: "Is it safe …?", pic: "❓", ex: "Is it safe to touch?" },
+      choices: [
+        { t: "OK. I will stay back.", ok: true , fb: "Good! Safety first. +10" },
+        { t: "OK. I stay back will.", ok: false, fb: "Trật tự từ: “I will stay back.”" },
+        { t: "OK. I touch it now!", ok: false, fb: "Đừng chạm nhé! Hãy đứng xa: “I will stay back.”" } ] },
+    { say: "Nikola Tesla made big sparks. They look like small lightning.",
+      card: { w: "lightning", pic: "⚡", ex: "Lightning is bright and fast." },
+      choices: [
+        { t: "Wow! It looks like lightning.", ok: true , fb: "Yes, a little lightning! +10" },
+        { t: "Wow! It look like lightning.", ok: false, fb: "“It” là số ít nên “looks”." },
+        { t: "Wow! It looks like a banana.", ok: false, fb: "Haha! Tia sáng không giống chuối đâu. Thử “It looks like lightning.”" } ] }
+  ]
+},
+{
+  name: "Vinh – Cooling Mechanic", color: 0x0c8599, place: "invent", x: 9.0, z: 0.5,
+  steps: [
+    { say: "It's hot today! This old machine makes the air cool.",
+      card: { w: "cool", pic: "❄️", ex: "The cool air feels nice." },
+      choices: [
+        { t: "Great! Can you turn it on?", ok: true , fb: "Nice and polite! +10" },
+        { t: "Great! You can turn it on?", ok: false, fb: "Hỏi lịch sự: “Can you turn it on?”" },
+        { t: "Great! I am cool, too.", ok: false, fb: "Haha! Bạn ngầu rồi, nhưng hãy hỏi “Can you turn it on?”" } ] },
+    { say: "Copper pipes carry cold liquid. The liquid takes heat from the air.",
+      card: { w: "take away", pic: "🚚", ex: "The ice takes away the heat." },
+      q: { w: "How does … work?", pic: "🤔", ex: "How does a fridge work?" },
+      choices: [
+        { t: "I see. So the air gets cold.", ok: true , fb: "Exactly! +10" },
+        { t: "I see. So the air get cold.", ok: false, fb: "“The air” là số ít nên “gets”." },
+        { t: "I see. So the pipe eats the air.", ok: false, fb: "Ống đồng không ăn không khí đâu! Nó lấy nhiệt đi." } ] },
+    { say: "Ice is frozen water. It melts when it is warm.",
+      card: { w: "melt", pic: "🫠", ex: "Ice melts in the sun." },
+      choices: [
+        { t: "So ice melts in the sun?", ok: true , fb: "Yes, it does! +10" },
+        { t: "So ice melt in the sun?", ok: false, fb: "“Ice” là số ít nên “melts”." },
+        { t: "So ice is a hot soup?", ok: false, fb: "Haha! Băng lạnh, không phải súp nóng. Thử “So ice melts in the sun?”" } ] }
+  ]
+},
+{
+  name: "Wendy – Aviation Engineer", color: 0xd9480f, place: "invent", x: 8.0, z: 9.5, minLv: 5,
+  steps: [
+    { say: "People need oxygen to breathe. High in the sky, the air is thin.",
+      card: { w: "breathe", pic: "😮‍💨", ex: "We breathe air every day." },
+      choices: [
+        { t: "So pilots take oxygen with them?", ok: true , fb: "Yes, in an oxygen tank! +10" },
+        { t: "So pilots takes oxygen with them?", ok: false, fb: "“Pilots” là số nhiều nên “take”." },
+        { t: "So pilots breathe a water?", ok: false, fb: "Phi công cần oxy, không phải nước. Thử “take oxygen with them”." } ] },
+    { say: "The Wright brothers built a plane with two wings. Their first flight was in 1903.",
+      card: { w: "wings", pic: "🛩️", ex: "A bird has two wings." },
+      q: { w: "When was …?", pic: "📅", ex: "When was your birthday?" },
+      choices: [
+        { t: "Wow! That was a long time ago.", ok: true , fb: "It was! +10" },
+        { t: "Wow! That is a long time ago.", ok: false, fb: "Chuyện đã xảy ra nên dùng quá khứ “was”." },
+        { t: "Wow! That was long time ago.", ok: false, fb: "Thiếu “a”: “a long time ago”." } ] },
+    { say: "A plane flies because air moves over the wings. It pushes the plane up.",
+      card: { w: "push up", pic: "⬆️", ex: "The wind can push a kite up." },
+      choices: [
+        { t: "Interesting! I want to build a plane.", ok: true , fb: "Great dream! +10" },
+        { t: "Interesting! I want build a plane.", ok: false, fb: "Sau “want” cần “to”: “want to build”." },
+        { t: "Interesting! I want to eat a plane.", ok: false, fb: "Haha! Máy bay không ăn được. Thử “I want to build a plane.”" } ] }
+  ]
 }
 ];
