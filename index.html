@@ -3538,13 +3538,13 @@ function loop() {
     if (keys["f"]) camPitch = Math.min(room ? 1.0 : 1.35, camPitch + 1.2 * dt);
     if (room) {   // TRONG NHÀ: camera luôn ở bên trong phòng, sau lưng nhân vật; kéo xuống để ngẩng nhìn trần
       const R = room, H = (R.P.size || {}).h || 3.4, Dc = 4.2, up = camPitch < 0, cp = up ? 1 : Math.cos(camPitch);
-      const want = new THREE.Vector3(p.x + Math.sin(camAngle) * cp * Dc, 1.5 + (up ? camPitch * 0.8 : Math.sin(camPitch) * Dc), p.z + Math.cos(camAngle) * cp * Dc);   // ngẩng lên: camera vẫn ở sau lưng, chỉ hướng nhìn ngước lên
+      const fy = p.y || 0, want = new THREE.Vector3(p.x + Math.sin(camAngle) * cp * Dc, fy + 1.5 + (up ? camPitch * 0.8 : Math.sin(camPitch) * Dc), p.z + Math.cos(camAngle) * cp * Dc);   // fy: đứng trên bậc thang / sàn cao (Đền Danh Nhân) · ngẩng lên: camera vẫn ở sau lưng, chỉ hướng nhìn ngước lên
       want.x = Math.min(R.cx + R.w / 2 - 0.3, Math.max(R.cx - R.w / 2 + 0.3, want.x)); want.z = Math.min(R.cz + R.d / 2 - 0.3, Math.max(R.cz - R.d / 2 + 0.3, want.z));
-      want.y = Math.min(H - 0.3, Math.max(0.35, want.y));
+      want.y = Math.min(H - 0.3, Math.max(fy + 0.35, want.y));
       if (R.P.zones) { const Zn = R.P.zones.find(z => p.x >= z.x0 && p.x <= z.x1 && p.z >= z.z0 && p.z <= z.z1); if (Zn) { want.x = Math.min(Zn.x1 - 0.3, Math.max(Zn.x0 + 0.3, want.x)); want.z = Math.min(Zn.z1 - 0.3, Math.max(Zn.z0 + 0.3, want.z)); } }   // bảo tàng nhiều khu: camera ở trong khu đang đứng
       if (R.P.layout === "oval") { const e = Math.hypot((want.x - R.cx) / (R.w / 2 - 0.5), (want.z - R.cz) / (R.d / 2 - 0.5)); if (e > 1) { want.x = R.cx + (want.x - R.cx) / e; want.z = R.cz + (want.z - R.cz) / e; } }   // phòng bầu dục: camera không ra sau tường cong
       if (camSnap) { camera.position.copy(want); camSnap = false; } else camera.position.lerp(want, 0.15);
-      if (up) camera.lookAt(p.x - Math.sin(camAngle) * 3, 1.4 - Math.sin(camPitch) * 6, p.z - Math.cos(camAngle) * 3); else camera.lookAt(p.x, 1.4 - Math.sin(camPitch) * 1.6, p.z);
+      if (up) camera.lookAt(p.x - Math.sin(camAngle) * 3, fy + 1.4 - Math.sin(camPitch) * 6, p.z - Math.cos(camAngle) * 3); else camera.lookAt(p.x, fy + 1.4 - Math.sin(camPitch) * 1.6, p.z);
       sky.position.set(camera.position.x, 0, camera.position.z); renderer.render(scene, camera); return;
     }
     camD += ((creating ? 5.5 : room ? (room.P.layout === "greenhouse" ? 7.5 : 9) : camWide && !talking ? 26 : wildCam() && !talking ? 15 : 11) * (typeof LOOK25 !== "undefined" ? LOOK25.distK() : 1) - camD) * 0.1;   // 2 chế độ: gần (giao tiếp) / rộng (nhìn tổng thể)

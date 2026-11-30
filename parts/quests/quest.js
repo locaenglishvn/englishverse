@@ -19,6 +19,22 @@ const QUEST = (function () {
   const next = () => Object.keys(QUESTS).find(id => !S().done[id] && QUESTS[id].lv <= lvl());
   const npcOf = name => (LESSONS || []).find(L => L.name === name);
   const COLLECTOR = "The Knowledge Collector – Archive Keeper";
+  /* bổ sung phần lặp lại cho nhiệm vụ viết gọn trong quests.js + thêm vật phẩm riêng của nhiệm vụ vào ITEMS */
+  (function prep() {
+    const ids = Object.keys(QUESTS);
+    ids.forEach(id => { const q = QUESTS[id], him = q.g === "she" ? "her" : "him", his = q.g === "she" ? "her" : "his", He = q.g === "she" ? "She" : "He";
+      q.g = q.g || "he"; q.him = him; q.He = He;
+      Object.keys(q.items || {}).forEach(k => { if (ITEMS[k]) return; const [icon, name, price, rarity, desc] = q.items[k]; ITEMS[k] = { name, icon, price, desc, quest: id }; if (rarity) ITEMS[k].rarity = rarity; });
+      q.give = q.give || { lines: ["Another great mind has lost " + his + " memory. Oblivia took it away.", "Go to the Hall of Scholars and find " + q.hint + "."],
+        vi: "Thêm một danh nhân mất trí nhớ. Hãy tới Đền Danh Nhân, tìm " + q.hint + ".",
+        choices: [["Yes! I will find " + him + ".", 1, "Wonderful! The Hall of Scholars is south of the plaza."], ["Yes! I find " + him + " yesterday.", 0, "Việc sắp làm thì dùng “will”: “I will find " + him + ".”"], ["Find who " + him + "?", 0, "Hãy nói đơn giản: “Yes! I will find " + him + ".”"]] };
+      q.meet.no = q.meet.no || "No… that's not me. Ask another statue.";
+      q.meet.others = q.meet.others || ids.filter(o => o !== id).slice(0, 2).map(o => QUESTS[o].meet.ask);
+      q.teach = Object.assign({ give: "Here is your note page, " + q.show + "." }, q.teach || {});
+      q.thanks = q.thanks || "Thank you, my young friend. You taught me again. Take my skill: " + ((typeof SKILLS !== "undefined" && SKILLS[q.skill]) ? SKILLS[q.skill].name : "") + "!";
+    });
+  })();
+  const GATE = { N: { x: 0, z: -146 }, NE: { x: 146, z: -146 }, E: { x: 146, z: 0 }, SE: { x: 146, z: 146 }, S: { x: 0, z: 146 } };   // cổng ra vùng hoang dã (wilds.js)
 
   /* ---------- CSS + khung ---------- */
   const css = `
@@ -123,7 +139,33 @@ const QUEST = (function () {
     Object.keys(QUESTS).forEach(id => QUESTS[id].find.forEach(f => { if (f.how !== "drop" || M.type !== f.mon || (f.dir && M.dir !== f.dir) || (f.ring && M.ring !== f.ring)) return;
       if (Math.random() < f.rate && typeof dropAt === "function") dropAt(M.g.position.x, M.g.position.z - 0.8, f.item); }));
   }
-  function experiment() {   // 🧪 LÀM – cân voi bằng thuyền
+  function makeDone(q, msg) { q.find.forEach(f => takeItem(save.items, f.item)); setBeat(4); saveNow(); speak(msg);
+    setTimeout(() => { close(); flash("🧪 <b>Experiment done!</b><br><span style='font-size:13px'>" + esc(msg) + "<br>Tell the Knowledge Collector what you found.</span>", 3200); }, 1800); }
+  function experiment() { const q = Q(); if (q.make.kind === "order") return makeOrder(q); if (q.make.kind === "sort") return makeSort(q); return makeBoat(); }
+  function makeOrder(q) {   // 🧪 xếp các bước đúng thứ tự: chạm lần lượt
+    const m = q.make; let k = 0;
+    open(`<div class="kick">🧪 Make · Experiment station</div><h2>${esc(m.title)}</h2><div class="vi">${esc(m.ask)}</div><div id="qDone"></div><div id="qCh"></div><div class="fb" id="qFb"></div><div class="row" id="qRow"></div>`);
+    speak(m.ask);
+    shuffle(m.steps.map((st, i) => [st, i])).forEach(([[ic, en, vi], i]) => { const b = document.createElement("button"); b.className = "ch"; b.innerHTML = ic + " " + esc(en) + `<div class="vi" style="margin:2px 0 0">${esc(vi)}</div>`;
+      b.onclick = () => { if (i !== k) { $("qFb").textContent = "Not this step yet. What comes first? 🙂"; b.classList.add("no"); setTimeout(() => b.classList.remove("no"), 600); return; }
+        speak(en); b.remove(); const d = document.createElement("div"); d.className = "beat done"; d.style.opacity = 1; d.textContent = (k + 1) + ". " + ic + " " + en; $("qDone").appendChild(d); k++; $("qFb").textContent = "";
+        if (k === m.steps.length) { $("qFb").textContent = "✅ " + m.done; makeDone(q, m.done); } }; $("qCh").appendChild(b); });
+    const x = document.createElement("button"); x.className = "ev-btn alt"; x.textContent = "Later"; x.onclick = close; $("qRow").appendChild(x);
+  }
+  function makeSort(q) {   // 🧪 chia đồ vật vào 2 nhóm: mỗi lần 1 món
+    const m = q.make, list = shuffle(m.items); let k = 0;
+    open(`<div class="kick">🧪 Make · Experiment station</div><h2>${esc(m.title)}</h2><div class="say" id="qItem" style="font-size:22px;text-align:center"></div><div class="vi" style="text-align:center">${esc(m.ask)}</div>
+      <div class="row" id="qBins" style="justify-content:center"></div><div class="fb" id="qFb" style="text-align:center"></div><div id="qDone" style="display:flex;gap:10px"></div><div class="row" id="qRow"></div>`);
+    const cols = m.bins.map(([ic, lb]) => { const c = document.createElement("div"); c.style.cssText = "flex:1;font-size:13px"; c.innerHTML = `<b>${ic} ${esc(lb)}</b>`; $("qDone").appendChild(c); return c; });
+    const show = () => { const [ic, en] = list[k]; $("qItem").textContent = ic + " " + en; speak(en + ". " + m.ask); };
+    m.bins.forEach(([ic, lb], bi) => { const b = document.createElement("button"); b.className = "ev-btn"; b.textContent = ic + " " + lb;
+      b.onclick = () => { const [iic, en, right] = list[k]; if (bi !== right) { $("qFb").textContent = "Hmm, think again 🙂"; return; }
+        $("qFb").textContent = "✅"; const d = document.createElement("div"); d.textContent = iic + " " + en; cols[bi].appendChild(d); k++;
+        if (k === list.length) { $("qBins").innerHTML = ""; $("qItem").textContent = "✨"; $("qFb").textContent = "✅ " + m.done; makeDone(q, m.done); } else show(); }; $("qBins").appendChild(b); });
+    show();
+    const x = document.createElement("button"); x.className = "ev-btn alt"; x.textContent = "Later"; x.onclick = close; $("qRow").appendChild(x);
+  }
+  function makeBoat() {   // 🧪 LÀM – cân voi bằng thuyền (Lương Thế Vinh)
     const q = Q(), m = q.make, W = [2600, 3200, 3800][Math.floor(Math.random() * 3)];
     let ph = 0, stones = [], line = null;
     open(`<div class="kick">🧪 Make · Experiment station</div><h2>${esc(m.title)}</h2><canvas id="qCv" width="640" height="340"></canvas>
@@ -171,7 +213,7 @@ const QUEST = (function () {
   function teach() {   // 🧑‍🏫 DẠY LẠI – đưa Trang + nói lại
     const q = Q();
     if (!has(q.note)) { dialog({ kick: "🧑‍🏫 Teach", who: q.show, lines: ["Do you have the note page?"], vi: "Bạn cần Trang Ghi Chép. Hãy quay lại Grand Archive gặp Collector.", btn: "OK", done: () => { setBeat(4); close(); } }); return; }
-    speakTask({ kick: "🧑‍🏫 Teach · " + q.show, who: q.show, lines: [q.teach.give, "Now you are the teacher. Tell him what you learned."], target: q.say, vi: q.sayVi, wrong: q.sayWrong,
+    speakTask({ kick: "🧑‍🏫 Teach · " + q.show, who: q.show, lines: [q.teach.give, "Now you are the teacher. Tell " + q.him + " what you learned."], target: q.say, vi: q.sayVi, wrong: q.sayWrong,
       done: () => { takeItem(save.items, q.note); setBeat(6); saveNow(); dialog({ kick: "🧑‍🏫 Teach", who: q.show, lines: [q.teach.thanks], btn: "Listen to his story", done: remember }); } });
   }
   function remember() {   // 📖 HỒI ỨC – bài đọc + 3 câu hỏi + câu Why? → thưởng
@@ -213,8 +255,9 @@ const QUEST = (function () {
       if (!f) { setBeat(3); return plan(); }
       const base = { text: "🔍 Find 3 knowledge pieces (" + n.got + "/" + n.all + ")", vi: "Tìm 3 mảnh tri thức" };
       if (f.how === "ask") { const L = npcOf(f.npc); return Object.assign(base, { sub: "Ask " + f.npc.split(" – ")[0] + " · " + (CITY.find(c => c.id === f.place) || {}).name, place: f.place, mark: L && L.mesh, spot: L && { label: f.label, fn: () => getPiece(f) }, guide: cityTarget(f.place) }); }
+      if (f.how === "pick" && f.place) { const P = CITY.find(c => c.id === f.place), R = P && P.room; return Object.assign(base, { sub: "Pick it up · " + f.area, place: f.place, x: R ? R.cx + f.rx : null, z: R ? R.cz + f.rz : null, spot: { label: f.label, fn: () => getPiece(f) }, guide: cityTarget(f.place) }); }
       if (f.how === "pick") return Object.assign(base, { sub: "Pick it up · " + f.area, place: null, x: f.x, z: f.z, spot: { label: f.label, fn: () => getPiece(f) }, guide: { name: f.area, say: "the " + f.area.toLowerCase(), x: f.x, z: f.z } });
-      return Object.assign(base, { sub: "Drop: " + f.where + " (" + Math.round(f.rate * 100) + "%)", place: "wild", guide: { name: f.where, say: "the north-east gate", x: 146, z: -146 } }); }
+      const gt = GATE[f.dir] || GATE.NE; return Object.assign(base, { sub: "Drop: " + f.where + " (" + Math.round(f.rate * 100) + "%)", place: "wild", guide: { name: f.where, say: "the gate to " + f.where.split(" · ")[1], x: gt.x, z: gt.z } }); }
     if (b === 3) { const st = typeof ARCHIVE_HALL !== "undefined" && ARCHIVE_HALL.station && ARCHIVE_HALL.station();
       return { text: "🧪 Do the experiment", sub: "Grand Archive · experiment station", vi: "Làm thí nghiệm ở Trạm thí nghiệm", place: "archive", x: st && st.x, z: st && st.z, spot: st && { label: "🧪 Experiment", fn: experiment }, guide: cityTarget("archive") }; }
     if (b === 4) { const L = npcOf(COLLECTOR); return { text: "🎤 Tell the Collector what you found", sub: "Grand Archive", vi: "Về Grand Archive, nói kết quả cho Collector", place: "archive", mark: L && L.mesh, spot: L && { label: "🎤 Tell him", fn: tell }, guide: cityTarget("archive") }; }

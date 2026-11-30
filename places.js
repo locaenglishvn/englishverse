@@ -1219,7 +1219,7 @@ const VOCAB = {
     { w: "ink brush",        pic: "🖌️", pos: "noun", kind: "tool",      at: "desk", say: "It's an ink brush.",         ex: "He writes with an ink brush." },
     { w: "inkstone",         pic: "⚫", pos: "noun", kind: "tool",      at: "desk", say: "It's an inkstone.",          ex: "Make the ink on the inkstone." },
     { w: "rice paper",       pic: "📄", pos: "noun", kind: "thing",     at: "desk", say: "It's rice paper.",           ex: "Write your name on the rice paper." },
-    { w: "wall scroll",      pic: "📜", pos: "noun", kind: "thing",     at: "desk", say: "It's a wall scroll.",        ex: "The wall scroll says Learn, Ask, Share." },
-    { w: "calligraphy",      pic: "✒️", pos: "noun", kind: "thing",     at: "desk", say: "It's calligraphy.",          ex: "Calligraphy is the art of beautiful writing." }
+    { w: "paperweight",      pic: "🪨", pos: "noun", kind: "thing",     at: "desk", say: "It's a paperweight.",       ex: "The paperweight keeps the paper flat." },
+    { w: "brush stand",      pic: "🖌️", pos: "noun", kind: "thing",     at: "desk", say: "It's a brush stand.",       ex: "Put the ink brush in the brush stand." },
   ]
 };

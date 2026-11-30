@@ -96,24 +96,34 @@ const SCHOLAR_HALL = (function () {
       who.forEach(o => { const th = -(A0 + k * STEP), [x, z] = at(th, RS); slots.push({ o, c, x, z, th, ry: th + Math.PI }); S.push({ x, z, hw: 0.7, hd: 0.7 }); k++; });
       c.th0 = th0; c.th1 = -(A0 + (k - 1) * STEP); k++;   // chừa 1 chỗ trống giữa 2 chương
       const mid = (c.th0 + c.th1) / 2, [bx, bz] = at(mid, RW - 0.25);
-      // bảng chương kiểu cổ: gỗ sơn son, viền chạm, chữ khắc thếp vàng, đầu bảng là mặt trống đồng nhỏ
-      const ban = skin(2.4, 4.6, 64, (x, w, h) => {
-        x.fillStyle = "#4a1a0e"; x.fillRect(0, 0.9, w, h - 0.9); const gr = x.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, "#6e2414"); gr.addColorStop(0.5, "#8a3018"); gr.addColorStop(1, "#6e2414"); x.fillStyle = gr; x.fillRect(0.12, 1.0, w - 0.24, h - 1.12);
-        x.strokeStyle = "rgba(40,10,4,.35)"; x.lineWidth = 0.02; for (let i = 0; i < 26; i++) { x.beginPath(); x.moveTo(0.15 + i * 0.085, 1.0); x.bezierCurveTo(0.2 + i * 0.085, 2, 0.1 + i * 0.085, 3, 0.15 + i * 0.085, h - 0.15); x.stroke(); }   // vân gỗ
-        x.strokeStyle = "#b8862e"; x.lineWidth = 0.05; x.strokeRect(0.24, 1.12, w - 0.48, h - 1.36); x.strokeRect(0.32, 1.2, w - 0.64, h - 1.52);
-        const eng = (t, y, f, sz) => { let z = sz; do { x.font = f + " " + z + "px Georgia, 'Times New Roman', serif"; z -= 0.01; } while (x.measureText(t).width > w - 0.75 && z > 0.08); x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#2a0a04"; x.fillText(t, w / 2 + 0.025, y + 0.03); x.fillStyle = "#e3b45a"; x.fillText(t, w / 2, y); };
-        eng("CHAPTER", 1.65, "bold", 0.3); eng(ROM[ci], 2.3, "bold", 0.62);
-        const words = c.en.toUpperCase().replace(" & ", " &\n").split(/\n| (?=WORLD)/); words.forEach((t, i) => eng(t, 3.05 + i * 0.36, "", 0.25));
-        eng("LV." + c.lv, h - 0.55, "italic", 0.22);
-        x.fillStyle = "#b8862e"; x.beginPath(); x.arc(w / 2, 0.55, 0.52, 0, 7); x.fill(); x.drawImage(DONGSON.face().image, w / 2 - 0.47, 0.08, 0.94, 0.94); });
-      const bn = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 4.6), new THREE.MeshLambertMaterial({ map: ban, transparent: true, alphaTest: 0.5, emissive: 0x1a0c04 })); bn.position.set(bx, GY + 4.4, bz); bn.rotation.y = mid + Math.PI; bn.userData.flat = true; g.add(bn);
+      // bảng chương kiểu cổ, vật liệu thật: tấm gỗ lim dày (khối 3D), khung gỗ nổi, chữ khắc chìm (thếp vàng đã mòn), đĩa trống đồng thật gắn trên đầu
+      const ban = skin(2.4, 3.6, 72, (x, w, h) => {
+        x.fillStyle = "#5a2814"; x.fillRect(0, 0, w, h);
+        let sd = 7 + ci * 13; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+        for (let i = 0; i < 90; i++) { const X = rnd() * w, wv = 0.02 + rnd() * 0.05; x.strokeStyle = rnd() < 0.5 ? "rgba(30,10,4,.22)" : "rgba(140,70,30,.18)"; x.lineWidth = wv; x.beginPath(); x.moveTo(X, 0); x.bezierCurveTo(X + (rnd() - 0.5) * 0.3, h * 0.33, X + (rnd() - 0.5) * 0.3, h * 0.66, X + (rnd() - 0.5) * 0.2, h); x.stroke(); }   // vân gỗ không đều
+        for (let i = 0; i < 4; i++) { const X = 0.3 + rnd() * (w - 0.6), Y = 0.3 + rnd() * (h - 0.6); x.strokeStyle = "rgba(25,8,2,.3)"; x.lineWidth = 0.025; x.beginPath(); x.ellipse(X, Y, 0.06, 0.16, 0, 0, 7); x.stroke(); }   // mắt gỗ
+        const sh = x.createRadialGradient(w / 2, h / 2, 0.3, w / 2, h / 2, h * 0.7); sh.addColorStop(0, "rgba(255,200,140,.08)"); sh.addColorStop(1, "rgba(0,0,0,.35)"); x.fillStyle = sh; x.fillRect(0, 0, w, h);   // mòn sáng giữa, tối mép
+        const eng = (t, y, f, sz) => { let z = sz; do { x.font = f + " " + z + "px Georgia, 'Times New Roman', serif"; z -= 0.01; } while (x.measureText(t).width > w - 0.7 && z > 0.08); x.textAlign = "center"; x.textBaseline = "middle";
+          x.fillStyle = "rgba(255,220,170,.25)"; x.fillText(t, w / 2 + 0.02, y + 0.025); x.fillStyle = "#1e0a03"; x.fillText(t, w / 2, y);   // rãnh khắc chìm (mép dưới bắt sáng)
+          x.save(); x.globalAlpha = 0.75; x.fillStyle = "#b8893a"; x.fillText(t, w / 2 - 0.008, y - 0.01); x.restore(); };   // thếp vàng đã mòn
+        eng("CHAPTER", 0.55, "bold", 0.3); eng(ROM[ci], 1.25, "bold", 0.66);
+        const words = c.en.toUpperCase().replace(" & ", " &\n").split(/\n| (?=WORLD)/); words.forEach((t, i) => eng(t, 2.1 + i * 0.36, "", 0.25));
+        eng("LV." + c.lv, h - 0.42, "italic", 0.22);
+        x.globalAlpha = 0.35; x.fillStyle = "#1e0a03"; for (let i = 0; i < 40; i++) x.fillRect(rnd() * w, rnd() * h, 0.03, 0.01 + rnd() * 0.04); x.globalAlpha = 1; });   // vết xước
+      const woodM = new THREE.MeshLambertMaterial({ color: 0x4a2010 }), frameM = new THREE.MeshLambertMaterial({ color: 0x3a1808 });
+      const bg = new THREE.Group(); bg.position.set(bx, GY + 7.2, bz); bg.rotation.y = mid + Math.PI; g.add(bg);
+      const pl = new THREE.Mesh(new THREE.BoxGeometry(2.4, 3.6, 0.18), [woodM, woodM, woodM, woodM, new THREE.MeshLambertMaterial({ map: ban }), woodM]); bg.add(pl);
+      [[0, 1.9, 2.8, 0.22], [0, -1.9, 2.8, 0.22], [-1.3, 0, 0.22, 4.02], [1.3, 0, 0.22, 4.02]].forEach(([px, py, ww, hh]) => { const f = new THREE.Mesh(new THREE.BoxGeometry(ww, hh, 0.3), frameM); f.position.set(px, py, 0.05); bg.add(f); });   // khung gỗ nổi
+      [-1, 1].forEach(sx => { const k = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.42, 6), frameM); k.position.set(sx * 1.3, -2.2, 0.05); k.rotation.z = Math.PI; bg.add(k); });   // chân trang trí
+      const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.62, 0.12, 40), [mat(0x7a5224), new THREE.MeshLambertMaterial({ map: DONGSON.face() }), mat(0x7a5224)]); disc.rotation.x = Math.PI / 2; disc.position.set(0, 2.45, 0.08); bg.add(disc);   // đĩa trống đồng thật
+      bg.traverse(o => o.userData.flat = true);
       c.mid = mid; });
     const pd = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.7, 0.8, 0.9, 16), mat(0x7a5224), slots.length), pt = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.78, 0.78, 0.1, 16), mat(GOLD), slots.length);
     slots.forEach((q, i) => { dum.rotation.set(0, q.ry, 0); dum.scale.set(1, 1, 1); dum.position.set(q.x, GY + 0.45, q.z); dum.updateMatrix(); pd.setMatrixAt(i, dum.matrix); dum.position.y = GY + 0.95; dum.updateMatrix(); pt.setMatrixAt(i, dum.matrix); });
     g.add(pd); g.add(pt);
     // ---- BIA RÙA ĐÁ: 1 vòng sát mép bậc thang (như hàng cột), ở giữa 2 tượng (cách 1 khe đặt 1 bia), mặt bia + đầu rùa quay về tâm ----
     const steles = []; { const ths = slots.map(q => q.th).concat([]); ths.sort((a, b) => b - a);
-      for (let i = 0; i < ths.length - 1; i += 2) { const th = (ths[i] + ths[i + 1]) / 2, r = RG + 2.4, [x, z] = at(th, r);   /* 1 vòng sát mép bậc thang (như hàng cột), cách 1 khe đặt 1 bia */ steles.push({ x, z, ry: th + Math.PI / 2 });   /* mô hình Tripo: đầu rùa + mặt bia hướng +x → xoay thêm để quay về tâm */ S.push({ x, z, hw: 1.3, hd: 1.3 }); } }
+      for (let i = 0; i < ths.length - 1; i += 2) { const th = (ths[i] + ths[i + 1]) / 2, r = RG + 2.4, [x, z] = at(th, r); if (Math.abs(Math.atan2(Math.sin(th), Math.cos(th))) < 0.6) continue;   /* 2 bia sát lối vào bị lẫn vào đường hầm: bỏ */   /* 1 vòng sát mép bậc thang (như hàng cột), cách 1 khe đặt 1 bia */ steles.push({ x, z, ry: th + Math.PI / 2 });   /* mô hình Tripo: đầu rùa + mặt bia hướng +x → xoay thêm để quay về tâm */ S.push({ x, z, hw: 1.3, hd: 1.3 }); } }
     const steleDyn = new THREE.Group(); g.add(steleDyn); P.steleGroup = steleDyn;
     loadStele(m => { const im = new THREE.InstancedMesh(m.geo, m.mat, steles.length);
       steles.forEach((q, i) => { dum.position.set(q.x, GY, q.z); dum.rotation.set(0, q.ry, 0); dum.scale.setScalar(m.s); dum.updateMatrix(); im.setMatrixAt(i, dum.matrix); }); im.castShadow = true; steleDyn.add(im); });    // dáng tượng tạm: áo dài (tiện tròn) + đầu + cuốn sách ôm trước ngực
@@ -162,11 +172,8 @@ const SCHOLAR_HALL = (function () {
     const LX = cx - 6, LZ = cz + 12.6;
     lb(g, 3, 0.45, 1.5, 0x5c2a12, LX, 0.22, LZ); lb(g, 3.2, 0.08, 1.7, 0x3a1a0e, LX, 0.48, LZ); lb(g, 1.5, 0.02, 0.85, new THREE.MeshLambertMaterial({ color: 0xf6eedb }), LX + 0.4, 0.53, LZ); lb(g, 0.35, 0.06, 0.22, 0x1a1a1a, LX - 1, 0.55, LZ);
     S.push({ x: LX, z: LZ, hw: 1.7, hd: 0.95 });
-    const scroll = skin(1.1, 3, 64, (x, w, h) => { x.fillStyle = "#f6eedb"; x.fillRect(0, 0, w, h); x.fillStyle = "#8f1818"; x.fillRect(0, 0, w, 0.22); x.fillRect(0, h - 0.22, w, 0.22);
-      x.fillStyle = "#1a1a1a"; x.font = "bold 0.38px Georgia, serif"; x.textAlign = "center"; ["LEARN", "·", "ASK", "·", "SHARE"].forEach((t, i) => x.fillText(t, w / 2, 0.7 + i * 0.47)); });
-    [-1.1, 1.1].forEach(dx => { lb(g, 0.06, 3.6, 0.06, 0x3a1a0e, LX + dx - 0.6, 1.8, LZ + 1.6); lb(g, 0.06, 3.6, 0.06, 0x3a1a0e, LX + dx + 0.6, 1.8, LZ + 1.6);
-      const sc = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 3), new THREE.MeshLambertMaterial({ map: scroll, side: THREE.DoubleSide })); sc.position.set(LX + dx, 2.1, LZ + 1.6); g.add(sc); });
-    S.push({ x: LX, z: LZ + 1.6, hw: 1.9, hd: 0.25 });
+    lc(g, 0.09, 0.11, 0.28, 0x3a1a0e, LX + 1.2, 0.62, LZ - 0.1, 10); [-0.04, 0.04].forEach(d => lb(g, 0.02, 0.34, 0.02, 0x8a5a2b, LX + 1.2 + d, 0.88, LZ - 0.1));   // ống cắm bút
+    lb(g, 0.5, 0.06, 0.08, 0x2a2a2a, LX + 0.4, 0.57, LZ - 0.35);   // chặn giấy
     const DX = cx + 6, DZ = cz + 12.4;   // trống đồng nhỏ trên bệ, 4 chú cóc trên mặt
     lc(g, 1.2, 1.3, 0.8, 0x8c857a, DX, 0.4, DZ, 24);
     const drum = new THREE.Mesh(new THREE.LatheGeometry([[0.95, 0], [0.9, 0.25], [0.82, 0.55], [0.95, 0.85], [1.02, 1.05], [1.0, 1.1], [0, 1.1]].map(([r, y]) => new THREE.Vector2(r, y)), 32), mat(0x9a6a30)); drum.position.set(DX, 0.8, DZ); g.add(drum);
@@ -181,10 +188,10 @@ const SCHOLAR_HALL = (function () {
     P.anchors = {
       hall: [[cx + 0.7, 0.5, cz + 12, cx + 2.4, cz + 12], sp(0.6, 19.2, 1.6, 16.9), [cx - 3, 0.4, cz + 9, cx - 3, cz + 10.6], [DX, 2.2, DZ - 0.3, DX - 0.8, DZ - 2.1],
         [cx - 2.6, 2.4, cz + D / 2 - 0.6, cx - 2.6, cz + D / 2 - 2.6], [cx + 1.6, 1, cz + 1.8, cx + 2.4, cz + 4.6], [cx + 7, 0.4, cz + 5, cx + 7, cz + 6.8]],
-      statues: [sp(slots[0].th, RS - 0.9, GY + 0.9, RS - 3), [cx - 2.2, 7, cz + RG - 0.9, cx - 2.2, cz + RG - 2.6], sp(c1.mid + 0.04, RW - 0.6, GY + 3.2, RS - 3), sp(slots[Math.min(13, slots.length - 1)].th, RS, GY + 2.6, RS - 3),
+      statues: [sp(slots[0].th, RS - 0.9, GY + 0.9, RS - 3), [cx - 2.2, 7, cz + RG - 0.9, cx - 2.2, cz + RG - 2.6], sp(c1.mid + 0.05, RW - 0.6, GY + 4.6, RS - 3), sp(slots[Math.min(13, slots.length - 1)].th, RS, GY + 2.6, RS - 3),
         [DX + 0.6, 2.2, DZ + 0.2, DX + 1.4, DZ - 2], [cx - 5, 2.4, cz - 2.4, cx - 6.6, cz - 1], [cx - 5, 1.9, cz + 2.8, cx - 6.6, cz + 4]],
       light: [[cx, 6, cz, cx, cz + 4.8], [cx + 0.8, 2.9, cz + 0.6, cx + 1.4, cz + 4.6], [cx - 1.6, 3.4, cz + 0.8, cx - 1.4, cz + 4.6], [cx + 2.2, 1.2, cz + 1.6, cx + 3.2, cz + 4.4], [cx + 5, 1.1, cz + 2.6, cx + 6.6, cz + 3.8]],
-      desk: [[LX - 1, 0.95, LZ - 0.4, LX - 1, LZ - 1.9], [LX - 0.2, 0.95, LZ - 0.4, LX - 0.2, LZ - 1.9], [LX + 0.9, 0.9, LZ - 0.5, LX + 0.9, LZ - 1.9], [LX - 1.1, 3.9, LZ + 1.5, LX - 1.6, LZ - 1.9], [LX + 1.1, 3.9, LZ + 1.5, LX + 1.6, LZ - 1.9]]
+      desk: [[LX - 1, 0.95, LZ - 0.4, LX - 1, LZ - 1.9], [LX - 0.2, 0.95, LZ - 0.4, LX - 0.2, LZ - 1.9], [LX + 0.9, 0.9, LZ - 0.5, LX + 0.9, LZ - 1.9], [LX + 0.4, 0.95, LZ - 0.35, LX + 0.5, LZ - 1.9], [LX + 1.2, 1.35, LZ - 0.1, LX + 1.6, LZ - 1.9]]
     };
     void c2;
     P.vgroup = new THREE.Group(); g.add(P.vgroup);
