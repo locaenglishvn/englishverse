@@ -4,6 +4,103 @@
    Mỗi bước có thể có "card": trả lời đúng bước đó thì người chơi nhận thẻ từ vựng.
    w = từ/cụm từ, pic = hình (emoji), ex = câu ví dụ. */
 const LESSONS = [
+/* ===== CITY OBSERVATORY (Đài Thiên Văn, 01/12 – 28 × 34 m, kính thiên văn giữa phòng, vòm sao) ===== */
+{
+  name: "Dr. Celeste – Astronomer", color: 0x364fc7, place: "observatory", x: -1.6, z: 2.6,
+  steps: [
+    { say: "Welcome to the observatory! What can you see in the sky at night?",
+      q: { w: "What can you see…?", pic: "🌌", ex: "What can you see in the sky at night?" },
+      card: { w: "stars and the Moon", pic: "🌙", ex: "I can see stars and the Moon." },
+      choices: [
+        { t: "I can see stars and the Moon.", ok: true,  fb: "Lovely! +10" },
+        { t: "I can seeing stars.",           ok: false, fb: "Sau “can” dùng động từ nguyên mẫu: “I can see…”" },
+        { t: "The sky is my breakfast.",      ok: false, fb: "Haha! Hãy kể bạn thấy gì: stars, the Moon…" } ] },
+    { say: "This telescope is very big. It makes far things look near.",
+      card: { w: "far", pic: "🔭", ex: "The stars are very far away." },
+      choices: [
+        { t: "Can I look through it, please?", ok: true,  fb: "Of course! +10" },
+        { t: "I look it through please.",      ok: false, fb: "Hãy nói: “Can I look through it, please?”" },
+        { t: "It makes near things far.",      ok: false, fb: "Ngược rồi :) Kính làm vật ở XA trông GẦN." } ] },
+    { say: "Look! That bright light is Jupiter. It has four big moons.",
+      card: { w: "bright", pic: "✨", ex: "Jupiter is very bright tonight." },
+      choices: [
+        { t: "Wow! I can see the little moons!", ok: true,  fb: "You’re an astronomer now! +10" },
+        { t: "Jupiter have four moon.",          ok: false, fb: "Nhớ “has” và số nhiều: “It has four moons.”" },
+        { t: "Jupiter is a kind of fruit.",      ok: false, fb: "Jupiter là một hành tinh (planet) nhé!" } ] }
+  ]
+},
+{
+  name: "Mr. Khanh – Planetarium Guide", color: 0x1098ad, place: "observatory", x: -4.4, z: 6.8,
+  steps: [
+    { say: "Hello! This is a model of the solar system. Which planet do we live on?",
+      q: { w: "Which planet…?", pic: "🪐", ex: "Which planet do we live on?" },
+      card: { w: "the Earth", pic: "🌍", ex: "We live on the Earth." },
+      choices: [
+        { t: "We live on the Earth.",   ok: true,  fb: "Right! +10" },
+        { t: "We live in the Sun.",     ok: false, fb: "Mặt Trời rất nóng :) Chúng ta sống trên Trái Đất." },
+        { t: "We living on Earth.",     ok: false, fb: "Thiếu động từ đúng: “We live on the Earth.”" } ] },
+    { say: "The Earth goes around the Sun. One trip takes one year.",
+      card: { w: "go around", pic: "🔄", ex: "The Earth goes around the Sun." },
+      choices: [
+        { t: "So one year is one trip around the Sun!", ok: true,  fb: "Exactly! +10" },
+        { t: "The Sun go around me.",                   ok: false, fb: "Trái Đất quay quanh Mặt Trời: “The Earth goes around the Sun.”" },
+        { t: "One trip takes one day.",                 ok: false, fb: "Một vòng quanh Mặt Trời mất một NĂM (year)." } ] },
+    { say: "Which planet is the biggest? Look at the model.",
+      card: { w: "the biggest", pic: "🪐", ex: "Jupiter is the biggest planet." },
+      choices: [
+        { t: "Jupiter is the biggest planet.", ok: true,  fb: "Great looking! +10" },
+        { t: "Jupiter is the most big.",       ok: false, fb: "So sánh nhất của “big” là “the biggest”." },
+        { t: "My cat is the biggest.",         ok: false, fb: "Haha! Hãy nhìn mô hình hành tinh nhé." } ] }
+  ]
+},
+{
+  name: "Commander Iris – Astronaut Trainer", color: 0xf1f3f5, place: "observatory", x: 7.2, z: 5.8, minLv: 5,
+  steps: [
+    { say: "Hi, cadet! On the Moon, you weigh much less than on the Earth.",
+      card: { w: "weigh less", pic: "⚖️", ex: "On the Moon, you weigh less." },
+      choices: [
+        { t: "So I can jump much higher there!", ok: true,  fb: "Yes! About six times higher. +10" },
+        { t: "So I am more heavy there.",        ok: false, fb: "Ngược lại: trên Mặt Trăng mình NHẸ hơn." },
+        { t: "I weighing less there.",           ok: false, fb: "Hãy nói: “I weigh less there.”" } ] },
+    { say: "There is no air on the Moon. What do astronauts need to breathe?",
+      q: { w: "What do … need?", pic: "🫁", ex: "What do astronauts need to breathe?" },
+      card: { w: "oxygen", pic: "🫧", ex: "Astronauts need oxygen to breathe." },
+      choices: [
+        { t: "They need oxygen in their backpacks.", ok: true,  fb: "Correct! +10" },
+        { t: "They need popcorn.",                   ok: false, fb: "Ngon đấy, nhưng để thở cần oxygen :)" },
+        { t: "They needs oxygen.",                   ok: false, fb: "“They” đi với “need” (không có s)." } ] },
+    { say: "In 1969, two astronauts walked on the Moon for the first time.",
+      card: { w: "for the first time", pic: "👣", ex: "He walked on the Moon for the first time." },
+      choices: [
+        { t: "I would like to go to the Moon one day!", ok: true,  fb: "Train hard, cadet! +10" },
+        { t: "I would like go Moon.",                   ok: false, fb: "Thêm “to”: “I would like to go to the Moon.”" },
+        { t: "They walked there yesterday.",            ok: false, fb: "Đó là năm 1969, lâu lắm rồi!" } ] }
+  ]
+},
+{
+  name: "Pia – Space Camp Student", color: 0xf783ac, place: "observatory", x: -2.6, z: -11.2,
+  steps: [
+    { say: "Look at this old photo! It's on a glass plate, not on paper.",
+      card: { w: "old photo", pic: "🎞️", ex: "This old photo is on a glass plate." },
+      choices: [
+        { t: "Cool! What is in the photo?", ok: true,  fb: "Good question! +10" },
+        { t: "Photo is on glass is.",       ok: false, fb: "Hãy hỏi: “What is in the photo?”" },
+        { t: "I don’t like glass.",         ok: false, fb: "Cẩn thận nhé, kính dễ vỡ :)" } ] },
+    { say: "It's a galaxy. A galaxy is a big group of stars.",
+      card: { w: "a group of", pic: "🌀", ex: "A galaxy is a big group of stars." },
+      choices: [
+        { t: "How many stars are in a galaxy?", ok: true,  fb: "Millions and millions! +10" },
+        { t: "How much stars?",                 ok: false, fb: "Đếm được thì dùng “How many stars…?”" },
+        { t: "A galaxy is a chocolate.",        ok: false, fb: "Haha! Ở đây galaxy là thiên hà." } ] },
+    { say: "My dream is to be an astronaut. What is your dream?",
+      q: { w: "What is your dream?", pic: "💭", ex: "What is your dream?" },
+      card: { w: "I want to be…", pic: "🌟", ex: "I want to be a scientist." },
+      choices: [
+        { t: "I want to be a scientist.", ok: true,  fb: "Great dream! +10" },
+        { t: "I want be scientist.",      ok: false, fb: "Nhớ “to” và “a”: “I want to be a scientist.”" },
+        { t: "My dream is sleeping.",     ok: false, fb: "Haha! Hãy nói về nghề bạn thích :)" } ] }
+  ]
+},
 {
   name: "Mia – Barista", color: 0xe03131, place: "cafe", x: 0, z: -16.7,
   steps: [

@@ -225,6 +225,9 @@ const CITY = [
     color: 0x343a40, roof: 0x212529, awning: 0xfab005, floor: 0x5c1a1a, wall: 0x3b2f2a, goods: ["🎬", "🍿", "🎟️", "🥤", "🎥", "⭐"],
     keeper: { name: "Jack – Ticket Seller", color: 0xfab005, greet: "Hi! The movie starts at seven. Would you like some popcorn?", hint: "Can I have some popcorn, please?" },
     sells: ["popcorn", "water"] },
+  // 01/12: Đài Thiên Văn (ô đất cũ "Space Center", Tech Valley) – Galileo, Hubble, Armstrong (nhiệm vụ chương 4)
+  { id: "observatory", name: "City Observatory", type: "observatory", x: -125, z: -87, w: 16, d: 12, door: "north", exterior: "observatory", layout: "observatoryhall", size: { w: 28, d: 34, h: 12 },
+    color: 0xf1f3f5, roof: 0x1b2a4a, awning: 0x4dabf7, floor: 0x2b3550, wall: 0x1b2a4a, goods: [], keeper: null, sells: [] },
   // 30/11: nhiệm vụ danh nhân – Grand Archive (nhà The Knowledge Collector, ô đất cũ "Verse Hotel") + Đền Danh Nhân (cả ô phía nam, chỗ cũ nhà ga + hồ)
   { id: "archive", name: "Grand Archive", type: "archive", x: 34, z: 1, w: 30, d: 18, door: "west", exterior: "archive", layout: "archivehall", size: { w: 32, d: 44, h: 14 },
     color: 0xe9dcc0, roof: 0x3d4f5c, awning: 0x2f5d3a, floor: 0x6b4a32, wall: 0xe9dcc0, goods: [], keeper: null, sells: [] },
@@ -281,7 +284,6 @@ const LOTS = [
   { name: "Swimming Pool",    x: 32,   z: -126, w: 14, d: 12, door: "west",  big: true },
   { name: "Tech Park",        x: -125, z: -112, w: 20, d: 16, door: "south", big: true },
   { name: "Robotics Lab",     x: -75,  z: -87,  w: 12, d: 12, door: "north" },
-  { name: "Space Center",     x: -125, z: -87,  w: 16, d: 12, door: "north", big: true },
   { name: "House",            x: -140, z: -14,  w: 10, d: 10, door: "south" },
   { name: "House",            x: -110, z: -14,  w: 10, d: 10, door: "south" },
   { name: "House",            x: -140, z: 14,   w: 10, d: 10, door: "north" },
@@ -318,6 +320,41 @@ const AMBIENT = [
    kind = nhóm đồ: từ Lv.20 người chơi hỏi rõ hơn "What is this drink / food / tool / machine / plant / furniture / thing?"
    at = đồ bày ở khu nào trong nơi đó (đúng ngữ cảnh) – xem anchors trong index.html */
 const VOCAB = {
+  // ĐÀI THIÊN VĂN (01/12): 28 món, thứ tự khớp chỗ bày trong parts/interiors/observatory.js
+  observatory: [
+    // kính thiên văn lớn (telescope)
+    { w: "eyepiece",         pic: "👁️", pos: "noun", kind: "thing",     at: "telescope", say: "It's an eyepiece.",         ex: "Look through the eyepiece." },
+    { w: "finder scope",     pic: "🔭", pos: "noun", kind: "tool",      at: "telescope", say: "It's a finder scope.",      ex: "Use the finder scope to find the Moon." },
+    { w: "telescope mount",  pic: "🗼", pos: "noun", kind: "machine",   at: "telescope", say: "It's a telescope mount.",   ex: "The telescope mount turns slowly." },
+    { w: "observing chair",  pic: "🪑", pos: "noun", kind: "furniture", at: "telescope", say: "It's an observing chair.",  ex: "Sit on the observing chair and look up." },
+    { w: "logbook",          pic: "📓", pos: "noun", kind: "thing",     at: "telescope", say: "It's a logbook.",           ex: "Write the time in the logbook." },
+    { w: "star atlas",       pic: "📘", pos: "noun", kind: "thing",     at: "telescope", say: "It's a star atlas.",        ex: "Find the stars in the star atlas." },
+    { w: "red flashlight",   pic: "🔦", pos: "noun", kind: "tool",      at: "telescope", say: "It's a red flashlight.",    ex: "A red flashlight is good at night." },
+    { w: "star dome",        pic: "🌌", pos: "noun", kind: "thing",     at: "telescope", say: "It's a star dome.",         ex: "Look up! The star dome is beautiful." },
+    // mô hình hệ Mặt Trời (planets)
+    { w: "solar system",     pic: "☀️", pos: "noun", kind: "thing",     at: "planets", say: "It's the solar system.",     ex: "There are eight planets in the solar system." },
+    { w: "orbit",            pic: "🔄", pos: "noun", kind: "thing",     at: "planets", say: "It's an orbit.",             ex: "The Earth moves in an orbit around the Sun." },
+    { w: "Jupiter",          pic: "🪐", pos: "noun", kind: "thing",     at: "planets", say: "It's Jupiter.",              ex: "Jupiter is the biggest planet." },
+    { w: "Mars",             pic: "🔴", pos: "noun", kind: "thing",     at: "planets", say: "It's Mars.",                 ex: "Mars is a red planet." },
+    { w: "asteroid",         pic: "🪨", pos: "noun", kind: "thing",     at: "planets", say: "It's an asteroid.",          ex: "An asteroid is a big space rock." },
+    { w: "display case",     pic: "🗄️", pos: "noun", kind: "furniture", at: "planets", say: "It's a display case.",       ex: "Don't touch the display case, please." },
+    { w: "comet",            pic: "☄️", pos: "noun", kind: "thing",     at: "planets", say: "It's a comet.",              ex: "A comet has a long, bright tail." },
+    // góc du hành vũ trụ (space)
+    { w: "visor",            pic: "🥽", pos: "noun", kind: "thing",     at: "space", say: "It's a visor.",                ex: "The gold visor stops the bright sunlight." },
+    { w: "moon boots",       pic: "🥾", pos: "noun", kind: "thing",     at: "space", say: "They're moon boots.",          ex: "Moon boots leave big footprints." },
+    { w: "spacesuit",        pic: "🧑‍🚀", pos: "noun", kind: "thing",     at: "space", say: "It's a spacesuit.",            ex: "An astronaut wears a spacesuit." },
+    { w: "moon rock",        pic: "🌑", pos: "noun", kind: "thing",     at: "space", say: "It's a moon rock.",            ex: "This moon rock is very old." },
+    { w: "lunar module",     pic: "🛸", pos: "noun", kind: "machine",   at: "space", say: "It's a lunar module.",         ex: "The lunar module landed on the Moon." },
+    { w: "landing leg",      pic: "🦿", pos: "noun", kind: "thing",     at: "space", say: "It's a landing leg.",          ex: "The landing leg stands on the dust." },
+    { w: "model rocket",     pic: "🚀", pos: "noun", kind: "thing",     at: "space", say: "It's a model rocket.",         ex: "We built a model rocket at school." },
+    // ảnh thiên văn + cổng Mặt Trăng (photo)
+    { w: "glass plate",      pic: "🎞️", pos: "noun", kind: "thing",     at: "photo", say: "It's a glass plate.",          ex: "Old star photos are on a glass plate." },
+    { w: "light box",        pic: "💡", pos: "noun", kind: "machine",   at: "photo", say: "It's a light box.",            ex: "Put the photo on the light box." },
+    { w: "lens cap",         pic: "⚫", pos: "noun", kind: "thing",     at: "photo", say: "It's a lens cap.",             ex: "Put the lens cap back, please." },
+    { w: "galaxy",           pic: "🌀", pos: "noun", kind: "thing",     at: "photo", say: "It's a galaxy.",               ex: "A galaxy has millions of stars." },
+    { w: "full moon",        pic: "🌕", pos: "noun", kind: "thing",     at: "photo", say: "It's a full moon.",            ex: "Tonight there is a full moon." },
+    { w: "portal",           pic: "⭕", pos: "noun", kind: "thing",     at: "photo", say: "It's a portal.",               ex: "The portal goes to the Moon." }
+  ],
   police: [
     // quầy tiếp dân (desk)
     { w: "service counter",  pic: "🛎️", pos: "noun", kind: "furniture", at: "desk", say: "It's a service counter.",     ex: "Ask for help at the service counter." },

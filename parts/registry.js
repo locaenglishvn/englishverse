@@ -9,3 +9,5 @@
    Thêm file mới: thêm 1 dòng <script src="parts/…"> trong index.html (ngay sau dòng nạp registry.js). */
 const INTERIORS = {};
 const EXTERIORS_EXTRA = {};
+/* TICKS: hàm chạy mỗi khung (dt, t) cho vật chuyển động của các nơi (mái vòm xoay, mô hình hành tinh…). Vật chuyển động nhớ đặt userData.flag = true (không bị gộp khối). */
+const TICKS = [];

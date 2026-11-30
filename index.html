@@ -281,6 +281,7 @@ button{font:inherit;cursor:pointer}
 <script src="parts/exteriors/electronics.js"></script>
 <script src="parts/exteriors/scholars.js"></script>
 <script src="parts/exteriors/archive.js"></script>
+<script src="parts/exteriors/observatory.js"></script>
 <script src="parts/interiors/cafe.js"></script>
 <script src="parts/interiors/post.js"></script>
 <script src="parts/interiors/library.js"></script>
@@ -304,6 +305,7 @@ button{font:inherit;cursor:pointer}
 <script src="parts/interiors/police.js"></script>
 <script src="parts/interiors/fire.js"></script>
 <script src="parts/interiors/electronics.js"></script>
+<script src="parts/interiors/observatory.js"></script>
 <script>
 /* ===== 2. DỰNG CẢNH 3D ===== */
 const scene = new THREE.Scene();
@@ -3509,6 +3511,7 @@ function loop() {
   sun.position.set(player.position.x + 12, 22, player.position.z + 9); sun.target.position.copy(player.position);   // vùng bóng đổ đi theo người chơi
   if (typeof LOOK25 !== "undefined") LOOK25.tick(dt);
   if (typeof SCHOLARS_SITE !== "undefined") SCHOLARS_SITE.tick(dt, t);
+  TICKS.forEach(f => f(dt, t));   // vật chuyển động của từng nơi (parts/registry.js)
   if (typeof QUEST !== "undefined") QUEST.tick(dt, t);   // ô "Gợi ý tiếp theo" + dấu ❗ nhiệm vụ   // đom đóm chữ cái quanh hồ Đền Danh Nhân   // bản thử 2.5D ở Blossom Valley (parts/world/look25.js)
   animateChars(dt);
   spinners.forEach(h => h.rotation.z += dt * 1.2);
