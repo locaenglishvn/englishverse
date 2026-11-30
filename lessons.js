@@ -99,6 +99,102 @@ const LESSONS = [
         { t: "I like cartoons and space movies.", ok: true,  fb: "Great taste! +10" },
         { t: "I likes cartoons.",                 ok: false, fb: "“I” đi với “like” (không có s)." },
         { t: "Movies like me.",                   ok: false, fb: "Hãy nói: “I like cartoons.”" } ] }
+{
+  name: "Gus – Gardener", color: 0x2f9e44, place: "garden", x: -4, z: 4,
+  steps: [
+    { say: "Hello! These plants look dry. What do they need?",
+      card: { w: "They need water.", pic: "💧", ex: "The plants are dry. They need water." },
+      choices: [
+        { t: "They need water.", ok: true, fb: "Yes! Water helps them grow. +10" },
+        { t: "They need a phone.", ok: false, fb: "Plants don’t use phones :)" },
+        { t: "Need water they.", ok: false, fb: "Say “They need water.”" } ] },
+    { say: "Good! And what else do plants need to grow?",
+      q: { w: "What else…?", pic: "❓", ex: "What else do plants need?" },
+      card: { w: "sunlight", pic: "☀️", ex: "Plants need sunlight to grow." },
+      choices: [
+        { t: "They need sunlight.", ok: true, fb: "Right! Sun and water. +10" },
+        { t: "They need loud music.", ok: false, fb: "Hmm, not music. Think of the sun!" },
+        { t: "Sun plants need.", ok: false, fb: "Say “They need sunlight.”" } ] },
+    { say: "I water the plants early. When do you water plants?",
+      q: { w: "When do you…?", pic: "⏰", ex: "When do you water the plants?" },
+      card: { w: "every morning", pic: "🌅", ex: "I water the plants every morning." },
+      choices: [
+        { t: "I water them every morning.", ok: true, fb: "Nice routine! +10" },
+        { t: "I water them with the moon.", ok: false, fb: "Haha! Try “every morning.”" },
+        { t: "Morning water I every.", ok: false, fb: "Say “every morning.”" } ] }
+  ]
+},
+{
+  name: "Ms. Daisy – Pea Guide", color: 0x9c36b5, place: "garden", x: -3.6, z: -6.5,
+  steps: [
+    { say: "Look at these pea flowers. What colour are they?",
+      card: { w: "purple", pic: "🟣", ex: "The pea flowers are purple and white." },
+      choices: [
+        { t: "They are purple and white.", ok: true, fb: "Yes! Two colours. +10" },
+        { t: "They are blue elephants.", ok: false, fb: "Haha! Look again: purple and white." },
+        { t: "They is purple white.", ok: false, fb: "Say “They are purple and white.”" } ] },
+    { say: "Peas are special. A baby plant is like its mother and father. What does it look like?",
+      q: { w: "What does it look like?", pic: "🔍", ex: "What does the baby plant look like?" },
+      card: { w: "parents", pic: "👨‍👩‍👧", ex: "A baby plant looks like its parents." },
+      choices: [
+        { t: "It looks like its parents.", ok: true, fb: "Exactly! +10" },
+        { t: "It looks like a car.", ok: false, fb: "Not a car :) Think of mum and dad." },
+        { t: "Parents like it looks.", ok: false, fb: "Say “It looks like its parents.”" } ] },
+    { say: "A man called Mendel studied peas. What did he do with the plants?",
+      card: { w: "count", pic: "🔢", ex: "He counted the plants carefully." },
+      choices: [
+        { t: "He counted the plants.", ok: true, fb: "Great! He counted and wrote everything. +10" },
+        { t: "He ate all the peas.", ok: false, fb: "Haha, no! He counted them." },
+        { t: "He count plant.", ok: false, fb: "Past tense: “He counted the plants.”" } ] }
+  ]
+},
+{
+  name: "Grandma Lua – Herbalist", color: 0xb08968, place: "garden", x: 4.5, z: -4.5,
+  steps: [
+    { say: "Welcome! This is lemongrass. It smells fresh. Do you like the smell?",
+      card: { w: "smell", pic: "👃", ex: "Lemongrass smells fresh." },
+      choices: [
+        { t: "Yes, it smells fresh!", ok: true, fb: "Lovely! +10" },
+        { t: "Yes, it smell eat.", ok: false, fb: "Say “It smells fresh.”" },
+        { t: "No, I smell with my hand.", ok: false, fb: "We smell with our nose :)" } ] },
+    { say: "If you feel sick, who do you ask first?",
+      q: { w: "Who do you ask…?", pic: "❓", ex: "Who do you ask when you feel sick?" },
+      card: { w: "Ask a doctor.", pic: "👩‍⚕️", ex: "If you feel sick, ask a doctor." },
+      choices: [
+        { t: "I ask a doctor.", ok: true, fb: "Very wise! +10" },
+        { t: "I ask my pet fish.", ok: false, fb: "Haha! A doctor knows best." },
+        { t: "Doctor ask I.", ok: false, fb: "Say “I ask a doctor.”" } ] },
+    { say: "Good! This ginger tea is warm. Would you like to smell it?",
+      card: { w: "warm", pic: "🍵", ex: "Ginger tea is warm." },
+      choices: [
+        { t: "Yes, please. It’s warm!", ok: true, fb: "Polite! +10" },
+        { t: "Yes, it is ice.", ok: false, fb: "Warm, not ice :)" },
+        { t: "Please yes warm.", ok: false, fb: "Try “Yes, please.”" } ] }
+  ]
+},
+{
+  name: "Pam – Garden Volunteer", color: 0xe8590c, place: "garden", x: 4.5, z: 4.5, minLv: 5,
+  steps: [
+    { say: "Hi! I’m a volunteer. Have you ever grown a plant?",
+      q: { w: "Have you ever…?", pic: "🌱", ex: "Have you ever grown a plant?" },
+      card: { w: "I’ve grown…", pic: "🌻", ex: "I’ve grown a sunflower at home." },
+      choices: [
+        { t: "Yes, I’ve grown a sunflower.", ok: true, fb: "Wonderful! +10" },
+        { t: "Yes, I grow yesterday.", ok: false, fb: "Try “I’ve grown…”" },
+        { t: "Plant has ever me.", ok: false, fb: "Say “Yes, I’ve grown a plant.”" } ] },
+    { say: "If it doesn’t rain, what should we do for the plants?",
+      card: { w: "We should water them.", pic: "🚿", ex: "If it doesn’t rain, we should water them." },
+      choices: [
+        { t: "We should water them.", ok: true, fb: "Correct! +10" },
+        { t: "We should cut them.", ok: false, fb: "Cutting won’t help :)" },
+        { t: "Water should we them.", ok: false, fb: "Try “We should water them.”" } ] },
+    { say: "Why is it important to take care of plants?",
+      q: { w: "Why is it important…?", pic: "🌍", ex: "Why is it important to take care of plants?" },
+      card: { w: "fresh air", pic: "🌬️", ex: "Plants give us fresh air." },
+      choices: [
+        { t: "Because plants give us fresh air.", ok: true, fb: "Great answer! +10" },
+        { t: "Because they are noisy.", ok: false, fb: "Think about air and food!" },
+        { t: "Because plant air.", ok: false, fb: "Try “Because plants give us fresh air.”" } ] }
   ]
 },
 /* ===== CODEBREAK ROOM (Phòng máy Codebreak, tầng trên Grand Archive, 01/12 – 26 × 30 m) ===== */
