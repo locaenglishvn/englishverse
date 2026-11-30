@@ -44,7 +44,7 @@ const ITEMS = {
   // 📜 Nhiệm vụ danh nhân (quests.js): mảnh tri thức, Trang Ghi Chép, quà – cất túi, trao đổi, bán được
   q_ltv_story:    { name: "Elephant story scroll", icon: "📜", price: 15, quest: "ltv", desc: "An old story: a visitor asked how to weigh an elephant. (Knowledge piece · Luong The Vinh)" },
   q_ltv_rope:     { name: "Water-line rope",       icon: "🪢", price: 15, quest: "ltv", desc: "A rope with knots to mark the water line on a boat. (Knowledge piece · Luong The Vinh)" },
-  q_ltv_bell:     { name: "Bronze elephant bell",  icon: "🔔", price: 20, quest: "ltv", rarity: "uncommon", desc: "An elephant bell. Dropped by Blank Bat in Maple Highlands. (Knowledge piece · Luong The Vinh)" },
+  q_ltv_bell:     { name: "Bronze elephant bell",  icon: "🔔", price: 20, quest: "ltv", rarity: "uncommon", desc: "An elephant bell. Dropped by Mud Buffalo in Maple Highlands. (Knowledge piece · Luong The Vinh)" },
   q_ltv_note:     { name: "Note page: the boat test", icon: "📄", price: 30, quest: "ltv", rarity: "uncommon", desc: "Rice paper with a boat and a water line. Give it to Luong The Vinh." },
   g_ltv_boat:     { name: "Model boat",       icon: "⛵", price: 40, rarity: "uncommon", desc: "A gift from Luong The Vinh. A small wooden boat." },
   g_ltv_abacus:   { name: "Wooden abacus",    icon: "🧮", price: 40, rarity: "uncommon", desc: "A gift from Luong The Vinh. Count fast like a math master!" },

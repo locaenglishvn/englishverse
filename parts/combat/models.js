@@ -321,8 +321,8 @@ const MONSTER_MODELS = (function () {
       setAlpha(alpha); setFlash(flash);
       U.uT.value = t + phase; U.uSp.value = state === "walk" ? 2.6 : state === "attack" ? 3.5 : state === "die" ? 0.3 : 1; blob.visible = state !== "die";
     }
-    return { g, update, name: G.name };
+    return { g, update, name: G.name, id: G.file };   // id = mã quái thiết kế (nhiệm vụ danh nhân: quests.js QUEST_MON)
   }
   if (typeof setTimeout === "function") setTimeout(preload, 4000);   // tải sẵn sau khi game đã lên hình
-  return { make, preload };
+  return { make, preload, ids: () => Object.values(GLB).map(G => G.file) };   // mã các quái thiết kế đã có mô hình
 })();
