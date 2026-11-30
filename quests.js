@@ -27,6 +27,7 @@ const QUEST_SOON_COPY = true;   // quái chưa có mô hình: Collector đưa b�
 const QUESTS = {
   ltv: {
     who: "Lương Thế Vinh", show: "Luong The Vinh", lv: 10, ch: 1, skill: "elephant_scale",
+    card: "To weigh an elephant, put it on a boat and mark the water line.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who weighed an elephant",
     // 📜 NHẬN – The Knowledge Collector
     give: { lines: ["A great mind has lost his memory. Oblivia took it away.", "Go to the Hall of Scholars and find the man who weighed an elephant."],
@@ -87,6 +88,7 @@ const QUESTS = {
      make.kind: "order" = xếp các bước đúng thứ tự · "sort" = chia đồ vật vào 2 nhóm (bins). place + rx/rz = nhặt trong nhà (toạ độ tính từ giữa phòng). */
   addis: {
     who: "William Addis", show: "William Addis", g: "he", lv: 11, ch: 1, skill: "bristle_cyclone",
+    card: "Brush your teeth two times a day for two minutes.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who made the first toothbrush",
     meet: { ask: "Are you the one who made the first toothbrush?", yes: "A toothbrush? Yes… I made something for my teeth… but how?", question: "What did people use before toothbrushes?",
       clues: ["…a bone…", "…some hair…", "…a prison…"], vi: "Ông chỉ nhớ: một khúc xương, ít lông, một nhà tù." },
@@ -120,6 +122,7 @@ const QUESTS = {
 
   nightingale: {
     who: "Florence Nightingale", show: "Florence Nightingale", g: "she", lv: 12, ch: 1, skill: "ladys_lamp",
+    card: "Wash your hands with soap for twenty seconds.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the lady with the lamp",
     meet: { ask: "Are you the lady with the lamp?", yes: "A lamp… yes, I walked at night with a lamp… but why?", question: "Why are my patients getting sicker in the hospital?",
       clues: ["…a lamp…", "…dark rooms…", "…so many soldiers…"], vi: "Bà nhớ: một ngọn đèn, những căn phòng tối, rất nhiều binh lính." },
@@ -152,6 +155,7 @@ const QUESTS = {
 
   dickson: {
     who: "Earle Dickson", show: "Earle Dickson", g: "he", lv: 13, ch: 1, skill: "bandage_bind",
+    card: "First clean the cut, then cover it with a bandage.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who made a small bandage for his wife",
     meet: { ask: "Are you the one who made a small bandage for his wife?", yes: "My wife… the kitchen… yes, she often cut her fingers…", question: "How can I help a small cut stay clean?",
       clues: ["…my wife…", "…the kitchen…", "…some tape…"], vi: "Ông nhớ: vợ ông, căn bếp, cuộn băng keo." },
@@ -182,6 +186,7 @@ const QUESTS = {
 
   newton: {
     who: "Isaac Newton", show: "Isaac Newton", g: "he", lv: 14, ch: 1, skill: "gravity_crush",
+    card: "White light has seven colours.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who asked why apples fall",
     meet: { ask: "Are you the one who asked why apples fall?", yes: "Apples… falling… yes! I watched them… but why do they fall?", question: "Why does the apple fall down, not up?",
       clues: ["…an apple tree…", "…my home…", "…a sickness in the city…"], vi: "Ông nhớ: cây táo, ngôi nhà, một trận dịch trong thành phố." },
@@ -211,6 +216,7 @@ const QUESTS = {
 
   anning: {
     who: "Mary Anning", show: "Mary Anning", g: "she", lv: 15, ch: 1, skill: "ichthyosaur_rise",
+    card: "A fossil is an animal or plant from long ago, turned into stone.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the girl who found a sea monster in the rocks",
     meet: { ask: "Are you the girl who found a sea monster in the rocks?", yes: "A sea monster… made of stone… yes! I was only a girl…", question: "What are these strange stones on the beach?",
       clues: ["…the sea…", "…the cliffs…", "…I was only twelve…"], vi: "Bà nhớ: biển, vách đá, lúc ấy bà mới 12 tuổi." },
@@ -240,6 +246,7 @@ const QUESTS = {
 
   gutenberg: {
     who: "Johannes Gutenberg", show: "Johannes Gutenberg", g: "he", lv: 16, ch: 1, skill: "typeset_rain",
+    card: "The printing press made books for everyone.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who made books for everyone",
     meet: { ask: "Are you the one who made books for everyone?", yes: "Books… many books… yes… metal letters… but how?", question: "How can everyone have a book?",
       clues: ["…letters made of metal…", "…ink…", "…a wine press…"], vi: "Ông nhớ: chữ bằng kim loại, mực, máy ép nho." },
@@ -269,6 +276,7 @@ const QUESTS = {
 
   davinci: {
     who: "Leonardo da Vinci", show: "Leonardo da Vinci", g: "he", lv: 17, ch: 1, skill: "aerial_screw",
+    card: "Your arm span is about as long as your height.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who wrote backwards and dreamed of flying",
     meet: { ask: "Are you the one who dreamed of flying like a bird?", yes: "Wings… birds… yes! I drew flying machines… in my notebook…", question: "Can people fly like birds?",
       clues: ["…birds…", "…wings…", "…my notebook, written backwards…"], vi: "Ông nhớ: chim, đôi cánh, cuốn sổ viết chữ ngược." },
@@ -298,6 +306,7 @@ const QUESTS = {
 
   bell: {
     who: "Alexander Graham Bell", show: "Alexander Graham Bell", g: "he", lv: 18, ch: 1, skill: "ring_shock",
+    card: "Sound travels as vibrations.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who sent a voice through a wire",
     meet: { ask: "Are you the one who sent a voice through a wire?", yes: "A voice… in a wire… yes! “Mr. Watson…” I remember that name…", question: "Can a voice travel through a wire?",
       clues: ["…my mother could not hear well…", "…Mr. Watson…", "…a wire…"], vi: "Ông nhớ: mẹ ông nghe kém, ông Watson, một sợi dây." },
@@ -327,6 +336,7 @@ const QUESTS = {
 
   niepce: {
     who: "Nicéphore Niépce", show: "Nicephore Niepce", g: "he", lv: 19, ch: 1, skill: "camera_obscura",
+    card: "Light through a small hole makes an upside-down picture.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who made the first photo",
     meet: { ask: "Are you the one who made the first photo?", yes: "A photo… a picture made by the sun… yes… from my window…", question: "Can sunlight draw a picture?",
       clues: ["…a window…", "…many hours…", "…a dark box…"], vi: "Ông nhớ: khung cửa sổ, rất nhiều giờ, một chiếc hộp tối." },
@@ -356,6 +366,7 @@ const QUESTS = {
 
   rontgen: {
     who: "Wilhelm Röntgen", show: "Wilhelm Rontgen", g: "he", lv: 20, ch: 1, skill: "x_ray_pierce",
+    card: "X-rays can see your bones inside your body.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who could see bones inside a hand",
     meet: { ask: "Are you the one who could see bones inside a hand?", yes: "Bones… a hand… my wife's hand… yes! A strange light…", question: "What can go through your hand but not your bones?",
       clues: ["…a dark room…", "…a strange glow…", "…my wife's hand…"], vi: "Ông nhớ: căn phòng tối, một ánh sáng lạ, bàn tay vợ ông." },
@@ -386,6 +397,7 @@ const QUESTS = {
   /* ===== CHƯƠNG 2 · SỨC KHOẺ & SỰ SỐNG (Lv.22–36) ===== */
   leeuwenhoek: {
     who: "Antonie van Leeuwenhoek", show: "Antonie van Leeuwenhoek", g: "he", lv: 22, ch: 2, skill: "microbe_swarm",
+    card: "Microbes are tiny living things we can't see with our eyes.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who saw tiny animals in water",
     meet: { ask: "Are you the one who saw tiny animals in water?", yes: "Tiny animals… swimming… yes! I saw them in a drop of water!", question: "What lives in a drop of water?",
       clues: ["…I sold cloth…", "…small glass lenses…", "…tiny animals…"], vi: "Ông nhớ: ông bán vải, những thấu kính thuỷ tinh nhỏ, những con vật tí hon." },
@@ -415,6 +427,7 @@ const QUESTS = {
 
   pasteur: {
     who: "Louis Pasteur", show: "Louis Pasteur", g: "he", lv: 24, ch: 2, skill: "sterilize_blaze",
+    card: "A vaccine teaches your body to fight a disease.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who kept milk fresh",
     meet: { ask: "Are you the one who kept milk fresh?", yes: "Milk… heat… yes, I heated it… but why?", question: "Why does milk go bad?",
       clues: ["…milk…", "…wine…", "…a boy and a dog…"], vi: "Ông nhớ: sữa, rượu vang, một cậu bé và một con chó." },
@@ -444,6 +457,7 @@ const QUESTS = {
 
   fleming: {
     who: "Alexander Fleming", show: "Alexander Fleming", g: "he", lv: 26, ch: 2, skill: "penicillin_bloom",
+    card: "Penicillin is a medicine made from mould.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who found medicine in mould",
     meet: { ask: "Are you the one who found medicine in mould?", yes: "Mould… green mould… yes! On my messy table…", question: "Can a mistake become a great discovery?",
       clues: ["…a holiday…", "…a messy table…", "…blue-green mould…"], vi: "Ông nhớ: một kỳ nghỉ, cái bàn bừa bộn, nấm mốc xanh." },
@@ -473,6 +487,7 @@ const QUESTS = {
 
   mendel: {
     who: "Gregor Mendel", show: "Gregor Mendel", g: "he", lv: 28, ch: 2, skill: "pea_vine_prison",
+    card: "Children get features from their parents.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who grew thousands of peas",
     meet: { ask: "Are you the one who grew thousands of peas?", yes: "Peas… purple flowers, white flowers… yes! So many peas…", question: "Why do children look like their parents?",
       clues: ["…a garden…", "…peas…", "…thousands of plants…"], vi: "Ông nhớ: một khu vườn, cây đậu, hàng nghìn cây." },
@@ -502,6 +517,7 @@ const QUESTS = {
 
   lanong: {
     who: "Hải Thượng Lãn Ông", show: "Hai Thuong Lan Ong", g: "he", lv: 30, ch: 2, skill: "herbal_mist",
+    card: "Ginger and lemongrass are healthy plants.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the doctor who left the palace to help poor people",
     meet: { ask: "Are you the doctor who left the palace to help poor people?", yes: "The palace… yes, I went there… but I came home to my village…", question: "What medicine grows around your house?",
       clues: ["…I left the palace…", "…poor people…", "…herbs…"], vi: "Ông nhớ: ông rời cung điện, những người nghèo, cây thuốc." },
@@ -531,6 +547,7 @@ const QUESTS = {
 
   tung: {
     who: "Tôn Thất Tùng", show: "Ton That Tung", g: "he", lv: 32, ch: 2, skill: "vein_map",
+    card: "The liver cleans our blood.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the doctor who drew a map of the liver",
     meet: { ask: "Are you the doctor who drew a map of the liver?", yes: "The liver… a map… yes, so many nights of drawing…", question: "How can a doctor operate without losing too much blood?",
       clues: ["…the liver…", "…many nights…", "…a map…"], vi: "Ông nhớ: lá gan, nhiều đêm thức trắng, một tấm bản đồ." },
@@ -560,6 +577,7 @@ const QUESTS = {
 
   curie: {
     who: "Marie Curie", show: "Marie Curie", g: "she", lv: 34, ch: 2, skill: "radium_nova",
+    card: "Marie Curie won two Nobel Prizes.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the woman who won two Nobel Prizes",
     meet: { ask: "Are you the woman who won two Nobel Prizes?", yes: "Two prizes… a glowing rock… yes, in a cold shed…", question: "Why does this rock glow in the dark?",
       clues: ["…a cold shed…", "…tons of rock…", "…Poland…"], vi: "Bà nhớ: một nhà kho lạnh, hàng tấn đá, Ba Lan." },
@@ -589,6 +607,7 @@ const QUESTS = {
 
   mendeleev: {
     who: "Dmitri Mendeleev", show: "Dmitri Mendeleev", g: "he", lv: 36, ch: 2, skill: "periodic_barrage",
+    card: "Water is made of hydrogen and oxygen.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who put all the elements in order",
     meet: { ask: "Are you the one who put all the elements in order?", yes: "Elements… cards… yes! I laid them out like a game…", question: "Can we put all things in order?",
       clues: ["…cards…", "…a table…", "…empty boxes…"], vi: "Ông nhớ: những tấm thẻ, một cái bảng, những ô trống." },
@@ -618,6 +637,7 @@ const QUESTS = {
   /* ===== CHƯƠNG 3 · ĐIỆN, MÁY MÓC & DI CHUYỂN (Lv.38–52) ===== */
   edison: {
     who: "Thomas Edison", show: "Thomas Edison", g: "he", lv: 38, ch: 3, skill: "bulb_barrage",
+    card: "A light bulb turns electricity into light.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who tried a thousand times to make light",
     meet: { ask: "Are you the one who tried a thousand times to make light?", yes: "A thousand tries… a glowing bulb… yes! I never gave up…", question: "Can we light the night without fire?",
       clues: ["…thousands of tries…", "…a thin thread…", "…Menlo Park…"], vi: "Ông nhớ: hàng nghìn lần thử, một sợi dây mảnh, Menlo Park." },
@@ -647,6 +667,7 @@ const QUESTS = {
 
   tesla: {
     who: "Nikola Tesla", show: "Nikola Tesla", g: "he", lv: 40, ch: 3, skill: "ac_storm",
+    card: "Electricity flows in a closed circuit.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who sent electricity far away",
     meet: { ask: "Are you the one who sent electricity far away?", yes: "Electricity… far away… yes! Lightning in my tower…", question: "How can electricity travel to every house?",
       clues: ["…pigeons…", "…lightning…", "…a tall tower…"], vi: "Ông nhớ: những chú chim bồ câu, tia sét, một toà tháp cao." },
@@ -676,6 +697,7 @@ const QUESTS = {
 
   carrier: {
     who: "Willis Carrier", show: "Willis Carrier", g: "he", lv: 42, ch: 3, skill: "absolute_chill",
+    card: "An air conditioner moves heat outside.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who made the first air conditioner",
     meet: { ask: "Are you the one who made the first air conditioner?", yes: "Cool air… wet paper… yes, in a hot printing room…", question: "Can we move heat from inside to outside?",
       clues: ["…a hot printing room…", "…wet paper…", "…cold pipes…"], vi: "Ông nhớ: một xưởng in nóng bức, giấy bị ẩm, những ống lạnh." },
@@ -705,6 +727,7 @@ const QUESTS = {
 
   marconi: {
     who: "Guglielmo Marconi", show: "Guglielmo Marconi", g: "he", lv: 44, ch: 3, skill: "radio_tower",
+    card: "Radio waves carry sound without wires.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who sent messages through the air",
     meet: { ask: "Are you the one who sent messages through the air?", yes: "Messages… across the sea… yes! Dot, dot, dot…", question: "Can a message fly through the air?",
       clues: ["…the sea…", "…a ship…", "…S-O-S…"], vi: "Ông nhớ: biển cả, một con tàu, tín hiệu S-O-S." },
@@ -734,6 +757,7 @@ const QUESTS = {
 
   baird: {
     who: "John Logie Baird", show: "John Logie Baird", g: "he", lv: 46, ch: 3, skill: "screen_trap",
+    card: "A TV picture is made of many tiny lines.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who sent the first TV pictures",
     meet: { ask: "Are you the one who sent the first TV pictures?", yes: "Pictures… through the air… yes! A little face on my screen…", question: "Can pictures travel too?",
       clues: ["…a hat box…", "…a bicycle light…", "…a puppet head…"], vi: "Ông nhớ: một hộp đựng mũ, một chiếc đèn xe đạp, một cái đầu búp bê." },
@@ -763,6 +787,7 @@ const QUESTS = {
 
   benz: {
     who: "Karl & Bertha Benz", show: "Karl and Bertha Benz", g: "they", lv: 48, ch: 3, skill: "berthas_drive",
+    card: "An engine burns fuel to make the car move.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the couple who made the first car and drove it far",
     meet: { ask: "Are you the couple who made the first car and drove it far?", yes: "A car… a long drive… yes! A hairpin… a pharmacy…", question: "Can a car go far on its own?",
       clues: ["…a long drive…", "…a hairpin…", "…a pharmacy…"], vi: "Họ nhớ: một chuyến đi dài, chiếc kẹp tóc, một hiệu thuốc." },
@@ -792,6 +817,7 @@ const QUESTS = {
 
   stephenson: {
     who: "George Stephenson", show: "George Stephenson", g: "he", lv: 50, ch: 3, skill: "steam_express",
+    card: "Steam makes the train move.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who built the first steam railway",
     meet: { ask: "Are you the one who built the first steam railway?", yes: "Steam… trains… yes! Choo choo! But how?", question: "How can we carry many people far?",
       clues: ["…coal mines…", "…I learned to read at eighteen…", "…rails…"], vi: "Ông nhớ: mỏ than, năm 18 tuổi ông mới học chữ, đường ray." },
@@ -821,6 +847,7 @@ const QUESTS = {
 
   wright: {
     who: "Anh em nhà Wright", show: "The Wright Brothers", g: "they", lv: 52, ch: 3, skill: "wind_tunnel",
+    card: "Wings lift the plane up into the air.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the two brothers who made the first airplane",
     meet: { ask: "Are you the two brothers who made the first airplane?", yes: "Two brothers… a plane… yes! Twelve seconds in the air!", question: "Why did all the other planes fall?",
       clues: ["…bicycles…", "…two brothers…", "…twelve seconds…"], vi: "Họ nhớ: xe đạp, hai anh em, mười hai giây." },
@@ -850,6 +877,7 @@ const QUESTS = {
   /* ===== CHƯƠNG 4 · VŨ TRỤ & THẾ GIỚI SỐ (Lv.58–92) ===== */
   galileo: {
     who: "Galileo Galilei", show: "Galileo Galilei", g: "he", lv: 58, ch: 4, skill: "four_moons",
+    card: "Jupiter has many moons.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who saw the moons of Jupiter",
     meet: { ask: "Are you the one who saw the moons of Jupiter?", yes: "Jupiter… four little stars… yes! They moved every night…", question: "What is really up in the sky?",
       clues: ["…a spyglass…", "…Jupiter…", "…four little stars…"], vi: "Ông nhớ: một ống nhòm, Sao Mộc, bốn ngôi sao nhỏ." },
@@ -879,6 +907,7 @@ const QUESTS = {
 
   hubble: {
     who: "Edwin Hubble", show: "Edwin Hubble", g: "he", lv: 62, ch: 4, skill: "galaxy_bloom",
+    card: "There are billions of galaxies in the universe.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who found other galaxies",
     meet: { ask: "Are you the one who found other galaxies?", yes: "Galaxies… so far away… yes! And they are moving apart…", question: "How big is the universe?",
       clues: ["…a giant telescope…", "…a blinking star…", "…Andromeda…"], vi: "Ông nhớ: kính thiên văn khổng lồ, một ngôi sao nhấp nháy, Andromeda." },
@@ -908,6 +937,7 @@ const QUESTS = {
 
   armstrong: {
     who: "Neil Armstrong", show: "Neil Armstrong", g: "he", lv: 66, ch: 4, skill: "moon_gravity",
+    card: "On the Moon you weigh six times less.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the first person who walked on the Moon",
     meet: { ask: "Are you the first person who walked on the Moon?", yes: "The Moon… so quiet… yes! One small step…", question: "What does it feel like on the Moon?",
       clues: ["…Apollo…", "…one small step…", "…so quiet…"], vi: "Ông nhớ: Apollo, một bước chân nhỏ, rất yên tĩnh." },
@@ -937,6 +967,7 @@ const QUESTS = {
 
   einstein: {
     who: "Albert Einstein", show: "Albert Einstein", g: "he", lv: 70, ch: 4, skill: "photon_lance",
+    card: "Imagination is a tool for science.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who imagined riding on a beam of light",
     meet: { ask: "Are you the one who imagined riding on a beam of light?", yes: "A beam of light… yes! I imagined it… a compass… when I was five…", question: "What if you could ride on a beam of light?",
       clues: ["…a compass when I was five…", "…a patent office…", "…light…"], vi: "Ông nhớ: chiếc la bàn năm ông 5 tuổi, văn phòng cấp bằng sáng chế, ánh sáng." },
@@ -966,6 +997,7 @@ const QUESTS = {
 
   lovelace: {
     who: "Ada Lovelace", show: "Ada Lovelace", g: "she", lv: 74, ch: 4, skill: "analytical_engine",
+    card: "A program is a list of instructions.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the woman who wrote the first computer program",
     meet: { ask: "Are you the woman who wrote the first computer program?", yes: "A program… for a machine… yes! Numbers… and maybe music…", question: "Can a machine make music?",
       clues: ["…Mr. Babbage…", "…numbers…", "…musical notes…"], vi: "Bà nhớ: ông Babbage, những con số, nốt nhạc." },
@@ -995,6 +1027,7 @@ const QUESTS = {
 
   lamarr: {
     who: "Hedy Lamarr", show: "Hedy Lamarr", g: "she", lv: 78, ch: 4, skill: "frequency_hop",
+    card: "Wi-Fi sends data by jumping between channels.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the film star who invented a secret signal",
     meet: { ask: "Are you the film star who invented a secret signal?", yes: "Films… and a secret signal… yes! Jumping like piano music…", question: "How can a secret message hide?",
       clues: ["…movies…", "…a piano…", "…radio…"], vi: "Bà nhớ: phim điện ảnh, cây đàn piano, sóng radio." },
@@ -1024,6 +1057,7 @@ const QUESTS = {
 
   turing: {
     who: "Alan Turing", show: "Alan Turing", g: "he", lv: 82, ch: 4, skill: "code_breaker",
+    card: "A code changes letters to keep a message secret.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who broke secret codes with a machine",
     meet: { ask: "Are you the one who broke secret codes with a machine?", yes: "Secret codes… a machine… yes! Enigma…", question: "Can a machine think?",
       clues: ["…secret letters…", "…Bletchley Park…", "…a machine called Enigma…"], vi: "Ông nhớ: những bức thư bí mật, Bletchley Park, cỗ máy tên Enigma." },
@@ -1053,6 +1087,7 @@ const QUESTS = {
 
   baran: {
     who: "Paul Baran", show: "Paul Baran", g: "he", lv: 86, ch: 4, skill: "packet_storm",
+    card: "The Internet sends messages in small packets.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who cut messages into small packets",
     meet: { ask: "Are you the one who cut messages into small packets?", yes: "Small packets… many roads… yes! A net that never breaks…", question: "What if one road is broken?",
       clues: ["…a net…", "…small pieces…", "…many roads…"], vi: "Ông nhớ: một tấm lưới, những mẩu nhỏ, nhiều con đường." },
@@ -1082,6 +1117,7 @@ const QUESTS = {
 
   khwarizmi: {
     who: "Al-Khwarizmi", show: "Al-Khwarizmi", g: "he", lv: 92, ch: 4, skill: "zero_void",
+    card: "An algorithm is a list of steps in order.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man whose name became the word “algorithm”",
     meet: { ask: "Are you the one whose name became the word algorithm?", yes: "My name… algorithm… yes! And a little circle that means nothing…", question: "How many is nothing?",
       clues: ["…Baghdad…", "…a House of Wisdom…", "…a dot that means nothing…"], vi: "Ông nhớ: Baghdad, Nhà Thông Thái, một dấu chấm có nghĩa là không có gì." },
