@@ -225,6 +225,9 @@ const CITY = [
     color: 0x343a40, roof: 0x212529, awning: 0xfab005, floor: 0x5c1a1a, wall: 0x3b2f2a, goods: ["🎬", "🍿", "🎟️", "🥤", "🎥", "⭐"],
     keeper: { name: "Jack – Ticket Seller", color: 0xfab005, greet: "Hi! The movie starts at seven. Would you like some popcorn?", hint: "Can I have some popcorn, please?" },
     sells: ["popcorn", "water"] },
+  // 01/12: Vườn khoa học (ô đất cũ "Botanical Garden", Wild Woods) – Mendel (đậu Hà Lan), Hải Thượng Lãn Ông (vườn thuốc nam)
+  { id: "garden", name: "Science Garden", type: "science garden", x: 80, z: 125, w: 20, d: 18, door: "north", exterior: "sciencegarden", layout: "gardenhall", size: { w: 32, d: 40, h: 9 },
+    color: 0xf1f3f5, roof: 0x74c0fc, awning: 0x51cf66, floor: 0xdfe8dc, wall: 0xe6fcf5, goods: [], keeper: null, sells: [] },
   // 01/12: Đài Thiên Văn (ô đất cũ "Space Center", Tech Valley) – Galileo, Hubble, Armstrong (nhiệm vụ chương 4)
   { id: "observatory", name: "City Observatory", type: "observatory", x: -125, z: -87, w: 16, d: 12, door: "north", exterior: "observatory", layout: "observatoryhall", size: { w: 28, d: 34, h: 12 },
     color: 0xf1f3f5, roof: 0x1b2a4a, awning: 0x4dabf7, floor: 0x2b3550, wall: 0x1b2a4a, goods: [], keeper: null, sells: [] },
@@ -298,7 +301,6 @@ const LOTS = [
   { name: "Orchard",          x: -125, z: 80,   w: 20, d: 18, door: "north", big: true },
   { name: "Fish Pond",        x: -80,  z: 125,  w: 18, d: 16, door: "north" },
   { name: "Rice Field",       x: -125, z: 125,  w: 20, d: 18, door: "north" },
-  { name: "Botanical Garden", x: 80,   z: 125,  w: 20, d: 18, door: "north", big: true },
   // Đảo đấu trường: các trạm trò chơi đồng đội sẽ làm (mê cung The Maze đã có)
   { name: "Quiz Tower",       x: -240, z: -52, w: 16, d: 14, door: "east",  big: true },
   { name: "Word Race",        x: -240, z: 52,  w: 16, d: 14, door: "east",  big: true },
@@ -323,6 +325,39 @@ const AMBIENT = [
    kind = nhóm đồ: từ Lv.20 người chơi hỏi rõ hơn "What is this drink / food / tool / machine / plant / furniture / thing?"
    at = đồ bày ở khu nào trong nơi đó (đúng ngữ cảnh) – xem anchors trong index.html */
 const VOCAB = {
+  // VƯỜN KHOA HỌC (01/12): 26 món, thứ tự khớp chỗ bày trong parts/interiors/garden.js
+  garden: [
+    // peas
+    { w: "pea pod",           pic: "🫛", pos: "noun", kind: "plant", at: "peas", say: "It's a pea pod.", ex: "Open the pea pod and count the peas." },
+    { w: "pea seed",          pic: "🟢", pos: "noun", kind: "thing", at: "peas", say: "It's a pea seed.", ex: "Plant one pea seed in the soil." },
+    { w: "trellis",           pic: "🪜", pos: "noun", kind: "thing", at: "peas", say: "It's a trellis.", ex: "The pea plant climbs up the trellis." },
+    { w: "sprout",            pic: "🌱", pos: "noun", kind: "plant", at: "peas", say: "It's a sprout.", ex: "A small sprout comes out of the seed." },
+    { w: "tendril",           pic: "🌀", pos: "noun", kind: "plant", at: "peas", say: "It's a tendril.", ex: "The tendril holds the trellis." },
+    { w: "seedling tray",     pic: "🪴", pos: "noun", kind: "tool", at: "peas", say: "It's a seedling tray.", ex: "Put the seeds in the seedling tray." },
+    { w: "tally board",       pic: "📊", pos: "noun", kind: "thing", at: "peas", say: "It's a tally board.", ex: "Write 3 purple and 1 white on the tally board." },
+    // herbs
+    { w: "lemongrass",        pic: "🌿", pos: "noun", kind: "plant", at: "herbs", say: "It's lemongrass.", ex: "Lemongrass smells fresh and nice." },
+    { w: "perilla",           pic: "🍃", pos: "noun", kind: "plant", at: "herbs", say: "It's perilla.", ex: "Perilla leaves are green and purple." },
+    { w: "ginger",            pic: "🫚", pos: "noun", kind: "plant", at: "herbs", say: "It's ginger.", ex: "Ginger tea is warm." },
+    { w: "mugwort",           pic: "🌾", pos: "noun", kind: "plant", at: "herbs", say: "It's mugwort.", ex: "Mugwort leaves are grey-green." },
+    { w: "pennywort",         pic: "☘️", pos: "noun", kind: "plant", at: "herbs", say: "It's pennywort.", ex: "Pennywort grows in wet places." },
+    { w: "mortar and pestle", pic: "🥣", pos: "noun", kind: "tool", at: "herbs", say: "It's a mortar and pestle.", ex: "Crush the leaves with a mortar and pestle." },
+    { w: "earthenware pot",   pic: "🍯", pos: "noun", kind: "tool", at: "herbs", say: "It's an earthenware pot.", ex: "The old herbalist cooks herbs in an earthenware pot." },
+    { w: "herb cabinet",      pic: "🗄️", pos: "noun", kind: "furniture", at: "herbs", say: "It's a herb cabinet.", ex: "Each drawer of the herb cabinet has a name." },
+    // tools
+    { w: "hand trowel",       pic: "🥄", pos: "noun", kind: "tool", at: "tools", say: "It's a hand trowel.", ex: "Dig a small hole with a hand trowel." },
+    { w: "garden gloves",     pic: "🧤", pos: "noun", kind: "thing", at: "tools", say: "It's a pair of garden gloves.", ex: "Wear garden gloves to protect your hands." },
+    { w: "pruning shears",    pic: "✂️", pos: "noun", kind: "tool", at: "tools", say: "They're pruning shears.", ex: "Cut the dry branch with pruning shears." },
+    { w: "seed packet",       pic: "📦", pos: "noun", kind: "thing", at: "tools", say: "It's a seed packet.", ex: "Read the seed packet before you plant." },
+    { w: "plant label",       pic: "🏷️", pos: "noun", kind: "thing", at: "tools", say: "It's a plant label.", ex: "Write the name on the plant label." },
+    { w: "hand lens",         pic: "🔍", pos: "noun", kind: "tool", at: "tools", say: "It's a hand lens.", ex: "Look at the leaf with a hand lens." },
+    // pond
+    { w: "water lily",        pic: "🪷", pos: "noun", kind: "plant", at: "pond", say: "It's a water lily.", ex: "The water lily has a pink flower." },
+    { w: "lily pad",          pic: "🟩", pos: "noun", kind: "plant", at: "pond", say: "It's a lily pad.", ex: "A small frog sits on the lily pad." },
+    { w: "stone frog",        pic: "🐸", pos: "noun", kind: "thing", at: "pond", say: "It's a stone frog.", ex: "The stone frog sits by the pond." },
+    { w: "dragonfly",         pic: "🦋", pos: "noun", kind: "animal", at: "pond", say: "It's a dragonfly.", ex: "The dragonfly flies over the water." },
+    { w: "koi",               pic: "🐟", pos: "noun", kind: "animal", at: "pond", say: "It's a koi.", ex: "The orange koi swims under the lilies." }
+  ],
   // PHÒNG MÁY CODEBREAK (01/12, tầng trên Grand Archive): 24 món, thứ tự khớp chỗ bày trong parts/interiors/codebreak.js
   codebreak: [
     // thẻ đục lỗ & máy bánh răng (cards)
