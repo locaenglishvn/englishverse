@@ -152,9 +152,11 @@ const QUEST = (function () {
       vi: f.name + " chưa xuất hiện trong game. Collector tạm đưa bạn bản sao mảnh này.", btn: "Thank you!",
       done: () => { if (!addItem(save.items, BAG_SIZE, f.item)) { flash(bagFullMsg(f.item)); return; } saveNow(); close(); flash(it.icon + " <b>" + esc(it.name) + "</b>", 2000); } });
   }
-  function makeDone(q, msg) { q.find.forEach(f => takeItem(save.items, f.item)); setBeat(4); saveNow(); speak(msg);
-    setTimeout(() => { close(); flash("🧪 <b>Experiment done!</b><br><span style='font-size:13px'>" + esc(msg) + "<br>Tell the Knowledge Collector what you found.</span>", 3200); }, 1800); }
-  function experiment() { const q = Q(); if (q.make.kind === "order") return makeOrder(q); if (q.make.kind === "sort") return makeSort(q); return makeBoat(); }
+  function makeDone(q, msg, ms) { q.find.forEach(f => takeItem(save.items, f.item)); setBeat(4); saveNow(); speak(msg);
+    setTimeout(() => { close(); flash("🧪 <b>Experiment done!</b><br><span style='font-size:13px'>" + esc(msg) + "<br>Tell the Knowledge Collector what you found.</span>", 3200); }, ms || 1800); }
+  function experiment() { const q = Q();
+    if (typeof LABS !== "undefined" && LABS[S().cur]) return LABS[S().cur](LAB_KIT(q, { open, close, speak, esc, shuffle, onClose: f => { onCloseFn = f; }, done: (qq, msg) => makeDone(qq, msg, 4200) }));   // thí nghiệm riêng (parts/quests/labs*.js)
+    if (q.make.kind === "order") return makeOrder(q); if (q.make.kind === "sort") return makeSort(q); return makeBoat(); }
   function makeOrder(q) {   // 🧪 xếp các bước đúng thứ tự: chạm lần lượt
     const m = q.make; let k = 0;
     open(`<div class="kick">🧪 Make · Experiment station</div><h2>${esc(m.title)}</h2><div class="vi">${esc(m.ask)}</div><div id="qDone"></div><div id="qCh"></div><div class="fb" id="qFb"></div><div class="row" id="qRow"></div>`);
@@ -320,5 +322,5 @@ const QUEST = (function () {
   /* chiêu đang chờ nhiệm vụ: không tự mở theo cấp (parts/combat/lore.js) */
   function gated(skillId) { return Object.keys(QUESTS).some(id => QUESTS[id].skill === skillId && !S().done[id]); }
   function isDone(name) { return Object.keys(QUESTS).some(id => QUESTS[id].who === name && S().done[id]); }
-  return { tick, nearSpot, onKill, onStatue, gated, isDone, openLog, accept, monReady, plan: () => cur };
+  return { tick, nearSpot, onKill, onStatue, gated, isDone, openLog, accept, monReady, experiment, plan: () => cur };
 })();
