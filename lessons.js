@@ -194,6 +194,81 @@ const LESSONS = [
   ]
 },
 {
+  name: "Mina – Lab Technician", color: 0x2b8a3e, place: "lab", x: -2.8, z: -10.8,
+  steps: [
+    { say: "Hi! I grow bacteria in petri dishes. Do you know what bacteria are?",
+      q: { w: "Do you know what…?", pic: "❓", ex: "Do you know what bacteria are?" },
+      card: { w: "bacteria", pic: "🦠", ex: "Bacteria are very small living things." },
+      choices: [
+        { t: "Bacteria are tiny living things.", ok: true,  fb: "Right! You need a microscope to see them. +10" },
+        { t: "Bacteria is a big animal.",        ok: false, fb: "Bacteria rất, rất nhỏ :) Try “Bacteria are tiny.”" },
+        { t: "I am bacteria.",                   ok: false, fb: "Haha, no! Try “Bacteria are tiny.”" } ] },
+    { say: "Look at this dish. The bacteria need a warm place to grow. Where do I put it?",
+      card: { w: "incubator", pic: "🌡️", ex: "Put the dish in the incubator." },
+      choices: [
+        { t: "Put it in the incubator, please.", ok: true,  fb: "Yes! It is warm in there. +10" },
+        { t: "Put it on the playground.",        ok: false, fb: "Not outside :) Say “In the incubator.”" },
+        { t: "Incubator in the put.",            ok: false, fb: "Sắp xếp lại: “Put it in the incubator.”" } ] },
+    { say: "Great! One last thing. Why do we wash our hands after the lab?",
+      q: { w: "Why do we…?", pic: "🧼", ex: "Why do we wash our hands?" },
+      card: { w: "germs", pic: "🦠", ex: "Soap kills the germs." },
+      choices: [
+        { t: "To stay clean and kill the germs.", ok: true,  fb: "Perfect! Clean hands, safe scientist. +10" },
+        { t: "Because the water is cold.",        ok: false, fb: "Not quite. Think about germs!" },
+        { t: "Wash hand because germs.",          ok: false, fb: "Try “To kill the germs.”" } ] }
+  ]
+},
+{
+  name: "Dr. Elio – Chemist", color: 0x862e9c, place: "lab", x: -4.3, z: 3,
+  steps: [
+    { say: "Careful! This is a Bunsen burner. What do we do before we light it?",
+      card: { w: "Tie back your hair.", pic: "💇", ex: "Tie back your hair before you light the burner." },
+      choices: [
+        { t: "I tie back my hair first.",  ok: true,  fb: "Safe and smart! +10" },
+        { t: "I put my paper on it.",      ok: false, fb: "Paper burns! Try “I tie back my hair.”" },
+        { t: "I touch the flame.",         ok: false, fb: "Ouch! Please don’t touch the flame." } ] },
+    { say: "Good. This test tube is very hot. How do you hold it?",
+      q: { w: "How do you…?", pic: "🤔", ex: "How do you hold a hot tube?" },
+      card: { w: "tongs", pic: "🥢", ex: "I hold the hot tube with tongs." },
+      choices: [
+        { t: "I hold it with tongs.",   ok: true,  fb: "Yes! Never use your hand. +10" },
+        { t: "I hold it with my hand.", ok: false, fb: "Too hot! Use tongs." },
+        { t: "Tongs hold I it.",        ok: false, fb: "Say “I hold it with tongs.”" } ] },
+    { say: "Perfect. Look at the burner. What colour is the flame?",
+      q: { w: "What colour is…?", pic: "🎨", ex: "What colour is the flame?" },
+      card: { w: "The flame is blue.", pic: "🔵", ex: "The flame is blue and very hot." },
+      choices: [
+        { t: "The flame is blue.",       ok: true,  fb: "Correct! Blue flames are the hottest. +10" },
+        { t: "The flame is a banana.",  ok: false, fb: "Haha! Look again: it is blue." },
+        { t: "Blue is flame the.",       ok: false, fb: "Say “The flame is blue.”" } ] }
+  ]
+},
+{
+  name: "Nate – Lab Intern", color: 0xe67700, place: "lab", x: 6.2, z: -8.5, minLv: 5,
+  steps: [
+    { say: "Hi! I’m new here. Could you help me heat some milk?",
+      q: { w: "Could you help me…?", pic: "🙏", ex: "Could you help me heat some milk?" },
+      card: { w: "I’d be happy to help.", pic: "😊", ex: "Of course! I’d be happy to help." },
+      choices: [
+        { t: "Of course! I’d be happy to help.", ok: true,  fb: "So kind! +10" },
+        { t: "No, I’m busy. Do it yourself.",    ok: false, fb: "Be kind :) Try “Of course!”" },
+        { t: "Help I could milk.",               ok: false, fb: "Say “I’d be happy to help.”" } ] },
+    { say: "Thanks! How can we know how hot the milk is?",
+      card: { w: "thermometer", pic: "🌡️", ex: "We can use a thermometer to measure the heat." },
+      choices: [
+        { t: "We can use a thermometer.",    ok: true,  fb: "Exactly! The red line goes up. +10" },
+        { t: "We can ask the milk.",         ok: false, fb: "Milk can’t talk :) Use a thermometer." },
+        { t: "We use thermometer to hot.",   ok: false, fb: "Try “We can use a thermometer.”" } ] },
+    { say: "It says sixty degrees now. What will happen if we heat it more?",
+      q: { w: "What will happen if…?", pic: "🔮", ex: "What will happen if we heat it more?" },
+      card: { w: "It will boil.", pic: "♨️", ex: "If we heat it more, it will boil." },
+      choices: [
+        { t: "If we heat it more, it will boil.", ok: true,  fb: "Great thinking! +10" },
+        { t: "It will become ice.",               ok: false, fb: "Heat does the opposite :)" },
+        { t: "It boil will if heat.",             ok: false, fb: "Try “It will boil.”" } ] }
+  ]
+},
+{
   name: "Hank – Mechanic", color: 0x495057, place: "workshop", x: 0, z: -3.6,
   steps: [
     { say: "Hi there! What’s the problem?",

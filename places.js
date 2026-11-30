@@ -188,7 +188,7 @@ const CITY = [
     color: 0xf8f9fa, roof: 0x2b8a3e, awning: 0x2f9e44, floor: 0xdee2e6, wall: 0xf1f3f5, goods: ["💰", "💳", "🪙", "💵", "🏦", "📈"], keeper: null, sells: [] },
   { id: "post", name: "Post Office", type: "post office", x: -33, z: -40, w: 28, d: 12, door: "east", exterior: "post", layout: "posthall", size: { w: 24, d: 48, h: 9 },
     color: 0xfff4e6, roof: 0xe8590c, awning: 0xfd7e14, floor: 0xe9d8b4, wall: 0xfff4e6, goods: ["📮", "✉️", "📦", "📬", "🏷️", "📫"], keeper: null, sells: [] },
-  { id: "lab", name: "Science Lab", type: "science lab", x: -75, z: -112, w: 12, d: 12, door: "south", model: "building_F", scale: 6, layout: "lab",
+  { id: "lab", name: "Science Lab", type: "science lab", x: -75, z: -112, w: 20, d: 14, door: "south", exterior: "sciencelab", layout: "labhall", size: { w: 30, d: 40, h: 8 },
     color: 0xe3fafc, roof: 0x0b7285, awning: 0x15aabf, floor: 0xdee2e6, wall: 0xf8f9fa, goods: ["🧪", "🔬", "🧫", "🧲", "🔭", "⚗️"], keeper: null, sells: [] },
   // Hàng giữa (cửa nhìn ra Market Street)
   { id: "furniture", name: "Home & Cozy", type: "furniture store", x: 62, z: 44, w: 22, d: 16, door: "west", exterior: "furniturebig", layout: "furnihall", size: { w: 40, d: 54, h: 10 },   // cạnh Verse Plaza (phía nam)
@@ -1160,6 +1160,41 @@ const VOCAB = {
     { w: "PIN pad",          pic: "💳", pos: "noun", kind: "machine", at: "cashier", say: "It's a PIN pad.",          ex: "Type your PIN on the PIN pad." },
     { w: "receipt printer",  pic: "🧾", pos: "noun", kind: "machine", at: "cashier", say: "It's a receipt printer.",  ex: "The receipt printer gives you a bill." },
     { w: "warranty card",    pic: "📄", pos: "noun", kind: "thing",   at: "cashier", say: "It's a warranty card.",    ex: "Keep the warranty card for two years." }
+  ],
+  // SCIENCE LAB (30/11): phòng thí nghiệm – 28 món, thứ tự khớp chỗ bày trong parts/interiors/sciencelab.js
+  lab: [
+    // biology
+    { w: "microscope slide",  pic: "🔬", pos: "noun", kind: "thing", at: "biology", say: "It's a microscope slide.", ex: "Put a drop of water on the microscope slide." },
+    { w: "pipette",           pic: "💧", pos: "noun", kind: "tool", at: "biology", say: "It's a pipette.", ex: "Use a pipette to take one drop." },
+    { w: "incubator",         pic: "🌡️", pos: "noun", kind: "machine", at: "biology", say: "It's an incubator.", ex: "The bacteria grow in the incubator." },
+    { w: "biosafety cabinet", pic: "🧫", pos: "noun", kind: "machine", at: "biology", say: "It's a biosafety cabinet.", ex: "Work with germs in the biosafety cabinet." },
+    { w: "specimen jar",      pic: "🫙", pos: "noun", kind: "thing", at: "biology", say: "It's a specimen jar.", ex: "The leaf is in the specimen jar." },
+    { w: "agar plate",        pic: "🧫", pos: "noun", kind: "thing", at: "biology", say: "It's an agar plate.", ex: "Germs grow on the agar plate." },
+    { w: "cotton swab",       pic: "🧵", pos: "noun", kind: "tool", at: "biology", say: "It's a cotton swab.", ex: "Touch the table with a cotton swab." },
+    // chemistry
+    { w: "fume hood",         pic: "💨", pos: "noun", kind: "machine", at: "chemistry", say: "It's a fume hood.", ex: "Open the bottle in the fume hood." },
+    { w: "periodic table",    pic: "🧮", pos: "noun", kind: "thing", at: "chemistry", say: "It's a periodic table.", ex: "Find oxygen on the periodic table." },
+    { w: "test tube rack",    pic: "🧪", pos: "noun", kind: "furniture", at: "chemistry", say: "It's a test tube rack.", ex: "Put the tubes in the test tube rack." },
+    { w: "conical flask",     pic: "⚗️", pos: "noun", kind: "tool", at: "chemistry", say: "It's a conical flask.", ex: "Pour the blue water into the conical flask." },
+    { w: "Bunsen burner",     pic: "🔥", pos: "noun", kind: "machine", at: "chemistry", say: "It's a Bunsen burner.", ex: "Light the Bunsen burner carefully." },
+    { w: "funnel",            pic: "🔻", pos: "noun", kind: "tool", at: "chemistry", say: "It's a funnel.", ex: "Use a funnel to pour water." },
+    { w: "distilled water",   pic: "💧", pos: "noun", kind: "thing", at: "chemistry", say: "It's distilled water.", ex: "We wash the glass with distilled water." },
+    // physics
+    { w: "horseshoe magnet",  pic: "🧲", pos: "noun", kind: "thing", at: "physics", say: "It's a horseshoe magnet.", ex: "The horseshoe magnet pulls the nails." },
+    { w: "X-ray tube",        pic: "☢️", pos: "noun", kind: "machine", at: "physics", say: "It's an X-ray tube.", ex: "Röntgen found X-rays with a tube like this." },
+    { w: "tuning fork",       pic: "🎵", pos: "noun", kind: "tool", at: "physics", say: "It's a tuning fork.", ex: "The tuning fork makes a clear sound." },
+    { w: "battery",           pic: "🔋", pos: "noun", kind: "thing", at: "physics", say: "It's a battery.", ex: "The battery makes the bulb light up." },
+    { w: "convex lens",       pic: "🔎", pos: "noun", kind: "tool", at: "physics", say: "It's a convex lens.", ex: "A convex lens makes things look bigger." },
+    { w: "pendulum",          pic: "⏳", pos: "noun", kind: "thing", at: "physics", say: "It's a pendulum.", ex: "The pendulum swings left and right." },
+    { w: "hot plate",         pic: "♨️", pos: "noun", kind: "machine", at: "physics", say: "It's a hot plate.", ex: "Heat the milk on the hot plate." },
+    // safety
+    { w: "apron",             pic: "🥼", pos: "noun", kind: "thing", at: "safety", say: "It's an apron.", ex: "Wear an apron to keep your clothes clean." },
+    { w: "face shield",       pic: "😷", pos: "noun", kind: "thing", at: "safety", say: "It's a face shield.", ex: "Wear a face shield when you pour acid." },
+    { w: "hand sanitizer",    pic: "🧴", pos: "noun", kind: "thing", at: "safety", say: "It's hand sanitizer.", ex: "Use hand sanitizer before you leave." },
+    { w: "eye wash station",  pic: "👁️", pos: "noun", kind: "machine", at: "safety", say: "It's an eye wash station.", ex: "Go to the eye wash station if water splashes your eyes." },
+    { w: "fire blanket",      pic: "🧯", pos: "noun", kind: "thing", at: "safety", say: "It's a fire blanket.", ex: "Cover the small fire with a fire blanket." },
+    { w: "safety shower",     pic: "🚿", pos: "noun", kind: "machine", at: "safety", say: "It's a safety shower.", ex: "Pull the handle of the safety shower." },
+    { w: "spill kit",         pic: "🪣", pos: "noun", kind: "thing", at: "safety", say: "It's a spill kit.", ex: "Use the spill kit to clean the floor." }
   ],
   // GRAND ARCHIVE (30/11): kho lưu trữ cổ của The Knowledge Collector – 23 món, thứ tự khớp chỗ bày trong parts/interiors/archive.js
   archive: [
