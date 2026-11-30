@@ -143,7 +143,7 @@ const ARCHIVE_HALL = (function () {
     P.room.spots = [{ x: SX + 0.6, z: SZ + 2.5, label: "⬆️ Codebreak Room", fn: () => { const C = CITY.find(c => c.id === "codebreak"); if (!C) return;
       const need = C.minLv || 74; if (playerLevel() < need && !(typeof QUEST !== "undefined" && QUEST.needsPlace && QUEST.needsPlace("codebreak"))) { flash("🔒 Codebreak Room: Lv." + need + " / Cần cấp " + need); speak("The Codebreak Room opens at level " + need + "."); return; }
       goRoom(C); } }];
-    A = { P, bc, btex, orb, papers, station: { x: TX + 1.6, z: TZ + 3.8 } };   // station: chỗ đứng làm thí nghiệm (nhiệm vụ danh nhân)
+    A = { P, bc, btex, orb, papers, station: { x: TX + 1.6, z: TZ + 3.8 } }; STATIONS.archive = A.station;   // station: chỗ đứng làm thí nghiệm (nhiệm vụ danh nhân)
     drawBoard();
   }
   function drawBoard() {   // bảng tiến độ: % danh nhân đã khôi phục (TẠM: theo chiêu đã học)

@@ -128,7 +128,7 @@ const OBS_HALL = (function () {
         [GX, 2.6, GZ + 0.6, GX - 0.8, GZ + 2.2], [GX + 1.9, 2.6, GZ + 0.4, GX + 1.6, GZ + 2.2]]
     };
     P.vgroup = new THREE.Group(); g.add(P.vgroup);
-    A = { P, planets, MX, MZ, tube, gate };
+    A = { P, planets, MX, MZ, tube, gate }; STATIONS.observatory = { x: cx + 5.6, z: cz - 1.5 };   // trạm thí nghiệm nhiệm vụ (Galileo, Hubble, Armstrong)
   }
   TICKS.push((dt, t) => {
     if (!A || typeof room === "undefined" || !room || room.P !== A.P) return;

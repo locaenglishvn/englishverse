@@ -102,7 +102,7 @@ const CODEBREAK_HALL = (function () {
         [QX, 2.2, cz - HD + 0.5, QX - 0.4, cz - HD + 1.6], [cx + 6.5, 1.6, cz - HD + 0.4, cx + 6.5, cz - HD + 2.4]]
     };
     P.vgroup = new THREE.Group(); g.add(P.vgroup);
-    A = { P, drums, racks, crank };
+    A = { P, drums, racks, crank }; STATIONS.codebreak = { x: cx, z: cz - 5 };   // trạm thí nghiệm nhiệm vụ (Ada, Hedy, Turing, Baran, Al-Khwarizmi)
   }
   TICKS.push((dt, t) => {
     if (!A || typeof room === "undefined" || !room || room.P !== A.P) return;

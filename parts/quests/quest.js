@@ -273,8 +273,9 @@ const QUEST = (function () {
       if (!monReady(f.mon)) { const L = npcOf(COLLECTOR); return Object.assign(base, { sub: "🚧 " + f.name + " (" + f.area + ") is coming soon" + (typeof QUEST_SOON_COPY !== "undefined" && QUEST_SOON_COPY ? " · ask the Collector for a copy" : ""),
         place: "archive", mark: QUEST_SOON_COPY && L && L.mesh, spot: QUEST_SOON_COPY && L && { label: "📜 Ask for a copy", fn: () => soonCopy(f) }, guide: cityTarget("archive") }); }
       const gt = GATE[f.dir]; return Object.assign(base, { sub: "⚔️ " + f.where + " (" + Math.round(f.rate * 100) + "%)", place: "wild", guide: gt ? { name: f.where, say: "the gate to " + f.area, x: gt.x, z: gt.z } : cityTarget("archive") }); }
-    if (b === 3) { const st = typeof ARCHIVE_HALL !== "undefined" && ARCHIVE_HALL.station && ARCHIVE_HALL.station();
-      return { text: "🧪 Do the experiment", sub: "Grand Archive · experiment station", vi: "Làm thí nghiệm ở Trạm thí nghiệm", place: "archive", x: st && st.x, z: st && st.z, spot: st && { label: "🧪 Experiment", fn: experiment }, guide: cityTarget("archive") }; }
+    if (b === 3) { let at = (q.make && q.make.at) || "archive"; if (!STATIONS[at] || !CITY.find(c => c.id === at)) at = "archive";   // trạm thí nghiệm theo nơi (make.at), chưa có thì về Grand Archive
+      const st = STATIONS[at] || (typeof ARCHIVE_HALL !== "undefined" && ARCHIVE_HALL.station && ARCHIVE_HALL.station()), PN = CITY.find(c => c.id === at).name;
+      return { text: "🧪 Do the experiment", sub: PN + " · experiment station", vi: "Làm thí nghiệm ở Trạm thí nghiệm (" + PN + ")", place: at, x: st && st.x, z: st && st.z, spot: st && { label: "🧪 Experiment", fn: experiment }, guide: cityTarget(at) }; }
     if (b === 4) { const L = npcOf(COLLECTOR); return { text: "🎤 Tell the Collector what you found", sub: "Grand Archive", vi: "Về Grand Archive, nói kết quả cho Collector", place: "archive", mark: L && L.mesh, spot: L && { label: "🎤 Tell him", fn: tell }, guide: cityTarget("archive") }; }
     const sp = typeof SCHOLAR_HALL !== "undefined" && SCHOLAR_HALL.slotOf && SCHOLAR_HALL.slotOf(q.who);
     return { text: b === 5 ? "🧑‍🏫 Teach " + q.show : "📖 Hear " + q.show + "'s story", sub: "Hall of Scholars · Chapter " + ["I", "II", "III", "IV"][q.ch - 1], vi: b === 5 ? "Mang Trang Ghi Chép tới dạy lại danh nhân" : "Nghe danh nhân kể chuyện", place: "scholars", x: sp && sp.x, z: sp && sp.z, y: sp && sp.y, guide: cityTarget("scholars") };
@@ -286,7 +287,9 @@ const QUEST = (function () {
     return Math.hypot(player.position.x - pos.x, player.position.z - pos.z) < (p.mark ? 2.6 : 1.8) ? p.spot : null;
   }
   function guide() { const p = cur; if (!p || !p.guide) return; close();
-    if (room) { if (here(p)) { flash("❗ It's here! Look for the gold mark.", 2000); return; } flash("🚪 Go outside first, then follow the arrow.", 2200); return; }
+    if (room) { if (here(p)) { flash("❗ It's here! Look for the gold mark.", 2000); return; }
+      const up = p.place && CITY.find(c => c.id === p.place); if (up && up.inside === room.P.id) { flash("⬆️ Go up the spiral stairs to the " + up.name + ".", 2400); return; }   // phòng tầng trên (Codebreak)
+      flash("🚪 Go outside first, then follow the arrow.", 2200); return; }
     if (typeof guideTo === "function") guideTo(p.guide); }
   function openLog() {
     const q = Q(), b = beat(), p = cur;
