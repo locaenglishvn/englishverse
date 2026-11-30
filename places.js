@@ -1185,9 +1185,9 @@ const VOCAB = {
   ],
   // ĐỀN DANH NHÂN (30/11): 24 món, thứ tự khớp chỗ bày trong parts/interiors/scholars.js
   scholars: [
-    // đường hầm + sân giữa + khán đài (hall)
+    // đường hầm + sân giữa + bậc thang (hall)
     { w: "red carpet",       pic: "🟥", pos: "noun", kind: "thing",     at: "hall", say: "It's a red carpet.",         ex: "Walk on the red carpet to the light." },
-    { w: "seat",             pic: "💺", pos: "noun", kind: "furniture", at: "hall", say: "It's a seat.",               ex: "Please take a seat and watch." },
+    { w: "step",             pic: "🪜", pos: "noun", kind: "thing",     at: "hall", say: "It's a step.",               ex: "Walk up the steps to meet the great minds." },
     { w: "floor tile",       pic: "🟫", pos: "noun", kind: "thing",     at: "hall", say: "It's a floor tile.",         ex: "Each floor tile has an old pattern." },
     { w: "drum",             pic: "🥁", pos: "noun", kind: "thing",     at: "hall", say: "It's a drum.",               ex: "This bronze drum is very, very old." },
     { w: "glass door",       pic: "🚪", pos: "noun", kind: "thing",     at: "hall", say: "It's a glass door.",         ex: "Push the glass door to go out." },

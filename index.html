@@ -3545,7 +3545,7 @@ function loop() {
     }
     camD += ((creating ? 5.5 : room ? (room.P.layout === "greenhouse" ? 7.5 : 9) : camWide && !talking ? 26 : wildCam() && !talking ? 15 : 11) * (typeof LOOK25 !== "undefined" ? LOOK25.distK() : 1) - camD) * 0.1;   // 2 chế độ: gần (giao tiếp) / rộng (nhìn tổng thể)
     const D = camD, ch = Math.cos(creating ? 0.25 : camPitch) * D;
-    const want = new THREE.Vector3(p.x + Math.sin(camAngle) * ch, 1 + Math.sin(creating ? 0.25 : camPitch) * D, p.z + Math.cos(camAngle) * ch);
+    const want = new THREE.Vector3(p.x + Math.sin(camAngle) * ch, p.y + 1 + Math.sin(creating ? 0.25 : camPitch) * D, p.z + Math.cos(camAngle) * ch);   // p.y: đứng trên bậc thang / sàn cao (vd Đền Danh Nhân)
     if (!room && !camWide) {   // góc gần: có tường/nhà chắn giữa nhân vật và camera → kéo camera lại gần (góc rộng thì bỏ qua, camera ở trên cao)
       const head = camRay.ray.origin.set(p.x, 1.5, p.z), dir = camRay.ray.direction.copy(want).sub(head), dist = dir.length();
       dir.normalize(); camRay.far = dist;
@@ -3554,7 +3554,7 @@ function loop() {
     }
     if (camSnap) { camera.position.copy(want); camSnap = false; } else camera.position.lerp(want, 0.12);
     if (creating) camera.lookAt(p.x, 0.35, p.z); else
-    camera.lookAt(p.x, 0.9 + (1 - camPitch / 1.35) * 1.4, p.z);   // càng nhìn ngang càng ngẩng lên thấy trời
+    camera.lookAt(p.x, p.y + 0.9 + (1 - camPitch / 1.35) * 1.4, p.z);   // càng nhìn ngang càng ngẩng lên thấy trời
   }
   sky.position.set(camera.position.x, 0, camera.position.z);   // trời luôn bao quanh camera
   renderer.render(scene, camera);

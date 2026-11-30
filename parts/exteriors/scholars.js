@@ -9,7 +9,7 @@
        32 gân đồng nghiêng ra ngoài ôm thân (như mặt đứng sân vận động), 4 cặp quai trống.
      · CỬA CHÍNH quay về phía bắc (nhìn ra quảng trường): khung đồng, 3 cửa kính, biển HALL OF SCHOLARS.
    Khuôn viên (buildScholarsSite – dựng ngoài nhóm nhà để không thành "vật chắn camera"): sân đá tròn quanh trống, đường đỏ vào cửa,
-   2 bàn tròn hoa văn mặt trống lát dưới đất, cờ đỏ sao vàng-sách (biểu tượng riêng, không logo thật), tượng chim Lạc đồng, cây hoa đào,
+   2 bàn tròn hoa văn mặt trống lát dưới đất (đền cổ: KHÔNG cờ in hiện đại), tượng chim Lạc đồng, cây hoa đào,
    lối đá 2 bên dẫn ra cổng hoang dã phía nam. Hình vẽ hoa văn: DONGSON (dùng chung với nội thất parts/interiors/scholars.js). */
 const DONGSON = (function () {
   const BR = "#b37a36", RAISE = "#e8bd68", DARK = "#5a3512", HI = "#f6d98e", BAND = "#9a652b";
@@ -202,13 +202,6 @@ function buildScholarsSite() {
   // 2 bàn tròn hoa văn mặt trống lát dưới đất (như ảnh tham khảo), viền vàng sáng
   [[-15, 73, 4.6], [15, 73, 4.6]].forEach(([x, z, r]) => { const d = flatM(new THREE.CircleGeometry(r, 48), new THREE.MeshLambertMaterial({ map: DONGSON.face(), emissive: 0x1c1206 }), x, z, 0.03);
     const ring = new THREE.Mesh(new THREE.RingGeometry(r, r + 0.35, 48), new THREE.MeshBasicMaterial({ color: 0xffd36b })); ring.rotation.x = -Math.PI / 2; ring.position.set(x, 0.035, z); g.add(ring); });
-  // cờ đỏ dọc đường vào (biểu tượng riêng: sao vàng 14 cánh trên nền đỏ, không dùng logo thật)
-  const flag = skin(1.4, 3.4, 48, (x, w, h) => { x.fillStyle = "#b3261e"; x.fillRect(0, 0, w, h - 0.4); x.beginPath(); x.moveTo(0, h - 0.4); x.lineTo(w / 2, h); x.lineTo(w, h - 0.4); x.fill();
-    x.strokeStyle = "#d4a017"; x.lineWidth = 0.06; x.strokeRect(0.1, 0.1, w - 0.2, h - 0.6); x.fillStyle = "#ffd36b"; x.beginPath(); for (let i = 0; i < 28; i++) { const a = i / 28 * Math.PI * 2, r = i % 2 ? 0.14 : 0.48; x.lineTo(w / 2 + Math.cos(a) * r, 1.1 + Math.sin(a) * r); } x.closePath(); x.fill();
-    x.font = "bold 0.2px system-ui"; x.textAlign = "center"; x.fillText("HALL OF", w / 2, 2.05); x.fillText("SCHOLARS", w / 2, 2.32); });
-  const flagM = new THREE.MeshLambertMaterial({ map: flag, side: THREE.DoubleSide, transparent: true, alphaTest: 0.5 });
-  for (let z = 68.5; z <= 80; z += 5.5) [-1, 1].forEach(s => { const x = s * 4.2; lc(g, 0.06, 0.08, 6.2, 0xd4a017, x, 3.1, z, 8); lb(g, 1.5, 0.08, 0.08, 0xd4a017, x - s * 0.7, 5.9, z);
-    const f = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 3.4), flagM); f.position.set(x - s * 0.7, 4.15, z); f.rotation.y = Math.PI / 2; g.add(f); S(x, z, 0.15, 0.15); });
   // tượng chim Lạc đồng 2 bên cửa + 2 bên quảng trường
   [[-9, 79, 0.25], [9, 79, -0.25], [-27, 72, 0.5], [27, 72, -0.5]].forEach(([x, z, r]) => { DONGSON.lacStatue(g, x, z, Math.PI + r, 1.25); S(x, z, 1.2, 1.2); });
   // cột đèn đồng quanh sân

@@ -2,9 +2,9 @@
    Bản 2 (30/11): bên trong toà nhà trống đồng = SÂN VẬN ĐỘNG TRÒN.
      · Đi vào qua ĐƯỜNG HẦM có thảm đỏ (cửa phía nam phòng) → SÂN GIỮA lát hoa văn mặt trống đồng (sao 14 cánh, chim Lạc…)
      · Chính giữa: ĐÀI ÁNH SÁNG – sao vàng dưới chân, cột sáng xuyên lỗ mở trên mái (chính là biểu tượng tri thức nhìn từ ngoài), sách bay, chữ cái quay.
-     · VÀNH ĐI DẠO quanh sân: 36 TƯỢNG DANH NHÂN đứng trên bệ dọc mép cong khán đài, MẶT QUAY VỀ TÂM; người chơi đi vòng vành để gặp từng người.
-       4 cung = 4 chương (đi từ bên trái cửa vào, ngược chiều kim đồng hồ khi nhìn từ trên: Chương 1 → 4), mỗi cung có cờ chương treo từ mái.
-     · KHÁN ĐÀI ghế đỏ 8 bậc phía sau tượng, tường đồng hoa văn, mái vòng có đèn.
+     · Quanh sân: 6 BẬC THANG ĐÁ vòng tròn (đi lên thì nhân vật cao dần – floorY) dẫn lên HÀNH LANG VÒNG CUNG rộng 8 m, có hàng cột đồng đỡ mái.
+     · 36 TƯỢNG DANH NHÂN đứng trên bệ dọc hành lang (cách nhau ~3,8 m), MẶT QUAY VỀ TÂM; đi vòng hành lang để gặp từng người.
+       4 cung = 4 chương (bắt đầu bên trái cửa vào), mỗi cung có BẢNG CHƯƠNG KIỂU CỔ trên tường (gỗ sơn son, chữ khắc thếp vàng, đầu bảng là mặt trống đồng).
    36 danh nhân lấy TỰ ĐỘNG từ SKILLS (parts/combat/engine.js, src.who). Tượng tạm dựng bằng code (sau thay mô hình 3D riêng):
      · linh hồn xanh mờ + bảng "? ? ?" = chưa khôi phục · tượng vàng + bảng tên = đã khôi phục (TẠM: đã học 1 chiêu của người đó; sau = xong nhiệm vụ HỒI ỨC)
    Cung chương chưa tới cấp (Lv.10 / 21 / 37 / 53): màn sương tím chắn trước tượng + bảng 🔒. Cập nhật mỗi lần bước vào. */
@@ -28,34 +28,44 @@ const SCHOLAR_HALL = (function () {
 
   function furnish(P, g, cx, cz, W, D) {
     const Ht = (P.size || {}).h || 18, S = P.room.solids, GOLD = 0xd4a017;
-    const RF = 16, RS = 19.8, RT = 21.5, RW = 29.6, GAP = 0.2, HOLE = 9;   // bán kính: sân, tượng, chân khán đài, tường; nửa góc lối vào; lỗ mái
+    const RF = 16, RST = 18, NST = 6, SD = 0.5, SH = 0.35, RG = RST + NST * SD, GY = NST * SH, RS = 26.2, RW = 29.6, GAP = 0.2, HOLE = 9;   // sân, chân thang, 6 bậc (sâu 0,5 m, cao 0,35 m), hành lang (r 21…29,6 cao 2,1 m), tượng, tường; nửa góc lối vào; lỗ mái
     const at = (th, r) => [cx + Math.sin(th) * r, cz + Math.cos(th) * r];   // góc tính từ hướng cửa (+z)
     const dum = new THREE.Object3D();
     const tex = (w, h, ppm, draw, rx, ry) => { const t = skin(w, h, ppm, draw); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx || 1, ry || 1); return t; };
+    const ring = (r0, r1, y, m, full) => { const geo = new THREE.LatheGeometry([new THREE.Vector2(r0, y), new THREE.Vector2(r1, y)], 96, full ? 0 : GAP, full ? Math.PI * 2 : Math.PI * 2 - GAP * 2), uv = geo.attributes.uv;
+      for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * Math.PI * (r0 + r1) / 2, uv.getY(i) * (r1 - r0) / 2); const o = new THREE.Mesh(geo, m); o.position.set(cx, 0, cz); g.add(o); return o; };
     // ---- SÀN: đá tối toàn phòng, sân giữa lát hoa văn mặt trống, vành đi dạo lát đá đỏ ----
     g.children[0].material = mat(0x4a3a2c);
     const field = new THREE.Mesh(new THREE.CircleGeometry(RF, 96), new THREE.MeshLambertMaterial({ map: DONGSON.face(), emissive: 0x1c1206 })); field.rotation.x = -Math.PI / 2; field.position.set(cx, 0.012, cz); field.userData.flat = true; g.add(field);
-    const ringT = tex(2, 2, 40, x => { x.fillStyle = "#8a3f2a"; x.fillRect(0, 0, 2, 2); x.strokeStyle = "#6a2e1e"; x.lineWidth = 0.05; x.strokeRect(0, 0, 1, 2); x.strokeRect(1, 0, 1, 2); }, 60, 3);
-    const walk = new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(RF, 0.011), new THREE.Vector2(RT + 0.2, 0.011)], 96), new THREE.MeshLambertMaterial({ map: ringT, side: THREE.DoubleSide })); walk.position.set(cx, 0, cz); walk.userData.flat = true; g.add(walk);
+    const redT = tex(2, 2, 40, x => { x.fillStyle = "#8a3f2a"; x.fillRect(0, 0, 2, 2); x.strokeStyle = "#6a2e1e"; x.lineWidth = 0.05; x.strokeRect(0, 0, 1, 2); x.strokeRect(1, 0, 1, 2); });
+    const redM = new THREE.MeshLambertMaterial({ map: redT, side: THREE.DoubleSide });
+    ring(RF, RST, 0.011, redM, true).userData.flat = true;
     const edge = new THREE.Mesh(new THREE.TorusGeometry(RF, 0.09, 6, 96), new THREE.MeshBasicMaterial({ color: 0xffd36b })); edge.rotation.x = Math.PI / 2; edge.position.set(cx, 0.06, cz); g.add(edge);
-    // ---- KHÁN ĐÀI: 8 bậc ghế đỏ (chừa lối vào), tường đồng, mái vòng ----
-    const seatT = tex(1, 1, 64, (x, w, h) => { x.fillStyle = "#3a1a10"; x.fillRect(0, 0, w, h); x.fillStyle = "#b3261e"; x.fillRect(0.12, 0.08, 0.76, 0.55); x.fillStyle = "#d63a2e"; x.fillRect(0.12, 0.08, 0.76, 0.12); x.fillStyle = "#7a1a14"; x.fillRect(0.12, 0.63, 0.76, 0.2); });
-    const seatM = new THREE.MeshLambertMaterial({ map: seatT, side: THREE.DoubleSide }), riserM = mat(0x5a3512, { side: THREE.DoubleSide });
-    for (let k = 0; k < 8; k++) { const r0 = RT + k, r1 = r0 + 1, y = k + 1, L = 2 * Math.PI * (r0 + 0.5) * (1 - GAP / Math.PI);
-      const tr = new THREE.LatheGeometry([new THREE.Vector2(r0, y), new THREE.Vector2(r1, y)], 96, GAP, Math.PI * 2 - GAP * 2), uv = tr.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) * L);
-      const t = new THREE.Mesh(tr, seatM); t.position.set(cx, 0, cz); g.add(t);
-      const rs = new THREE.Mesh(new THREE.CylinderGeometry(r0, r0, 1, 96, 1, true, GAP, Math.PI * 2 - GAP * 2), riserM); rs.position.set(cx, y - 0.5, cz); g.add(rs); }
-    const wallT = DONGSON.band("mid", 2 * Math.PI * RW / 24, Ht - 8); wallT.wrapS = THREE.RepeatWrapping; wallT.repeat.set(24, 1);
-    const wall = new THREE.Mesh(new THREE.CylinderGeometry(RW, RW, Ht - 8, 96, 1, true), new THREE.MeshLambertMaterial({ map: wallT, side: THREE.BackSide, emissive: 0x1c1206 })); wall.position.set(cx, 8 + (Ht - 8) / 2, cz); g.add(wall);
+    // ---- 6 BẬC THANG ĐÁ vòng quanh sân (chừa lối vào) → HÀNH LANG VÒNG CUNG rộng ở trên ----
+    const stoneT = tex(2, 2, 40, x => { x.fillStyle = "#cbbf9f"; x.fillRect(0, 0, 2, 2); x.strokeStyle = "#a89a78"; x.lineWidth = 0.04; x.strokeRect(0.02, 0.02, 0.96, 1.96); x.strokeRect(1.02, 0.02, 0.96, 1.96); x.fillStyle = "rgba(90,60,30,.08)"; for (let i = 0; i < 30; i++) x.fillRect(Math.random() * 2, Math.random() * 2, 0.08, 0.08); });
+    const stepM = new THREE.MeshLambertMaterial({ map: stoneT, side: THREE.DoubleSide }), riserM = mat(0x8c7a5a, { side: THREE.DoubleSide }), noseM = mat(0xb8823e, { side: THREE.DoubleSide });
+    for (let k = 0; k < NST; k++) { const r0 = RST + k * SD, y = (k + 1) * SH;
+      ring(r0, r0 + SD, y, stepM);
+      const rs = new THREE.Mesh(new THREE.CylinderGeometry(r0, r0, SH, 96, 1, true, GAP, Math.PI * 2 - GAP * 2), riserM); rs.position.set(cx, y - SH / 2, cz); g.add(rs);
+      const ns = new THREE.Mesh(new THREE.CylinderGeometry(r0 + 0.02, r0 + 0.02, 0.06, 96, 1, true, GAP, Math.PI * 2 - GAP * 2), noseM); ns.position.set(cx, y - 0.03, cz); g.add(ns); }   // viền đồng mép bậc
+    ring(RG, RW + 0.4, GY, redM).userData.flat = true;   // sàn hành lang
+    [-1, 1].forEach(s => { const a = s * GAP, geo = new THREE.PlaneGeometry(RW - RST, GY), m = new THREE.Mesh(geo, riserM), [x, z] = at(a, (RW + RST) / 2); m.position.set(x, GY / 2, z); m.rotation.y = a + Math.PI / 2; g.add(m); });   // 2 má bậc ở lối vào
+    const wallT = DONGSON.band("mid", 2 * Math.PI * RW / 24, Ht - GY); wallT.wrapS = THREE.RepeatWrapping; wallT.repeat.set(24, 1);
+    const wall = new THREE.Mesh(new THREE.CylinderGeometry(RW, RW, Ht - GY, 96, 1, true), new THREE.MeshLambertMaterial({ map: wallT, side: THREE.BackSide, emissive: 0x1c1206 })); wall.position.set(cx, GY + (Ht - GY) / 2, cz); g.add(wall);
+    // hàng cột đồng mép hành lang (đỡ mái)
+    const cols = []; for (let k = 0; k < 28; k++) { const a = (k + 0.5) / 28 * Math.PI * 2; if (Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) < GAP + 0.08) continue; cols.push(at(a, RG + 0.7)); }
+    const cm = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.32, 0.38, Ht - GY, 12), new THREE.MeshLambertMaterial({ color: 0xa8743a, emissive: 0x2a1806 }), cols.length), cb = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.55, 0.6, 0.5, 12), mat(0x8c7a5a), cols.length);
+    cols.forEach(([x, z], i) => { dum.rotation.set(0, 0, 0); dum.scale.set(1, 1, 1); dum.position.set(x, GY + (Ht - GY) / 2, z); dum.updateMatrix(); cm.setMatrixAt(i, dum.matrix); dum.position.set(x, GY + 0.25, z); dum.updateMatrix(); cb.setMatrixAt(i, dum.matrix); S.push({ x, z, hw: 0.45, hd: 0.45 }); });
+    g.add(cm); g.add(cb);
     const roofT = tex(2, 2, 32, x => { x.fillStyle = "#2a1a0e"; x.fillRect(0, 0, 2, 2); x.fillStyle = "#5a3512"; x.fillRect(0, 0, 0.12, 2); x.fillRect(0, 0, 2, 0.08); }, 60, 6);
     const roof = new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(HOLE, Ht), new THREE.Vector2(RW + 0.4, Ht)], 96), new THREE.MeshLambertMaterial({ map: roofT, side: THREE.DoubleSide })); roof.position.set(cx, 0, cz); roof.userData.flat = true; g.add(roof);
     const rimL = new THREE.Mesh(new THREE.TorusGeometry(HOLE, 0.25, 8, 64), new THREE.MeshBasicMaterial({ color: 0xffd36b })); rimL.rotation.x = Math.PI / 2; rimL.position.set(cx, Ht - 0.2, cz); g.add(rimL);
     const sky = new THREE.Mesh(new THREE.CircleGeometry(HOLE, 48), new THREE.MeshBasicMaterial({ color: 0xcfe8ff })); sky.rotation.x = Math.PI / 2; sky.position.set(cx, Ht + 0.5, cz); g.add(sky);
-    const lamps = []; for (let k = 0; k < 24; k++) lamps.push(at(k / 24 * Math.PI * 2, 24));
-    const lm = new THREE.InstancedMesh(new THREE.SphereGeometry(0.4, 10, 8), new THREE.MeshBasicMaterial({ color: 0xfff0c0 }), lamps.length); lamps.forEach(([x, z], i) => { dum.position.set(x, Ht - 0.5, z); dum.updateMatrix(); lm.setMatrixAt(i, dum.matrix); }); g.add(lm);
-    // vật cản khán đài (2 vòng hộp nhỏ, chừa lối vào)
-    for (let a = 0; a < Math.PI * 2; a += 0.05) { if (Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) < GAP + 0.02) continue; const [x, z] = at(a, RT + 1.1); S.push({ x, z, hw: 0.9, hd: 0.9 }); }
-    for (let a = 0; a < Math.PI * 2; a += 0.1) { if (Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) < GAP + 0.06) continue; const [x, z] = at(a, 26); S.push({ x, z, hw: 2.6, hd: 2.6 }); }
+    const lamps = []; for (let k = 0; k < 24; k++) lamps.push(at(k / 24 * Math.PI * 2, 25.5));
+    const lm = new THREE.InstancedMesh(new THREE.SphereGeometry(0.4, 10, 8), new THREE.MeshBasicMaterial({ color: 0xfff0c0 }), lamps.length); lamps.forEach(([x, z], i) => { dum.position.set(x, Ht - 2.5, z); dum.updateMatrix(); lm.setMatrixAt(i, dum.matrix); }); g.add(lm);
+    lamps.forEach(([x, z]) => lb(g, 0.03, 2.2, 0.03, 0x2a1408, x, Ht - 1.2, z));
+    // vật cản: góc phòng ngoài tường tròn
+    for (let a = 0; a < Math.PI * 2; a += 0.08) { const [x, z] = at(a, RW + 2.2); S.push({ x, z, hw: 2, hd: 2 }); }
     // ---- ĐƯỜNG HẦM VÀO (phía cửa): 2 vách đồng, trần, thảm đỏ, cửa kính ----
     const tunT = DONGSON.band("top", 9, 8);
     [-1, 1].forEach(s => { const m = lb(g, 1.9, 8, 9, new THREE.MeshLambertMaterial({ map: tunT, emissive: 0x1c1206 }), cx + s * 5.25, 4, cz + 25.5); S.push({ x: cx + s * 5.25, z: cz + 25.5, hw: 0.95, hd: 4.5 }); });
@@ -64,24 +74,30 @@ const SCHOLAR_HALL = (function () {
     const gd = new THREE.Mesh(new THREE.PlaneGeometry(8.6, 4.5), new THREE.MeshBasicMaterial({ map: glassT })); gd.position.set(cx, 2.25, cz + 29.9); gd.rotation.y = Math.PI; g.add(gd);
     const crpT = tex(3, 4, 32, (x, w, h) => { x.fillStyle = "#8a1a1f"; x.fillRect(0, 0, w, h); x.fillStyle = "#d4a017"; x.fillRect(0.12, 0, 0.1, h); x.fillRect(w - 0.22, 0, 0.1, h); }, 1, 6.6);
     const carpet = new THREE.Mesh(new THREE.PlaneGeometry(3, 26.5), new THREE.MeshLambertMaterial({ map: crpT })); carpet.rotation.x = -Math.PI / 2; carpet.position.set(cx, 0.02, cz + 16.6); carpet.userData.flat = true; g.add(carpet);
-    const wel = textPlate("WELCOME TO THE HALL OF SCHOLARS", 8, 0.8, "#5c1414", "#ffd36b"); wel.position.set(cx, 6.6, cz + 21.02); wel.rotation.y = Math.PI; g.add(wel);
+    const wel = textPlate("WELCOME TO THE HALL OF SCHOLARS", 8, 0.8, "#3a2410", "#e8c06a"); wel.position.set(cx, 6.6, cz + 21.02); wel.rotation.y = Math.PI; g.add(wel);
     lb(g, 12.4, 2.6, 0.3, 0x6a4520, cx, 6.4, cz + 21.2);
-    // ---- 36 TƯỢNG trên bệ dọc vành cong, mặt quay về tâm; 4 cung chương + cờ chương ----
-    const all = list(), slots = [], A0 = 0.5, nSlots = all.length + CH.length - 1, STEP = (Math.PI * 2 - A0 * 2) / Math.max(1, nSlots - 1);
+    // ---- 36 TƯỢNG trên hành lang, mặt quay về tâm, cách nhau ~3,8 m; 4 cung chương + bảng chương cổ ----
+    const all = list(), slots = [], A0 = 0.42, nSlots = all.length + CH.length - 1, STEP = (Math.PI * 2 - A0 * 2) / Math.max(1, nSlots - 1);
+    const ROM = ["I", "II", "III", "IV"];
     let k = 0;
     CH.forEach((c, ci) => { const who = all.filter(o => o.ch === c.n), th0 = -(A0 + k * STEP);
       who.forEach(o => { const th = -(A0 + k * STEP), [x, z] = at(th, RS); slots.push({ o, c, x, z, th, ry: th + Math.PI }); S.push({ x, z, hw: 0.7, hd: 0.7 }); k++; });
       c.th0 = th0; c.th1 = -(A0 + (k - 1) * STEP); k++;   // chừa 1 chỗ trống giữa 2 chương
-      const mid = (c.th0 + c.th1) / 2, [bx, bz] = at(mid, RT - 0.4);
-      const ban = skin(2.6, 4.4, 64, (x, w, h) => { x.fillStyle = "#8f1818"; x.fillRect(0, 0, w, h - 0.5); x.beginPath(); x.moveTo(0, h - 0.5); x.lineTo(w / 2, h); x.lineTo(w, h - 0.5); x.fill();
-        x.strokeStyle = "#d4a017"; x.lineWidth = 0.08; x.strokeRect(0.12, 0.12, w - 0.24, h - 0.8); x.fillStyle = c.col; x.beginPath(); x.arc(w / 2, 1.4, 0.6, 0, 7); x.fill();
-        x.fillStyle = "#ffe9a8"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = "bold 0.36px system-ui"; x.fillText("CHAPTER " + c.n, w / 2, 0.5);
-        x.font = "0.65px 'Apple Color Emoji','Segoe UI Emoji',system-ui"; x.fillText(c.icon, w / 2, 1.43); signText(x, c.en, w / 2, 2.5, w - 0.4, 0.32, "#ffe9a8");
-        x.font = "bold 0.3px system-ui"; x.fillStyle = "#ffd36b"; x.fillText("Lv." + c.lv + "+", w / 2, 3.15); });
-      const bn = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 4.4), new THREE.MeshLambertMaterial({ map: ban, transparent: true, side: THREE.DoubleSide })); bn.position.set(bx, 6.4, bz); bn.rotation.y = mid + Math.PI; bn.userData.flat = true; g.add(bn);
-      lb(g, 0.05, Ht - 8.6, 0.05, 0x2a1408, bx, (Ht + 8.6) / 2, bz); c.mid = mid; });
+      const mid = (c.th0 + c.th1) / 2, [bx, bz] = at(mid, RW - 0.25);
+      // bảng chương kiểu cổ: gỗ sơn son, viền chạm, chữ khắc thếp vàng, đầu bảng là mặt trống đồng nhỏ
+      const ban = skin(2.4, 4.6, 64, (x, w, h) => {
+        x.fillStyle = "#4a1a0e"; x.fillRect(0, 0.9, w, h - 0.9); const gr = x.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, "#6e2414"); gr.addColorStop(0.5, "#8a3018"); gr.addColorStop(1, "#6e2414"); x.fillStyle = gr; x.fillRect(0.12, 1.0, w - 0.24, h - 1.12);
+        x.strokeStyle = "rgba(40,10,4,.35)"; x.lineWidth = 0.02; for (let i = 0; i < 26; i++) { x.beginPath(); x.moveTo(0.15 + i * 0.085, 1.0); x.bezierCurveTo(0.2 + i * 0.085, 2, 0.1 + i * 0.085, 3, 0.15 + i * 0.085, h - 0.15); x.stroke(); }   // vân gỗ
+        x.strokeStyle = "#b8862e"; x.lineWidth = 0.05; x.strokeRect(0.24, 1.12, w - 0.48, h - 1.36); x.strokeRect(0.32, 1.2, w - 0.64, h - 1.52);
+        const eng = (t, y, f, sz) => { let z = sz; do { x.font = f + " " + z + "px Georgia, 'Times New Roman', serif"; z -= 0.01; } while (x.measureText(t).width > w - 0.75 && z > 0.08); x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#2a0a04"; x.fillText(t, w / 2 + 0.025, y + 0.03); x.fillStyle = "#e3b45a"; x.fillText(t, w / 2, y); };
+        eng("CHAPTER", 1.65, "bold", 0.3); eng(ROM[ci], 2.3, "bold", 0.62);
+        const words = c.en.toUpperCase().replace(" & ", " &\n").split(/\n| (?=WORLD)/); words.forEach((t, i) => eng(t, 3.05 + i * 0.36, "", 0.25));
+        eng("LV." + c.lv, h - 0.55, "italic", 0.22);
+        x.fillStyle = "#b8862e"; x.beginPath(); x.arc(w / 2, 0.55, 0.52, 0, 7); x.fill(); x.drawImage(DONGSON.face().image, w / 2 - 0.47, 0.08, 0.94, 0.94); });
+      const bn = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 4.6), new THREE.MeshLambertMaterial({ map: ban, transparent: true, alphaTest: 0.5, emissive: 0x1a0c04 })); bn.position.set(bx, GY + 4.4, bz); bn.rotation.y = mid + Math.PI; bn.userData.flat = true; g.add(bn);
+      c.mid = mid; });
     const pd = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.7, 0.8, 0.9, 16), mat(0x7a5224), slots.length), pt = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.78, 0.78, 0.1, 16), mat(GOLD), slots.length);
-    slots.forEach((q, i) => { dum.rotation.set(0, q.ry, 0); dum.scale.set(1, 1, 1); dum.position.set(q.x, 0.45, q.z); dum.updateMatrix(); pd.setMatrixAt(i, dum.matrix); dum.position.y = 0.95; dum.updateMatrix(); pt.setMatrixAt(i, dum.matrix); });
+    slots.forEach((q, i) => { dum.rotation.set(0, q.ry, 0); dum.scale.set(1, 1, 1); dum.position.set(q.x, GY + 0.45, q.z); dum.updateMatrix(); pd.setMatrixAt(i, dum.matrix); dum.position.y = GY + 0.95; dum.updateMatrix(); pt.setMatrixAt(i, dum.matrix); });
     g.add(pd); g.add(pt);
     // dáng tượng tạm: áo dài (tiện tròn) + đầu + cuốn sách ôm trước ngực
     const robe = new THREE.LatheGeometry([[0.46, 0], [0.48, 0.12], [0.4, 0.55], [0.32, 0.95], [0.3, 1.12], [0.36, 1.22], [0.3, 1.3], [0.12, 1.38], [0, 1.4]].map(([r, y]) => new THREE.Vector2(r, y)), 14);
@@ -90,14 +106,15 @@ const SCHOLAR_HALL = (function () {
     const goldM = new THREE.MeshLambertMaterial({ color: 0xe3b04b, emissive: 0x3d2a08 });
     const mk = (geo, m) => { const im = new THREE.InstancedMesh(geo, m, slots.length); im.count = 0; g.add(im); return im; };
     const dyn = new THREE.Group(); g.add(dyn); P.dyn = dyn;   // phần đổi theo tiến độ / chuyển động: không gộp khối (bakeWorld bỏ qua P.dyn)
-    H = { P, slots, CH, cz, cx, ghost: [mk(robe, ghostM), mk(headG, ghostM), mk(bookG, ghostM)], gold: [mk(robe, goldM), mk(headG, goldM), mk(bookG, goldM)], plates: new THREE.Group(), mist: [], sig: "" };
+    H = { P, slots, CH, cz, cx, GY, ghost: [mk(robe, ghostM), mk(headG, ghostM), mk(bookG, ghostM)], gold: [mk(robe, goldM), mk(headG, goldM), mk(bookG, goldM)], plates: new THREE.Group(), mist: [], sig: "",
+      floorY: (x, z) => { const dx = x - cx, dz = z - cz, r = Math.hypot(dx, dz); if (r < RST || Math.abs(Math.atan2(dx, dz)) < GAP) return 0; return r >= RG ? GY : Math.min(NST, Math.floor((r - RST) / SD) + 1) * SH; } };   // độ cao sàn dưới chân (bậc thang)
     dyn.add(H.plates);
-    // màn sương tím chắn trước cung chương chưa mở (+ vật cản dọc cung)
-    CH.forEach(c => { const a0 = Math.max(c.th0, c.th1) + STEP * 0.5, a1 = Math.min(c.th0, c.th1) - STEP * 0.5, RM = 17.2;
+    // màn sương tím chắn trước cung chương chưa mở (+ vật cản dọc cung, trên hành lang)
+    CH.forEach(c => { const a0 = Math.max(c.th0, c.th1) + STEP * 0.5, a1 = Math.min(c.th0, c.th1) - STEP * 0.5, RM = 24.4;
       const m = new THREE.Mesh(new THREE.CylinderGeometry(RM, RM, 3.6, 48, 1, true, a1, a0 - a1), new THREE.MeshBasicMaterial({ color: 0x9b6bff, transparent: true, opacity: 0.45, depthWrite: false, side: THREE.DoubleSide }));
-      m.position.set(cx, 1.8, cz); m.visible = false; dyn.add(m);
-      const [lx, lz] = at(c.mid, RM - 0.1), lk = textPlate("🔒 Chapter " + c.n + " · Lv." + c.lv, 2.6, 0.55, "#3b1f6e", "#ffe9a8"); lk.position.set(lx, 2.8, lz); lk.rotation.y = c.mid + Math.PI; lk.visible = false; dyn.add(lk);
-      const sol = []; for (let a = a1; a <= a0; a += 0.04) { const [x, z] = at(a, RM); sol.push({ x, z, hw: 0.45, hd: 0.45 }); }
+      m.position.set(cx, GY + 1.8, cz); m.visible = false; dyn.add(m);
+      const [lx, lz] = at(c.mid, RM - 0.1), lk = textPlate("🔒 Chapter " + ROM[c.n - 1] + " · Lv." + c.lv, 2.6, 0.55, "#3a1a0e", "#e3b45a"); lk.position.set(lx, GY + 2.8, lz); lk.rotation.y = c.mid + Math.PI; lk.visible = false; dyn.add(lk);
+      const sol = []; for (let a = a1; a <= a0; a += 0.03) { const [x, z] = at(a, RM); sol.push({ x, z, hw: 0.45, hd: 0.45 }); }
       H.mist.push({ c, m, lk, sol }); });
     // ---- ĐÀI ÁNH SÁNG giữa sân: đài tròn, sao vàng, cột sáng xuyên mái, sách bay, chữ cái quay ----
     lc(g, 3.4, 3.6, 0.3, 0x7a5224, cx, 0.15, cz, 40); lc(g, 2.6, 2.7, 0.3, 0xb8823e, cx, 0.45, cz, 40);
@@ -125,7 +142,7 @@ const SCHOLAR_HALL = (function () {
     lc(g, 0.6, 0.4, 0.5, 0x5e4a2c, cx + 5, 0.25, cz + 2.6, 16); { const w2 = new THREE.Mesh(new THREE.CircleGeometry(0.55, 16), mat(0x3f8fb5)); w2.rotation.x = -Math.PI / 2; w2.position.set(cx + 5, 0.49, cz + 2.6); g.add(w2);
       const lo = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.35, 7), mat(0xf2a7c3)); lo.rotation.x = Math.PI; lo.position.set(cx + 5, 0.7, cz + 2.6); g.add(lo); } S.push({ x: cx + 5, z: cz + 2.6, hw: 0.6, hd: 0.6 });
     // ---- GẦN LỐI VÀO: góc thư pháp (trái) + trống đồng thật trưng bày (phải) ----
-    const LX = cx - 6.4, LZ = cz + 17.4;
+    const LX = cx - 6, LZ = cz + 12.6;
     lb(g, 3, 0.45, 1.5, 0x5c2a12, LX, 0.22, LZ); lb(g, 3.2, 0.08, 1.7, 0x3a1a0e, LX, 0.48, LZ); lb(g, 1.5, 0.02, 0.85, new THREE.MeshLambertMaterial({ color: 0xf6eedb }), LX + 0.4, 0.53, LZ); lb(g, 0.35, 0.06, 0.22, 0x1a1a1a, LX - 1, 0.55, LZ);
     S.push({ x: LX, z: LZ, hw: 1.7, hd: 0.95 });
     const scroll = skin(1.1, 3, 64, (x, w, h) => { x.fillStyle = "#f6eedb"; x.fillRect(0, 0, w, h); x.fillStyle = "#8f1818"; x.fillRect(0, 0, w, 0.22); x.fillRect(0, h - 0.22, w, 0.22);
@@ -133,7 +150,7 @@ const SCHOLAR_HALL = (function () {
     [-1.1, 1.1].forEach(dx => { lb(g, 0.06, 3.6, 0.06, 0x3a1a0e, LX + dx - 0.6, 1.8, LZ + 1.6); lb(g, 0.06, 3.6, 0.06, 0x3a1a0e, LX + dx + 0.6, 1.8, LZ + 1.6);
       const sc = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 3), new THREE.MeshLambertMaterial({ map: scroll, side: THREE.DoubleSide })); sc.position.set(LX + dx, 2.1, LZ + 1.6); g.add(sc); });
     S.push({ x: LX, z: LZ + 1.6, hw: 1.9, hd: 0.25 });
-    const DX = cx + 6.2, DZ = cz + 17.2;   // trống đồng nhỏ trên bệ, 4 chú cóc trên mặt
+    const DX = cx + 6, DZ = cz + 12.4;   // trống đồng nhỏ trên bệ, 4 chú cóc trên mặt
     lc(g, 1.2, 1.3, 0.8, 0x8c857a, DX, 0.4, DZ, 24);
     const drum = new THREE.Mesh(new THREE.LatheGeometry([[0.95, 0], [0.9, 0.25], [0.82, 0.55], [0.95, 0.85], [1.02, 1.05], [1.0, 1.1], [0, 1.1]].map(([r, y]) => new THREE.Vector2(r, y)), 32), mat(0x9a6a30)); drum.position.set(DX, 0.8, DZ); g.add(drum);
     const dtop = new THREE.Mesh(new THREE.CircleGeometry(1.0, 40), new THREE.MeshLambertMaterial({ map: DONGSON.face(), emissive: 0x1c1206 })); dtop.rotation.x = -Math.PI / 2; dtop.position.set(DX, 1.915, DZ); g.add(dtop);
@@ -145,9 +162,9 @@ const SCHOLAR_HALL = (function () {
     const sp = (th, r, y, rs) => { const [x, z] = at(th, r), [sx, sz] = at(th, rs); return [x, y, z, sx, sz]; };
     const c1 = CH[0], c2 = CH[1];
     P.anchors = {
-      hall: [[cx + 0.7, 0.5, cz + 12, cx + 2.4, cz + 12], sp(0.42, 22.2, 1.6, 20.4), [cx - 3, 0.4, cz + 9, cx - 3, cz + 10.6], [DX, 2.2, DZ - 0.3, DX - 0.8, DZ - 2.1],
+      hall: [[cx + 0.7, 0.5, cz + 12, cx + 2.4, cz + 12], sp(0.6, 19.2, 1.6, 16.9), [cx - 3, 0.4, cz + 9, cx - 3, cz + 10.6], [DX, 2.2, DZ - 0.3, DX - 0.8, DZ - 2.1],
         [cx - 2.6, 2.4, cz + 29.4, cx - 2.6, cz + 27.4], [cx + 1.6, 1, cz + 1.8, cx + 2.4, cz + 4.6], [cx + 7, 0.4, cz + 5, cx + 7, cz + 6.8]],
-      statues: [sp(slots[0].th, RS - 0.75, 0.9, 17.8), [cx - 2.2, 2.4, cz + 21, cx - 2.2, cz + 19.4], sp(c1.mid, RT - 0.6, 5, 15.5), sp(slots[Math.min(13, slots.length - 1)].th, RS, 2.6, 15.5),
+      statues: [sp(slots[0].th, RS - 0.9, GY + 0.9, 22.8), [cx - 2.2, 2.4, cz + 21, cx - 2.2, cz + 19.4], sp(c1.mid + 0.07, RW - 0.6, GY + 3.2, 22.8), sp(slots[Math.min(13, slots.length - 1)].th, RS, GY + 2.6, 22.8),
         [DX + 0.6, 2.2, DZ + 0.2, DX + 1.4, DZ - 2], [cx - 5, 2.4, cz - 2.4, cx - 6.6, cz - 1], [cx - 5, 1.9, cz + 2.8, cx - 6.6, cz + 4]],
       light: [[cx, 6, cz, cx, cz + 4.8], [cx + 0.8, 2.9, cz + 0.6, cx + 1.4, cz + 4.6], [cx - 1.6, 3.4, cz + 0.8, cx - 1.4, cz + 4.6], [cx + 2.2, 1.2, cz + 1.6, cx + 3.2, cz + 4.4], [cx + 5, 1.1, cz + 2.6, cx + 6.6, cz + 3.8]],
       desk: [[LX - 1, 0.95, LZ - 0.4, LX - 1, LZ - 1.9], [LX - 0.2, 0.95, LZ - 0.4, LX - 0.2, LZ - 1.9], [LX + 0.9, 0.9, LZ - 0.5, LX + 0.9, LZ - 1.9], [LX - 1.1, 3.9, LZ + 1.5, LX - 1.6, LZ - 1.9], [LX + 1.1, 3.9, LZ + 1.5, LX + 1.6, LZ - 1.9]]
@@ -166,12 +183,12 @@ const SCHOLAR_HALL = (function () {
     while (H.plates.children.length) H.plates.remove(H.plates.children[0]);
     const spots = [];
     H.slots.forEach((q, i) => { const set = done[i] ? H.gold : H.ghost, k = set[0].count;
-      dum.rotation.set(0, q.ry, 0); dum.scale.set(1.25, 1.25, 1.25); dum.position.set(q.x, 1.0, q.z); dum.updateMatrix(); set[0].setMatrixAt(k, dum.matrix);
-      dum.position.set(q.x, 1.0 + 1.6 * 1.25 + 0.02, q.z); dum.updateMatrix(); set[1].setMatrixAt(k, dum.matrix);
-      dum.position.set(q.x, 1.0 + 1.05 * 1.25, q.z); dum.translateZ(0.42); dum.rotateX(-0.5); dum.updateMatrix(); set[2].setMatrixAt(k, dum.matrix);
+      dum.rotation.set(0, q.ry, 0); dum.scale.set(1.25, 1.25, 1.25); dum.position.set(q.x, H.GY + 1.0, q.z); dum.updateMatrix(); set[0].setMatrixAt(k, dum.matrix);
+      dum.position.set(q.x, H.GY + 1.0 + 1.6 * 1.25 + 0.02, q.z); dum.updateMatrix(); set[1].setMatrixAt(k, dum.matrix);
+      dum.position.set(q.x, H.GY + 1.0 + 1.05 * 1.25, q.z); dum.translateZ(0.42); dum.rotateX(-0.5); dum.updateMatrix(); set[2].setMatrixAt(k, dum.matrix);
       set.forEach(m => { m.count = k + 1; m.instanceMatrix.needsUpdate = true; });
       const pl = textPlate(done[i] ? q.o.show : "? ? ?", 1.3, 0.34, done[i] ? "#5c0f0f" : "#2b2b45", done[i] ? "#ffd36b" : "#b8c8ff");
-      pl.position.set(q.x, 0.55, q.z); pl.rotation.y = q.ry; pl.translateZ(0.81); H.plates.add(pl);
+      pl.position.set(q.x, H.GY + 0.55, q.z); pl.rotation.y = q.ry; pl.translateZ(0.81); H.plates.add(pl);
       spots.push({ x: q.x + Math.sin(q.ry) * 1.5, z: q.z + Math.cos(q.ry) * 1.5, label: done[i] ? "✨ " + q.o.show : "👻 Who are you?", fn: () => talk(q, done[i]) }); });
     H.mist.forEach(M => { const lock = L < M.c.lv, S = H.P.room.solids; M.m.visible = M.lk.visible = lock;
       M.sol.forEach(s => { const j = S.indexOf(s); if (lock && j < 0) S.push(s); if (!lock && j >= 0) S.splice(j, 1); }); });
@@ -186,7 +203,9 @@ const SCHOLAR_HALL = (function () {
   function tick(dt, t) {
     const on = !!(H && typeof room !== "undefined" && room && room.P === H.P);
     if (on && !inside) { refresh(); if (H.P.anchors && typeof refreshVocab === "function") refreshVocab(H.P); }   // vừa bước vào: cập nhật tượng + chỗ hỏi
+    if (!on && inside && player.position.y) player.position.y = 0;   // ra khỏi đền: về mặt đất
     inside = on; if (!on) return;
+    { const want = H.floorY(player.position.x, player.position.z), p = player.position; p.y += (want - p.y) * Math.min(1, dt * 14); if (Math.abs(want - p.y) < 0.005) p.y = want; }   // lên / xuống bậc thang mượt
     H.book.rotation.y += dt * 0.6; H.book.position.y = 2.4 + Math.sin(t * 1.6) * 0.15;
     H.beam.material.map.offset.y -= dt * 0.15;
     H.letters.forEach(sp => { const u = sp.userData, a = u.a + t * 0.35; sp.position.set(H.cx + Math.cos(a) * u.r, u.y + Math.sin(t + u.a) * 0.2, H.cz + Math.sin(a) * u.r); });
