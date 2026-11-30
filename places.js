@@ -41,6 +41,14 @@ const ITEMS = {
   "hair_f-buns":     { name: "Space buns",    icon: "🍡", price: 12, hair: "f-buns",     desc: "Twin buns on top (girls)." },
   "hair_f-wavy":     { name: "Long waves",    icon: "🌊", price: 12, hair: "f-wavy",     desc: "Long wavy hair (girls)." },
   hair_dye:        { name: "Hair dye",     icon: "🎨", price: 8,  dye: true,          desc: "Change your hair color (next color each time)." },
+  // 📜 Nhiệm vụ danh nhân (quests.js): mảnh tri thức, Trang Ghi Chép, quà – cất túi, trao đổi, bán được
+  q_ltv_story:    { name: "Elephant story scroll", icon: "📜", price: 15, quest: "ltv", desc: "An old story: a visitor asked how to weigh an elephant. (Knowledge piece · Luong The Vinh)" },
+  q_ltv_rope:     { name: "Water-line rope",       icon: "🪢", price: 15, quest: "ltv", desc: "A rope with knots to mark the water line on a boat. (Knowledge piece · Luong The Vinh)" },
+  q_ltv_bell:     { name: "Bronze elephant bell",  icon: "🔔", price: 20, quest: "ltv", rarity: "uncommon", desc: "An elephant bell. Dropped by Blank Bat in Maple Highlands. (Knowledge piece · Luong The Vinh)" },
+  q_ltv_note:     { name: "Note page: the boat test", icon: "📄", price: 30, quest: "ltv", rarity: "uncommon", desc: "Rice paper with a boat and a water line. Give it to Luong The Vinh." },
+  g_ltv_boat:     { name: "Model boat",       icon: "⛵", price: 40, rarity: "uncommon", desc: "A gift from Luong The Vinh. A small wooden boat." },
+  g_ltv_abacus:   { name: "Wooden abacus",    icon: "🧮", price: 40, rarity: "uncommon", desc: "A gift from Luong The Vinh. Count fast like a math master!" },
+  g_ltv_elephant: { name: "★ Golden elephant", icon: "🐘", price: 150, rarity: "epic", desc: "A rare gift from Luong The Vinh. A tiny golden elephant." },
   // 🛋️ Nội thất (Home & Cozy): giao thẳng về nhà (🏠 My Home); decor = mô hình trong assets/furniture
   d_couch:   { name: "Sofa",          icon: "🛋️", price: 60, decor: "couch_pillows",            desc: "A soft sofa for your home." },
   d_chair:   { name: "Armchair",      icon: "💺", price: 35, decor: "armchair_pillows",         desc: "A cosy armchair." },
@@ -1211,7 +1219,7 @@ const VOCAB = {
     { w: "ink brush",        pic: "🖌️", pos: "noun", kind: "tool",      at: "desk", say: "It's an ink brush.",         ex: "He writes with an ink brush." },
     { w: "inkstone",         pic: "⚫", pos: "noun", kind: "tool",      at: "desk", say: "It's an inkstone.",          ex: "Make the ink on the inkstone." },
     { w: "rice paper",       pic: "📄", pos: "noun", kind: "thing",     at: "desk", say: "It's rice paper.",           ex: "Write your name on the rice paper." },
-    { w: "wall scroll",      pic: "📜", pos: "noun", kind: "thing",     at: "desk", say: "It's a wall scroll.",        ex: "The wall scroll says Learn, Ask, Share." },
-    { w: "calligraphy",      pic: "✒️", pos: "noun", kind: "thing",     at: "desk", say: "It's calligraphy.",          ex: "Calligraphy is the art of beautiful writing." }
+    { w: "paperweight",      pic: "🪨", pos: "noun", kind: "thing",     at: "desk", say: "It's a paperweight.",       ex: "The paperweight keeps the paper flat." },
+    { w: "brush stand",      pic: "🖌️", pos: "noun", kind: "thing",     at: "desk", say: "It's a brush stand.",       ex: "Put the ink brush in the brush stand." },
   ]
 };
