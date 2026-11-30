@@ -60,8 +60,9 @@ const RIFTS = (function () {
   function go(D, into) {
     if (busy) return; busy = true; fade(true);
     setTimeout(() => {
-      if (into) { jump(D.ox + D.arrive.x, D.oz + D.arrive.z, D.arrive.ang); cur = D; banner("🌀 " + D.name, D.vi); }
-      else { jump(D.gate.back.x, D.gate.back.z, D.gate.back.ang); cur = null; if (typeof outdoorFog === "function") scene.fog = outdoorFog(); banner("📍 Verse City", "Về lại thành phố"); }
+      if (into) { jump(D.ox + D.arrive.x, D.oz + D.arrive.z, D.arrive.ang); cur = D; banner((D.icon || "🌀") + " " + D.name, D.vi); }
+      else { const bk = D.exit ? D.exit() : D.gate.back; jump(bk.x, bk.z, bk.ang); cur = null;   // D.exit() (tuỳ chọn, khu noCityGate): chỗ về do khu tự tính, vd trước cửa Đài Thiên Văn
+        if (typeof outdoorFog === "function") scene.fog = outdoorFog(); banner("📍 Verse City", "Về lại thành phố"); }
       setTimeout(() => { fade(false); busy = false; }, 120);
     }, 380);
   }
@@ -82,6 +83,7 @@ const RIFTS = (function () {
   }
   function drawMap(x) {
     DEFS.forEach(D => { try { x.save(); x.translate(D.ox, D.oz); D.drawMap(x, D.K); x.restore(); } catch (e) { x.restore(); }
+      if (D.noCityGate) return;
       x.fillStyle = "#ff4fa3"; x.strokeStyle = "#fff"; x.lineWidth = 2; x.beginPath(); x.arc(D.gate.x, D.gate.z, 7, 0, 7); x.fill(); x.stroke(); x.fillStyle = "#fff"; x.beginPath(); x.arc(D.gate.x, D.gate.z, 2.6, 0, 7); x.fill(); });   // dấu cổng vết rách: vòng hồng tâm trắng (khác chấm tím của quái mạnh)
   }
   function camTarget() {   // vùng hoang dã (camera cố định hướng Bắc): trong 30 m quanh cổng thì quay mặt về cổng để thấy được cổng
@@ -102,7 +104,7 @@ const RIFTS = (function () {
       tickers.forEach(f => f(dt, D, p));
       if (!busy && !inRoom) {   // bước vào vết rách → tự chuyển bản đồ
         if (D) { if (Math.hypot(p.x - D.ox - D.portal.x, p.z - D.oz - D.portal.z) < (D.portal.r || 3.2)) go(D, false); }
-        else for (const E of DEFS) { const d = E.gate.door || { x: E.gate.x, z: E.gate.z, r: 2 }; if (Math.hypot(p.x - d.x, p.z - d.z) < d.r) { go(E, true); break; } }
+        else for (const E of DEFS) { if (E.noCityGate) continue; const d = E.gate.door || { x: E.gate.x, z: E.gate.z, r: 2 }; if (Math.hypot(p.x - d.x, p.z - d.z) < d.r) { go(E, true); break; } }
       }
     } catch (e) {}
     requestAnimationFrame(tick);
@@ -115,6 +117,7 @@ const RIFTS = (function () {
     DEFS.forEach(D => {
       try {
         D.K = kit(D.ox, D.oz); D.build(D.K, { portal, tickers });
+        if (D.noCityGate) return;   // 01/12: khu không có cổng vết rách ngoài thành phố (vd Mặt Trăng: lối vào là Cổng Mặt Trăng trong Đài Thiên Văn, dùng RIFTS.enter)
         // cổng ở bản đồ chính (kiến trúc của khu) – dọn chỗ: bỏ cây / vật cản của vùng hoang dã quanh cổng
         if (typeof NATURE !== "undefined" && NATURE.clearArea) NATURE.clearArea(D.gate.x, D.gate.z, 11);
         if (typeof obstacles !== "undefined") for (let i = obstacles.length - 1; i >= 0; i--) if (Math.hypot(obstacles[i].x - D.gate.x, obstacles[i].z - D.gate.z) < 11) obstacles.splice(i, 1);
@@ -123,5 +126,6 @@ const RIFTS = (function () {
     });
     requestAnimationFrame(tick);
   }
-  return { define, build, blocked, nearSpot, drawMap, zoneAt, camTarget, _defs: DEFS };
+  function enter(id) { const D = DEFS.find(d => d.id === id); if (D) go(D, true); }   // 01/12: vào khu từ nơi khác (nút trong nhà…); ra khỏi nhà trước khi gọi
+  return { define, build, enter, blocked, nearSpot, drawMap, zoneAt, camTarget, _defs: DEFS };
 })();
