@@ -235,7 +235,7 @@ const CITY = [
   { id: "archive", name: "Grand Archive", type: "archive", x: 34, z: 1, w: 30, d: 18, door: "west", exterior: "archive", layout: "archivehall", size: { w: 32, d: 44, h: 14 },
     color: 0xe9dcc0, roof: 0x3d4f5c, awning: 0x2f5d3a, floor: 0x6b4a32, wall: 0xe9dcc0, goods: [], keeper: null, sells: [] },
   // 01/12: Phòng máy Codebreak = TẦNG TRÊN Grand Archive (inside: không có nhà riêng; lên bằng cầu thang xoắn trong Archive, mở từ minLv)
-  { id: "codebreak", name: "Codebreak Room", type: "computer room", inside: "archive", minLv: 74, x: 34, z: 1, w: 30, d: 18, door: "west", layout: "codebreakhall", size: { w: 26, d: 30, h: 6 },
+  { id: "codebreak", name: "Codebreak Room", type: "computer room", inside: "archive", minLv: 64, x: 34, z: 1, w: 30, d: 18, door: "west", layout: "codebreakhall", size: { w: 26, d: 30, h: 6 },
     color: 0x24332c, roof: 0x24332c, awning: 0x51cf66, floor: 0x4a3628, wall: 0x24332c, goods: [], keeper: null, sells: [] },
   { id: "scholars", name: "Hall of Scholars", type: "hall of scholars", x: 0, z: 112, w: 56, d: 56, door: "north", exterior: "scholarhall", layout: "scholarhall", size: { w: 108, d: 108, h: 22 },
     color: 0xd9a441, roof: 0x6e3326, awning: 0x9b1c1c, floor: 0x7a3b2a, wall: 0xd9a441, goods: [], keeper: null, sells: [] },

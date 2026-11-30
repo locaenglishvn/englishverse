@@ -1,5 +1,5 @@
 /* EnglishVerse – nội thất PHÒNG MÁY CODEBREAK (layout: "codebreakhall", 26 × 30 m, trần 6 m). Mỗi nơi 1 file (xem docs/TEAM.md).
-   TẦNG TRÊN Grand Archive: lên bằng cầu thang xoắn trong Archive (nút "⬆️ Codebreak Room", mở từ Lv.74), ra cửa = xuống lại Archive
+   TẦNG TRÊN Grand Archive: lên bằng cầu thang xoắn trong Archive (nút "⬆️ Codebreak Room", mở từ Lv.64 – minLv trong places.js), ra cửa = xuống lại Archive
    (CITY id "codebreak", inside: "archive" – xem buildHouse / exitRoom trong index.html). Nhiệm vụ chương 4: Ada, Hedy, Turing, Baran, Al-Khwarizmi.
    Lịch sử máy tính, gỗ tối + đèn xanh. Đi từ cửa (nam) vào:
      TRÁI TRƯỚC (cards): khung dệt có chuỗi thẻ đục lỗ, máy tính bánh răng (cột bánh răng + tay quay), bàn đục thẻ – Ada Lovelace.

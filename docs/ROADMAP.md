@@ -337,7 +337,9 @@ Verse City chia **9 khu như bàn cờ 3 × 3** (dữ liệu `ZONES`, `METRO`, `
 
 **Đã xong – việc 2 (câu kiến thức khi đánh quái):** `card` của 36 danh nhân (từ sổ tay) nằm trong quests.js. Dùng chiêu danh nhân: 10 lần đầu đề luôn là câu kiến thức (thẻ hiện "🎴 Knowledge n/10", không đổi đề, không tính sao, không vào thống kê loại bài); lần 10 → nhận THẺ CÂU NÓI thường "p:<câu>" (không vướng hạn mức), từ đó tính sao như thẻ khác. Code: `knowTask / knowDone` (parts/combat/engine.js), đếm ở `save.combat.know` (trường MỚI, chỉ thêm, không đổi cấu trúc cũ).
 
-**Đã xong – việc 4 (một phần): cổng chương.** Lên Lv.21 / 37 / 53 / 93 phải xong HẾT nhiệm vụ chương 1 / 2 / 3 / 4 (`CHAPTER_GATES` trong parts/ui/progress.js; tắt bằng `QUEST_CHAPTER_GATE = false` trong quests.js). Bảng "Lên cấp cần gì" có dòng "📜 Finish Chapter …".
+**Đã xong – việc 4 (một phần): cổng chương.** Lên Lv.21 / 37 / 53 / 93 phải xong **≥ 80%** nhiệm vụ chương 1 / 2 / 3 / 4 (chủ dự án chốt 01/12; `QUEST_CHAPTER_PCT` trong quests.js, `CHAPTER_GATES` trong parts/ui/progress.js; tắt bằng `QUEST_CHAPTER_GATE = false`). **Chương 4 dồn về Lv.58–70** (chốt 01/12: Lv.70 là đủ làm hết chương 4): Galileo 58 · Hubble 60 · Armstrong 61 · Einstein 63 · Ada 64 · Hedy 66 · Turing 67 · Baran 69 · Al-Khwarizmi 70 (quests.js + lv chiêu trong engine.js + sổ tay); Codebreak mở từ Lv.64.
+
+**Hội thoại NPC (chốt 01/12):** dữ liệu viết câu đúng ở đầu, game **xáo thứ tự 3 lựa chọn mỗi lần hiện** (showStep trong index.html) → câu đúng có thể là A, B hoặc C, người chơi phải đọc. Hội thoại nhiệm vụ (quest.js) vốn đã xáo. Bảng "Lên cấp cần gì" có dòng "📜 Finish Chapter …".
 
 **Cần chủ dự án xem / duyệt:** (1) thẩm mỹ 5 nơi mới (chơi thử trên điện thoại); (2) lời thoại 22 NPC mới (A1–A2); (3) cổng chương có thể làm người chơi đang ở Lv.20 bị dừng EXP tới khi xong chương 1 – muốn mềm hơn thì tắt cờ; (4) ngoài trời giờ ~242 lần vẽ / khung (ngưỡng 260) – nơi mới tiếp theo nên tối ưu trước.
 

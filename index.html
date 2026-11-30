@@ -900,7 +900,7 @@ function showStep() {
   $("next").style.display = "none";
   $("choices").innerHTML = "";
   speak(s.say);
-  s.choices.forEach(c => {
+  s.choices.slice().sort(() => Math.random() - 0.5).forEach(c => {   // xáo thứ tự mỗi lần hiện: câu đúng có thể ở A, B hoặc C (dữ liệu viết sẵn câu đúng ở đầu)
     const b = document.createElement("button");
     b.className = "opt"; b.textContent = c.t; c.btn = b;
     b.onclick = () => {

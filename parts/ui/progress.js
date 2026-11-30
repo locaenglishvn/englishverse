@@ -12,12 +12,13 @@ function gateRows(L) {
   return ["p", "q", "v"].map(t => ({ t, need: gateNeed(t, L), have: owned.filter(id => id[0] === t && stars(id) >= 2).length, own: owned.filter(id => id[0] === t).length, cap: cardCap(t, L) }));
 }
 function xpSpan() { const L = save.level || 1; if (typeof XP_CUM === "undefined" || L >= 100) return null; return [XP_CUM[L], XP_CUM[L + 1]]; }
-/* CỔNG CHƯƠNG (chủ dự án chốt 30/11): lên Lv.21 / 37 / 53 / 93 phải xong hết nhiệm vụ danh nhân chương 1 / 2 / 3 / 4 (QUEST_CHAPTER_GATE trong quests.js) */
+/* CỔNG CHƯƠNG (chủ dự án chốt 30/11, sửa 01/12: chỉ cần 80%): lên Lv.21 / 37 / 53 / 93 phải xong ≥ QUEST_CHAPTER_PCT nhiệm vụ danh nhân chương 1 / 2 / 3 / 4 (QUEST_CHAPTER_GATE trong quests.js) */
 const CHAPTER_GATES = { 21: 1, 37: 2, 53: 3, 93: 4 };
 function chapterLeft(to) {
   const c = CHAPTER_GATES[to]; if (!c || typeof QUESTS === "undefined" || (typeof QUEST_CHAPTER_GATE !== "undefined" && !QUEST_CHAPTER_GATE)) return null;
   const done = (save.quests && save.quests.done) || {}, all = Object.keys(QUESTS).filter(k => QUESTS[k].ch === c);
-  return { ch: c, all: all.length, left: all.filter(k => !done[k]).length };
+  const pct = typeof QUEST_CHAPTER_PCT !== "undefined" ? QUEST_CHAPTER_PCT : 1, need = Math.ceil(all.length * pct), got = all.filter(k => done[k]).length;   // đủ 80% là qua chương
+  return { ch: c, all: need, left: Math.max(0, need - got) };
 }
 function levelGate() {
   const L = save.level || 1, sp = xpSpan(); if (!sp) return null;

@@ -5,7 +5,7 @@
      CUỐI PHÒNG: bàn làm việc của Collector (cuộn giấy, bút lông ngỗng, lọ mực, con dấu sáp, đồng hồ cát, bản đồ cổ, la bàn),
        phía trên: bảng HUMAN KNOWLEDGE RESTORED (theo tiến độ người chơi) + quả cầu thiên văn lớn treo trần.
      Góc trái: TRẠM THÍ NGHIỆM nhỏ (cân đĩa, quả cân, bình đong, thước dây, đèn dầu, chậu nước có thuyền + voi đồ chơi – nhiệm vụ Lương Thế Vinh).
-     Góc phải: CẦU THANG XOẮN lên cửa PHÒNG MÁY CODEBREAK trên ban công (khoá, Lv.74 – làm sau). */
+     Góc phải: CẦU THANG XOẮN lên cửa PHÒNG MÁY CODEBREAK trên ban công (mở từ Lv.64). */
 const ARCHIVE_HALL = (function () {
   let A = null;
   function bookTex(w, h, rows, seed, blankPct) {   // ảnh kệ sách: sách màu + sách bị xoá trắng + vài cuốn sáng vàng
@@ -122,7 +122,7 @@ const ARCHIVE_HALL = (function () {
     const door = skin(2.2, 3, 40, (x, w, h) => { x.fillStyle = "#2b2b2b"; x.fillRect(0, 0, w, h); x.fillStyle = "#3a5a7a"; x.fillRect(0.15, 0.15, w - 0.3, h - 0.3); x.strokeStyle = "#7fd1ff"; x.lineWidth = 0.04; for (let i = 0; i < 6; i++) { x.beginPath(); x.moveTo(0.3, 0.5 + i * 0.4); x.lineTo(0.9 + (i % 3) * 0.3, 0.5 + i * 0.4); x.lineTo(1.1 + (i % 3) * 0.3, 0.7 + i * 0.4); x.stroke(); }
       x.fillStyle = "#c9a227"; x.fillRect(w / 2 - 0.25, h / 2, 0.5, 0.45); x.beginPath(); x.arc(w / 2, h / 2, 0.2, Math.PI, 0); x.lineWidth = 0.08; x.strokeStyle = "#c9a227"; x.stroke(); });
     face(g, door, 2.2, 3, SX + 1.2, GAL + 1.7, cz - HD + 0.07);
-    const cb = textPlate("CODEBREAK ROOM · Lv.74", 3.4, 0.5, "#1f2b3a", "#7fd1ff"); cb.position.set(SX + 1.2, GAL + 3.6, cz - HD + 0.07); g.add(cb);
+    const cb = textPlate("CODEBREAK ROOM · Lv." + ((CITY.find(c => c.id === "codebreak") || {}).minLv || 64), 3.4, 0.5, "#1f2b3a", "#7fd1ff"); cb.position.set(SX + 1.2, GAL + 3.6, cz - HD + 0.07); g.add(cb);
     // giấy trắng bị xoá bay lơ lửng
     const pc = document.createElement("canvas"); pc.width = 32; pc.height = 40; { const x = pc.getContext("2d"); x.fillStyle = "#fbfaf6"; x.fillRect(2, 2, 28, 36); }
     const ptex = new THREE.CanvasTexture(pc), papers = [];
@@ -138,10 +138,10 @@ const ARCHIVE_HALL = (function () {
       stairs: [[SX - 1.2, 2.4, SZ + 1.2, SX - 2.4, SZ + 2.4], [SX + 1.2, GAL + 1.6, cz - HD + 0.4, SX - 2.4, SZ + 0.6], [SX + 1.5, 3.6, SZ + 0.6, SX - 3.4, SZ + 1.5]]
     };
     P.vgroup = new THREE.Group(); g.add(P.vgroup);
-    // lên PHÒNG MÁY CODEBREAK (CITY id "codebreak", parts/interiors/codebreak.js): đứng trước chân cầu thang, mở từ Lv.74
+    // lên PHÒNG MÁY CODEBREAK (CITY id "codebreak", parts/interiors/codebreak.js): đứng trước chân cầu thang, mở từ Lv.64
     P.room.stairs = { x: SX + 0.6, z: SZ + 2.5 };
     P.room.spots = [{ x: SX + 0.6, z: SZ + 2.5, label: "⬆️ Codebreak Room", fn: () => { const C = CITY.find(c => c.id === "codebreak"); if (!C) return;
-      const need = C.minLv || 74; if (playerLevel() < need && !(typeof QUEST !== "undefined" && QUEST.needsPlace && QUEST.needsPlace("codebreak"))) { flash("🔒 Codebreak Room: Lv." + need + " / Cần cấp " + need); speak("The Codebreak Room opens at level " + need + "."); return; }
+      const need = C.minLv || 64; if (playerLevel() < need && !(typeof QUEST !== "undefined" && QUEST.needsPlace && QUEST.needsPlace("codebreak"))) { flash("🔒 Codebreak Room: Lv." + need + " / Cần cấp " + need); speak("The Codebreak Room opens at level " + need + "."); return; }
       goRoom(C); } }];
     A = { P, bc, btex, orb, papers, station: { x: TX + 1.6, z: TZ + 3.8 } }; STATIONS.archive = A.station;   // station: chỗ đứng làm thí nghiệm (nhiệm vụ danh nhân)
     drawBoard();

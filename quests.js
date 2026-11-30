@@ -23,7 +23,8 @@ const QUEST_MON = {
   "medusa": ["Medusa", "Marble Rift", "gr", "elite"], "siren": ["Siren", "Marble Rift", "gr", "boss"], "jiuying": ["Jiuying", "Ink Rift", "cn", "boss"],
   "oblivia": ["Oblivia", "The Mute Realm", "mute", "boss"]
 };
-const QUEST_CHAPTER_GATE = true;   // cổng cấp: lên Lv.21 / 37 / 53 / 93 phải xong HẾT nhiệm vụ chương 1 / 2 / 3 / 4 (parts/ui/progress.js; false = tắt)
+const QUEST_CHAPTER_GATE = true;   // cổng cấp: lên Lv.21 / 37 / 53 / 93 phải xong ≥ 80% nhiệm vụ chương 1 / 2 / 3 / 4 (QUEST_CHAPTER_PCT)
+const QUEST_CHAPTER_PCT = 0.8;   // chủ dự án chốt 01/12: 80% nhiệm vụ của chương là đủ qua chương; chương 4 làm hết được từ Lv.70 (parts/ui/progress.js; false = tắt)
 const QUEST_SOON_COPY = true;   // quái chưa có mô hình: Collector đưa bản sao mảnh để chơi thử không bị kẹt (false = phải chờ có quái)
 const QUESTS = {
   ltv: {
@@ -907,7 +908,7 @@ const QUESTS = {
     gifts: [["g_gal_scope", 45], ["g_gal_map", 45], ["g_gal_gold", 10]] },
 
   hubble: {
-    who: "Edwin Hubble", show: "Edwin Hubble", g: "he", lv: 62, ch: 4, skill: "galaxy_bloom",
+    who: "Edwin Hubble", show: "Edwin Hubble", g: "he", lv: 60, ch: 4, skill: "galaxy_bloom",
     card: "There are billions of galaxies in the universe.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who found other galaxies",
     meet: { ask: "Are you the one who found other galaxies?", yes: "Galaxies… so far away… yes! And they are moving apart…", question: "How big is the universe?",
@@ -937,7 +938,7 @@ const QUESTS = {
     gifts: [["g_hub_photo", 45], ["g_hub_ball", 45], ["g_hub_gold", 10]] },
 
   armstrong: {
-    who: "Neil Armstrong", show: "Neil Armstrong", g: "he", lv: 66, ch: 4, skill: "moon_gravity",
+    who: "Neil Armstrong", show: "Neil Armstrong", g: "he", lv: 61, ch: 4, skill: "moon_gravity",
     card: "On the Moon you weigh six times less.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the first person who walked on the Moon",
     meet: { ask: "Are you the first person who walked on the Moon?", yes: "The Moon… so quiet… yes! One small step…", question: "What does it feel like on the Moon?",
@@ -967,7 +968,7 @@ const QUESTS = {
     gifts: [["g_arm_rocket", 45], ["g_arm_flag", 45], ["g_arm_gold", 10]] },
 
   einstein: {
-    who: "Albert Einstein", show: "Albert Einstein", g: "he", lv: 70, ch: 4, skill: "photon_lance",
+    who: "Albert Einstein", show: "Albert Einstein", g: "he", lv: 63, ch: 4, skill: "photon_lance",
     card: "Imagination is a tool for science.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who imagined riding on a beam of light",
     meet: { ask: "Are you the one who imagined riding on a beam of light?", yes: "A beam of light… yes! I imagined it… a compass… when I was five…", question: "What if you could ride on a beam of light?",
@@ -997,7 +998,7 @@ const QUESTS = {
     gifts: [["g_ein_compass", 45], ["g_ein_violin", 45], ["g_ein_gold", 10]] },
 
   lovelace: {
-    who: "Ada Lovelace", show: "Ada Lovelace", g: "she", lv: 74, ch: 4, skill: "analytical_engine",
+    who: "Ada Lovelace", show: "Ada Lovelace", g: "she", lv: 64, ch: 4, skill: "analytical_engine",
     card: "A program is a list of instructions.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the woman who wrote the first computer program",
     meet: { ask: "Are you the woman who wrote the first computer program?", yes: "A program… for a machine… yes! Numbers… and maybe music…", question: "Can a machine make music?",
@@ -1027,7 +1028,7 @@ const QUESTS = {
     gifts: [["g_ada_box", 45], ["g_ada_cards", 45], ["g_ada_gold", 10]] },
 
   lamarr: {
-    who: "Hedy Lamarr", show: "Hedy Lamarr", g: "she", lv: 78, ch: 4, skill: "frequency_hop",
+    who: "Hedy Lamarr", show: "Hedy Lamarr", g: "she", lv: 66, ch: 4, skill: "frequency_hop",
     card: "Wi-Fi sends data by jumping between channels.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the film star who invented a secret signal",
     meet: { ask: "Are you the film star who invented a secret signal?", yes: "Films… and a secret signal… yes! Jumping like piano music…", question: "How can a secret message hide?",
@@ -1057,7 +1058,7 @@ const QUESTS = {
     gifts: [["g_hed_proj", 45], ["g_hed_radio", 45], ["g_hed_gold", 10]] },
 
   turing: {
-    who: "Alan Turing", show: "Alan Turing", g: "he", lv: 82, ch: 4, skill: "code_breaker",
+    who: "Alan Turing", show: "Alan Turing", g: "he", lv: 67, ch: 4, skill: "code_breaker",
     card: "A code changes letters to keep a message secret.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who broke secret codes with a machine",
     meet: { ask: "Are you the one who broke secret codes with a machine?", yes: "Secret codes… a machine… yes! Enigma…", question: "Can a machine think?",
@@ -1087,7 +1088,7 @@ const QUESTS = {
     gifts: [["g_tur_box", 45], ["g_tur_book", 45], ["g_tur_gold", 10]] },
 
   baran: {
-    who: "Paul Baran", show: "Paul Baran", g: "he", lv: 86, ch: 4, skill: "packet_storm",
+    who: "Paul Baran", show: "Paul Baran", g: "he", lv: 69, ch: 4, skill: "packet_storm",
     card: "The Internet sends messages in small packets.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who cut messages into small packets",
     meet: { ask: "Are you the one who cut messages into small packets?", yes: "Small packets… many roads… yes! A net that never breaks…", question: "What if one road is broken?",
@@ -1117,7 +1118,7 @@ const QUESTS = {
     gifts: [["g_bar_net", 45], ["g_bar_box", 45], ["g_bar_gold", 10]] },
 
   khwarizmi: {
-    who: "Al-Khwarizmi", show: "Al-Khwarizmi", g: "he", lv: 92, ch: 4, skill: "zero_void",
+    who: "Al-Khwarizmi", show: "Al-Khwarizmi", g: "he", lv: 70, ch: 4, skill: "zero_void",
     card: "An algorithm is a list of steps in order.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man whose name became the word “algorithm”",
     meet: { ask: "Are you the one whose name became the word algorithm?", yes: "My name… algorithm… yes! And a little circle that means nothing…", question: "How many is nothing?",
