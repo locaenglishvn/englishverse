@@ -320,6 +320,13 @@ Verse City chia **9 khu như bàn cờ 3 × 3** (dữ liệu `ZONES`, `METRO`, `
 
 ## 6. Việc tiếp theo (theo thứ tự đề xuất) – cập nhật 30/11 khi bàn giao sang phiên mới
 
+### 🔄 PHIÊN 30/11 – Việc 2 (chặng 3): ĐỦ 36 NHIỆM VỤ 4 CHƯƠNG + gắn mảnh vào QUÁI THIẾT KẾ
+- **Chủ dự án chốt (30/11):** mảnh rơi gắn đúng quái thiết kế (sổ tay), KHÔNG gắn tạm quái chung; làm sẵn nhiệm vụ cả 4 chương, đủ cấp thì qua chương.
+- **`quests.js`: đủ 36 danh nhân** (Chương 1: 11 · Chương 2: 8 · Chương 3: 8 · Chương 4: 9). Thêm `g: "they"` cho anh em Wright, vợ chồng Benz. Chỗ thiết kế cũ dùng nơi chưa có (Vườn Khoa Học, Xưởng Phát Minh, Đài Thiên Văn, Phòng máy Codebreak, tiệm âm nhạc) → đổi sang NPC / nơi đang có.
+- **`QUEST_MON`** (đầu quests.js): mã quái thiết kế → tên, vùng, hạng (tỉ lệ: thường 8% · tinh nhuệ 12% · hiếm / trùm 15%). Quái nhận diện qua **mã mô hình**: `MONSTER_MODELS` (parts/combat/models.js) trả `model.id` = tên file GLB (vd "to-he"); quái khu văn hoá sau này đặt `M.design = mã`. Làm mô hình quái mới: đặt file đúng mã là mảnh tự rơi, không sửa quests.js.
+- **Quái chưa có mô hình** (hiện chỉ To He, Tacke Gecko có): nhật ký ghi "🚧 … coming soon"; `QUEST_SOON_COPY = true` → Collector đưa **bản sao mảnh** để chơi thử không bị kẹt (đặt `false` thì phải chờ quái).
+- Mở chương theo cấp: nhiệm vụ chỉ hiện khi đủ `lv`; gian chương trong đền mở theo cấp (Lv.10 / 21 / 37 / 53).
+
 ### 🔄 PHIÊN 30/11 – Việc 2 (chặng 2): ĐỦ 11 NHIỆM VỤ CHƯƠNG 1 + sửa đền theo góp ý
 - **`quests.js` có đủ 11 danh nhân Chương 1** (Lương Thế Vinh, Addis, Nightingale, Dickson, Newton, Anning, Gutenberg, da Vinci, Bell, Niépce, Röntgen): mỗi người 1 bài đọc đúng lịch sử (EN + VI), 3 câu đọc hiểu + câu "Why?", 3 mảnh (hỏi NPC có sẵn / nhặt trong nhà / quái rơi đúng vùng), thí nghiệm, câu nói, 3 quà (★ 10%). Viết gọn: lời Collector, câu hỏi sai, lời cảm ơn TỰ SINH (`prep()` trong quest.js, dùng `g: "he"/"she"`); vật phẩm khai báo ngay trong nhiệm vụ (`items`, tự thêm vào ITEMS).
 - **Thí nghiệm mới** (`make.kind`): `"order"` = xếp các bước đúng thứ tự (Addis, Dickson, Anning, Gutenberg) · `"sort"` = chia đồ vào 2 nhóm (Nightingale tốt/xấu cho bệnh nhân, Newton rơi nhanh/chậm, da Vinci nhẹ/nặng cho cánh, Bell nghe được/không, Niépce nét/mờ, Röntgen tia X xuyên/không). Lương Thế Vinh giữ thí nghiệm thuyền riêng.
