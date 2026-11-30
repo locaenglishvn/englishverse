@@ -3641,6 +3641,29 @@ function bakeStatic(root, skip, cell) {
     mesh.castShadow = list[0].castShadow; mesh.receiveShadow = true; mesh.userData.flat = !mesh.castShadow; mesh.userData.baked = true;
     root.add(mesh); list.forEach(m => { m.parent.remove(m); BAKED.set(m, mesh); });
   });
+  shadowProxy(root, buckets, inv, cell);
+}
+/* KHỐI BÓNG (tối ưu 01/12, hình ảnh không đổi): mọi khối tĩnh đổ bóng trong 1 ô (hoặc cả 1 ngôi nhà) gộp thành 1 khối "vô hình"
+   (không ghi màu, không ghi độ sâu) chỉ để vẽ bóng → lượt vẽ bóng đổ giảm từ hàng chục xuống vài lượt. Khối thật thôi đổ bóng.
+   Bỏ qua: vật trong suốt / cắt alpha (lan can, lá) – giữ bóng riêng của chúng cho đúng hình. */
+const SHADOW_MATS = {};
+function shadowProxy(root, buckets, inv, cell) {
+  const groups = new Map(), wp = new THREE.Vector3();
+  buckets.forEach(list => list.forEach(m => {
+    const mesh = BAKED.get(m) || m, mt = mesh.material; if (!mesh.castShadow || mt.transparent || mt.alphaTest > 0 || mesh.userData.shadowOk === false) return;
+    wp.setFromMatrixPosition(m.matrixWorld); const k = mt.side + (cell ? "|" + Math.floor(wp.x / cell) + "," + Math.floor(wp.z / cell) : "");
+    (groups.get(k) || groups.set(k, { side: mt.side, list: [] }).get(k)).list.push(m); }));
+  groups.forEach(({ side, list }) => {
+    if (list.length < 3) return;
+    const geos = list.map(m => { const g = new THREE.BufferGeometry(), src = m.geometry, mt = new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld);
+      g.setAttribute("position", src.attributes.position.clone()); if (src.attributes.normal) g.setAttribute("normal", src.attributes.normal.clone()); if (src.index) g.setIndex(src.index.clone()); else { const n = src.attributes.position.count, a = new Uint32Array(n); for (let i = 0; i < n; i++) a[i] = i; g.setIndex(new THREE.BufferAttribute(a, 1)); }
+      if (!g.attributes.normal) g.computeVertexNormals(); g.applyMatrix4(mt); if (mt.determinant() < 0) { const I = g.index; for (let i = 0; i < I.count; i += 3) { const t = I.getX(i + 1); I.setX(i + 1, I.getX(i + 2)); I.setX(i + 2, t); } }
+      return g; });
+    const pm = SHADOW_MATS[side] || (SHADOW_MATS[side] = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, side }));
+    const px = new THREE.Mesh(mergeGeos(geos), pm); px.castShadow = true; px.receiveShadow = false; px.userData.flat = true; px.userData.shadowProxy = true; px.raycast = () => {};
+    root.add(px);
+    list.forEach(m => { const mesh = BAKED.get(m) || m; mesh.castShadow = false; mesh.userData.shadowBy = px; });
+  });
 }
 function bakeWorld() {
   const dyn = [...spinners, ...flags, ...cranes, ...ySpin, ...fans, ...clouds, sky, arrow, mateArrow, fountainSpray, player]
