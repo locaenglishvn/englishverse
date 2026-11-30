@@ -51,6 +51,7 @@ const OBS_HALL = (function () {
     lb(g, 1.8, 0.08, 0.9, 0x5a3a20, NX, 1, NZ); [[-0.8, -0.35], [0.8, -0.35], [-0.8, 0.35], [0.8, 0.35]].forEach(([dx, dz]) => lb(g, 0.07, 1, 0.07, 0x3a2212, NX + dx, 0.5, NZ + dz)); S.push({ x: NX, z: NZ, hw: 1, hd: 0.55 });
     lb(g, 0.5, 0.04, 0.36, 0xf4ead2, NX - 0.3, 1.06, NZ); lb(g, 0.36, 0.06, 0.26, 0x1864ab, NX + 0.45, 1.07, NZ + 0.1);
     const red = lc(g, 0.05, 0.05, 0.25, 0x343a40, NX + 0.1, 1.08, NZ - 0.25, 8); red.rotation.z = Math.PI / 2;
+    const brass = lc(g, 0.06, 0.07, 0.75, GOLD, NX - 0.75, 1.1, NZ + 0.2, 10); brass.rotation.z = Math.PI / 2;   // ống đồng cổ (nhiệm vụ Galileo)
     // ---- TRÁI: MÔ HÌNH HỆ MẶT TRỜI (hành tinh quay) + tủ kính sao chổi ----
     const MX = cx - 8.6, MZ = cz + 3;
     lc(g, 3.4, 3.4, 0.12, NAVY, MX, 0.9, MZ, 40); lc(g, 3.2, 3.2, 0.85, 0x24345c, MX, 0.43, MZ, 40); S.push({ x: MX, z: MZ, hw: 3.45, hd: 3.45 });

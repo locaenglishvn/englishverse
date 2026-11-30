@@ -182,6 +182,7 @@ const LAB_HALL = (function () {
       safety: [A(-14.4, 2.2, 17.6, -12.5, 17.6), A(-14.4, 2.7, 14.5, -12.5, 14.5), A(-5.5, 1.6, 19.9, -5.5, 18.3), A(14.7, 1.5, 18, 12.8, 18), A(14.8, 1.8, 11.8, 12.8, 11.8), A(13.4, 3.1, 9, 11.6, 9), A(14.0, 0.8, 6.8, 12.2, 6.8)]
     };
     P.vgroup = new THREE.Group(); g.add(P.vgroup);
+    STATIONS.lab = { x: cx - 6, z: cz - 6 };   // trạm thí nghiệm nhiệm vụ danh nhân (Science Lab)
     g.traverse(o => { if (o.isMesh && o.position.y > 3.2) o.userData.flat = true; });
   }
   return { furnish };

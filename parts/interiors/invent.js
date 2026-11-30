@@ -231,6 +231,7 @@ const INVENT_HALL = (function () {
     };
     // thứ tự chỗ bày KHỚP thứ tự món trong VOCAB.invent (places.js) của từng khu
     P.vgroup = new THREE.Group(); g.add(P.vgroup);
+    STATIONS.invent = { x: cx - 6, z: cz - 2 };   // trạm thí nghiệm nhiệm vụ danh nhân (chương 3)
     g.traverse(o => { if (o.isMesh && o.position.y > 3.5 && !o.userData.flag) o.userData.flat = true; });
     V.R = R; V.bx = [cx, cz];
   }

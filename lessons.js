@@ -77,6 +77,30 @@ const LESSONS = [
         { t: "No, my hands are sleeping.", ok: false, fb: "Haha! Thử vỗ tay cùng nhé :)" } ] }
   ]
 },
+{
+  name: "Oscar – Projectionist", color: 0x495057, place: "cinema", x: -5, z: -3,
+  steps: [
+    { say: "Hello! I show the movies here. Do you like old films?",
+      card: { w: "film", pic: "🎞️", ex: "This is a very old film." },
+      choices: [
+        { t: "Yes! Old films are cool.", ok: true,  fb: "Me too! +10" },
+        { t: "Yes! Old film is cool are.", ok: false, fb: "Hãy nói: “Old films are cool.”" },
+        { t: "I eat films.",             ok: false, fb: "Haha! Phim để xem, không để ăn :)" } ] },
+    { say: "A film reel is a long strip of small pictures. The pictures move very fast.",
+      card: { w: "film reel", pic: "🎬", ex: "The film reel goes round and round." },
+      choices: [
+        { t: "So the pictures look like they move!", ok: true,  fb: "Exactly! +10" },
+        { t: "So pictures is moving slow.",         ok: false, fb: "Các hình chạy rất NHANH nên trông như đang chuyển động." },
+        { t: "A reel is a fish.",                    ok: false, fb: "Haha! Reel ở đây là cuộn phim." } ] },
+    { say: "What kind of movies do you like?",
+      q: { w: "What kind of…?", pic: "🍿", ex: "What kind of movies do you like?" },
+      card: { w: "cartoons", pic: "📺", ex: "I like cartoons and space movies." },
+      choices: [
+        { t: "I like cartoons and space movies.", ok: true,  fb: "Great taste! +10" },
+        { t: "I likes cartoons.",                 ok: false, fb: "“I” đi với “like” (không có s)." },
+        { t: "Movies like me.",                   ok: false, fb: "Hãy nói: “I like cartoons.”" } ] }
+  ]
+},
 /* ===== CODEBREAK ROOM (Phòng máy Codebreak, tầng trên Grand Archive, 01/12 – 26 × 30 m) ===== */
 {
   name: "Ms. Kira – Codebreaker", color: 0x2f9e44, place: "codebreak", x: 5.2, z: 5.4,
