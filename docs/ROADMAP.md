@@ -316,7 +316,36 @@ Verse City chia **9 khu như bàn cờ 3 × 3** (dữ liệu `ZONES`, `METRO`, `
 
 ---
 
-## 6. Việc tiếp theo (theo thứ tự đề xuất) – cập nhật 26/11 khi bàn giao sang phiên mới
+## 6. Việc tiếp theo (theo thứ tự đề xuất) – cập nhật 30/11 khi bàn giao sang phiên mới
+
+### 🔁 BÀN GIAO PHIÊN 26–30/11 (nhánh `claude/festive-hawking-vdx2s0`, đã gộp `main` tới PR #102)
+**Trạng thái:** `main` = PR #75–#102, QA ✅ (vẫn 7 cảnh báo cũ: 3 từ trùng newspaper / potted plant / ATM; Lab, Workshop, Barber, Pho < 4 NPC). Mốc khôi phục: `docs/RELEASES.md`. Sổ tay online (artifact): https://claude.ai/artifact/TtFyva9oHxZSQGCHvyA9Gr – dựng lại dữ liệu bằng `node tools/bible/build.js` rồi đăng lại file `docs/bible/index.html` (kèm fx3d.js, data.js, quests.js, gods/*.glb.js, icons/, fonts/, npcs/).
+**Tripo:** còn ~585 credit (chủ dự án nạp 10 USD 27/11). Đã dựng 7 thần (`assets/gods/*.glb`).
+
+**Đã làm trong phiên (chi tiết ở các đoạn "Chặng" bên dưới mục 5 / 6):**
+- 2.5D cả 5 vùng vòng 1, cây đá vẽ tay, bản đồ, đường mòn (PR #75–#84).
+- **Hệ thống chiêu mới** (PR #85): 4 chiêu khởi đầu + 61 chiêu danh nhân + 8 tuyệt chiêu + nội tại; 10 bậc, đổi hình ở 1/4/7/10; điểm kỹ năng không đủ nâng hết; bảng học chiêu (LORE) + bảng kể chuyện quái mới có câu đọc hiểu.
+- **Hiệu ứng 3D riêng cho MỌI chiêu** (`parts/combat/fx3d.js`, PR #86–#90) theo góp ý từng chiêu; icon 73 chiêu vẽ từ hiệu ứng thật (`tools/icons/build.js`, PR #91); ô icon vuông (PR #97).
+- **Tuyệt chiêu theo bậc** (PR #92–#96): 1 → 2 → 3 đòn; bậc 10 hồn thần 3D (Tripo, trong mờ, thủ thế) đứng hướng 10 giờ ngoài vòng, ra đòn riêng sau đòn 3 ~1,2 s + CHÍ MẠNG; chữ thư pháp 言説 / 龙言 (font rút gọn `assets/fonts/`).
+- Sổ tay: trang Chiêu thức gộp theo chương, tab Hiệu ứng chiêu (sân thử đủ mọi chiêu, nhóm, bậc), ảnh 4 NPC cốt lõi.
+- **ĐỀ XUẤT nhiệm vụ danh nhân bản 2 – ĐÃ CHỐT HƯỚNG** (PR #98–#102): `docs/bible/quests.js`, tab "Nhiệm vụ danh nhân" + "Lan truyền & giữ chân".
+
+**Chủ dự án đã chốt (28–30/11) cho nhiệm vụ danh nhân:**
+- Luồng 7 nhịp: NHẬN (Knowledge Collector, Grand Archive) → GẶP (Đền Danh Nhân, hỏi đúng người; danh nhân mất trí nhớ hỏi 1 câu + ký ức vụn) → TÌM 3 mảnh → LÀM thí nghiệm → NÓI kết quả cho Collector (nhận Trang Ghi Chép) → DẠY LẠI danh nhân (đưa Trang + nói lại) → HỒI ỨC (bài đọc đời danh nhân + 3 câu đọc hiểu + câu "Vì sao?") → trao chiêu + quà ngẫu nhiên. Không có em nhỏ NPC. Chiêu 2–3 = "Ký ức thứ 2/3" (nhiệm vụ ngắn).
+- Mảnh tri thức rơi cho MỌI người, hoàn toàn ngẫu nhiên: quái thường 8%, tinh nhuệ 12%, hiếm 15%, boss 15% (★). Mọi mảnh cất giữ / trao đổi / bán được. Mỗi mảnh gắn đúng 1 loại quái; nhật ký + sổ quái ghi "Rơi từ: … · vùng …".
+- Chỉ dùng quái / boss đã có (trùm chương: Chan Tinh, Thuong Luong, Bell Oni, Oblivia). Không tướng mới.
+- Ô "Gợi ý tiếp theo" + tự do trong chương + cổng cấp bắt buộc Lv.21 / 37 / 53 / 93.
+- Câu kiến thức: 10 lần đầu dùng chiêu luôn hiện, sau đó ôn cách quãng 1/3/7/14 ngày.
+- KHÔNG đổi thành phố chung theo tiến độ (game online). KHÔNG huy hiệu trên đầu. Thành quả trưng ở **Nhà Của Tôi** + **Sổ Tri Thức** (khoe mạng xã hội, xem tab Lan truyền).
+
+**Việc tiếp theo (thứ tự đề xuất):**
+1. Dựng **Grand Archive** + NPC **The Knowledge Collector** (ảnh concept `assets/concept/npcs/collector.webp`, có thể dựng Tripo ~50 credit) + **Đền Danh Nhân**.
+2. Hệ thống nhiệm vụ trong code: nhật ký nhiệm vụ (`save.quests`), ô "Gợi ý tiếp theo", vật phẩm nhiệm vụ (mảnh, Trang Ghi Chép) trong túi + rơi từ quái theo `quests.js`, trao đổi / bán.
+3. Chạy thử trọn 7 nhịp với **Lương Thế Vinh** (trạm cân voi ở góc Coral Coast, bài đọc hồi ức, câu "Vì sao?") → thay cơ chế tạm "mở chiêu theo cấp" (`LORE.checkLearn`) bằng mở qua nhiệm vụ.
+4. Câu kiến thức vào Voice Deck (10 lần đầu + ôn cách quãng); cổng cấp Lv.21.
+5. Rồi lần lượt các danh nhân Chương 1; Science Lab; Nhà Của Tôi; Sổ Tri Thức + chia sẻ ảnh 9:16.
+6. Còn treo: ô thứ 5 cho tuyệt chiêu; dựng 3D 3 NPC cốt lõi còn lại (Oracle Lady, Commander Vy, Mr. Huy).
+
 
 ### 🔁 BÀN GIAO PHIÊN 23–26/11 (nhánh `claude/sharp-keller-74gko0`, đã gộp `main` tới PR #74)
 **Trạng thái:** `main` = PR #62–#74, QA toàn bộ ✅ (7 cảnh báo cũ về số NPC). Mốc khôi phục: bảng `docs/RELEASES.md` (mốc cuối `588f74e` trước PR #74).
