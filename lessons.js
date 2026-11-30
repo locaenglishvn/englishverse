@@ -2801,7 +2801,7 @@ const LESSONS = [
   ]
 },
 {
-  name: "Mr. Tuan – Hall Keeper", color: 0x9b1c1c, place: "scholars", x: 2.6, z: 22.5,
+  name: "Mr. Tuan – Hall Keeper", color: 0x9b1c1c, place: "scholars", x: 2.6, z: 47,
   steps: [
     { say: "Welcome to the Hall of Scholars. Please walk quietly here.",
       card: { w: "quietly", pic: "🤫", ex: "Please walk quietly." },
