@@ -42,6 +42,7 @@ Quyền của agent phụ không bao giờ vượt quyền CTO. Mọi thứ vào
 1. **Đề bài (CTO):** từ mục tiêu + ảnh/tên toà nhà → chốt bố cục, viết đề bài theo mẫu mục 5.
 2. **Làm (agent):** mỗi agent 1 việc, trên bản sao repo riêng (git worktree, nhánh riêng). Mỗi nơi 1 file riêng → không đè nhau.
 3. **Cổng QA:** agent phải chạy `node tools/qa/run.js <id>` và đạt ✅ trước khi nộp. Trượt → tự sửa.
+   Sau khi sửa nội thất / NPC / quests.js: chạy thêm `node tools/qa/quests.js` (kiểm tra đường đi 36 nhiệm vụ danh nhân + chạy thử thật 3 nhiệm vụ mẫu; `QA_VERBOSE=1` để xem từng bước).
 4. **Rà soát (CTO):** xem ảnh `tools/qa/out/<id>.png` so với ảnh gốc, đọc hội thoại (tự nhiên? đúng trình độ? an toàn cho trẻ?), chỉnh lần cuối.
 5. **Phát hành (CTO):** ghi mốc bản đang chạy vào `docs/RELEASES.md` → merge qua PR → chạy lại QA toàn bộ → báo cáo kèm ảnh.
 
