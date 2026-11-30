@@ -250,6 +250,7 @@ button{font:inherit;cursor:pointer}
 <script src="lib/SkeletonUtils.js"></script>
 <script src="lib/supabase.js"></script>
 <script src="lessons.js"></script>
+<script src="quests.js"></script>
 <script src="places.js"></script>
 <script src="parts/characters/assemble.js"></script>
 <script src="parts/ui/theme.js"></script>
@@ -296,6 +297,7 @@ button{font:inherit;cursor:pointer}
 <script src="parts/interiors/mall.js"></script>
 <script src="parts/interiors/scholars.js"></script>
 <script src="parts/interiors/archive.js"></script>
+<script src="parts/quests/quest.js"></script>
 <script src="parts/interiors/clothes.js"></script>
 <script src="parts/interiors/barber.js"></script>
 <script src="parts/interiors/furniture.js"></script>
@@ -3202,6 +3204,7 @@ function updateCity(dt) {
     METRO.forEach(M => { if (M.doorPos && Math.hypot(player.position.x - M.doorPos.x, player.position.z - M.doorPos.z) < 3) nearSpot = { label: "🚇 Metro", fn: () => openMetro(M) }; });
     if (typeof RIFTS !== "undefined") { const rs = RIFTS.nearSpot(); if (rs) nearSpot = rs; }   // cổng vết rách sang khu văn hoá / về thành phố   // trạm metro
   }
+  if (typeof QUEST !== "undefined") { const qs = QUEST.nearSpot(); if (qs) nearSpot = qs; }   // việc của nhiệm vụ danh nhân (parts/quests/quest.js)
   $("doorBtn").textContent = room ? "🚪 Exit" : nearDoor ? "🚪 Enter " + nearDoor.name : "";
   $("doorBtn").style.display = nearDoor ? "block" : "none";
   $("shopBtn").style.display = nearKeeper ? "block" : "none";
@@ -3505,7 +3508,8 @@ function loop() {
   $("zoomBtn").style.display = maze || room || creating ? "none" : "block";
   sun.position.set(player.position.x + 12, 22, player.position.z + 9); sun.target.position.copy(player.position);   // vùng bóng đổ đi theo người chơi
   if (typeof LOOK25 !== "undefined") LOOK25.tick(dt);
-  if (typeof SCHOLARS_SITE !== "undefined") SCHOLARS_SITE.tick(dt, t);   // đom đóm chữ cái quanh hồ Đền Danh Nhân   // bản thử 2.5D ở Blossom Valley (parts/world/look25.js)
+  if (typeof SCHOLARS_SITE !== "undefined") SCHOLARS_SITE.tick(dt, t);
+  if (typeof QUEST !== "undefined") QUEST.tick(dt, t);   // ô "Gợi ý tiếp theo" + dấu ❗ nhiệm vụ   // đom đóm chữ cái quanh hồ Đền Danh Nhân   // bản thử 2.5D ở Blossom Valley (parts/world/look25.js)
   animateChars(dt);
   spinners.forEach(h => h.rotation.z += dt * 1.2);
   flags.forEach((f, i) => f.rotation.y = Math.sin(t * 2 + i) * 0.25);   // cờ bay

@@ -138,7 +138,7 @@ const ARCHIVE_HALL = (function () {
       stairs: [[SX - 1.2, 2.4, SZ + 1.2, SX - 2.4, SZ + 2.4], [SX + 1.2, GAL + 1.6, cz - HD + 0.4, SX - 2.4, SZ + 0.6], [SX + 1.5, 3.6, SZ + 0.6, SX - 0.2, SZ + 2.6]]
     };
     P.vgroup = new THREE.Group(); g.add(P.vgroup);
-    A = { P, bc, btex, orb, papers };
+    A = { P, bc, btex, orb, papers, station: { x: TX + 1.6, z: TZ + 3.8 } };   // station: chỗ đứng làm thí nghiệm (nhiệm vụ danh nhân)
     drawBoard();
   }
   function drawBoard() {   // bảng tiến độ: % danh nhân đã khôi phục (TẠM: theo chiêu đã học)
@@ -156,6 +156,6 @@ const ARCHIVE_HALL = (function () {
     A.orb.rotation.y += dt * 0.25; A.orb.children[4].rotation.z += dt * 0.4;
     A.papers.forEach(sp => { const u = sp.userData; sp.position.set(u.x + Math.sin(t * 0.4 + u.ph) * 0.8, u.y + Math.sin(t * 0.7 + u.ph) * 0.5, u.z + Math.cos(t * 0.3 + u.ph) * 0.8); sp.material.rotation = Math.sin(t * 0.8 + u.ph) * 0.7; });
   }
-  return { furnish, tick };
+  return { furnish, tick, station: () => A && A.station };
 })();
 INTERIORS["archivehall"] = { furnish: ARCHIVE_HALL.furnish, customWalls: true };

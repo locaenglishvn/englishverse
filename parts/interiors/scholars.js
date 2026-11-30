@@ -23,7 +23,7 @@ const SCHOLAR_HALL = (function () {
       const o = by[w] || (by[w] = { name: w, show: plain(w), lv: 999, skills: [] }); o.lv = Math.min(o.lv, S.lv); o.skills.push(id); });
     return Object.values(by).sort((a, b) => a.lv - b.lv).map(o => Object.assign(o, { ch: o.lv <= 20 ? 1 : o.lv <= 36 ? 2 : o.lv <= 52 ? 3 : 4 }));
   }
-  const restored = o => { try { const L = save.combat && save.combat.learned; return !!L && o.skills.some(id => L[id]); } catch (e) { return false; } };
+  const restored = o => { if (typeof QUEST !== "undefined" && QUEST.isDone(o.name)) return true; try { const L = save.combat && save.combat.learned; return !!L && o.skills.some(id => L[id]); } catch (e) { return false; } };
   let H = null;
   let STELE = null, steleWait = [];
   function loadStele(cb) {   // mô hình bia rùa đá (Tripo): lấy 1 mesh + chuẩn hoá: đáy ở y = 0, cao 3,4 m, mặt bia quay +z
@@ -212,6 +212,7 @@ const SCHOLAR_HALL = (function () {
     H.P.room.baseSpots = spots;
   }
   function talk(q, ok) {   // chạm vào tượng: linh hồn chưa nhớ / danh nhân đã khôi phục
+    if (typeof QUEST !== "undefined" && QUEST.onStatue(q.o)) return;   // nhịp GẶP / DẠY LẠI / HỒI ỨC của nhiệm vụ danh nhân
     const S = SKILLS[q.o.skills[0]] || {};
     if (ok) { flash("✨ <b>" + q.o.show + "</b><br><span style='font-size:13px'>" + (S.name ? "🎓 " + S.name : "") + "</span>", 2600); speak("I remember now. Thank you for teaching me!"); }
     else { flash("👻 <b>A lost memory…</b><br><span style='font-size:13px'>“Who am I? I can't remember…”<br>Chapter " + q.c.n + " · Lv." + q.o.lv + "</span>", 2600); speak("Who am I? I can't remember."); }
@@ -227,6 +228,7 @@ const SCHOLAR_HALL = (function () {
     H.beam.material.map.offset.y -= dt * 0.15;
     H.letters.forEach(sp => { const u = sp.userData, a = u.a + t * 0.35; sp.position.set(H.cx + Math.cos(a) * u.r, u.y + Math.sin(t + u.a) * 0.2, H.cz + Math.sin(a) * u.r); });
   }
-  return { furnish, refresh, tick, list };
+  function slotOf(name) { const q = H && H.slots.find(q => q.o.name === name); return q ? { x: q.x, z: q.z, y: H.GY + 2.6 } : null; }   // vị trí tượng (dấu ❗ nhiệm vụ)
+  return { furnish, refresh, tick, list, slotOf };
 })();
 INTERIORS["scholarhall"] = { furnish: SCHOLAR_HALL.furnish, customWalls: true };

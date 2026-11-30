@@ -73,7 +73,7 @@ const LORE = (function () {
   }
   function checkLearn() {   // TẠM: chưa có nhiệm vụ danh nhân → mở chiêu danh nhân khi đạt cấp của danh nhân
     try { const L = save.level || 1, C = save.combat; if (!C) return; C.learned = C.learned || {};
-      const ids = Object.keys(SKILLS).filter(id => { const S = SKILLS[id]; return !S.start && S.type !== "passive" && !S.rift && !C.learned[id] && L >= S.lv; }).sort((a, b) => SKILLS[a].lv - SKILLS[b].lv);
+      const ids = Object.keys(SKILLS).filter(id => { const S = SKILLS[id]; return !S.start && S.type !== "passive" && !S.rift && !C.learned[id] && L >= S.lv && !(typeof QUEST !== "undefined" && QUEST.gated(id));   /* chiêu đã có nhiệm vụ (quests.js): chỉ mở khi xong nhiệm vụ */ }).sort((a, b) => SKILLS[a].lv - SKILLS[b].lv);
       const many = ids.length > 3;   // người chơi cũ lên cấp cao: không hiện cả chục bảng, chỉ hiện 2 chiêu mới nhất
       ids.forEach((id, i) => learn(id, many && i < ids.length - 2)); } catch (e) {}
   }

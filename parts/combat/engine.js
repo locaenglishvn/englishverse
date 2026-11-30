@@ -761,6 +761,7 @@ function rewardKill(M, shareSkill, shareAll) {   // thưởng của riêng mình
   const r = Math.random();
   if (r < 0.03) { const u = w.filter(k => ITEMS[k].rarity === "uncommon"); if (u.length) dropAt(p.x, p.z + 0.8, cbPick(u)); }
   else if (r < 0.11) { const c = w.filter(k => ITEMS[k].rarity === "common"); if (c.length) dropAt(p.x, p.z + 0.8, cbPick(c)); }
+  if (typeof QUEST !== "undefined") QUEST.onKill(M);   // mảnh tri thức nhiệm vụ danh nhân rơi cho mọi người (quests.js)
   checkLegends();
 }
 const RCOL = { common: 0xdee2e6, uncommon: 0x40c057, rare: 0x339af0, epic: 0x9775fa, legendary: 0xfab005 };
