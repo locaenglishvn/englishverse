@@ -2,7 +2,7 @@
    Bản 2 (30/11): bên trong toà nhà trống đồng = SÂN VẬN ĐỘNG TRÒN.
      · Đi vào qua ĐƯỜNG HẦM có thảm đỏ (cửa phía nam phòng) → SÂN GIỮA lát hoa văn mặt trống đồng (sao 14 cánh, chim Lạc…)
      · Chính giữa: ĐÀI ÁNH SÁNG – sao vàng dưới chân, cột sáng xuyên lỗ mở trên mái (chính là biểu tượng tri thức nhìn từ ngoài), sách bay, chữ cái quay.
-     · Quanh sân: 6 BẬC THANG ĐÁ vòng tròn (đi lên thì nhân vật cao dần – floorY) dẫn lên HÀNH LANG VÒNG CUNG rộng 32 m; trên hành lang 39 BIA RÙA ĐÁ (mô hình Tripo assets/props/stele-turtle.glb, nhân bản 1 lần vẽ) đặt SO LE ở giữa 2 tượng, mặt bia + đầu rùa quay về tâm → nhìn từ tâm ra không che tượng.
+     · Quanh sân: 6 BẬC THANG ĐÁ vòng tròn (đi lên thì nhân vật cao dần – floorY) dẫn lên HÀNH LANG VÒNG CUNG rộng 32 m; trên hành lang 19 BIA RÙA ĐÁ (mô hình Tripo assets/props/stele-turtle.glb, nhân bản 1 lần vẽ) đứng sát mép bậc thang như hàng cột, mỗi bia ở giữa 2 tượng, mặt bia + đầu rùa quay về tâm → nhìn từ tâm ra không che tượng.
      · 36 TƯỢNG DANH NHÂN đứng trên bệ dọc hành lang (cách nhau ~7 m), MẶT QUAY VỀ TÂM; đi vòng hành lang để gặp từng người.
        4 cung = 4 chương (bắt đầu bên trái cửa vào), mỗi cung có BẢNG CHƯƠNG KIỂU CỔ trên tường (gỗ sơn son, chữ khắc thếp vàng, đầu bảng là mặt trống đồng).
    36 danh nhân lấy TỰ ĐỘNG từ SKILLS (parts/combat/engine.js, src.who). Tượng tạm dựng bằng code (sau thay mô hình 3D riêng):
@@ -111,9 +111,9 @@ const SCHOLAR_HALL = (function () {
     const pd = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.7, 0.8, 0.9, 16), mat(0x7a5224), slots.length), pt = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.78, 0.78, 0.1, 16), mat(GOLD), slots.length);
     slots.forEach((q, i) => { dum.rotation.set(0, q.ry, 0); dum.scale.set(1, 1, 1); dum.position.set(q.x, GY + 0.45, q.z); dum.updateMatrix(); pd.setMatrixAt(i, dum.matrix); dum.position.y = GY + 0.95; dum.updateMatrix(); pt.setMatrixAt(i, dum.matrix); });
     g.add(pd); g.add(pt);
-    // ---- BIA RÙA ĐÁ: đặt so le ở GIỮA 2 tượng (2 vòng bán kính xen kẽ), mặt bia + đầu rùa quay về tâm ----
+    // ---- BIA RÙA ĐÁ: 1 vòng sát mép bậc thang (như hàng cột), ở giữa 2 tượng (cách 1 khe đặt 1 bia), mặt bia + đầu rùa quay về tâm ----
     const steles = []; { const ths = slots.map(q => q.th).concat([]); ths.sort((a, b) => b - a);
-      for (let i = 0; i < ths.length - 1; i++) { const th = (ths[i] + ths[i + 1]) / 2, r = i % 2 ? RG + 9 : RG + 18, [x, z] = at(th, r); steles.push({ x, z, ry: th + Math.PI / 2 });   /* mô hình Tripo: đầu rùa + mặt bia hướng +x → xoay thêm để quay về tâm */ S.push({ x, z, hw: 1.3, hd: 1.3 }); } }
+      for (let i = 0; i < ths.length - 1; i += 2) { const th = (ths[i] + ths[i + 1]) / 2, r = RG + 2.4, [x, z] = at(th, r);   /* 1 vòng sát mép bậc thang (như hàng cột), cách 1 khe đặt 1 bia */ steles.push({ x, z, ry: th + Math.PI / 2 });   /* mô hình Tripo: đầu rùa + mặt bia hướng +x → xoay thêm để quay về tâm */ S.push({ x, z, hw: 1.3, hd: 1.3 }); } }
     const steleDyn = new THREE.Group(); g.add(steleDyn); P.steleGroup = steleDyn;
     loadStele(m => { const im = new THREE.InstancedMesh(m.geo, m.mat, steles.length);
       steles.forEach((q, i) => { dum.position.set(q.x, GY, q.z); dum.rotation.set(0, q.ry, 0); dum.scale.setScalar(m.s); dum.updateMatrix(); im.setMatrixAt(i, dum.matrix); }); im.castShadow = true; steleDyn.add(im); });    // dáng tượng tạm: áo dài (tiện tròn) + đầu + cuốn sách ôm trước ngực
