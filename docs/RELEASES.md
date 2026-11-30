@@ -53,3 +53,4 @@ Khôi phục: `git revert <mã merge lỗi>` (gỡ 1 đợt) hoặc đưa `main`
 | 2026-11-27 | `16ec7f4` | PR #95 – chữ thư pháp, khoảng chờ thần 2,2 s (trước dời thần ra hướng 10 giờ) | ✅ |
 | 2026-11-27 | `552efff` | PR #96 – thần hướng 10 giờ (trước ô icon vuông + ảnh NPC) | ✅ |
 | 2026-11-28 | `bb582b6` | PR #98 – đề xuất nhiệm vụ bản 1 (trước bản 2 + tab Lan truyền) | ✅ |
+| 2026-11-30 | `c275a2c` | PR #103 – bàn giao phiên 26–30/11 (trước khi dựng Grand Archive + Đền Danh Nhân, dời nhà ga) | ✅ |
