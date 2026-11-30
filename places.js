@@ -188,7 +188,7 @@ const CITY = [
     color: 0xf8f9fa, roof: 0x2b8a3e, awning: 0x2f9e44, floor: 0xdee2e6, wall: 0xf1f3f5, goods: ["💰", "💳", "🪙", "💵", "🏦", "📈"], keeper: null, sells: [] },
   { id: "post", name: "Post Office", type: "post office", x: -33, z: -40, w: 28, d: 12, door: "east", exterior: "post", layout: "posthall", size: { w: 24, d: 48, h: 9 },
     color: 0xfff4e6, roof: 0xe8590c, awning: 0xfd7e14, floor: 0xe9d8b4, wall: 0xfff4e6, goods: ["📮", "✉️", "📦", "📬", "🏷️", "📫"], keeper: null, sells: [] },
-  { id: "lab", name: "Science Lab", type: "science lab", x: -75, z: -112, w: 12, d: 12, door: "south", model: "building_F", scale: 6, layout: "lab",
+  { id: "lab", name: "Science Lab", type: "science lab", x: -75, z: -112, w: 20, d: 14, door: "south", exterior: "sciencelab", layout: "labhall", size: { w: 30, d: 40, h: 8 },
     color: 0xe3fafc, roof: 0x0b7285, awning: 0x15aabf, floor: 0xdee2e6, wall: 0xf8f9fa, goods: ["🧪", "🔬", "🧫", "🧲", "🔭", "⚗️"], keeper: null, sells: [] },
   // Hàng giữa (cửa nhìn ra Market Street)
   { id: "furniture", name: "Home & Cozy", type: "furniture store", x: 62, z: 44, w: 22, d: 16, door: "west", exterior: "furniturebig", layout: "furnihall", size: { w: 40, d: 54, h: 10 },   // cạnh Verse Plaza (phía nam)
@@ -225,11 +225,23 @@ const CITY = [
     color: 0x343a40, roof: 0x212529, awning: 0xfab005, floor: 0x5c1a1a, wall: 0x3b2f2a, goods: ["🎬", "🍿", "🎟️", "🥤", "🎥", "⭐"],
     keeper: { name: "Jack – Ticket Seller", color: 0xfab005, greet: "Hi! The movie starts at seven. Would you like some popcorn?", hint: "Can I have some popcorn, please?" },
     sells: ["popcorn", "water"] },
+  // 01/12: Vườn khoa học (ô đất cũ "Botanical Garden", Wild Woods) – Mendel (đậu Hà Lan), Hải Thượng Lãn Ông (vườn thuốc nam)
+  { id: "garden", name: "Science Garden", type: "science garden", x: 80, z: 125, w: 20, d: 18, door: "north", exterior: "sciencegarden", layout: "gardenhall", size: { w: 32, d: 40, h: 9 },
+    color: 0xf1f3f5, roof: 0x74c0fc, awning: 0x51cf66, floor: 0xdfe8dc, wall: 0xe6fcf5, goods: [], keeper: null, sells: [] },
+  // 01/12: Đài Thiên Văn (ô đất cũ "Space Center", Tech Valley) – Galileo, Hubble, Armstrong (nhiệm vụ chương 4)
+  { id: "observatory", name: "City Observatory", type: "observatory", x: -125, z: -87, w: 16, d: 12, door: "north", exterior: "observatory", layout: "observatoryhall", size: { w: 28, d: 34, h: 12 },
+    color: 0xf1f3f5, roof: 0x1b2a4a, awning: 0x4dabf7, floor: 0x2b3550, wall: 0x1b2a4a, goods: [], keeper: null, sells: [] },
   // 30/11: nhiệm vụ danh nhân – Grand Archive (nhà The Knowledge Collector, ô đất cũ "Verse Hotel") + Đền Danh Nhân (cả ô phía nam, chỗ cũ nhà ga + hồ)
   { id: "archive", name: "Grand Archive", type: "archive", x: 34, z: 1, w: 30, d: 18, door: "west", exterior: "archive", layout: "archivehall", size: { w: 32, d: 44, h: 14 },
     color: 0xe9dcc0, roof: 0x3d4f5c, awning: 0x2f5d3a, floor: 0x6b4a32, wall: 0xe9dcc0, goods: [], keeper: null, sells: [] },
+  // 01/12: Phòng máy Codebreak = TẦNG TRÊN Grand Archive (inside: không có nhà riêng; lên bằng cầu thang xoắn trong Archive, mở từ minLv)
+  { id: "codebreak", name: "Codebreak Room", type: "computer room", inside: "archive", minLv: 64, x: 34, z: 1, w: 30, d: 18, door: "west", layout: "codebreakhall", size: { w: 26, d: 30, h: 6 },
+    color: 0x24332c, roof: 0x24332c, awning: 0x51cf66, floor: 0x4a3628, wall: 0x24332c, goods: [], keeper: null, sells: [] },
   { id: "scholars", name: "Hall of Scholars", type: "hall of scholars", x: 0, z: 112, w: 56, d: 56, door: "north", exterior: "scholarhall", layout: "scholarhall", size: { w: 108, d: 108, h: 22 },
-    color: 0xd9a441, roof: 0x6e3326, awning: 0x9b1c1c, floor: 0x7a3b2a, wall: 0xd9a441, goods: [], keeper: null, sells: [] }
+    color: 0xd9a441, roof: 0x6e3326, awning: 0x9b1c1c, floor: 0x7a3b2a, wall: 0xd9a441, goods: [], keeper: null, sells: [] },
+  // 30/11: nhiệm vụ danh nhân chương 3 – Xưởng Phát Minh (ô đất cũ "Tech Park"): xưởng gạch đỏ mái răng cưa, lắp ráp phát minh của Edison, Tesla, Carrier, Armstrong…
+  { id: "invent", name: "Invention Workshop", type: "invention workshop", x: -125, z: -112, w: 20, d: 16, door: "south", exterior: "inventshop", layout: "inventhall", size: { w: 32, d: 40, h: 10 },
+    color: 0x9a4a37, roof: 0x4c5560, awning: 0xc9a227, floor: 0x6e5a46, wall: 0x9a4a37, goods: [], keeper: null, sells: [] }
 ];
 
 /* ĐỊA ĐIỂM NGOÀI TRỜI (không có nhà, đi thẳng vào): x, z = tâm khu; keys = từ khóa khi hỏi "Where is …?" */
@@ -279,9 +291,7 @@ const METRO = [
 const LOTS = [
   { name: "Sports Center",    x: 30,   z: -93,  w: 16, d: 14, door: "west",  big: true },
   { name: "Swimming Pool",    x: 32,   z: -126, w: 14, d: 12, door: "west",  big: true },
-  { name: "Tech Park",        x: -125, z: -112, w: 20, d: 16, door: "south", big: true },
   { name: "Robotics Lab",     x: -75,  z: -87,  w: 12, d: 12, door: "north" },
-  { name: "Space Center",     x: -125, z: -87,  w: 16, d: 12, door: "north", big: true },
   { name: "House",            x: -140, z: -14,  w: 10, d: 10, door: "south" },
   { name: "House",            x: -110, z: -14,  w: 10, d: 10, door: "south" },
   { name: "House",            x: -140, z: 14,   w: 10, d: 10, door: "north" },
@@ -293,7 +303,6 @@ const LOTS = [
   { name: "Orchard",          x: -125, z: 80,   w: 20, d: 18, door: "north", big: true },
   { name: "Fish Pond",        x: -80,  z: 125,  w: 18, d: 16, door: "north" },
   { name: "Rice Field",       x: -125, z: 125,  w: 20, d: 18, door: "north" },
-  { name: "Botanical Garden", x: 80,   z: 125,  w: 20, d: 18, door: "north", big: true },
   // Đảo đấu trường: các trạm trò chơi đồng đội sẽ làm (mê cung The Maze đã có)
   { name: "Quiz Tower",       x: -240, z: -52, w: 16, d: 14, door: "east",  big: true },
   { name: "Word Race",        x: -240, z: 52,  w: 16, d: 14, door: "east",  big: true },
@@ -318,6 +327,105 @@ const AMBIENT = [
    kind = nhóm đồ: từ Lv.20 người chơi hỏi rõ hơn "What is this drink / food / tool / machine / plant / furniture / thing?"
    at = đồ bày ở khu nào trong nơi đó (đúng ngữ cảnh) – xem anchors trong index.html */
 const VOCAB = {
+  // VƯỜN KHOA HỌC (01/12): 26 món, thứ tự khớp chỗ bày trong parts/interiors/garden.js
+  garden: [
+    // peas
+    { w: "pea pod",           pic: "🫛", pos: "noun", kind: "plant", at: "peas", say: "It's a pea pod.", ex: "Open the pea pod and count the peas." },
+    { w: "pea seed",          pic: "🟢", pos: "noun", kind: "thing", at: "peas", say: "It's a pea seed.", ex: "Plant one pea seed in the soil." },
+    { w: "trellis",           pic: "🪜", pos: "noun", kind: "thing", at: "peas", say: "It's a trellis.", ex: "The pea plant climbs up the trellis." },
+    { w: "sprout",            pic: "🌱", pos: "noun", kind: "plant", at: "peas", say: "It's a sprout.", ex: "A small sprout comes out of the seed." },
+    { w: "tendril",           pic: "🌀", pos: "noun", kind: "plant", at: "peas", say: "It's a tendril.", ex: "The tendril holds the trellis." },
+    { w: "seedling tray",     pic: "🪴", pos: "noun", kind: "tool", at: "peas", say: "It's a seedling tray.", ex: "Put the seeds in the seedling tray." },
+    { w: "tally board",       pic: "📊", pos: "noun", kind: "thing", at: "peas", say: "It's a tally board.", ex: "Write 3 purple and 1 white on the tally board." },
+    // herbs
+    { w: "lemongrass",        pic: "🌿", pos: "noun", kind: "plant", at: "herbs", say: "It's lemongrass.", ex: "Lemongrass smells fresh and nice." },
+    { w: "perilla",           pic: "🍃", pos: "noun", kind: "plant", at: "herbs", say: "It's perilla.", ex: "Perilla leaves are green and purple." },
+    { w: "ginger",            pic: "🫚", pos: "noun", kind: "plant", at: "herbs", say: "It's ginger.", ex: "Ginger tea is warm." },
+    { w: "mugwort",           pic: "🌾", pos: "noun", kind: "plant", at: "herbs", say: "It's mugwort.", ex: "Mugwort leaves are grey-green." },
+    { w: "pennywort",         pic: "☘️", pos: "noun", kind: "plant", at: "herbs", say: "It's pennywort.", ex: "Pennywort grows in wet places." },
+    { w: "mortar and pestle", pic: "🥣", pos: "noun", kind: "tool", at: "herbs", say: "It's a mortar and pestle.", ex: "Crush the leaves with a mortar and pestle." },
+    { w: "earthenware pot",   pic: "🍯", pos: "noun", kind: "tool", at: "herbs", say: "It's an earthenware pot.", ex: "The old herbalist cooks herbs in an earthenware pot." },
+    { w: "herb cabinet",      pic: "🗄️", pos: "noun", kind: "furniture", at: "herbs", say: "It's a herb cabinet.", ex: "Each drawer of the herb cabinet has a name." },
+    // tools
+    { w: "hand trowel",       pic: "🥄", pos: "noun", kind: "tool", at: "tools", say: "It's a hand trowel.", ex: "Dig a small hole with a hand trowel." },
+    { w: "garden gloves",     pic: "🧤", pos: "noun", kind: "thing", at: "tools", say: "It's a pair of garden gloves.", ex: "Wear garden gloves to protect your hands." },
+    { w: "pruning shears",    pic: "✂️", pos: "noun", kind: "tool", at: "tools", say: "They're pruning shears.", ex: "Cut the dry branch with pruning shears." },
+    { w: "seed packet",       pic: "📦", pos: "noun", kind: "thing", at: "tools", say: "It's a seed packet.", ex: "Read the seed packet before you plant." },
+    { w: "plant label",       pic: "🏷️", pos: "noun", kind: "thing", at: "tools", say: "It's a plant label.", ex: "Write the name on the plant label." },
+    { w: "hand lens",         pic: "🔍", pos: "noun", kind: "tool", at: "tools", say: "It's a hand lens.", ex: "Look at the leaf with a hand lens." },
+    // pond
+    { w: "water lily",        pic: "🪷", pos: "noun", kind: "plant", at: "pond", say: "It's a water lily.", ex: "The water lily has a pink flower." },
+    { w: "lily pad",          pic: "🟩", pos: "noun", kind: "plant", at: "pond", say: "It's a lily pad.", ex: "A small frog sits on the lily pad." },
+    { w: "stone frog",        pic: "🐸", pos: "noun", kind: "thing", at: "pond", say: "It's a stone frog.", ex: "The stone frog sits by the pond." },
+    { w: "dragonfly",         pic: "🦋", pos: "noun", kind: "animal", at: "pond", say: "It's a dragonfly.", ex: "The dragonfly flies over the water." },
+    { w: "koi",               pic: "🐟", pos: "noun", kind: "animal", at: "pond", say: "It's a koi.", ex: "The orange koi swims under the lilies." }
+  ],
+  // PHÒNG MÁY CODEBREAK (01/12, tầng trên Grand Archive): 24 món, thứ tự khớp chỗ bày trong parts/interiors/codebreak.js
+  codebreak: [
+    // thẻ đục lỗ & máy bánh răng (cards)
+    { w: "punch card",       pic: "🎫", pos: "noun", kind: "thing",   at: "cards", say: "It's a punch card.",       ex: "The holes in a punch card tell the machine what to do." },
+    { w: "loom",             pic: "🧶", pos: "noun", kind: "machine", at: "cards", say: "It's a loom.",             ex: "The loom makes cloth with a pattern." },
+    { w: "brass gear",       pic: "⚙️", pos: "noun", kind: "thing",   at: "cards", say: "It's a brass gear.",       ex: "One brass gear turns the next one." },
+    { w: "crank",            pic: "🔃", pos: "noun", kind: "thing",   at: "cards", say: "It's a crank.",            ex: "Turn the crank to start the machine." },
+    { w: "card punch",       pic: "🕳️", pos: "noun", kind: "machine", at: "cards", say: "It's a card punch.",       ex: "The card punch makes small holes." },
+    { w: "stack of cards",   pic: "🗂️", pos: "noun", kind: "thing",   at: "cards", say: "It's a stack of cards.",   ex: "Keep the stack of cards in order." },
+    // máy mật mã & đàn piano (codes)
+    { w: "code machine",     pic: "🔐", pos: "noun", kind: "machine", at: "codes", say: "It's a code machine.",     ex: "The code machine hides a message." },
+    { w: "rotor",            pic: "🎡", pos: "noun", kind: "thing",   at: "codes", say: "It's a rotor.",            ex: "The rotor turns after every letter." },
+    { w: "secret message",   pic: "✉️", pos: "noun", kind: "thing",   at: "codes", say: "It's a secret message.",   ex: "Can you read this secret message?" },
+    { w: "codebreaking machine", pic: "🧮", pos: "noun", kind: "machine", at: "codes", say: "It's a codebreaking machine.", ex: "The codebreaking machine found the key." },
+    { w: "player piano",     pic: "🎹", pos: "noun", kind: "machine", at: "codes", say: "It's a player piano.",     ex: "A player piano plays by itself." },
+    { w: "piano roll",       pic: "📜", pos: "noun", kind: "thing",   at: "codes", say: "It's a piano roll.",       ex: "The holes in the piano roll make music." },
+    // mạng lưới (network)
+    { w: "network map",      pic: "🕸️", pos: "noun", kind: "thing",   at: "network", say: "It's a network map.",    ex: "The network map shows many paths." },
+    { w: "server rack",      pic: "🗄️", pos: "noun", kind: "machine", at: "network", say: "It's a server rack.",    ex: "The server rack is full of computers." },
+    { w: "network cable",    pic: "🔌", pos: "noun", kind: "thing",   at: "network", say: "It's a network cable.",  ex: "Plug in the network cable, please." },
+    { w: "modem",            pic: "📟", pos: "noun", kind: "machine", at: "network", say: "It's a modem.",          ex: "The modem sends messages down the line." },
+    { w: "status light",     pic: "🟢", pos: "noun", kind: "thing",   at: "network", say: "It's a status light.",   ex: "A green status light means OK." },
+    { w: "node",             pic: "🔵", pos: "noun", kind: "thing",   at: "network", say: "It's a node.",           ex: "Each node talks to the nodes near it." },
+    // toán học (math)
+    { w: "equation",         pic: "🟰", pos: "noun", kind: "thing",   at: "math", say: "It's an equation.",         ex: "Can you solve this equation?" },
+    { w: "Roman numerals",   pic: "🏛️", pos: "noun", kind: "thing",   at: "math", say: "They're Roman numerals.",  ex: "IV and VI are Roman numerals." },
+    { w: "astrolabe",        pic: "🧭", pos: "noun", kind: "tool",    at: "math", say: "It's an astrolabe.",        ex: "People used an astrolabe to read the stars." },
+    { w: "algebra book",     pic: "📕", pos: "noun", kind: "thing",   at: "math", say: "It's an algebra book.",     ex: "The algebra book is very old." },
+    { w: "book rack",        pic: "📚", pos: "noun", kind: "furniture", at: "math", say: "It's a book rack.",       ex: "The math books are on the book rack." },
+    { w: "digit",            pic: "🔢", pos: "noun", kind: "thing",   at: "math", say: "It's a digit.",             ex: "Seven is a digit." }
+  ],
+  // ĐÀI THIÊN VĂN (01/12): 28 món, thứ tự khớp chỗ bày trong parts/interiors/observatory.js
+  observatory: [
+    // kính thiên văn lớn (telescope)
+    { w: "eyepiece",         pic: "👁️", pos: "noun", kind: "thing",     at: "telescope", say: "It's an eyepiece.",         ex: "Look through the eyepiece." },
+    { w: "finder scope",     pic: "🔭", pos: "noun", kind: "tool",      at: "telescope", say: "It's a finder scope.",      ex: "Use the finder scope to find the Moon." },
+    { w: "telescope mount",  pic: "🗼", pos: "noun", kind: "machine",   at: "telescope", say: "It's a telescope mount.",   ex: "The telescope mount turns slowly." },
+    { w: "observing chair",  pic: "🪑", pos: "noun", kind: "furniture", at: "telescope", say: "It's an observing chair.",  ex: "Sit on the observing chair and look up." },
+    { w: "logbook",          pic: "📓", pos: "noun", kind: "thing",     at: "telescope", say: "It's a logbook.",           ex: "Write the time in the logbook." },
+    { w: "star atlas",       pic: "📘", pos: "noun", kind: "thing",     at: "telescope", say: "It's a star atlas.",        ex: "Find the stars in the star atlas." },
+    { w: "red flashlight",   pic: "🔦", pos: "noun", kind: "tool",      at: "telescope", say: "It's a red flashlight.",    ex: "A red flashlight is good at night." },
+    { w: "star dome",        pic: "🌌", pos: "noun", kind: "thing",     at: "telescope", say: "It's a star dome.",         ex: "Look up! The star dome is beautiful." },
+    // mô hình hệ Mặt Trời (planets)
+    { w: "solar system",     pic: "☀️", pos: "noun", kind: "thing",     at: "planets", say: "It's the solar system.",     ex: "There are eight planets in the solar system." },
+    { w: "orbit",            pic: "🔄", pos: "noun", kind: "thing",     at: "planets", say: "It's an orbit.",             ex: "The Earth moves in an orbit around the Sun." },
+    { w: "Jupiter",          pic: "🪐", pos: "noun", kind: "thing",     at: "planets", say: "It's Jupiter.",              ex: "Jupiter is the biggest planet." },
+    { w: "Mars",             pic: "🔴", pos: "noun", kind: "thing",     at: "planets", say: "It's Mars.",                 ex: "Mars is a red planet." },
+    { w: "asteroid",         pic: "🪨", pos: "noun", kind: "thing",     at: "planets", say: "It's an asteroid.",          ex: "An asteroid is a big space rock." },
+    { w: "display case",     pic: "🗄️", pos: "noun", kind: "furniture", at: "planets", say: "It's a display case.",       ex: "Don't touch the display case, please." },
+    { w: "comet",            pic: "☄️", pos: "noun", kind: "thing",     at: "planets", say: "It's a comet.",              ex: "A comet has a long, bright tail." },
+    // góc du hành vũ trụ (space)
+    { w: "visor",            pic: "🥽", pos: "noun", kind: "thing",     at: "space", say: "It's a visor.",                ex: "The gold visor stops the bright sunlight." },
+    { w: "moon boots",       pic: "🥾", pos: "noun", kind: "thing",     at: "space", say: "They're moon boots.",          ex: "Moon boots leave big footprints." },
+    { w: "spacesuit",        pic: "🧑‍🚀", pos: "noun", kind: "thing",     at: "space", say: "It's a spacesuit.",            ex: "An astronaut wears a spacesuit." },
+    { w: "moon rock",        pic: "🌑", pos: "noun", kind: "thing",     at: "space", say: "It's a moon rock.",            ex: "This moon rock is very old." },
+    { w: "lunar module",     pic: "🛸", pos: "noun", kind: "machine",   at: "space", say: "It's a lunar module.",         ex: "The lunar module landed on the Moon." },
+    { w: "landing leg",      pic: "🦿", pos: "noun", kind: "thing",     at: "space", say: "It's a landing leg.",          ex: "The landing leg stands on the dust." },
+    { w: "model rocket",     pic: "🚀", pos: "noun", kind: "thing",     at: "space", say: "It's a model rocket.",         ex: "We built a model rocket at school." },
+    // ảnh thiên văn + cổng Mặt Trăng (photo)
+    { w: "glass plate",      pic: "🎞️", pos: "noun", kind: "thing",     at: "photo", say: "It's a glass plate.",          ex: "Old star photos are on a glass plate." },
+    { w: "light box",        pic: "💡", pos: "noun", kind: "machine",   at: "photo", say: "It's a light box.",            ex: "Put the photo on the light box." },
+    { w: "lens cap",         pic: "⚫", pos: "noun", kind: "thing",     at: "photo", say: "It's a lens cap.",             ex: "Put the lens cap back, please." },
+    { w: "galaxy",           pic: "🌀", pos: "noun", kind: "thing",     at: "photo", say: "It's a galaxy.",               ex: "A galaxy has millions of stars." },
+    { w: "full moon",        pic: "🌕", pos: "noun", kind: "thing",     at: "photo", say: "It's a full moon.",            ex: "Tonight there is a full moon." },
+    { w: "portal",           pic: "⭕", pos: "noun", kind: "thing",     at: "photo", say: "It's a portal.",               ex: "The portal goes to the Moon." }
+  ],
   police: [
     // quầy tiếp dân (desk)
     { w: "service counter",  pic: "🛎️", pos: "noun", kind: "furniture", at: "desk", say: "It's a service counter.",     ex: "Ask for help at the service counter." },
@@ -528,7 +636,7 @@ const VOCAB = {
     // lối vào, trần
     { w: "mailbox",          pic: "📫", pos: "noun", kind: "thing",   at: "door", say: "It's a mailbox.",          ex: "Put your letter in the mailbox." },
     { w: "ATM",              pic: "🏧", pos: "noun", kind: "machine", at: "door", say: "It's an ATM.",             ex: "I take money from the ATM." },
-    { w: "fan",              pic: "🪭", pos: "noun", kind: "machine", at: "ceiling", say: "It's a fan.",           ex: "The fan keeps us cool." },
+    { w: "fan",              pic: "🌪️", pos: "noun", kind: "machine", at: "ceiling", say: "It's a fan.",           ex: "The fan keeps us cool." },
     { w: "lamp",             pic: "💡", pos: "noun", kind: "thing",   at: "ceiling", say: "It's a lamp.",          ex: "The lamps hang from the ceiling." },
     { w: "arch",             pic: "🌉", pos: "noun", kind: "thing",   at: "ceiling", say: "It's an arch.",         ex: "The green arches are very old." }
   ],
@@ -1161,6 +1269,41 @@ const VOCAB = {
     { w: "receipt printer",  pic: "🧾", pos: "noun", kind: "machine", at: "cashier", say: "It's a receipt printer.",  ex: "The receipt printer gives you a bill." },
     { w: "warranty card",    pic: "📄", pos: "noun", kind: "thing",   at: "cashier", say: "It's a warranty card.",    ex: "Keep the warranty card for two years." }
   ],
+  // SCIENCE LAB (30/11): phòng thí nghiệm – 28 món, thứ tự khớp chỗ bày trong parts/interiors/sciencelab.js
+  lab: [
+    // biology
+    { w: "microscope slide",  pic: "🔬", pos: "noun", kind: "thing", at: "biology", say: "It's a microscope slide.", ex: "Put a drop of water on the microscope slide." },
+    { w: "pipette",           pic: "💧", pos: "noun", kind: "tool", at: "biology", say: "It's a pipette.", ex: "Use a pipette to take one drop." },
+    { w: "incubator",         pic: "🌡️", pos: "noun", kind: "machine", at: "biology", say: "It's an incubator.", ex: "The bacteria grow in the incubator." },
+    { w: "biosafety cabinet", pic: "🧫", pos: "noun", kind: "machine", at: "biology", say: "It's a biosafety cabinet.", ex: "Work with germs in the biosafety cabinet." },
+    { w: "specimen jar",      pic: "🫙", pos: "noun", kind: "thing", at: "biology", say: "It's a specimen jar.", ex: "The leaf is in the specimen jar." },
+    { w: "agar plate",        pic: "🧫", pos: "noun", kind: "thing", at: "biology", say: "It's an agar plate.", ex: "Germs grow on the agar plate." },
+    { w: "cotton swab",       pic: "🧵", pos: "noun", kind: "tool", at: "biology", say: "It's a cotton swab.", ex: "Touch the table with a cotton swab." },
+    // chemistry
+    { w: "fume hood",         pic: "💨", pos: "noun", kind: "machine", at: "chemistry", say: "It's a fume hood.", ex: "Open the bottle in the fume hood." },
+    { w: "periodic table",    pic: "🧮", pos: "noun", kind: "thing", at: "chemistry", say: "It's a periodic table.", ex: "Find oxygen on the periodic table." },
+    { w: "test tube rack",    pic: "🧪", pos: "noun", kind: "furniture", at: "chemistry", say: "It's a test tube rack.", ex: "Put the tubes in the test tube rack." },
+    { w: "conical flask",     pic: "⚗️", pos: "noun", kind: "tool", at: "chemistry", say: "It's a conical flask.", ex: "Pour the blue water into the conical flask." },
+    { w: "Bunsen burner",     pic: "🔥", pos: "noun", kind: "machine", at: "chemistry", say: "It's a Bunsen burner.", ex: "Light the Bunsen burner carefully." },
+    { w: "funnel",            pic: "🔻", pos: "noun", kind: "tool", at: "chemistry", say: "It's a funnel.", ex: "Use a funnel to pour water." },
+    { w: "distilled water",   pic: "💧", pos: "noun", kind: "thing", at: "chemistry", say: "It's distilled water.", ex: "We wash the glass with distilled water." },
+    // physics
+    { w: "horseshoe magnet",  pic: "🧲", pos: "noun", kind: "thing", at: "physics", say: "It's a horseshoe magnet.", ex: "The horseshoe magnet pulls the nails." },
+    { w: "X-ray tube",        pic: "☢️", pos: "noun", kind: "machine", at: "physics", say: "It's an X-ray tube.", ex: "Röntgen found X-rays with a tube like this." },
+    { w: "tuning fork",       pic: "🎵", pos: "noun", kind: "tool", at: "physics", say: "It's a tuning fork.", ex: "The tuning fork makes a clear sound." },
+    { w: "battery",           pic: "🔋", pos: "noun", kind: "thing", at: "physics", say: "It's a battery.", ex: "The battery makes the bulb light up." },
+    { w: "convex lens",       pic: "🔎", pos: "noun", kind: "tool", at: "physics", say: "It's a convex lens.", ex: "A convex lens makes things look bigger." },
+    { w: "pendulum",          pic: "⏳", pos: "noun", kind: "thing", at: "physics", say: "It's a pendulum.", ex: "The pendulum swings left and right." },
+    { w: "hot plate",         pic: "♨️", pos: "noun", kind: "machine", at: "physics", say: "It's a hot plate.", ex: "Heat the milk on the hot plate." },
+    // safety
+    { w: "apron",             pic: "🥼", pos: "noun", kind: "thing", at: "safety", say: "It's an apron.", ex: "Wear an apron to keep your clothes clean." },
+    { w: "face shield",       pic: "😷", pos: "noun", kind: "thing", at: "safety", say: "It's a face shield.", ex: "Wear a face shield when you pour acid." },
+    { w: "hand sanitizer",    pic: "🧴", pos: "noun", kind: "thing", at: "safety", say: "It's hand sanitizer.", ex: "Use hand sanitizer before you leave." },
+    { w: "eye wash station",  pic: "👁️", pos: "noun", kind: "machine", at: "safety", say: "It's an eye wash station.", ex: "Go to the eye wash station if water splashes your eyes." },
+    { w: "fire blanket",      pic: "🧯", pos: "noun", kind: "thing", at: "safety", say: "It's a fire blanket.", ex: "Cover the small fire with a fire blanket." },
+    { w: "safety shower",     pic: "🚿", pos: "noun", kind: "machine", at: "safety", say: "It's a safety shower.", ex: "Pull the handle of the safety shower." },
+    { w: "spill kit",         pic: "🪣", pos: "noun", kind: "thing", at: "safety", say: "It's a spill kit.", ex: "Use the spill kit to clean the floor." }
+  ],
   // GRAND ARCHIVE (30/11): kho lưu trữ cổ của The Knowledge Collector – 23 món, thứ tự khớp chỗ bày trong parts/interiors/archive.js
   archive: [
     // gian kệ (stacks)
@@ -1190,6 +1333,41 @@ const VOCAB = {
     { w: "spiral staircase", pic: "🌀", pos: "noun", kind: "thing",     at: "stairs", say: "It's a spiral staircase.", ex: "The spiral staircase goes up and up." },
     { w: "padlock",          pic: "🔒", pos: "noun", kind: "thing",     at: "stairs", say: "It's a padlock.",          ex: "The door has a big padlock." },
     { w: "handrail",         pic: "🦯", pos: "noun", kind: "thing",     at: "stairs", say: "It's a handrail.",         ex: "Hold the handrail on the stairs." }
+  ],
+  // XƯỞNG PHÁT MINH (30/11): 28 món, thứ tự khớp chỗ bày trong parts/interiors/invent.js (mỗi khu đúng thứ tự chỗ bày)
+  invent: [
+    // bàn điện (electric)
+    { w: "battery pack", pic: "🔋", pos: "noun", kind: "thing", at: "electric", say: "It's a battery pack.", ex: "The battery pack gives power to the lamp." },
+    { w: "light switch", pic: "💡", pos: "noun", kind: "thing", at: "electric", say: "It's a light switch.", ex: "Push the light switch to turn on the lamp." },
+    { w: "copper wire", pic: "🧵", pos: "noun", kind: "thing", at: "electric", say: "It's copper wire.", ex: "Electricity runs through the copper wire." },
+    { w: "filament", pic: "🌟", pos: "noun", kind: "thing", at: "electric", say: "It's a filament.", ex: "The thin filament glows inside the bulb." },
+    { w: "hand generator", pic: "🔌", pos: "noun", kind: "machine", at: "electric", say: "It's a hand generator.", ex: "Turn the handle of the hand generator." },
+    { w: "wire coil", pic: "🌀", pos: "noun", kind: "thing", at: "electric", say: "It's a wire coil.", ex: "A wire coil can make a magnet." },
+    { w: "spark", pic: "⚡", pos: "noun", kind: "thing", at: "electric", say: "It's a spark.", ex: "Look! A blue spark jumps from the coil." },
+    // bàn máy & di chuyển (engine)
+    { w: "steam engine", pic: "🚂", pos: "noun", kind: "machine", at: "engine", say: "It's a steam engine.", ex: "The steam engine makes the wheel go round." },
+    { w: "gear", pic: "⚙️", pos: "noun", kind: "thing", at: "engine", say: "It's a gear.", ex: "One gear turns the next gear." },
+    { w: "crank handle", pic: "🔧", pos: "noun", kind: "tool", at: "engine", say: "It's a crank handle.", ex: "Turn the crank handle with your hand." },
+    { w: "propeller", pic: "🌪️", pos: "noun", kind: "thing", at: "engine", say: "It's a propeller.", ex: "The wooden propeller spins very fast." },
+    { w: "bicycle wheel", pic: "🚲", pos: "noun", kind: "thing", at: "engine", say: "It's a bicycle wheel.", ex: "The bicycle wheel has many thin spokes." },
+    { w: "toy train", pic: "🚆", pos: "noun", kind: "thing", at: "engine", say: "It's a toy train.", ex: "The toy train runs around the track." },
+    { w: "biplane", pic: "🛩️", pos: "noun", kind: "thing", at: "engine", say: "It's a biplane.", ex: "A biplane has two pairs of wings." },
+    // làm lạnh & không gian (cooling)
+    { w: "copper pipe", pic: "🟠", pos: "noun", kind: "thing", at: "cooling", say: "It's a copper pipe.", ex: "Cold water runs through the copper pipe." },
+    { w: "cooling fan", pic: "🌬️", pos: "noun", kind: "machine", at: "cooling", say: "It's a cooling fan.", ex: "The cooling fan blows cool air." },
+    { w: "cooling unit", pic: "❄️", pos: "noun", kind: "machine", at: "cooling", say: "It's a cooling unit.", ex: "The old cooling unit makes the room cold." },
+    { w: "ice block", pic: "🧊", pos: "noun", kind: "thing", at: "cooling", say: "It's an ice block.", ex: "The ice block melts in the sun." },
+    { w: "pressure gauge", pic: "⏲️", pos: "noun", kind: "tool", at: "cooling", say: "It's a pressure gauge.", ex: "Read the pressure gauge before you open the valve." },
+    { w: "oxygen tank", pic: "🫧", pos: "noun", kind: "thing", at: "cooling", say: "It's an oxygen tank.", ex: "Divers and pilots carry an oxygen tank." },
+    { w: "space helmet", pic: "👨‍🚀", pos: "noun", kind: "thing", at: "cooling", say: "It's a space helmet.", ex: "An astronaut wears a space helmet." },
+    // bàn thợ & bản vẽ (tools)
+    { w: "vise", pic: "🗜️", pos: "noun", kind: "tool", at: "tools", say: "It's a vise.", ex: "The vise holds the metal tight." },
+    { w: "soldering iron", pic: "🔥", pos: "noun", kind: "tool", at: "tools", say: "It's a soldering iron.", ex: "Be careful! The soldering iron is very hot." },
+    { w: "pliers", pic: "🪛", pos: "noun", kind: "tool", at: "tools", say: "They're pliers.", ex: "Hold the thin wire with the pliers." },
+    { w: "hammer", pic: "🔨", pos: "noun", kind: "tool", at: "tools", say: "It's a hammer.", ex: "Hit the nail with the hammer." },
+    { w: "saw", pic: "🪚", pos: "noun", kind: "tool", at: "tools", say: "It's a saw.", ex: "Cut the wood with the saw." },
+    { w: "anvil", pic: "⚒️", pos: "noun", kind: "tool", at: "tools", say: "It's an anvil.", ex: "The smith hits hot iron on the anvil." },
+    { w: "blueprint", pic: "📘", pos: "noun", kind: "thing", at: "tools", say: "It's a blueprint.", ex: "The blueprint shows how to build the machine." }
   ],
   // ĐỀN DANH NHÂN (30/11): 24 món, thứ tự khớp chỗ bày trong parts/interiors/scholars.js
   scholars: [

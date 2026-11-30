@@ -4,6 +4,445 @@
    Mỗi bước có thể có "card": trả lời đúng bước đó thì người chơi nhận thẻ từ vựng.
    w = từ/cụm từ, pic = hình (emoji), ex = câu ví dụ. */
 const LESSONS = [
+/* ===== ĐIỂM NHIỆM VỤ NGOÀI TRỜI (01/12, parts/world/questspots.js): thợ mỏ Sunset Canyon, bác nông dân Maple Highlands, nhạc công quảng trường ===== */
+{
+  name: "Rocco – Miner", color: 0xe8590c, x: 192, z: -5.2,
+  steps: [
+    { say: "Hello there! Be careful. This is an old mine.",
+      card: { w: "mine", pic: "⛏️", ex: "People dig for rocks in a mine." },
+      choices: [
+        { t: "OK, I’ll be careful. What do you dig for?", ok: true,  fb: "Good question! +10" },
+        { t: "I careful be.",                             ok: false, fb: "Hãy nói: “I’ll be careful.”" },
+        { t: "I want to sleep in the mine.",              ok: false, fb: "Ối, trong mỏ tối và nguy hiểm lắm :)" } ] },
+    { say: "We dig for coal. Coal burns and makes heat for trains.",
+      card: { w: "coal", pic: "🪨", ex: "Coal is black and it burns." },
+      choices: [
+        { t: "So old trains used coal!",  ok: true,  fb: "Yes, steam trains! +10" },
+        { t: "Coal are white.",           ok: false, fb: "Than màu đen: “Coal is black.”" },
+        { t: "So trains eat coal for lunch.", ok: false, fb: "Haha! Than được đốt để tạo hơi nước." } ] },
+    { say: "Some rocks here are special. Scientists study them in labs.",
+      q: { w: "What do … study?", pic: "🔬", ex: "What do scientists study?" },
+      card: { w: "study", pic: "📚", ex: "Scientists study rocks in the lab." },
+      choices: [
+        { t: "Can I take a rock to the lab?", ok: true,  fb: "Sure! Take one from the cart. +10" },
+        { t: "Can I taking a rock?",          ok: false, fb: "Sau “can” dùng động từ nguyên mẫu: “Can I take…?”" },
+        { t: "Rocks are boring.",             ok: false, fb: "Không đâu! Có những viên đá rất đặc biệt đấy." } ] }
+  ]
+},
+{
+  name: "Grandpa Hai – Dairy Farmer", color: 0x8d5a2b, x: 181.5, z: -167.2,
+  steps: [
+    { say: "Good morning! My cows give fresh milk every day.",
+      card: { w: "fresh milk", pic: "🥛", ex: "The cows give fresh milk every day." },
+      choices: [
+        { t: "Wow! Can I see the cows?", ok: true,  fb: "Of course! +10" },
+        { t: "Cows gives milk.",         ok: false, fb: "“Cows” số nhiều → “give”." },
+        { t: "Milk comes from the shop only.", ok: false, fb: "Haha! Sữa đến từ những chú bò này đấy." } ] },
+    { say: "Milk goes bad fast on hot days. So I keep it cold.",
+      card: { w: "go bad", pic: "🤢", ex: "Milk goes bad on hot days." },
+      choices: [
+        { t: "Good idea! Cold milk stays fresh longer.", ok: true,  fb: "That’s right! +10" },
+        { t: "Milk go bad cold.",                        ok: false, fb: "Hãy nói: “Cold milk stays fresh longer.”" },
+        { t: "I put my milk in the sun.",                ok: false, fb: "Ối! Để ngoài nắng sữa sẽ hỏng nhanh." } ] },
+    { say: "Can you help me carry this milk can to the gate?",
+      q: { w: "Can you help me…?", pic: "🤝", ex: "Can you help me carry this?" },
+      card: { w: "carry", pic: "🫴", ex: "I can carry the milk can." },
+      choices: [
+        { t: "Sure! I can carry it for you.", ok: true,  fb: "Thank you, kind helper! +10" },
+        { t: "Sure! I carrying it.",          ok: false, fb: "Hãy nói: “I can carry it.”" },
+        { t: "No, I am a cow.",               ok: false, fb: "Haha! Hãy giúp bác nhé :)" } ] }
+  ]
+},
+{
+  name: "Lena – Street Musician", color: 0xae3ec9, x: -3.4, z: 19.6,
+  steps: [
+    { say: "Hi! Do you like my song? I play the violin every afternoon.",
+      card: { w: "violin", pic: "🎻", ex: "She plays the violin in the square." },
+      choices: [
+        { t: "Yes! It’s beautiful.",   ok: true,  fb: "Thank you! +10" },
+        { t: "Yes! It beautiful.",     ok: false, fb: "Thiếu “is”: “It’s beautiful.”" },
+        { t: "I play the violin yesterday.", ok: false, fb: "Chuyện hôm qua dùng quá khứ: “I played…”" } ] },
+    { say: "Music is like math. The notes follow a pattern.",
+      card: { w: "pattern", pic: "🔁", ex: "The notes follow a pattern." },
+      choices: [
+        { t: "Cool! Music and math go together.", ok: true,  fb: "Exactly! +10" },
+        { t: "Music is not sound.",               ok: false, fb: "Âm nhạc là âm thanh có quy luật (pattern) đấy." },
+        { t: "Pattern is a food.",                ok: false, fb: "Haha! Pattern là quy luật lặp lại." } ] },
+    { say: "Can you clap the rhythm with me? One, two, three!",
+      q: { w: "Can you clap…?", pic: "👏", ex: "Can you clap with me?" },
+      card: { w: "clap", pic: "👏", ex: "Let’s clap the rhythm together." },
+      choices: [
+        { t: "Sure! One, two, three!",    ok: true,  fb: "Great rhythm! +10" },
+        { t: "Sure! I clapping.",         ok: false, fb: "Hãy nói: “Sure! Let’s clap!”" },
+        { t: "No, my hands are sleeping.", ok: false, fb: "Haha! Thử vỗ tay cùng nhé :)" } ] }
+  ]
+},
+{
+  name: "Oscar – Projectionist", color: 0x495057, place: "cinema", x: -5, z: -3,
+  steps: [
+    { say: "Hello! I show the movies here. Do you like old films?",
+      card: { w: "film", pic: "🎞️", ex: "This is a very old film." },
+      choices: [
+        { t: "Yes! Old films are cool.", ok: true,  fb: "Me too! +10" },
+        { t: "Yes! Old film is cool are.", ok: false, fb: "Hãy nói: “Old films are cool.”" },
+        { t: "I eat films.",             ok: false, fb: "Haha! Phim để xem, không để ăn :)" } ] },
+    { say: "A film reel is a long strip of small pictures. The pictures move very fast.",
+      card: { w: "film reel", pic: "🎬", ex: "The film reel goes round and round." },
+      choices: [
+        { t: "So the pictures look like they move!", ok: true,  fb: "Exactly! +10" },
+        { t: "So pictures is moving slow.",         ok: false, fb: "Các hình chạy rất NHANH nên trông như đang chuyển động." },
+        { t: "A reel is a fish.",                    ok: false, fb: "Haha! Reel ở đây là cuộn phim." } ] },
+    { say: "What kind of movies do you like?",
+      q: { w: "What kind of…?", pic: "🍿", ex: "What kind of movies do you like?" },
+      card: { w: "cartoons", pic: "📺", ex: "I like cartoons and space movies." },
+      choices: [
+        { t: "I like cartoons and space movies.", ok: true,  fb: "Great taste! +10" },
+        { t: "I likes cartoons.",                 ok: false, fb: "“I” đi với “like” (không có s)." },
+        { t: "Movies like me.",                   ok: false, fb: "Hãy nói: “I like cartoons.”" } ] }
+  ]
+},
+{
+  name: "Gus – Gardener", color: 0x2f9e44, place: "garden", x: -4, z: 4,
+  steps: [
+    { say: "Hello! These plants look dry. What do they need?",
+      card: { w: "They need water.", pic: "💧", ex: "The plants are dry. They need water." },
+      choices: [
+        { t: "They need water.", ok: true, fb: "Yes! Water helps them grow. +10" },
+        { t: "They need a phone.", ok: false, fb: "Plants don’t use phones :)" },
+        { t: "Need water they.", ok: false, fb: "Say “They need water.”" } ] },
+    { say: "Good! And what else do plants need to grow?",
+      q: { w: "What else…?", pic: "❓", ex: "What else do plants need?" },
+      card: { w: "sunlight", pic: "☀️", ex: "Plants need sunlight to grow." },
+      choices: [
+        { t: "They need sunlight.", ok: true, fb: "Right! Sun and water. +10" },
+        { t: "They need loud music.", ok: false, fb: "Hmm, not music. Think of the sun!" },
+        { t: "Sun plants need.", ok: false, fb: "Say “They need sunlight.”" } ] },
+    { say: "I water the plants early. When do you water plants?",
+      q: { w: "When do you…?", pic: "⏰", ex: "When do you water the plants?" },
+      card: { w: "every morning", pic: "🌅", ex: "I water the plants every morning." },
+      choices: [
+        { t: "I water them every morning.", ok: true, fb: "Nice routine! +10" },
+        { t: "I water them with the moon.", ok: false, fb: "Haha! Try “every morning.”" },
+        { t: "Morning water I every.", ok: false, fb: "Say “every morning.”" } ] }
+  ]
+},
+{
+  name: "Ms. Daisy – Pea Guide", color: 0x9c36b5, place: "garden", x: -3.6, z: -6.5,
+  steps: [
+    { say: "Look at these pea flowers. What colour are they?",
+      card: { w: "purple", pic: "🟣", ex: "The pea flowers are purple and white." },
+      choices: [
+        { t: "They are purple and white.", ok: true, fb: "Yes! Two colours. +10" },
+        { t: "They are blue elephants.", ok: false, fb: "Haha! Look again: purple and white." },
+        { t: "They is purple white.", ok: false, fb: "Say “They are purple and white.”" } ] },
+    { say: "Peas are special. A baby plant is like its mother and father. What does it look like?",
+      q: { w: "What does it look like?", pic: "🔍", ex: "What does the baby plant look like?" },
+      card: { w: "parents", pic: "👨‍👩‍👧", ex: "A baby plant looks like its parents." },
+      choices: [
+        { t: "It looks like its parents.", ok: true, fb: "Exactly! +10" },
+        { t: "It looks like a car.", ok: false, fb: "Not a car :) Think of mum and dad." },
+        { t: "Parents like it looks.", ok: false, fb: "Say “It looks like its parents.”" } ] },
+    { say: "A man called Mendel studied peas. What did he do with the plants?",
+      card: { w: "count", pic: "🔢", ex: "He counted the plants carefully." },
+      choices: [
+        { t: "He counted the plants.", ok: true, fb: "Great! He counted and wrote everything. +10" },
+        { t: "He ate all the peas.", ok: false, fb: "Haha, no! He counted them." },
+        { t: "He count plant.", ok: false, fb: "Past tense: “He counted the plants.”" } ] }
+  ]
+},
+{
+  name: "Grandma Lua – Herbalist", color: 0xb08968, place: "garden", x: 4.5, z: -4.5,
+  steps: [
+    { say: "Welcome! This is lemongrass. It smells fresh. Do you like the smell?",
+      card: { w: "smell", pic: "👃", ex: "Lemongrass smells fresh." },
+      choices: [
+        { t: "Yes, it smells fresh!", ok: true, fb: "Lovely! +10" },
+        { t: "Yes, it smell eat.", ok: false, fb: "Say “It smells fresh.”" },
+        { t: "No, I smell with my hand.", ok: false, fb: "We smell with our nose :)" } ] },
+    { say: "If you feel sick, who do you ask first?",
+      q: { w: "Who do you ask…?", pic: "❓", ex: "Who do you ask when you feel sick?" },
+      card: { w: "Ask a doctor.", pic: "👩‍⚕️", ex: "If you feel sick, ask a doctor." },
+      choices: [
+        { t: "I ask a doctor.", ok: true, fb: "Very wise! +10" },
+        { t: "I ask my pet fish.", ok: false, fb: "Haha! A doctor knows best." },
+        { t: "Doctor ask I.", ok: false, fb: "Say “I ask a doctor.”" } ] },
+    { say: "Good! This ginger tea is warm. Would you like to smell it?",
+      card: { w: "warm", pic: "🍵", ex: "Ginger tea is warm." },
+      choices: [
+        { t: "Yes, please. It’s warm!", ok: true, fb: "Polite! +10" },
+        { t: "Yes, it is ice.", ok: false, fb: "Warm, not ice :)" },
+        { t: "Please yes warm.", ok: false, fb: "Try “Yes, please.”" } ] }
+  ]
+},
+{
+  name: "Pam – Garden Volunteer", color: 0xe8590c, place: "garden", x: 4.5, z: 4.5, minLv: 5,
+  steps: [
+    { say: "Hi! I’m a volunteer. Have you ever grown a plant?",
+      q: { w: "Have you ever…?", pic: "🌱", ex: "Have you ever grown a plant?" },
+      card: { w: "I’ve grown…", pic: "🌻", ex: "I’ve grown a sunflower at home." },
+      choices: [
+        { t: "Yes, I’ve grown a sunflower.", ok: true, fb: "Wonderful! +10" },
+        { t: "Yes, I grow yesterday.", ok: false, fb: "Try “I’ve grown…”" },
+        { t: "Plant has ever me.", ok: false, fb: "Say “Yes, I’ve grown a plant.”" } ] },
+    { say: "If it doesn’t rain, what should we do for the plants?",
+      card: { w: "We should water them.", pic: "🚿", ex: "If it doesn’t rain, we should water them." },
+      choices: [
+        { t: "We should water them.", ok: true, fb: "Correct! +10" },
+        { t: "We should cut them.", ok: false, fb: "Cutting won’t help :)" },
+        { t: "Water should we them.", ok: false, fb: "Try “We should water them.”" } ] },
+    { say: "Why is it important to take care of plants?",
+      q: { w: "Why is it important…?", pic: "🌍", ex: "Why is it important to take care of plants?" },
+      card: { w: "fresh air", pic: "🌬️", ex: "Plants give us fresh air." },
+      choices: [
+        { t: "Because plants give us fresh air.", ok: true, fb: "Great answer! +10" },
+        { t: "Because they are noisy.", ok: false, fb: "Think about air and food!" },
+        { t: "Because plant air.", ok: false, fb: "Try “Because plants give us fresh air.”" } ] }
+  ]
+},
+/* ===== MẶT TRĂNG (rift-moon.js, 01/12): 2 NPC ngoài trời, toạ độ thế giới (tâm khu = 2300, 0) ===== */
+{
+  name: "Astro Rey – Moon Guide", color: 0xf1f3f5, x: 2304.5, z: 5.5,
+  steps: [
+    { say: "Welcome to the Moon! Look up. Can you see the Earth?",
+      card: { w: "Earth", pic: "🌍", ex: "I can see the Earth in the sky." },
+      choices: [
+        { t: "Yes, I can see the Earth!", ok: true, fb: "Yes! It is blue and beautiful. +10" },
+        { t: "Yes, I can see a banana.", ok: false, fb: "Haha! Look up: it’s the blue Earth." },
+        { t: "I see can Earth.", ok: false, fb: "Say “I can see the Earth.”" } ] },
+    { say: "There is no air on the Moon. What do we wear to breathe?",
+      q: { w: "What do we wear…?", pic: "🧑‍🚀", ex: "What do we wear on the Moon?" },
+      card: { w: "space suit", pic: "🧑‍🚀", ex: "We wear a space suit on the Moon." },
+      choices: [
+        { t: "We wear a space suit.", ok: true, fb: "Right! The suit gives us air. +10" },
+        { t: "We wear a swimsuit.", ok: false, fb: "Not a swimsuit :) Try “space suit.”" },
+        { t: "Wear we suit space.", ok: false, fb: "Say “We wear a space suit.”" } ] },
+    { say: "The Moon is light, so we can jump very high! How high can you jump?",
+      q: { w: "How high can you…?", pic: "🦘", ex: "How high can you jump?" },
+      card: { w: "jump high", pic: "🦘", ex: "I can jump very high on the Moon." },
+      choices: [
+        { t: "I can jump very high here!", ok: true, fb: "Yes! Gravity is small here. +10" },
+        { t: "I can swim high.", ok: false, fb: "Jump, not swim :)" },
+        { t: "I jumping high Moon.", ok: false, fb: "Say “I can jump high.”" } ] }
+  ]
+},
+{
+  name: "Dr. Selene – Moon Scientist", color: 0x7048e8, x: 2311.5, z: -1,
+  steps: [
+    { say: "Look at the footprints. They stay here for a very long time. Why?",
+      card: { w: "There is no wind.", pic: "💨", ex: "There is no wind on the Moon." },
+      choices: [
+        { t: "Because there is no wind.", ok: true, fb: "Exactly! Nothing moves the dust. +10" },
+        { t: "Because the Moon is hot soup.", ok: false, fb: "Haha, no! Think about wind." },
+        { t: "Because wind is many.", ok: false, fb: "Try “Because there is no wind.”" } ] },
+    { say: "Good! Is there any air on the Moon?",
+      q: { w: "Is there any…?", pic: "❓", ex: "Is there any air on the Moon?" },
+      card: { w: "There is no air.", pic: "🚫", ex: "There is no air on the Moon." },
+      choices: [
+        { t: "No, there isn’t any air.", ok: true, fb: "Correct! +10" },
+        { t: "Yes, there is air tea.", ok: false, fb: "Haha! No air on the Moon." },
+        { t: "No air there is not.", ok: false, fb: "Say “There isn’t any air.”" } ] },
+    { say: "From the Moon, the Earth looks small and blue. What do you think?",
+      card: { w: "beautiful", pic: "🌍", ex: "The Earth looks small and beautiful." },
+      choices: [
+        { t: "It looks small and beautiful.", ok: true, fb: "Lovely answer! +10" },
+        { t: "It looks like a pizza.", ok: false, fb: "Haha! It is blue and round." },
+        { t: "Beautiful small looks it.", ok: false, fb: "Say “It looks beautiful.”" } ] }
+  ]
+},
+/* ===== CODEBREAK ROOM (Phòng máy Codebreak, tầng trên Grand Archive, 01/12 – 26 × 30 m) ===== */
+{
+  name: "Ms. Kira – Codebreaker", color: 0x2f9e44, place: "codebreak", x: 5.2, z: 5.4,
+  steps: [
+    { say: "Psst! This is a secret message. Can you help me read it?",
+      card: { w: "secret", pic: "🤫", ex: "This is a secret message." },
+      choices: [
+        { t: "Sure! I love puzzles.",   ok: true,  fb: "Great! +10" },
+        { t: "Sure! I loving puzzles.", ok: false, fb: "Hãy nói: “I love puzzles.”" },
+        { t: "I will tell everyone.",   ok: false, fb: "Shh! Bí mật thì phải giữ kín nhé :)" } ] },
+    { say: "Each letter moves one step. B is A, C is B. So what is “DBU”?",
+      q: { w: "What is…?", pic: "❓", ex: "What is this word?" },
+      card: { w: "code", pic: "🔐", ex: "We break the code letter by letter." },
+      choices: [
+        { t: "It’s “CAT”!",  ok: true,  fb: "You broke the code! +10" },
+        { t: "It’s “DOG”!",  ok: false, fb: "Lùi mỗi chữ 1 bước: D→C, B→A, U→T." },
+        { t: "It are cat.",  ok: false, fb: "Hãy nói: “It’s CAT!”" } ] },
+    { say: "Well done! Long ago, codebreakers worked here day and night.",
+      card: { w: "day and night", pic: "🌗", ex: "They worked day and night." },
+      choices: [
+        { t: "They worked very hard!", ok: true,  fb: "Yes, they did! +10" },
+        { t: "They work very hard yesterday.", ok: false, fb: "Chuyện đã qua dùng quá khứ: “They worked…”" },
+        { t: "Night is for sleeping only.", ok: false, fb: "Haha! Nhưng họ phải làm việc rất chăm chỉ." } ] }
+  ]
+},
+{
+  name: "Mr. Long – Network Engineer", color: 0x1971c2, place: "codebreak", x: -4.2, z: -7.8,
+  steps: [
+    { say: "Hello! This map shows a network. Computers talk to each other on it.",
+      card: { w: "network", pic: "🕸️", ex: "The computers are on the same network." },
+      choices: [
+        { t: "How do they talk?",      ok: true,  fb: "Good question! +10" },
+        { t: "How they talking?",      ok: false, fb: "Câu hỏi cần “do”: “How do they talk?”" },
+        { t: "Computers can’t talk.",  ok: false, fb: "Chúng “nói chuyện” bằng tin nhắn qua dây cáp đấy!" } ] },
+    { say: "A message goes from node to node. If one road is broken, it takes another road.",
+      card: { w: "another road", pic: "🛣️", ex: "If one road is broken, take another road." },
+      choices: [
+        { t: "So the message still arrives!", ok: true,  fb: "Exactly! That’s the big idea. +10" },
+        { t: "So the message stop forever.",  ok: false, fb: "Không đâu! Tin nhắn đi đường khác và vẫn tới nơi." },
+        { t: "Message is road.",              ok: false, fb: "Hãy nói: “The message still arrives!”" } ] },
+    { say: "Please plug in this network cable for me.",
+      q: { w: "Please plug in…", pic: "🔌", ex: "Please plug in the cable." },
+      card: { w: "plug in", pic: "🔌", ex: "Plug in the network cable." },
+      choices: [
+        { t: "OK. It’s plugged in now.", ok: true,  fb: "Thanks! The light is green. +10" },
+        { t: "OK. I plug it yesterday.", ok: false, fb: "Hãy nói: “It’s plugged in now.”" },
+        { t: "I eat the cable.",         ok: false, fb: "Ối! Cáp không ăn được đâu :)" } ] }
+  ]
+},
+{
+  name: "Khang – Young Coder", color: 0xfab005, place: "codebreak", x: -5.6, z: 3.2,
+  steps: [
+    { say: "Hi! Look, this card has holes. The holes tell the machine what to do.",
+      card: { w: "hole", pic: "🕳️", ex: "The card has many small holes." },
+      choices: [
+        { t: "Wow! Like a secret code for machines!", ok: true,  fb: "Yes! +10" },
+        { t: "Holes is broken card.",                 ok: false, fb: "Lỗ không phải bị hỏng đâu, đó là “lệnh” cho máy." },
+        { t: "Wow! The holes tells it.",              ok: false, fb: "“The holes” số nhiều → “tell” (không có s)." } ] },
+    { say: "A program is a list of steps. The computer follows the steps in order.",
+      card: { w: "in order", pic: "🔢", ex: "Follow the steps in order." },
+      choices: [
+        { t: "Like a recipe for a cake!",   ok: true,  fb: "Great example! +10" },
+        { t: "Computer follow step order.", ok: false, fb: "Hãy nói: “The computer follows the steps in order.”" },
+        { t: "Steps are for stairs only.",  ok: false, fb: "Haha! Ở đây “steps” là các bước làm việc." } ] },
+    { say: "Do you want to learn coding with me?",
+      q: { w: "Do you want to…?", pic: "💻", ex: "Do you want to learn coding?" },
+      card: { w: "learn coding", pic: "💻", ex: "I want to learn coding." },
+      choices: [
+        { t: "Yes, I’d love to!", ok: true,  fb: "Let’s start! +10" },
+        { t: "Yes, I love to learning.", ok: false, fb: "Hãy nói: “Yes, I’d love to!”" },
+        { t: "No, coding is a fish.", ok: false, fb: "Haha! Coding là lập trình nhé." } ] }
+  ]
+},
+{
+  name: "Professor Elsa – Math Teacher", color: 0x862e9c, place: "codebreak", x: 4.2, z: -8.6, minLv: 5,
+  steps: [
+    { say: "Good afternoon! Can you solve this? x plus three equals seven.",
+      card: { w: "solve", pic: "🟰", ex: "Can you solve this equation?" },
+      choices: [
+        { t: "x is four, because seven minus three is four.", ok: true,  fb: "Perfect reasoning! +10" },
+        { t: "x is ten.",                                     ok: false, fb: "Thử lại: 7 − 3 = ?" },
+        { t: "x are four.",                                   ok: false, fb: "“x” là số ít: “x is four.”" } ] },
+    { say: "Our numbers 0 to 9 travelled from India to Arab lands, then to Europe.",
+      card: { w: "travel", pic: "🧳", ex: "The numbers travelled a long way." },
+      choices: [
+        { t: "Wow, numbers are great travellers!", ok: true,  fb: "Ha! They are. +10" },
+        { t: "Numbers travel by bus.",             ok: false, fb: "Haha! Ý là cách viết số được truyền từ nơi này sang nơi khác." },
+        { t: "They travel yesterday.",             ok: false, fb: "Chuyện đã qua: “They travelled…”" } ] },
+    { say: "Which is easier to write: “XLVIII” or “48”?",
+      q: { w: "Which is easier…?", pic: "🤔", ex: "Which is easier to write?" },
+      card: { w: "easier", pic: "✍️", ex: "48 is easier to write than XLVIII." },
+      choices: [
+        { t: "“48” is much easier!",     ok: true,  fb: "That’s why the world uses these numbers. +10" },
+        { t: "“48” is more easy.",       ok: false, fb: "So sánh của “easy” là “easier”." },
+        { t: "“XLVIII” is a pizza.",     ok: false, fb: "Haha! Đó là số La Mã: 48." } ] }
+  ]
+},
+/* ===== CITY OBSERVATORY (Đài Thiên Văn, 01/12 – 28 × 34 m, kính thiên văn giữa phòng, vòm sao) ===== */
+{
+  name: "Dr. Celeste – Astronomer", color: 0x364fc7, place: "observatory", x: -1.6, z: 2.6,
+  steps: [
+    { say: "Welcome to the observatory! What can you see in the sky at night?",
+      q: { w: "What can you see…?", pic: "🌌", ex: "What can you see in the sky at night?" },
+      card: { w: "stars and the Moon", pic: "🌙", ex: "I can see stars and the Moon." },
+      choices: [
+        { t: "I can see stars and the Moon.", ok: true,  fb: "Lovely! +10" },
+        { t: "I can seeing stars.",           ok: false, fb: "Sau “can” dùng động từ nguyên mẫu: “I can see…”" },
+        { t: "The sky is my breakfast.",      ok: false, fb: "Haha! Hãy kể bạn thấy gì: stars, the Moon…" } ] },
+    { say: "This telescope is very big. It makes far things look near.",
+      card: { w: "far", pic: "🔭", ex: "The stars are very far away." },
+      choices: [
+        { t: "Can I look through it, please?", ok: true,  fb: "Of course! +10" },
+        { t: "I look it through please.",      ok: false, fb: "Hãy nói: “Can I look through it, please?”" },
+        { t: "It makes near things far.",      ok: false, fb: "Ngược rồi :) Kính làm vật ở XA trông GẦN." } ] },
+    { say: "Look! That bright light is Jupiter. It has four big moons.",
+      card: { w: "bright", pic: "✨", ex: "Jupiter is very bright tonight." },
+      choices: [
+        { t: "Wow! I can see the little moons!", ok: true,  fb: "You’re an astronomer now! +10" },
+        { t: "Jupiter have four moon.",          ok: false, fb: "Nhớ “has” và số nhiều: “It has four moons.”" },
+        { t: "Jupiter is a kind of fruit.",      ok: false, fb: "Jupiter là một hành tinh (planet) nhé!" } ] }
+  ]
+},
+{
+  name: "Mr. Khanh – Planetarium Guide", color: 0x1098ad, place: "observatory", x: -4.4, z: 6.8,
+  steps: [
+    { say: "Hello! This is a model of the solar system. Which planet do we live on?",
+      q: { w: "Which planet…?", pic: "🪐", ex: "Which planet do we live on?" },
+      card: { w: "the Earth", pic: "🌍", ex: "We live on the Earth." },
+      choices: [
+        { t: "We live on the Earth.",   ok: true,  fb: "Right! +10" },
+        { t: "We live in the Sun.",     ok: false, fb: "Mặt Trời rất nóng :) Chúng ta sống trên Trái Đất." },
+        { t: "We living on Earth.",     ok: false, fb: "Thiếu động từ đúng: “We live on the Earth.”" } ] },
+    { say: "The Earth goes around the Sun. One trip takes one year.",
+      card: { w: "go around", pic: "🔄", ex: "The Earth goes around the Sun." },
+      choices: [
+        { t: "So one year is one trip around the Sun!", ok: true,  fb: "Exactly! +10" },
+        { t: "The Sun go around me.",                   ok: false, fb: "Trái Đất quay quanh Mặt Trời: “The Earth goes around the Sun.”" },
+        { t: "One trip takes one day.",                 ok: false, fb: "Một vòng quanh Mặt Trời mất một NĂM (year)." } ] },
+    { say: "Which planet is the biggest? Look at the model.",
+      card: { w: "the biggest", pic: "🪐", ex: "Jupiter is the biggest planet." },
+      choices: [
+        { t: "Jupiter is the biggest planet.", ok: true,  fb: "Great looking! +10" },
+        { t: "Jupiter is the most big.",       ok: false, fb: "So sánh nhất của “big” là “the biggest”." },
+        { t: "My cat is the biggest.",         ok: false, fb: "Haha! Hãy nhìn mô hình hành tinh nhé." } ] }
+  ]
+},
+{
+  name: "Commander Iris – Astronaut Trainer", color: 0xf1f3f5, place: "observatory", x: 7.2, z: 5.8, minLv: 5,
+  steps: [
+    { say: "Hi, cadet! On the Moon, you weigh much less than on the Earth.",
+      card: { w: "weigh less", pic: "⚖️", ex: "On the Moon, you weigh less." },
+      choices: [
+        { t: "So I can jump much higher there!", ok: true,  fb: "Yes! About six times higher. +10" },
+        { t: "So I am more heavy there.",        ok: false, fb: "Ngược lại: trên Mặt Trăng mình NHẸ hơn." },
+        { t: "I weighing less there.",           ok: false, fb: "Hãy nói: “I weigh less there.”" } ] },
+    { say: "There is no air on the Moon. What do astronauts need to breathe?",
+      q: { w: "What do … need?", pic: "🫁", ex: "What do astronauts need to breathe?" },
+      card: { w: "oxygen", pic: "🫧", ex: "Astronauts need oxygen to breathe." },
+      choices: [
+        { t: "They need oxygen in their backpacks.", ok: true,  fb: "Correct! +10" },
+        { t: "They need popcorn.",                   ok: false, fb: "Ngon đấy, nhưng để thở cần oxygen :)" },
+        { t: "They needs oxygen.",                   ok: false, fb: "“They” đi với “need” (không có s)." } ] },
+    { say: "In 1969, two astronauts walked on the Moon for the first time.",
+      card: { w: "for the first time", pic: "👣", ex: "He walked on the Moon for the first time." },
+      choices: [
+        { t: "I would like to go to the Moon one day!", ok: true,  fb: "Train hard, cadet! +10" },
+        { t: "I would like go Moon.",                   ok: false, fb: "Thêm “to”: “I would like to go to the Moon.”" },
+        { t: "They walked there yesterday.",            ok: false, fb: "Đó là năm 1969, lâu lắm rồi!" } ] }
+  ]
+},
+{
+  name: "Pia – Space Camp Student", color: 0xf783ac, place: "observatory", x: -2.6, z: -11.2,
+  steps: [
+    { say: "Look at this old photo! It's on a glass plate, not on paper.",
+      card: { w: "old photo", pic: "🎞️", ex: "This old photo is on a glass plate." },
+      choices: [
+        { t: "Cool! What is in the photo?", ok: true,  fb: "Good question! +10" },
+        { t: "Photo is on glass is.",       ok: false, fb: "Hãy hỏi: “What is in the photo?”" },
+        { t: "I don’t like glass.",         ok: false, fb: "Cẩn thận nhé, kính dễ vỡ :)" } ] },
+    { say: "It's a galaxy. A galaxy is a big group of stars.",
+      card: { w: "a group of", pic: "🌀", ex: "A galaxy is a big group of stars." },
+      choices: [
+        { t: "How many stars are in a galaxy?", ok: true,  fb: "Millions and millions! +10" },
+        { t: "How much stars?",                 ok: false, fb: "Đếm được thì dùng “How many stars…?”" },
+        { t: "A galaxy is a chocolate.",        ok: false, fb: "Haha! Ở đây galaxy là thiên hà." } ] },
+    { say: "My dream is to be an astronaut. What is your dream?",
+      q: { w: "What is your dream?", pic: "💭", ex: "What is your dream?" },
+      card: { w: "I want to be…", pic: "🌟", ex: "I want to be a scientist." },
+      choices: [
+        { t: "I want to be a scientist.", ok: true,  fb: "Great dream! +10" },
+        { t: "I want be scientist.",      ok: false, fb: "Nhớ “to” và “a”: “I want to be a scientist.”" },
+        { t: "My dream is sleeping.",     ok: false, fb: "Haha! Hãy nói về nghề bạn thích :)" } ] }
+  ]
+},
 {
   name: "Mia – Barista", color: 0xe03131, place: "cafe", x: 0, z: -16.7,
   steps: [
@@ -191,6 +630,81 @@ const LESSONS = [
         { t: "Science is fun!",          ok: true,  fb: "Yes it is! +10" },
         { t: "I am float.",              ok: false, fb: "Say “Oil floats!”" },
         { t: "Thinking is great me.",    ok: false, fb: "Try “Thank you!” or “Science is fun!”" } ] }
+  ]
+},
+{
+  name: "Mina – Lab Technician", color: 0x2b8a3e, place: "lab", x: -2.8, z: -10.8,
+  steps: [
+    { say: "Hi! I grow bacteria in petri dishes. Do you know what bacteria are?",
+      q: { w: "Do you know what…?", pic: "❓", ex: "Do you know what bacteria are?" },
+      card: { w: "bacteria", pic: "🦠", ex: "Bacteria are very small living things." },
+      choices: [
+        { t: "Bacteria are tiny living things.", ok: true,  fb: "Right! You need a microscope to see them. +10" },
+        { t: "Bacteria is a big animal.",        ok: false, fb: "Bacteria rất, rất nhỏ :) Try “Bacteria are tiny.”" },
+        { t: "I am bacteria.",                   ok: false, fb: "Haha, no! Try “Bacteria are tiny.”" } ] },
+    { say: "Look at this dish. The bacteria need a warm place to grow. Where do I put it?",
+      card: { w: "incubator", pic: "🌡️", ex: "Put the dish in the incubator." },
+      choices: [
+        { t: "Put it in the incubator, please.", ok: true,  fb: "Yes! It is warm in there. +10" },
+        { t: "Put it on the playground.",        ok: false, fb: "Not outside :) Say “In the incubator.”" },
+        { t: "Incubator in the put.",            ok: false, fb: "Sắp xếp lại: “Put it in the incubator.”" } ] },
+    { say: "Great! One last thing. Why do we wash our hands after the lab?",
+      q: { w: "Why do we…?", pic: "🧼", ex: "Why do we wash our hands?" },
+      card: { w: "germs", pic: "🦠", ex: "Soap kills the germs." },
+      choices: [
+        { t: "To stay clean and kill the germs.", ok: true,  fb: "Perfect! Clean hands, safe scientist. +10" },
+        { t: "Because the water is cold.",        ok: false, fb: "Not quite. Think about germs!" },
+        { t: "Wash hand because germs.",          ok: false, fb: "Try “To kill the germs.”" } ] }
+  ]
+},
+{
+  name: "Dr. Elio – Chemist", color: 0x862e9c, place: "lab", x: -4.3, z: 3,
+  steps: [
+    { say: "Careful! This is a Bunsen burner. What do we do before we light it?",
+      card: { w: "Tie back your hair.", pic: "💇", ex: "Tie back your hair before you light the burner." },
+      choices: [
+        { t: "I tie back my hair first.",  ok: true,  fb: "Safe and smart! +10" },
+        { t: "I put my paper on it.",      ok: false, fb: "Paper burns! Try “I tie back my hair.”" },
+        { t: "I touch the flame.",         ok: false, fb: "Ouch! Please don’t touch the flame." } ] },
+    { say: "Good. This test tube is very hot. How do you hold it?",
+      q: { w: "How do you…?", pic: "🤔", ex: "How do you hold a hot tube?" },
+      card: { w: "tongs", pic: "🥢", ex: "I hold the hot tube with tongs." },
+      choices: [
+        { t: "I hold it with tongs.",   ok: true,  fb: "Yes! Never use your hand. +10" },
+        { t: "I hold it with my hand.", ok: false, fb: "Too hot! Use tongs." },
+        { t: "Tongs hold I it.",        ok: false, fb: "Say “I hold it with tongs.”" } ] },
+    { say: "Perfect. Look at the burner. What colour is the flame?",
+      q: { w: "What colour is…?", pic: "🎨", ex: "What colour is the flame?" },
+      card: { w: "The flame is blue.", pic: "🔵", ex: "The flame is blue and very hot." },
+      choices: [
+        { t: "The flame is blue.",       ok: true,  fb: "Correct! Blue flames are the hottest. +10" },
+        { t: "The flame is a banana.",  ok: false, fb: "Haha! Look again: it is blue." },
+        { t: "Blue is flame the.",       ok: false, fb: "Say “The flame is blue.”" } ] }
+  ]
+},
+{
+  name: "Nate – Lab Intern", color: 0xe67700, place: "lab", x: 6.2, z: -8.5, minLv: 5,
+  steps: [
+    { say: "Hi! I’m new here. Could you help me heat some milk?",
+      q: { w: "Could you help me…?", pic: "🙏", ex: "Could you help me heat some milk?" },
+      card: { w: "I’d be happy to help.", pic: "😊", ex: "Of course! I’d be happy to help." },
+      choices: [
+        { t: "Of course! I’d be happy to help.", ok: true,  fb: "So kind! +10" },
+        { t: "No, I’m busy. Do it yourself.",    ok: false, fb: "Be kind :) Try “Of course!”" },
+        { t: "Help I could milk.",               ok: false, fb: "Say “I’d be happy to help.”" } ] },
+    { say: "Thanks! How can we know how hot the milk is?",
+      card: { w: "thermometer", pic: "🌡️", ex: "We can use a thermometer to measure the heat." },
+      choices: [
+        { t: "We can use a thermometer.",    ok: true,  fb: "Exactly! The red line goes up. +10" },
+        { t: "We can ask the milk.",         ok: false, fb: "Milk can’t talk :) Use a thermometer." },
+        { t: "We use thermometer to hot.",   ok: false, fb: "Try “We can use a thermometer.”" } ] },
+    { say: "It says sixty degrees now. What will happen if we heat it more?",
+      q: { w: "What will happen if…?", pic: "🔮", ex: "What will happen if we heat it more?" },
+      card: { w: "It will boil.", pic: "♨️", ex: "If we heat it more, it will boil." },
+      choices: [
+        { t: "If we heat it more, it will boil.", ok: true,  fb: "Great thinking! +10" },
+        { t: "It will become ice.",               ok: false, fb: "Heat does the opposite :)" },
+        { t: "It boil will if heat.",             ok: false, fb: "Try “It will boil.”" } ] }
   ]
 },
 {
@@ -2894,6 +3408,102 @@ const LESSONS = [
         { t: "Knowledge is power!", ok: true , fb: "Exactly! +10" },
         { t: "Knowledge are power!", ok: false, fb: "Knowledge (không đếm được) → “is”." },
         { t: "Power is pizza!", ok: false, fb: "Try “Knowledge is power!”" } ] }
+  ]
+},
+{
+  name: "Walter – Electrician", color: 0x2b6cb0, place: "invent", x: -1.2, z: -12.0,
+  steps: [
+    { say: "Hello! This lamp does not work. I think the battery is old.",
+      card: { w: "old battery", pic: "🔋", ex: "The lamp has an old battery." },
+      choices: [
+        { t: "Let's try a new battery.", ok: true , fb: "Good idea! +10" },
+        { t: "We try new battery.", ok: false, fb: "Dùng “Let's try…” để rủ nhau thử, và thêm “a”: a new battery." },
+        { t: "I like the battery sandwich.", ok: false, fb: "Haha! Battery không ăn được đâu. Thử “Let's try a new battery.”" } ] },
+    { say: "A battery has two ends, plus and minus. Connect them with a wire.",
+      card: { w: "connect", pic: "🔌", ex: "Connect the wire to the battery." },
+      q: { w: "What is … for?", pic: "🤔", ex: "What is this wire for?" },
+      choices: [
+        { t: "OK. Then electricity can go around.", ok: true , fb: "Yes, it goes around the circle! +10" },
+        { t: "OK. Then electricity can goes around.", ok: false, fb: "Sau “can” dùng động từ nguyên mẫu: “can go”." },
+        { t: "OK. I connect the lamp to my shoe.", ok: false, fb: "Haha, đừng nhé! Dây nối pin với bóng đèn." } ] },
+    { say: "Now push the switch. Look! The bulb is on!",
+      card: { w: "turn on", pic: "💡", ex: "Turn on the light, please." },
+      choices: [
+        { t: "Wow, the bulb is bright!", ok: true , fb: "It is! +10" },
+        { t: "Wow, the bulb is brightly!", ok: false, fb: "Sau “is” dùng tính từ: “bright”." },
+        { t: "Wow, the bulb is eat!", ok: false, fb: "“Eat” là ăn. Thử “The bulb is bright!”" } ] }
+  ]
+},
+{
+  name: "Tessa – Coil Engineer", color: 0x7048e8, place: "invent", x: -10.0, z: -9.0,
+  steps: [
+    { say: "This is a coil of copper wire. Electricity makes it a magnet!",
+      card: { w: "magnet", pic: "🧲", ex: "A magnet pulls iron." },
+      choices: [
+        { t: "A magnet? Can I try it?", ok: true , fb: "Sure, but be careful! +10" },
+        { t: "A magnet? I can to try?", ok: false, fb: "Sau “can” không có “to”: “Can I try it?”" },
+        { t: "A magnet is my friend name.", ok: false, fb: "Haha! Nam châm chưa là bạn đâu. Thử “Can I try it?”" } ] },
+    { say: "Be careful. A small spark can be hot, but it is safe if you stay back.",
+      card: { w: "safe", pic: "🛡️", ex: "Stay back. Be safe!" },
+      q: { w: "Is it safe …?", pic: "❓", ex: "Is it safe to touch?" },
+      choices: [
+        { t: "OK. I will stay back.", ok: true , fb: "Good! Safety first. +10" },
+        { t: "OK. I stay back will.", ok: false, fb: "Trật tự từ: “I will stay back.”" },
+        { t: "OK. I touch it now!", ok: false, fb: "Đừng chạm nhé! Hãy đứng xa: “I will stay back.”" } ] },
+    { say: "Nikola Tesla made big sparks. They look like small lightning.",
+      card: { w: "lightning", pic: "⚡", ex: "Lightning is bright and fast." },
+      choices: [
+        { t: "Wow! It looks like lightning.", ok: true , fb: "Yes, a little lightning! +10" },
+        { t: "Wow! It look like lightning.", ok: false, fb: "“It” là số ít nên “looks”." },
+        { t: "Wow! It looks like a banana.", ok: false, fb: "Haha! Tia sáng không giống chuối đâu. Thử “It looks like lightning.”" } ] }
+  ]
+},
+{
+  name: "Vinh – Cooling Mechanic", color: 0x0c8599, place: "invent", x: 9.0, z: 0.5,
+  steps: [
+    { say: "It's hot today! This old machine makes the air cool.",
+      card: { w: "cool", pic: "❄️", ex: "The cool air feels nice." },
+      choices: [
+        { t: "Great! Can you turn it on?", ok: true , fb: "Nice and polite! +10" },
+        { t: "Great! You can turn it on?", ok: false, fb: "Hỏi lịch sự: “Can you turn it on?”" },
+        { t: "Great! I am cool, too.", ok: false, fb: "Haha! Bạn ngầu rồi, nhưng hãy hỏi “Can you turn it on?”" } ] },
+    { say: "Copper pipes carry cold liquid. The liquid takes heat from the air.",
+      card: { w: "take away", pic: "🚚", ex: "The ice takes away the heat." },
+      q: { w: "How does … work?", pic: "🤔", ex: "How does a fridge work?" },
+      choices: [
+        { t: "I see. So the air gets cold.", ok: true , fb: "Exactly! +10" },
+        { t: "I see. So the air get cold.", ok: false, fb: "“The air” là số ít nên “gets”." },
+        { t: "I see. So the pipe eats the air.", ok: false, fb: "Ống đồng không ăn không khí đâu! Nó lấy nhiệt đi." } ] },
+    { say: "Ice is frozen water. It melts when it is warm.",
+      card: { w: "melt", pic: "🫠", ex: "Ice melts in the sun." },
+      choices: [
+        { t: "So ice melts in the sun?", ok: true , fb: "Yes, it does! +10" },
+        { t: "So ice melt in the sun?", ok: false, fb: "“Ice” là số ít nên “melts”." },
+        { t: "So ice is a hot soup?", ok: false, fb: "Haha! Băng lạnh, không phải súp nóng. Thử “So ice melts in the sun?”" } ] }
+  ]
+},
+{
+  name: "Wendy – Aviation Engineer", color: 0xd9480f, place: "invent", x: 8.0, z: 9.5, minLv: 5,
+  steps: [
+    { say: "People need oxygen to breathe. High in the sky, the air is thin.",
+      card: { w: "breathe", pic: "😮‍💨", ex: "We breathe air every day." },
+      choices: [
+        { t: "So pilots take oxygen with them?", ok: true , fb: "Yes, in an oxygen tank! +10" },
+        { t: "So pilots takes oxygen with them?", ok: false, fb: "“Pilots” là số nhiều nên “take”." },
+        { t: "So pilots breathe a water?", ok: false, fb: "Phi công cần oxy, không phải nước. Thử “take oxygen with them”." } ] },
+    { say: "The Wright brothers built a plane with two wings. Their first flight was in 1903.",
+      card: { w: "wings", pic: "🛩️", ex: "A bird has two wings." },
+      q: { w: "When was …?", pic: "📅", ex: "When was your birthday?" },
+      choices: [
+        { t: "Wow! That was a long time ago.", ok: true , fb: "It was! +10" },
+        { t: "Wow! That is a long time ago.", ok: false, fb: "Chuyện đã xảy ra nên dùng quá khứ “was”." },
+        { t: "Wow! That was long time ago.", ok: false, fb: "Thiếu “a”: “a long time ago”." } ] },
+    { say: "A plane flies because air moves over the wings. It pushes the plane up.",
+      card: { w: "push up", pic: "⬆️", ex: "The wind can push a kite up." },
+      choices: [
+        { t: "Interesting! I want to build a plane.", ok: true , fb: "Great dream! +10" },
+        { t: "Interesting! I want build a plane.", ok: false, fb: "Sau “want” cần “to”: “want to build”." },
+        { t: "Interesting! I want to eat a plane.", ok: false, fb: "Haha! Máy bay không ăn được. Thử “I want to build a plane.”" } ] }
   ]
 }
 ];

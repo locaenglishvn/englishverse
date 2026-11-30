@@ -23,10 +23,13 @@ const QUEST_MON = {
   "medusa": ["Medusa", "Marble Rift", "gr", "elite"], "siren": ["Siren", "Marble Rift", "gr", "boss"], "jiuying": ["Jiuying", "Ink Rift", "cn", "boss"],
   "oblivia": ["Oblivia", "The Mute Realm", "mute", "boss"]
 };
+const QUEST_CHAPTER_GATE = true;   // cổng cấp: lên Lv.21 / 37 / 53 / 93 phải xong ≥ 80% nhiệm vụ chương 1 / 2 / 3 / 4 (QUEST_CHAPTER_PCT)
+const QUEST_CHAPTER_PCT = 0.8;   // chủ dự án chốt 01/12: 80% nhiệm vụ của chương là đủ qua chương; chương 4 làm hết được từ Lv.70 (parts/ui/progress.js; false = tắt)
 const QUEST_SOON_COPY = true;   // quái chưa có mô hình: Collector đưa bản sao mảnh để chơi thử không bị kẹt (false = phải chờ có quái)
 const QUESTS = {
   ltv: {
     who: "Lương Thế Vinh", show: "Luong The Vinh", lv: 10, ch: 1, skill: "elephant_scale",
+    card: "To weigh an elephant, put it on a boat and mark the water line.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who weighed an elephant",
     // 📜 NHẬN – The Knowledge Collector
     give: { lines: ["A great mind has lost his memory. Oblivia took it away.", "Go to the Hall of Scholars and find the man who weighed an elephant."],
@@ -87,6 +90,7 @@ const QUESTS = {
      make.kind: "order" = xếp các bước đúng thứ tự · "sort" = chia đồ vật vào 2 nhóm (bins). place + rx/rz = nhặt trong nhà (toạ độ tính từ giữa phòng). */
   addis: {
     who: "William Addis", show: "William Addis", g: "he", lv: 11, ch: 1, skill: "bristle_cyclone",
+    card: "Brush your teeth two times a day for two minutes.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who made the first toothbrush",
     meet: { ask: "Are you the one who made the first toothbrush?", yes: "A toothbrush? Yes… I made something for my teeth… but how?", question: "What did people use before toothbrushes?",
       clues: ["…a bone…", "…some hair…", "…a prison…"], vi: "Ông chỉ nhớ: một khúc xương, ít lông, một nhà tù." },
@@ -120,6 +124,7 @@ const QUESTS = {
 
   nightingale: {
     who: "Florence Nightingale", show: "Florence Nightingale", g: "she", lv: 12, ch: 1, skill: "ladys_lamp",
+    card: "Wash your hands with soap for twenty seconds.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the lady with the lamp",
     meet: { ask: "Are you the lady with the lamp?", yes: "A lamp… yes, I walked at night with a lamp… but why?", question: "Why are my patients getting sicker in the hospital?",
       clues: ["…a lamp…", "…dark rooms…", "…so many soldiers…"], vi: "Bà nhớ: một ngọn đèn, những căn phòng tối, rất nhiều binh lính." },
@@ -152,6 +157,7 @@ const QUESTS = {
 
   dickson: {
     who: "Earle Dickson", show: "Earle Dickson", g: "he", lv: 13, ch: 1, skill: "bandage_bind",
+    card: "First clean the cut, then cover it with a bandage.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who made a small bandage for his wife",
     meet: { ask: "Are you the one who made a small bandage for his wife?", yes: "My wife… the kitchen… yes, she often cut her fingers…", question: "How can I help a small cut stay clean?",
       clues: ["…my wife…", "…the kitchen…", "…some tape…"], vi: "Ông nhớ: vợ ông, căn bếp, cuộn băng keo." },
@@ -182,6 +188,7 @@ const QUESTS = {
 
   newton: {
     who: "Isaac Newton", show: "Isaac Newton", g: "he", lv: 14, ch: 1, skill: "gravity_crush",
+    card: "White light has seven colours.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who asked why apples fall",
     meet: { ask: "Are you the one who asked why apples fall?", yes: "Apples… falling… yes! I watched them… but why do they fall?", question: "Why does the apple fall down, not up?",
       clues: ["…an apple tree…", "…my home…", "…a sickness in the city…"], vi: "Ông nhớ: cây táo, ngôi nhà, một trận dịch trong thành phố." },
@@ -192,7 +199,7 @@ const QUESTS = {
       { item: "q_nwt_apple", how: "ask", npc: "Hannah – Shop Assistant", place: "supermarket", label: "💬 Ask for an apple", lines: ["An apple for science? Sure!", "Drop it and watch. It always falls down."], vi: "Chị Hannah ở Shop 24h đưa bạn một quả táo." },
       { item: "q_nwt_prism", how: "ask", npc: "Cindy – Phone Expert", place: "electronics", label: "💬 Ask about light", lines: ["Light is amazing! Look at this glass prism.", "Put it in the sun. You will see a rainbow!"], vi: "Chị Cindy ở Verse Electronics đưa bạn lăng kính thuỷ tinh." },
       { item: "q_nwt_feather", how: "drop", mon: "rain-dragonfly" } ],
-    make: { kind: "sort", title: "Drop test: with air", ask: "With air, does it fall fast or slowly?", bins: [["⬇️", "Fast"], ["🍃", "Slowly"]], done: "Air slows down light things. Without air, they all fall at the same time!",
+    make: { at: "lab", kind: "sort", title: "Drop test: with air", ask: "With air, does it fall fast or slowly?", bins: [["⬇️", "Fast"], ["🍃", "Slowly"]], done: "Air slows down light things. Without air, they all fall at the same time!",
       items: [["🍎", "an apple", 0], ["🪨", "a stone", 0], ["🪶", "a feather", 1], ["🍂", "a leaf", 1], ["⚽", "a ball", 0], ["📄", "a sheet of paper", 1]] },
     say: "Things fall because the Earth pulls them.", sayVi: "Mọi vật rơi vì Trái Đất kéo chúng xuống.", sayWrong: ["Things fall because the Earth push them up.", "The Earth falls because things pull."],
     note: "q_nwt_note", teach: { thanks: "The Earth pulls… everything! Yes! I remember gravity!" },
@@ -211,6 +218,7 @@ const QUESTS = {
 
   anning: {
     who: "Mary Anning", show: "Mary Anning", g: "she", lv: 15, ch: 1, skill: "ichthyosaur_rise",
+    card: "A fossil is an animal or plant from long ago, turned into stone.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the girl who found a sea monster in the rocks",
     meet: { ask: "Are you the girl who found a sea monster in the rocks?", yes: "A sea monster… made of stone… yes! I was only a girl…", question: "What are these strange stones on the beach?",
       clues: ["…the sea…", "…the cliffs…", "…I was only twelve…"], vi: "Bà nhớ: biển, vách đá, lúc ấy bà mới 12 tuổi." },
@@ -240,6 +248,7 @@ const QUESTS = {
 
   gutenberg: {
     who: "Johannes Gutenberg", show: "Johannes Gutenberg", g: "he", lv: 16, ch: 1, skill: "typeset_rain",
+    card: "The printing press made books for everyone.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who made books for everyone",
     meet: { ask: "Are you the one who made books for everyone?", yes: "Books… many books… yes… metal letters… but how?", question: "How can everyone have a book?",
       clues: ["…letters made of metal…", "…ink…", "…a wine press…"], vi: "Ông nhớ: chữ bằng kim loại, mực, máy ép nho." },
@@ -269,6 +278,7 @@ const QUESTS = {
 
   davinci: {
     who: "Leonardo da Vinci", show: "Leonardo da Vinci", g: "he", lv: 17, ch: 1, skill: "aerial_screw",
+    card: "Your arm span is about as long as your height.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who wrote backwards and dreamed of flying",
     meet: { ask: "Are you the one who dreamed of flying like a bird?", yes: "Wings… birds… yes! I drew flying machines… in my notebook…", question: "Can people fly like birds?",
       clues: ["…birds…", "…wings…", "…my notebook, written backwards…"], vi: "Ông nhớ: chim, đôi cánh, cuốn sổ viết chữ ngược." },
@@ -298,6 +308,7 @@ const QUESTS = {
 
   bell: {
     who: "Alexander Graham Bell", show: "Alexander Graham Bell", g: "he", lv: 18, ch: 1, skill: "ring_shock",
+    card: "Sound travels as vibrations.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who sent a voice through a wire",
     meet: { ask: "Are you the one who sent a voice through a wire?", yes: "A voice… in a wire… yes! “Mr. Watson…” I remember that name…", question: "Can a voice travel through a wire?",
       clues: ["…my mother could not hear well…", "…Mr. Watson…", "…a wire…"], vi: "Ông nhớ: mẹ ông nghe kém, ông Watson, một sợi dây." },
@@ -327,6 +338,7 @@ const QUESTS = {
 
   niepce: {
     who: "Nicéphore Niépce", show: "Nicephore Niepce", g: "he", lv: 19, ch: 1, skill: "camera_obscura",
+    card: "Light through a small hole makes an upside-down picture.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who made the first photo",
     meet: { ask: "Are you the one who made the first photo?", yes: "A photo… a picture made by the sun… yes… from my window…", question: "Can sunlight draw a picture?",
       clues: ["…a window…", "…many hours…", "…a dark box…"], vi: "Ông nhớ: khung cửa sổ, rất nhiều giờ, một chiếc hộp tối." },
@@ -356,6 +368,7 @@ const QUESTS = {
 
   rontgen: {
     who: "Wilhelm Röntgen", show: "Wilhelm Rontgen", g: "he", lv: 20, ch: 1, skill: "x_ray_pierce",
+    card: "X-rays can see your bones inside your body.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who could see bones inside a hand",
     meet: { ask: "Are you the one who could see bones inside a hand?", yes: "Bones… a hand… my wife's hand… yes! A strange light…", question: "What can go through your hand but not your bones?",
       clues: ["…a dark room…", "…a strange glow…", "…my wife's hand…"], vi: "Ông nhớ: căn phòng tối, một ánh sáng lạ, bàn tay vợ ông." },
@@ -366,7 +379,7 @@ const QUESTS = {
       { item: "q_ron_film", how: "ask", npc: "Dr. Ngoc – Doctor", place: "hospital", label: "💬 Ask about X-rays", lines: ["This is an X-ray. Look, you can see the bones!", "Take this old film. Doctors use them every day."], vi: "Bác sĩ Ngọc đưa bạn tấm phim X-quang cũ." },
       { item: "q_ron_tube", how: "ask", npc: "Dr. Nova – Scientist", place: "lab", label: "💬 Ask for a tube", lines: ["A glass tube? Be careful, it is old.", "In 1895, a tube like this made a strange light!"], vi: "Tiến sĩ Nova ở Science Lab đưa bạn ống thuỷ tinh." },
       { item: "q_ron_star", how: "drop", mon: "chan-tinh" } ],
-    make: { kind: "sort", title: "X-ray test", ask: "Do X-rays go through it?", bins: [["✅", "Goes through"], ["⛔", "Stops it"]], done: "X-rays go through skin, but bones and metal stop them!",
+    make: { at: "lab", kind: "sort", title: "X-ray test", ask: "Do X-rays go through it?", bins: [["✅", "Goes through"], ["⛔", "Stops it"]], done: "X-rays go through skin, but bones and metal stop them!",
       items: [["📄", "paper", 0], ["🪵", "thin wood", 0], ["✋", "skin", 0], ["🦴", "bone", 1], ["🔑", "a metal key", 1], ["🪙", "a coin", 1]] },
     say: "X-rays go through skin but not through bones.", sayVi: "Tia X đi xuyên qua da nhưng không xuyên qua xương.", sayWrong: ["X-rays goes through bones but not skin.", "Bones go through X-rays skin."],
     note: "q_ron_note", teach: { thanks: "Through skin, not through bones… Yes! The first X-ray!" },
@@ -386,6 +399,7 @@ const QUESTS = {
   /* ===== CHƯƠNG 2 · SỨC KHOẺ & SỰ SỐNG (Lv.22–36) ===== */
   leeuwenhoek: {
     who: "Antonie van Leeuwenhoek", show: "Antonie van Leeuwenhoek", g: "he", lv: 22, ch: 2, skill: "microbe_swarm",
+    card: "Microbes are tiny living things we can't see with our eyes.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who saw tiny animals in water",
     meet: { ask: "Are you the one who saw tiny animals in water?", yes: "Tiny animals… swimming… yes! I saw them in a drop of water!", question: "What lives in a drop of water?",
       clues: ["…I sold cloth…", "…small glass lenses…", "…tiny animals…"], vi: "Ông nhớ: ông bán vải, những thấu kính thuỷ tinh nhỏ, những con vật tí hon." },
@@ -394,9 +408,9 @@ const QUESTS = {
       g_lee_scope: ["🔬", "Brass microscope", 40, "uncommon", "A gift from Leeuwenhoek."], g_lee_slide: ["🧫", "Glass slide set", 40, "uncommon", "A gift from Leeuwenhoek."], g_lee_gold: ["🔎", "★ Golden lens", 150, "epic", "A rare gift from Leeuwenhoek."] },
     find: [
       { item: "q_lee_lens", how: "ask", npc: "Brian – Sales Assistant", place: "electronics", label: "💬 Ask for a lens", lines: ["A tiny lens? We use them in cameras.", "Here is a small one. It makes things look big!"], vi: "Anh Brian ở Verse Electronics đưa bạn một thấu kính nhỏ." },
-      { item: "q_lee_water", how: "ask", npc: "Zoe – Zookeeper", label: "💬 Ask for pond water", lines: ["Pond water? The duck pond has lots!", "It looks clean, but it is full of tiny life."], vi: "Chị Zoe ở sở thú đưa bạn một giọt nước ao." },
+      { item: "q_lee_water", how: "pick", x: 177.2, z: -163.2, area: "Village Well (Maple Highlands)", label: "💧 Take some well water", lines: ["You fill a small glass with water from the old village well.", "It looks clean, but it is full of tiny life."], vi: "Bạn lấy một giọt nước ở giếng làng (Maple Highlands)." },
       { item: "q_lee_bread", how: "drop", mon: "well-frog" } ],
-    make: { kind: "sort", title: "What can your eyes see?", ask: "Can you see it with only your eyes?", bins: [["👀", "Yes"], ["🔬", "No, I need a microscope"]], done: "Tiny living things are everywhere, but we need a microscope to see them!",
+    make: { at: "lab", kind: "sort", title: "What can your eyes see?", ask: "Can you see it with only your eyes?", bins: [["👀", "Yes"], ["🔬", "No, I need a microscope"]], done: "Tiny living things are everywhere, but we need a microscope to see them!",
       items: [["🐜", "an ant", 0], ["🏖️", "a grain of sand", 0], ["💇", "a hair", 0], ["🦠", "germs (bacteria)", 1], ["🩸", "a blood cell", 1], ["💧", "tiny animals in pond water", 1]] },
     say: "Tiny living things are everywhere.", sayVi: "Những sinh vật tí hon có ở khắp nơi.", sayWrong: ["Tiny living thing is everywhere.", "Everywhere things living are tiny."],
     note: "q_lee_note", teach: { thanks: "A tiny lens… a drop of water… Yes! My little animals!" },
@@ -415,6 +429,7 @@ const QUESTS = {
 
   pasteur: {
     who: "Louis Pasteur", show: "Louis Pasteur", g: "he", lv: 24, ch: 2, skill: "sterilize_blaze",
+    card: "A vaccine teaches your body to fight a disease.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who kept milk fresh",
     meet: { ask: "Are you the one who kept milk fresh?", yes: "Milk… heat… yes, I heated it… but why?", question: "Why does milk go bad?",
       clues: ["…milk…", "…wine…", "…a boy and a dog…"], vi: "Ông nhớ: sữa, rượu vang, một cậu bé và một con chó." },
@@ -422,10 +437,10 @@ const QUESTS = {
       q_pas_tooth: ["🦷", "Dog tooth", 20, "uncommon", "Dropped by Lucky Yawn Dog in Sunset Canyon. (Knowledge piece · Louis Pasteur)"], q_pas_note: ["📄", "Note page: heating milk", 30, "uncommon", "Give it to Louis Pasteur."],
       g_pas_bottle: ["🍶", "Old milk bottle", 40, "uncommon", "A gift from Louis Pasteur."], g_pas_flask: ["⚗️", "Swan-neck flask", 40, "uncommon", "A gift from Louis Pasteur."], g_pas_medal: ["🏅", "★ Pasteur medal", 150, "epic", "A rare gift from Louis Pasteur."] },
     find: [
-      { item: "q_pas_milk", how: "ask", npc: "Farmer Joe – Farmer", label: "💬 Ask for milk", lines: ["Fresh milk from my cows!", "Drink it soon, or keep it cold. It goes bad fast."], vi: "Bác nông dân Joe đưa bạn chai sữa tươi." },
-      { item: "q_pas_temp", how: "ask", npc: "Mr. Carter – Science Teacher", place: "school", label: "💬 Ask for a thermometer", lines: ["A thermometer tells us how hot or cold something is.", "Take this one for your experiment."], vi: "Thầy Carter đưa bạn nhiệt kế." },
+      { item: "q_pas_milk", how: "ask", npc: "Grandpa Hai – Dairy Farmer", label: "💬 Ask for milk", lines: ["Fresh milk from my cows!", "Drink it soon, or keep it cold. It goes bad fast."], vi: "Ông Hai ở trại bò sữa (Maple Highlands) đưa bạn chai sữa tươi." },
+      { item: "q_pas_temp", how: "pick", place: "lab", rx: 11, rz: -6.5, area: "Science Lab", label: "🌡️ Take the thermometer", lines: ["You found a big thermometer next to the milk pot.", "A thermometer tells us how hot or cold something is."], vi: "Bạn lấy nhiệt kế ở bàn đun sữa trong Science Lab." },
       { item: "q_pas_tooth", how: "drop", mon: "lucky-dog" } ],
-    make: { kind: "order", title: "Make the milk safe", ask: "Put the steps in the right order.", done: "The heat killed the germs. The milk stays fresh longer!",
+    make: { at: "lab", kind: "order", title: "Make the milk safe", ask: "Put the steps in the right order.", done: "The heat killed the germs. The milk stays fresh longer!",
       steps: [["🥛", "Pour the milk into a pot.", "Đổ sữa vào nồi."], ["🔥", "Heat it until it is very hot, but don't boil it.", "Đun thật nóng nhưng không để sôi."], ["⏱️", "Keep it hot for a short time.", "Giữ nóng một lúc ngắn."], ["❄️", "Cool it down quickly.", "Làm nguội thật nhanh."], ["🍼", "Close the bottle.", "Đóng nắp chai."]] },
     say: "Heat kills germs, so the milk stays fresh.", sayVi: "Nhiệt độ cao diệt vi trùng, nên sữa giữ được tươi.", sayWrong: ["Heat kill germs, so the milk stay fresh.", "Germs kill heat, so milk is bad."],
     note: "q_pas_note", teach: { thanks: "Heat kills the germs… Yes! And I helped little Joseph!" },
@@ -444,6 +459,7 @@ const QUESTS = {
 
   fleming: {
     who: "Alexander Fleming", show: "Alexander Fleming", g: "he", lv: 26, ch: 2, skill: "penicillin_bloom",
+    card: "Penicillin is a medicine made from mould.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who found medicine in mould",
     meet: { ask: "Are you the one who found medicine in mould?", yes: "Mould… green mould… yes! On my messy table…", question: "Can a mistake become a great discovery?",
       clues: ["…a holiday…", "…a messy table…", "…blue-green mould…"], vi: "Ông nhớ: một kỳ nghỉ, cái bàn bừa bộn, nấm mốc xanh." },
@@ -451,10 +467,10 @@ const QUESTS = {
       q_fle_mould: ["🟢", "Green mould", 20, "uncommon", "Dropped by Swan-Craving Toad in Frost Peaks. (Knowledge piece · Alexander Fleming)"], q_fle_note: ["📄", "Note page: the mould ring", 30, "uncommon", "Give it to Alexander Fleming."],
       g_fle_dish: ["🧫", "Petri dish", 40, "uncommon", "A gift from Alexander Fleming."], g_fle_coat: ["🥼", "Lab coat", 40, "uncommon", "A gift from Alexander Fleming."], g_fle_gold: ["💊", "★ Penicillin bottle", 150, "epic", "A rare gift from Alexander Fleming."] },
     find: [
-      { item: "q_fle_dish", how: "ask", npc: "Ada – Lab Scientist", place: "hospital", label: "💬 Ask for a dish", lines: ["We grow germs in these dishes to study them.", "This old one is dirty. Look carefully!"], vi: "Chị Ada ở phòng xét nghiệm đưa bạn chiếc đĩa cũ." },
+      { item: "q_fle_dish", how: "pick", place: "lab", rx: 3.8, rz: -14, area: "Science Lab", label: "🧫 Pick up the old dish", lines: ["You found an old dish on a messy table.", "Look carefully! Something blue-green is growing on it."], vi: "Bạn nhặt chiếc đĩa thí nghiệm cũ trên bàn bừa bộn ở Science Lab." },
       { item: "q_fle_bottle", how: "ask", npc: "Rosa – Pharmacist", place: "hospital", label: "💬 Ask for a bottle", lines: ["An empty bottle? Here you are.", "Medicine from mould saved many people!"], vi: "Dược sĩ Rosa đưa bạn lọ thuốc rỗng." },
       { item: "q_fle_mould", how: "drop", mon: "swan-toad" } ],
-    make: { kind: "order", title: "The lucky mistake", ask: "Put the story of the discovery in order.", done: "The mould killed the germs around it!",
+    make: { at: "lab", kind: "order", title: "The lucky mistake", ask: "Put the story of the discovery in order.", done: "The mould killed the germs around it!",
       steps: [["🧫", "Grow germs on a dish.", "Nuôi vi khuẩn trên đĩa."], ["🧳", "Go on holiday and forget the dish.", "Đi nghỉ và quên chiếc đĩa."], ["🟢", "Find mould on the dish.", "Thấy nấm mốc trên đĩa."], ["⭕", "See: no germs near the mould!", "Nhận ra: quanh nấm mốc không còn vi khuẩn!"], ["💊", "Make medicine from the mould.", "Làm thuốc từ nấm mốc."]] },
     say: "The mould killed the germs around it.", sayVi: "Nấm mốc đã diệt vi khuẩn xung quanh nó.", sayWrong: ["The mould kill the germ around it.", "The germs killed the mould around it."],
     note: "q_fle_note", teach: { thanks: "A messy table… a lucky mould… Yes! Penicillin!" },
@@ -473,6 +489,7 @@ const QUESTS = {
 
   mendel: {
     who: "Gregor Mendel", show: "Gregor Mendel", g: "he", lv: 28, ch: 2, skill: "pea_vine_prison",
+    card: "Children get features from their parents.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who grew thousands of peas",
     meet: { ask: "Are you the one who grew thousands of peas?", yes: "Peas… purple flowers, white flowers… yes! So many peas…", question: "Why do children look like their parents?",
       clues: ["…a garden…", "…peas…", "…thousands of plants…"], vi: "Ông nhớ: một khu vườn, cây đậu, hàng nghìn cây." },
@@ -481,9 +498,9 @@ const QUESTS = {
       g_men_pot: ["🪴", "Pea plant pot", 40, "uncommon", "A gift from Gregor Mendel."], g_men_book: ["📗", "Garden notebook", 40, "uncommon", "A gift from Gregor Mendel."], g_men_gold: ["🌸", "★ Golden pea flower", 150, "epic", "A rare gift from Gregor Mendel."] },
     find: [
       { item: "q_men_purple", how: "ask", npc: "Aunt Lan – Fruit Seller", label: "💬 Ask for seeds", lines: ["Pea seeds? These ones grow purple flowers.", "Plant them in the sun!"], vi: "Cô Lan bán trái cây đưa bạn hạt đậu hoa tím." },
-      { item: "q_men_white", how: "ask", npc: "Mr. Kha – Plant Seller", place: "cafe", label: "💬 Ask for seeds", lines: ["These seeds grow white flowers.", "Plants are like families. Children look like their parents!"], vi: "Chú Kha bán cây ở quán cà phê đưa bạn hạt đậu hoa trắng." },
+      { item: "q_men_white", how: "pick", place: "garden", rx: -5.8, rz: -13, area: "Science Garden", label: "⚪ Pick white pea seeds", lines: ["These pea plants have white flowers.", "Plants are like families. Children look like their parents!"], vi: "Bạn hái hạt đậu hoa trắng ở luống đậu, Vườn Khoa Học." },
       { item: "q_men_pollen", how: "drop", mon: "rain-dragonfly" } ],
-    make: { kind: "sort", title: "From parents, or learned?", ask: "Do you get it from your parents, or do you learn it?", bins: [["👪", "From my parents"], ["📚", "I learn it"]], done: "Children get some features from their parents. Other things we learn!",
+    make: { at: "garden", kind: "sort", title: "From parents, or learned?", ask: "Do you get it from your parents, or do you learn it?", bins: [["👪", "From my parents"], ["📚", "I learn it"]], done: "Children get some features from their parents. Other things we learn!",
       items: [["👁️", "the colour of your eyes", 0], ["💇", "the colour of your hair", 0], ["👃", "the shape of your nose", 0], ["🗣️", "speaking English", 1], ["🚲", "riding a bike", 1], ["🎹", "playing the piano", 1]] },
     say: "Children get features from their parents.", sayVi: "Con cái thừa hưởng đặc điểm từ bố mẹ.", sayWrong: ["Children gets feature from their parent.", "Parents get children from features."],
     note: "q_men_note", teach: { thanks: "Purple and white… parents and children… Yes! My peas!" },
@@ -502,6 +519,7 @@ const QUESTS = {
 
   lanong: {
     who: "Hải Thượng Lãn Ông", show: "Hai Thuong Lan Ong", g: "he", lv: 30, ch: 2, skill: "herbal_mist",
+    card: "Ginger and lemongrass are healthy plants.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the doctor who left the palace to help poor people",
     meet: { ask: "Are you the doctor who left the palace to help poor people?", yes: "The palace… yes, I went there… but I came home to my village…", question: "What medicine grows around your house?",
       clues: ["…I left the palace…", "…poor people…", "…herbs…"], vi: "Ông nhớ: ông rời cung điện, những người nghèo, cây thuốc." },
@@ -510,9 +528,9 @@ const QUESTS = {
       g_lan_pot: ["🫖", "Herb teapot", 40, "uncommon", "A gift from Hai Thuong Lan Ong."], g_lan_book: ["📜", "Medicine book copy", 40, "uncommon", "A gift from Hai Thuong Lan Ong."], g_lan_gold: ["🗄️", "★ Wooden medicine cabinet", 150, "epic", "A rare gift from Hai Thuong Lan Ong."] },
     find: [
       { item: "q_lan_ginger", how: "ask", npc: "Aunt Lan – Fruit Seller", label: "💬 Ask for ginger", lines: ["Ginger! My grandma makes ginger tea for a cold.", "Here, take a piece."], vi: "Cô Lan đưa bạn một củ gừng." },
-      { item: "q_lan_grass", how: "ask", npc: "Grandma Tam – Customer", place: "bakery", label: "💬 Ask about herbs", lines: ["Lemongrass grows in my garden.", "We use it for cooking and for steam baths."], vi: "Bà Tâm ở tiệm bánh mì đưa bạn bó sả." },
+      { item: "q_lan_grass", how: "pick", place: "garden", rx: 5.8, rz: -14.4, area: "Science Garden", label: "🌿 Pick lemongrass and perilla", lines: ["You pick some lemongrass and perilla leaves.", "People use them for cooking and for steam baths."], vi: "Bạn hái sả và tía tô ở vườn thuốc nam, Vườn Khoa Học." },
       { item: "q_lan_pot", how: "drop", mon: "mud-buffalo" } ],
-    make: { kind: "sort", title: "Herb tea, or see a doctor?", ask: "Is herb tea enough, or must you see a doctor?", bins: [["🫖", "Herb tea is OK"], ["🏥", "See a doctor"]], done: "Herbs can help small problems. For big problems, always see a doctor!",
+    make: { at: "garden", kind: "sort", title: "Herb tea, or see a doctor?", ask: "Is herb tea enough, or must you see a doctor?", bins: [["🫖", "Herb tea is OK"], ["🏥", "See a doctor"]], done: "Herbs can help small problems. For big problems, always see a doctor!",
       items: [["🤧", "a small cold", 0], ["😮‍💨", "a little sore throat", 0], ["🥵", "a high fever for three days", 1], ["🦴", "a broken arm", 1], ["🩸", "a deep cut", 1], ["🥶", "feeling a bit cold", 0]] },
     say: "Ginger and lemongrass are good for a cold.", sayVi: "Gừng và sả tốt cho người bị cảm.", sayWrong: ["Ginger and lemongrass is good for a cold.", "A cold is good for ginger."],
     note: "q_lan_note", teach: { thanks: "Ginger, lemongrass, my village… Yes! I remember my patients!" },
@@ -531,6 +549,7 @@ const QUESTS = {
 
   tung: {
     who: "Tôn Thất Tùng", show: "Ton That Tung", g: "he", lv: 32, ch: 2, skill: "vein_map",
+    card: "The liver cleans our blood.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the doctor who drew a map of the liver",
     meet: { ask: "Are you the doctor who drew a map of the liver?", yes: "The liver… a map… yes, so many nights of drawing…", question: "How can a doctor operate without losing too much blood?",
       clues: ["…the liver…", "…many nights…", "…a map…"], vi: "Ông nhớ: lá gan, nhiều đêm thức trắng, một tấm bản đồ." },
@@ -539,9 +558,9 @@ const QUESTS = {
       g_tun_body: ["🧍", "Body model", 40, "uncommon", "A gift from Ton That Tung."], g_tun_coat: ["🥼", "Surgeon's coat", 40, "uncommon", "A gift from Ton That Tung."], g_tun_gold: ["🔪", "★ Silver scalpel", 150, "epic", "A rare gift from Ton That Tung."] },
     find: [
       { item: "q_tun_model", how: "ask", npc: "Dr. Ngoc – Doctor", place: "hospital", label: "💬 Ask about the liver", lines: ["This is a model of the liver.", "It has many blood vessels inside. Doctors must know them well."], vi: "Bác sĩ Ngọc đưa bạn mô hình lá gan." },
-      { item: "q_tun_chart", how: "ask", npc: "Ms. Stella – Science Teacher", place: "museum", label: "💬 Ask for a chart", lines: ["Here is a chart of the human body.", "Can you find the liver? It's on the right side."], vi: "Cô Stella ở Bảo tàng đưa bạn tấm sơ đồ cơ thể." },
+      { item: "q_tun_chart", how: "pick", place: "hospital", rx: 5, rz: -9, area: "City Hospital", label: "🫀 Take the body chart", lines: ["You found a chart of the human body in the hospital.", "Can you find the liver? It's on the right side."], vi: "Bạn lấy tấm sơ đồ cơ thể ở City Hospital." },
       { item: "q_tun_glass", how: "drop", mon: "cloud-dragon-train" } ],
-    make: { kind: "order", title: "A safe operation", ask: "Put the doctor's steps in order.", done: "With a good map, the doctor can work fast and safely!",
+    make: { at: "lab", kind: "order", title: "A safe operation", ask: "Put the doctor's steps in order.", done: "With a good map, the doctor can work fast and safely!",
       steps: [["🗺️", "Study the map of the blood vessels.", "Xem bản đồ mạch máu."], ["🔎", "Find the right blood vessels.", "Tìm đúng mạch máu."], ["🧵", "Close the vessels first.", "Buộc mạch máu trước."], ["✂️", "Cut carefully.", "Cắt thật cẩn thận."], ["🩹", "Close the cut.", "Khâu vết mổ."]] },
     say: "A map of the blood vessels helps doctors.", sayVi: "Bản đồ mạch máu giúp các bác sĩ.", sayWrong: ["A map of the blood vessel help doctors.", "Doctors help the map of blood."],
     note: "q_tun_note", teach: { thanks: "The map of the liver… Yes! My work for my patients!" },
@@ -560,6 +579,7 @@ const QUESTS = {
 
   curie: {
     who: "Marie Curie", show: "Marie Curie", g: "she", lv: 34, ch: 2, skill: "radium_nova",
+    card: "Marie Curie won two Nobel Prizes.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the woman who won two Nobel Prizes",
     meet: { ask: "Are you the woman who won two Nobel Prizes?", yes: "Two prizes… a glowing rock… yes, in a cold shed…", question: "Why does this rock glow in the dark?",
       clues: ["…a cold shed…", "…tons of rock…", "…Poland…"], vi: "Bà nhớ: một nhà kho lạnh, hàng tấn đá, Ba Lan." },
@@ -567,10 +587,10 @@ const QUESTS = {
       q_cur_glow: ["✨", "★ Glowing grain", 40, "rare", "Dropped by Carp Dragon in Blossom Valley (rare). (Knowledge piece · Marie Curie)"], q_cur_note: ["📄", "Note page: the glowing element", 30, "uncommon", "Give it to Marie Curie."],
       g_cur_jar: ["🫙", "Glow jar (safe)", 40, "uncommon", "A gift from Marie Curie."], g_cur_car: ["🚑", "Little Curie car", 40, "uncommon", "A gift from Marie Curie."], g_cur_gold: ["🗿", "★ Marie Curie statue", 150, "epic", "A rare gift from Marie Curie."] },
     find: [
-      { item: "q_cur_rock", how: "ask", npc: "Eli – Engineer", label: "💬 Ask for a rock", lines: ["This rock is from an old mine.", "Scientists found new elements in rocks like this!"], vi: "Kỹ sư Eli đưa bạn hòn đá nặng." },
+      { item: "q_cur_rock", how: "pick", x: 188.4, z: -8.2, area: "Old Mine (Sunset Canyon)", label: "🪨 Take a heavy rock", lines: ["You take a heavy rock from the mine cart. It glows a little!", "Scientists found new elements in rocks like this!"], vi: "Bạn lấy hòn quặng nặng ở xe goòng trong mỏ cũ (Sunset Canyon)." },
       { item: "q_cur_gloves", how: "ask", npc: "Dr. Nova – Scientist", place: "lab", label: "💬 Ask for gloves", lines: ["In the lab, safety comes first.", "Wear these gloves. Never touch strange things with bare hands."], vi: "Tiến sĩ Nova đưa bạn găng tay bảo hộ." },
       { item: "q_cur_glow", how: "drop", mon: "carp-dragon" } ],
-    make: { kind: "sort", title: "Safe in the lab?", ask: "Is it safe or not safe?", bins: [["✅", "Safe"], ["⛔", "Not safe"]], done: "Scientists must be careful. Protection keeps them safe!",
+    make: { at: "lab", kind: "sort", title: "Safe in the lab?", ask: "Is it safe or not safe?", bins: [["✅", "Safe"], ["⛔", "Not safe"]], done: "Scientists must be careful. Protection keeps them safe!",
       items: [["🧤", "Wear gloves.", 0], ["🥽", "Wear safety glasses.", 0], ["📏", "Keep a safe distance.", 0], ["🍔", "Eat food in the lab.", 1], ["✋", "Touch a glowing rock with bare hands.", 1], ["👃", "Smell the chemicals.", 1]] },
     say: "Radium glows. We must be careful with it.", sayVi: "Radium phát sáng. Chúng ta phải cẩn thận với nó.", sayWrong: ["Radium glow. We must careful with it.", "We glow. Radium must be careful."],
     note: "q_cur_note", teach: { thanks: "Radium… two prizes… Yes! Pierre and I worked so hard!" },
@@ -589,6 +609,7 @@ const QUESTS = {
 
   mendeleev: {
     who: "Dmitri Mendeleev", show: "Dmitri Mendeleev", g: "he", lv: 36, ch: 2, skill: "periodic_barrage",
+    card: "Water is made of hydrogen and oxygen.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who put all the elements in order",
     meet: { ask: "Are you the one who put all the elements in order?", yes: "Elements… cards… yes! I laid them out like a game…", question: "Can we put all things in order?",
       clues: ["…cards…", "…a table…", "…empty boxes…"], vi: "Ông nhớ: những tấm thẻ, một cái bảng, những ô trống." },
@@ -599,7 +620,7 @@ const QUESTS = {
       { item: "q_mdl_cards", how: "pick", place: "archive", rx: -1.5, rz: 0, area: "Grand Archive", label: "🃏 Pick up the cards", lines: ["You found a box of old cards.", "Each card has the name of an element."], vi: "Bạn tìm thấy hộp thẻ nguyên tố trong Grand Archive." },
       { item: "q_mdl_water", how: "ask", npc: "Dr. Nova – Scientist", place: "lab", label: "💬 Ask for water", lines: ["Water is H2O: hydrogen and oxygen!", "Take this clean bottle for your table."], vi: "Tiến sĩ Nova đưa bạn chai nước sạch." },
       { item: "q_mdl_star", how: "drop", mon: "thuong-luong" } ],
-    make: { kind: "order", title: "Put the elements in order", ask: "Put them in order, from the lightest to the heaviest.", done: "In order! Now you can see the empty boxes for elements we haven't found yet.",
+    make: { at: "lab", kind: "order", title: "Put the elements in order", ask: "Put them in order, from the lightest to the heaviest.", done: "In order! Now you can see the empty boxes for elements we haven't found yet.",
       steps: [["🎈", "Hydrogen (the lightest)", "Hiđrô (nhẹ nhất)"], ["🎉", "Helium", "Heli"], ["✏️", "Carbon", "Cacbon"], ["💨", "Oxygen", "Ôxy"], ["🔩", "Iron", "Sắt"], ["🥇", "Gold", "Vàng"]] },
     say: "All things are made of elements.", sayVi: "Mọi vật đều được tạo nên từ các nguyên tố.", sayWrong: ["All thing is made of element.", "Elements are made of all things."],
     note: "q_mdl_note", teach: { thanks: "Cards, order, empty boxes… Yes! My periodic table!" },
@@ -618,6 +639,7 @@ const QUESTS = {
   /* ===== CHƯƠNG 3 · ĐIỆN, MÁY MÓC & DI CHUYỂN (Lv.38–52) ===== */
   edison: {
     who: "Thomas Edison", show: "Thomas Edison", g: "he", lv: 38, ch: 3, skill: "bulb_barrage",
+    card: "A light bulb turns electricity into light.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who tried a thousand times to make light",
     meet: { ask: "Are you the one who tried a thousand times to make light?", yes: "A thousand tries… a glowing bulb… yes! I never gave up…", question: "Can we light the night without fire?",
       clues: ["…thousands of tries…", "…a thin thread…", "…Menlo Park…"], vi: "Ông nhớ: hàng nghìn lần thử, một sợi dây mảnh, Menlo Park." },
@@ -626,9 +648,9 @@ const QUESTS = {
       g_edi_bulb: ["💡", "Old light bulb", 40, "uncommon", "A gift from Thomas Edison."], g_edi_phono: ["📯", "Mini phonograph", 40, "uncommon", "A gift from Thomas Edison."], g_edi_gold: ["🌟", "★ Golden bulb", 150, "epic", "A rare gift from Thomas Edison."] },
     find: [
       { item: "q_edi_bulb", how: "ask", npc: "Brian – Sales Assistant", place: "electronics", label: "💬 Ask for a bulb", lines: ["An old glass bulb? We have one in the back.", "Inside, there is no wire yet. You must find a good one!"], vi: "Anh Brian đưa bạn bóng đèn thuỷ tinh rỗng." },
-      { item: "q_edi_battery", how: "ask", npc: "Hank – Mechanic", place: "workshop", label: "💬 Ask for a battery", lines: ["A battery gives electricity.", "Take this old one. It still works."], vi: "Chú Hank đưa bạn cục pin cũ." },
+      { item: "q_edi_battery", how: "ask", npc: "Walter – Electrician", place: "invent", label: "💬 Ask for a battery", lines: ["A battery gives electricity.", "Take this old one from the shelf. It still works."], vi: "Chú Walter ở Xưởng Phát Minh đưa bạn cục pin." },
       { item: "q_edi_bamboo", how: "drop", mon: "winged-tiger" } ],
-    make: { kind: "sort", title: "Find a good wire for the bulb", ask: "Does it glow for a long time, or burn out fast?", bins: [["💡", "Glows a long time"], ["🔥", "Burns out fast"]], done: "Burnt bamboo thread glows for a long time. The light bulb works!",
+    make: { at: "invent", kind: "sort", title: "Find a good wire for the bulb", ask: "Does it glow for a long time, or burn out fast?", bins: [["💡", "Glows a long time"], ["🔥", "Burns out fast"]], done: "Burnt bamboo thread glows for a long time. The light bulb works!",
       items: [["🎋", "burnt bamboo thread", 0], ["🧵", "thin carbon thread", 0], ["📄", "paper", 1], ["🌾", "dry grass", 1], ["💇", "hair", 1]] },
     say: "A light bulb turns electricity into light.", sayVi: "Bóng đèn biến điện năng thành ánh sáng.", sayWrong: ["A light bulb turn electricity into light.", "Light turns a bulb into electricity."],
     note: "q_edi_note", teach: { thanks: "So many tries… then light! Yes! I remember Menlo Park!" },
@@ -647,6 +669,7 @@ const QUESTS = {
 
   tesla: {
     who: "Nikola Tesla", show: "Nikola Tesla", g: "he", lv: 40, ch: 3, skill: "ac_storm",
+    card: "Electricity flows in a closed circuit.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who sent electricity far away",
     meet: { ask: "Are you the one who sent electricity far away?", yes: "Electricity… far away… yes! Lightning in my tower…", question: "How can electricity travel to every house?",
       clues: ["…pigeons…", "…lightning…", "…a tall tower…"], vi: "Ông nhớ: những chú chim bồ câu, tia sét, một toà tháp cao." },
@@ -654,10 +677,10 @@ const QUESTS = {
       q_tes_magnet: ["🧲", "Strong magnet", 25, "uncommon", "Dropped by Cloud Dragon Chain in Maple Highlands. (Knowledge piece · Nikola Tesla)"], q_tes_note: ["📄", "Note page: the circuit", 30, "uncommon", "Give it to Nikola Tesla."],
       g_tes_coil: ["🌀", "Mini Tesla coil", 40, "uncommon", "A gift from Nikola Tesla."], g_tes_bird: ["🕊️", "Pigeon statue", 40, "uncommon", "A gift from Nikola Tesla."], g_tes_gold: ["🗼", "★ Glowing tower", 150, "epic", "A rare gift from Nikola Tesla."] },
     find: [
-      { item: "q_tes_wire", how: "ask", npc: "Eli – Engineer", label: "💬 Ask for wire", lines: ["Wire carries electricity from the power plant.", "Take this coil!"], vi: "Kỹ sư Eli đưa bạn cuộn dây." },
+      { item: "q_tes_wire", how: "ask", npc: "Tessa – Coil Engineer", place: "invent", label: "💬 Ask for wire", lines: ["Wire carries electricity. Wind it round and round, and you get a coil!", "Take this coil!"], vi: "Cô Tessa ở Xưởng Phát Minh đưa bạn cuộn dây." },
       { item: "q_tes_plan", how: "ask", npc: "Ms. Green – Librarian", place: "library", label: "💬 Ask about the tower", lines: ["This old book has a drawing of a tall tower.", "The inventor dreamed of electricity with no wires!"], vi: "Cô thủ thư Green đưa bạn bản vẽ toà tháp." },
       { item: "q_tes_magnet", how: "drop", mon: "cloud-dragon-train" } ],
-    make: { kind: "sort", title: "Does the bulb light up?", ask: "Does the bulb light up?", bins: [["💡", "Yes"], ["⚫", "No"]], done: "Electricity flows only in a closed circuit!",
+    make: { at: "invent", kind: "sort", title: "Does the bulb light up?", ask: "Does the bulb light up?", bins: [["💡", "Yes"], ["⚫", "No"]], done: "Electricity flows only in a closed circuit!",
       items: [["🔁", "The circuit is closed.", 0], ["🔛", "The switch is on.", 0], ["✂️", "The wire is cut.", 1], ["🔌", "The switch is off.", 1], ["🪫", "There is no battery.", 1]] },
     say: "Electricity flows in a closed circuit.", sayVi: "Dòng điện chạy trong mạch kín.", sayWrong: ["Electricity flow in a close circuit.", "A circuit flows in electricity."],
     note: "q_tes_note", teach: { thanks: "A closed circuit… my motors… Yes! Electricity for everyone!" },
@@ -676,6 +699,7 @@ const QUESTS = {
 
   carrier: {
     who: "Willis Carrier", show: "Willis Carrier", g: "he", lv: 42, ch: 3, skill: "absolute_chill",
+    card: "An air conditioner moves heat outside.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who made the first air conditioner",
     meet: { ask: "Are you the one who made the first air conditioner?", yes: "Cool air… wet paper… yes, in a hot printing room…", question: "Can we move heat from inside to outside?",
       clues: ["…a hot printing room…", "…wet paper…", "…cold pipes…"], vi: "Ông nhớ: một xưởng in nóng bức, giấy bị ẩm, những ống lạnh." },
@@ -684,9 +708,9 @@ const QUESTS = {
       g_car_fan: ["🪭", "Old fan", 40, "uncommon", "A gift from Willis Carrier."], g_car_snow: ["❄️", "Snow globe", 40, "uncommon", "A gift from Willis Carrier."], g_car_gold: ["💠", "★ Crystal snowflake", 150, "epic", "A rare gift from Willis Carrier."] },
     find: [
       { item: "q_car_paper", how: "ask", npc: "Mrs. Helen – Book Shelver", place: "library", label: "💬 Ask about paper", lines: ["When the air is wet, paper gets soft and wavy.", "Books don't like wet air!"], vi: "Cô Helen ở thư viện đưa bạn tờ giấy bị ẩm." },
-      { item: "q_car_pipe", how: "ask", npc: "Hank – Mechanic", place: "workshop", label: "💬 Ask for a pipe", lines: ["Copper pipes carry cold liquid in an air conditioner.", "Here's an old one."], vi: "Chú Hank đưa bạn ống đồng." },
+      { item: "q_car_pipe", how: "ask", npc: "Vinh – Cooling Mechanic", place: "invent", label: "💬 Ask for a pipe", lines: ["Copper pipes carry cold liquid in an air conditioner.", "Here's an old one."], vi: "Chú Vinh ở Xưởng Phát Minh đưa bạn ống đồng." },
       { item: "q_car_ice", how: "drop", mon: "roi-nuoc" } ],
-    make: { kind: "sort", title: "Save energy with the air conditioner", ask: "Does it save energy or waste energy?", bins: [["🌱", "Saves energy"], ["💸", "Wastes energy"]], done: "An air conditioner moves heat outside. Use it smartly!",
+    make: { at: "invent", kind: "sort", title: "Save energy with the air conditioner", ask: "Does it save energy or waste energy?", bins: [["🌱", "Saves energy"], ["💸", "Wastes energy"]], done: "An air conditioner moves heat outside. Use it smartly!",
       items: [["🚪", "Close the door when the AC is on.", 0], ["📴", "Turn it off when you leave.", 0], ["🌡️", "Set it to 26 degrees.", 0], ["🪟", "Open the windows with the AC on.", 1], ["🥶", "Set it to 16 degrees.", 1]] },
     say: "An air conditioner moves heat outside.", sayVi: "Máy lạnh chuyển hơi nóng ra ngoài.", sayWrong: ["An air conditioner move heat outside.", "Heat moves an air conditioner inside."],
     note: "q_car_note", teach: { thanks: "Moving heat outside… Yes! My machine for the printing room!" },
@@ -705,6 +729,7 @@ const QUESTS = {
 
   marconi: {
     who: "Guglielmo Marconi", show: "Guglielmo Marconi", g: "he", lv: 44, ch: 3, skill: "radio_tower",
+    card: "Radio waves carry sound without wires.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who sent messages through the air",
     meet: { ask: "Are you the one who sent messages through the air?", yes: "Messages… across the sea… yes! Dot, dot, dot…", question: "Can a message fly through the air?",
       clues: ["…the sea…", "…a ship…", "…S-O-S…"], vi: "Ông nhớ: biển cả, một con tàu, tín hiệu S-O-S." },
@@ -715,7 +740,7 @@ const QUESTS = {
       { item: "q_mar_antenna", how: "ask", npc: "Kate – Dispatcher", place: "police", label: "💬 Ask about radios", lines: ["We use radios to talk to police cars.", "Radio waves fly through the air. Take this antenna!"], vi: "Chị Kate ở đồn công an đưa bạn chiếc ăng-ten nhỏ." },
       { item: "q_mar_code", how: "ask", npc: "Ms. Laura – Counter Clerk", place: "post", label: "💬 Ask about Morse code", lines: ["Long ago, people sent messages with dots and dashes.", "S-O-S is: dot dot dot, dash dash dash, dot dot dot."], vi: "Cô Laura ở Bưu điện đưa bạn bảng mã Morse." },
       { item: "q_mar_ring", how: "drop", mon: "laughing-bom" } ],
-    make: { kind: "order", title: "Answer a ship in danger", ask: "Put the radio steps in order.", done: "Radio waves carried the message. Help is coming!",
+    make: { at: "invent", kind: "order", title: "Answer a ship in danger", ask: "Put the radio steps in order.", done: "Radio waves carried the message. Help is coming!",
       steps: [["📡", "Put up a tall antenna.", "Dựng ăng-ten cao."], ["📻", "Turn on the radio.", "Bật radio."], ["🆘", "Hear: dot dot dot, dash dash dash, dot dot dot.", "Nghe tín hiệu S-O-S."], ["📝", "Write down the ship's message.", "Ghi lại lời nhắn của con tàu."], ["🚢", "Send help to the ship.", "Gửi người tới cứu con tàu."]] },
     say: "Radio waves carry messages without wires.", sayVi: "Sóng radio mang tin nhắn đi mà không cần dây.", sayWrong: ["Radio wave carry message without wire.", "Messages carry radio without waves."],
     note: "q_mar_note", teach: { thanks: "Waves through the air… across the sea… Yes! My radio!" },
@@ -734,6 +759,7 @@ const QUESTS = {
 
   baird: {
     who: "John Logie Baird", show: "John Logie Baird", g: "he", lv: 46, ch: 3, skill: "screen_trap",
+    card: "A TV picture is made of many tiny lines.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who sent the first TV pictures",
     meet: { ask: "Are you the one who sent the first TV pictures?", yes: "Pictures… through the air… yes! A little face on my screen…", question: "Can pictures travel too?",
       clues: ["…a hat box…", "…a bicycle light…", "…a puppet head…"], vi: "Ông nhớ: một hộp đựng mũ, một chiếc đèn xe đạp, một cái đầu búp bê." },
@@ -742,9 +768,9 @@ const QUESTS = {
       g_bai_tv: ["📺", "Old TV", 40, "uncommon", "A gift from John Logie Baird."], g_bai_disc: ["🌀", "Spinning disc toy", 40, "uncommon", "A gift from John Logie Baird."], g_bai_gold: ["🎭", "★ Stooky Bill puppet", 150, "epic", "A rare gift from John Logie Baird."] },
     find: [
       { item: "q_bai_box", how: "ask", npc: "Zara – Shop Assistant", place: "clothes", label: "💬 Ask for a box", lines: ["A round hat box? Sure, we have an old one.", "What will you build with it?"], vi: "Chị Zara ở Clothes Shop đưa bạn hộp đựng mũ cũ." },
-      { item: "q_bai_light", how: "ask", npc: "Jake – Sports Seller", place: "mall", label: "💬 Ask for a light", lines: ["A bicycle light! It has a strong lens.", "Take it. Ride safely at night!"], vi: "Anh Jake ở Verse Plaza đưa bạn chiếc đèn xe đạp." },
+      { item: "q_bai_light", how: "ask", npc: "Derek – Technician", place: "electronics", label: "💬 Ask for a light", lines: ["A bicycle light! It has a strong lens.", "Take it. Ride safely at night!"], vi: "Anh Derek ở Verse Electronics đưa bạn chiếc đèn xe đạp." },
       { item: "q_bai_disc", how: "drop", mon: "rooster-shrimp" } ],
-    make: { kind: "order", title: "How the first TV worked", ask: "Put the steps in order.", done: "A TV picture is made of many tiny lines!",
+    make: { at: "invent", kind: "order", title: "How the first TV worked", ask: "Put the steps in order.", done: "A TV picture is made of many tiny lines!",
       steps: [["🔦", "A bright light shines on the face.", "Ánh sáng mạnh chiếu vào khuôn mặt."], ["💿", "A spinning disc with holes cuts the picture into lines.", "Đĩa quay có lỗ chia hình thành từng dòng."], ["⚡", "Each line becomes a signal.", "Mỗi dòng thành một tín hiệu."], ["📡", "The signal travels to another room.", "Tín hiệu truyền sang phòng khác."], ["📺", "Another disc puts the lines together.", "Một đĩa khác ghép các dòng lại."]] },
     say: "A TV picture is made of many tiny lines.", sayVi: "Hình trên ti vi được tạo từ rất nhiều dòng nhỏ.", sayWrong: ["A TV picture are made of many tiny line.", "Many tiny lines are made of TV."],
     note: "q_bai_note", teach: { thanks: "Lines of light… a spinning disc… Yes! Stooky Bill on my screen!" },
@@ -763,6 +789,7 @@ const QUESTS = {
 
   benz: {
     who: "Karl & Bertha Benz", show: "Karl and Bertha Benz", g: "they", lv: 48, ch: 3, skill: "berthas_drive",
+    card: "An engine burns fuel to make the car move.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the couple who made the first car and drove it far",
     meet: { ask: "Are you the couple who made the first car and drove it far?", yes: "A car… a long drive… yes! A hairpin… a pharmacy…", question: "Can a car go far on its own?",
       clues: ["…a long drive…", "…a hairpin…", "…a pharmacy…"], vi: "Họ nhớ: một chuyến đi dài, chiếc kẹp tóc, một hiệu thuốc." },
@@ -771,9 +798,9 @@ const QUESTS = {
       g_ben_car: ["🚗", "Mini three-wheel car", 40, "uncommon", "A gift from Karl and Bertha Benz."], g_ben_map: ["🗺️", "Bertha's road map", 40, "uncommon", "A gift from Karl and Bertha Benz."], g_ben_gold: ["⚙️", "★ Golden engine", 150, "epic", "A rare gift from Karl and Bertha Benz."] },
     find: [
       { item: "q_ben_fuel", how: "ask", npc: "Penny – Pharmacy Helper", place: "pharmacy", label: "💬 Ask about fuel", lines: ["Fuel at a pharmacy? Long ago, yes!", "Bertha Benz bought fuel at a pharmacy on her trip. Here's an old bottle."], vi: "Chị Penny ở nhà thuốc đưa bạn chai nhiên liệu cũ." },
-      { item: "q_ben_pin", how: "ask", npc: "Megan – Teen Shopper", place: "clothes", label: "💬 Ask for a hairpin", lines: ["A hairpin? I have lots!", "Hairpins can fix many things. Take one!"], vi: "Bạn Megan ở Clothes Shop đưa bạn chiếc kẹp tóc." },
+      { item: "q_ben_pin", how: "ask", npc: "Jason – Junior Barber", place: "salon", label: "💬 Ask for a hairpin", lines: ["A hairpin? We have lots at the barber shop!", "Hairpins can fix many things. Take one!"], vi: "Anh Jason ở tiệm cắt tóc đưa bạn chiếc kẹp tóc." },
       { item: "q_ben_plug", how: "drop", mon: "dai-bang-tinh" } ],
-    make: { kind: "order", title: "How the engine works", ask: "Put the four steps of the engine in order.", done: "An engine burns fuel to make the car move!",
+    make: { at: "invent", kind: "order", title: "How the engine works", ask: "Put the four steps of the engine in order.", done: "An engine burns fuel to make the car move!",
       steps: [["⬇️", "Suck in air and fuel.", "Hút không khí và nhiên liệu vào."], ["🗜️", "Squeeze them.", "Nén lại."], ["💥", "Bang! The fuel burns and pushes.", "Bùm! Nhiên liệu cháy và đẩy."], ["💨", "Push out the smoke.", "Đẩy khói ra ngoài."]] },
     say: "An engine burns fuel to make the car move.", sayVi: "Động cơ đốt nhiên liệu để xe chạy.", sayWrong: ["An engine burn fuel to make the car moves.", "The car burns an engine to move fuel."],
     note: "q_ben_note", teach: { thanks: "Fuel, a hairpin, a long road… Yes! Our car!" },
@@ -792,6 +819,7 @@ const QUESTS = {
 
   stephenson: {
     who: "George Stephenson", show: "George Stephenson", g: "he", lv: 50, ch: 3, skill: "steam_express",
+    card: "Steam makes the train move.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who built the first steam railway",
     meet: { ask: "Are you the one who built the first steam railway?", yes: "Steam… trains… yes! Choo choo! But how?", question: "How can we carry many people far?",
       clues: ["…coal mines…", "…I learned to read at eighteen…", "…rails…"], vi: "Ông nhớ: mỏ than, năm 18 tuổi ông mới học chữ, đường ray." },
@@ -799,10 +827,10 @@ const QUESTS = {
       q_ste_wheel: ["⚙️", "Iron wheel", 40, "rare", "Dropped by the boss Hollow Samurai in Sakura Rift. (Knowledge piece · George Stephenson)"], q_ste_note: ["📄", "Note page: the steam engine", 30, "uncommon", "Give it to George Stephenson."],
       g_ste_train: ["🚂", "Mini steam train", 40, "uncommon", "A gift from George Stephenson."], g_ste_lamp: ["🏮", "Miner's lamp", 40, "uncommon", "A gift from George Stephenson."], g_ste_gold: ["📯", "★ Golden train whistle", 150, "epic", "A rare gift from George Stephenson."] },
     find: [
-      { item: "q_ste_plan", how: "ask", npc: "Mr. Tan – Bus Driver", label: "💬 Ask about trains", lines: ["I drive a bus, but I love trains!", "Here's an old drawing of a railway. The rails must be the same width."], vi: "Bác tài Tan ở bến xe đưa bạn bản vẽ đường ray." },
-      { item: "q_ste_coal", how: "pick", x: 118, z: -101, area: "Train Station", label: "⚫ Pick up the coal", lines: ["You found a lump of coal near the station.", "Old trains burned coal to make steam."], vi: "Bạn nhặt được cục than gần nhà ga." },
+      { item: "q_ste_plan", how: "ask", npc: "Mr. Huy – Teacher", place: "school", label: "💬 Ask about trains", lines: ["Trains! I love them.", "Here's an old drawing of a railway. The rails must be the same width."], vi: "Thầy Huy ở Verse School đưa bạn bản vẽ đường ray." },
+      { item: "q_ste_coal", how: "pick", x: 195.6, z: -8.2, area: "Old Mine (Sunset Canyon)", label: "⚫ Pick up the coal", lines: ["You found a lump of coal in the mine cart.", "Old trains burned coal to make steam."], vi: "Bạn nhặt cục than ở xe goòng trong mỏ cũ (Sunset Canyon)." },
       { item: "q_ste_wheel", how: "drop", mon: "hollow-samurai" } ],
-    make: { kind: "order", title: "Make the steam train go", ask: "Put the steps in order.", done: "Steam makes the train move!",
+    make: { at: "invent", kind: "order", title: "Make the steam train go", ask: "Put the steps in order.", done: "Steam makes the train move!",
       steps: [["⚫", "Put coal in the fire.", "Cho than vào lò."], ["🔥", "The fire heats the water.", "Lửa đun nóng nước."], ["♨️", "The water turns into steam.", "Nước biến thành hơi."], ["⚙️", "The steam pushes the wheels.", "Hơi nước đẩy bánh xe."], ["🚂", "The train moves!", "Tàu chạy!"]] },
     say: "Steam makes the train move.", sayVi: "Hơi nước làm tàu chạy.", sayWrong: ["Steam make the train moves.", "The train makes steam move."],
     note: "q_ste_note", teach: { thanks: "Coal, fire, steam, wheels… Yes! My railway!" },
@@ -821,6 +849,7 @@ const QUESTS = {
 
   wright: {
     who: "Anh em nhà Wright", show: "The Wright Brothers", g: "they", lv: 52, ch: 3, skill: "wind_tunnel",
+    card: "Wings lift the plane up into the air.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the two brothers who made the first airplane",
     meet: { ask: "Are you the two brothers who made the first airplane?", yes: "Two brothers… a plane… yes! Twelve seconds in the air!", question: "Why did all the other planes fall?",
       clues: ["…bicycles…", "…two brothers…", "…twelve seconds…"], vi: "Họ nhớ: xe đạp, hai anh em, mười hai giây." },
@@ -828,10 +857,10 @@ const QUESTS = {
       q_wri_star: ["💠", "★ Last piece of Chapter III", 40, "rare", "Dropped by the boss Bell Oni in Sakura Rift. (Knowledge piece · The Wright Brothers)"], q_wri_note: ["📄", "Note page: the first flight", 30, "uncommon", "Give it to the Wright Brothers."],
       g_wri_plane: ["🛩️", "Mini Flyer plane", 40, "uncommon", "A gift from the Wright Brothers."], g_wri_kite: ["🪁", "Box kite", 40, "uncommon", "A gift from the Wright Brothers."], g_wri_gold: ["✈️", "★ Golden propeller", 150, "epic", "A rare gift from the Wright Brothers."] },
     find: [
-      { item: "q_wri_prop", how: "ask", npc: "Captain Sky – Pilot", label: "💬 Ask about planes", lines: ["Every plane needs wings and a propeller.", "Take this old wooden propeller. It's from a very old plane!"], vi: "Cơ trưởng Sky ở sân bay đưa bạn cánh quạt gỗ." },
-      { item: "q_wri_wheel", how: "ask", npc: "Jake – Sports Seller", place: "mall", label: "💬 Ask for a wheel", lines: ["A bicycle wheel? Here you are.", "The first airplane was made by two bicycle makers!"], vi: "Anh Jake đưa bạn bánh xe đạp." },
+      { item: "q_wri_prop", how: "ask", npc: "Wendy – Aviation Engineer", place: "invent", label: "💬 Ask about planes", lines: ["Every plane needs wings and a propeller.", "Take this old wooden propeller. It's from a very old plane!"], vi: "Cô Wendy ở Xưởng Phát Minh đưa bạn cánh quạt gỗ." },
+      { item: "q_wri_wheel", how: "ask", npc: "Hannah – Shop Assistant", place: "supermarket", label: "💬 Ask for a wheel", lines: ["A bicycle wheel? We have one in the back. Here you are.", "The first airplane was made by two bicycle makers!"], vi: "Chị Hannah ở Shop 24h đưa bạn bánh xe đạp." },
       { item: "q_wri_star", how: "drop", mon: "bell-oni" } ],
-    make: { kind: "sort", title: "Test the wings", ask: "Is it good for a plane wing?", bins: [["✅", "Good"], ["❌", "Bad"]], done: "Light, curved wings lift the plane up into the air!",
+    make: { at: "invent", kind: "sort", title: "Test the wings", ask: "Is it good for a plane wing?", bins: [["✅", "Good"], ["❌", "Bad"]], done: "Light, curved wings lift the plane up into the air!",
       items: [["🌙", "a curved wing", 0], ["🪵", "light wood", 0], ["🧵", "strong cloth", 0], ["🧱", "a flat brick", 1], ["🪨", "heavy stone", 1]] },
     say: "Wings lift the plane up into the air.", sayVi: "Cánh nâng máy bay lên không trung.", sayWrong: ["Wing lift the plane up into the air.", "The air lifts wings into the plane."],
     note: "q_wri_note", teach: { thanks: "Good wings… twelve seconds… Yes! Our Flyer!" },
@@ -850,6 +879,7 @@ const QUESTS = {
   /* ===== CHƯƠNG 4 · VŨ TRỤ & THẾ GIỚI SỐ (Lv.58–92) ===== */
   galileo: {
     who: "Galileo Galilei", show: "Galileo Galilei", g: "he", lv: 58, ch: 4, skill: "four_moons",
+    card: "Jupiter has many moons.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who saw the moons of Jupiter",
     meet: { ask: "Are you the one who saw the moons of Jupiter?", yes: "Jupiter… four little stars… yes! They moved every night…", question: "What is really up in the sky?",
       clues: ["…a spyglass…", "…Jupiter…", "…four little stars…"], vi: "Ông nhớ: một ống nhòm, Sao Mộc, bốn ngôi sao nhỏ." },
@@ -858,9 +888,9 @@ const QUESTS = {
       g_gal_scope: ["🔭", "Brass telescope", 40, "uncommon", "A gift from Galileo Galilei."], g_gal_map: ["🌌", "Star map", 40, "uncommon", "A gift from Galileo Galilei."], g_gal_gold: ["🪐", "★ Jupiter globe", 150, "epic", "A rare gift from Galileo Galilei."] },
     find: [
       { item: "q_gal_lens", how: "ask", npc: "Brian – Sales Assistant", place: "electronics", label: "💬 Ask for lenses", lines: ["Two lenses? A big one and a small one.", "Put them in a tube and you have a telescope!"], vi: "Anh Brian đưa bạn hai thấu kính." },
-      { item: "q_gal_tube", how: "ask", npc: "Captain Orion – Astronaut", place: "museum", label: "💬 Ask about telescopes", lines: ["The first telescopes were simple tubes.", "Here's an old brass tube. Look at the sky!"], vi: "Phi hành gia Orion ở Bảo tàng đưa bạn ống đồng." },
+      { item: "q_gal_tube", how: "pick", place: "observatory", rx: -3.8, rz: 1.8, area: "City Observatory", label: "🔭 Pick up the brass tube", lines: ["You found an old brass tube on the desk.", "The first telescopes were simple tubes with two lenses."], vi: "Bạn nhặt ống đồng cổ trên bàn ở Đài Thiên Văn." },
       { item: "q_gal_dust", how: "drop", mon: "star-jaguar" } ],
-    make: { kind: "order", title: "Build a telescope", ask: "Put the steps in order.", done: "Jupiter has moons. They go around it!",
+    make: { at: "observatory", kind: "order", title: "Build a telescope", ask: "Put the steps in order.", done: "Jupiter has moons. They go around it!",
       steps: [["🔍", "Put a big lens at the front of the tube.", "Lắp thấu kính lớn ở đầu ống."], ["🔎", "Put a small lens at the back.", "Lắp thấu kính nhỏ ở cuối ống."], ["🪐", "Point it at Jupiter.", "Hướng ống về Sao Mộc."], ["🌙", "Watch every night.", "Quan sát mỗi đêm."], ["✏️", "Draw the four little lights.", "Vẽ lại bốn chấm sáng nhỏ."]] },
     say: "Jupiter has moons. They go around it.", sayVi: "Sao Mộc có các mặt trăng. Chúng quay quanh nó.", sayWrong: ["Jupiter have moons. They goes around it.", "The moons have Jupiter around."],
     note: "q_gal_note", teach: { thanks: "Four moons around Jupiter… Yes! I watched them every night!" },
@@ -878,7 +908,8 @@ const QUESTS = {
     gifts: [["g_gal_scope", 45], ["g_gal_map", 45], ["g_gal_gold", 10]] },
 
   hubble: {
-    who: "Edwin Hubble", show: "Edwin Hubble", g: "he", lv: 62, ch: 4, skill: "galaxy_bloom",
+    who: "Edwin Hubble", show: "Edwin Hubble", g: "he", lv: 60, ch: 4, skill: "galaxy_bloom",
+    card: "There are billions of galaxies in the universe.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who found other galaxies",
     meet: { ask: "Are you the one who found other galaxies?", yes: "Galaxies… so far away… yes! And they are moving apart…", question: "How big is the universe?",
       clues: ["…a giant telescope…", "…a blinking star…", "…Andromeda…"], vi: "Ông nhớ: kính thiên văn khổng lồ, một ngôi sao nhấp nháy, Andromeda." },
@@ -886,10 +917,10 @@ const QUESTS = {
       q_hub_star: ["⭐", "Blinking star", 20, "uncommon", "Dropped by Echo Quetzal in Jungle Rift. (Knowledge piece · Edwin Hubble)"], q_hub_note: ["📄", "Note page: the growing universe", 30, "uncommon", "Give it to Edwin Hubble."],
       g_hub_photo: ["🌌", "Galaxy photo", 40, "uncommon", "A gift from Edwin Hubble."], g_hub_ball: ["🎈", "Universe balloon", 40, "uncommon", "A gift from Edwin Hubble."], g_hub_gold: ["💫", "★ Galaxy globe", 150, "epic", "A rare gift from Edwin Hubble."] },
     find: [
-      { item: "q_hub_plate", how: "ask", npc: "Ms. Stella – Science Teacher", place: "museum", label: "💬 Ask about galaxies", lines: ["This old glass plate is a photo of the night sky.", "That fuzzy cloud is a whole galaxy!"], vi: "Cô Stella ở Bảo tàng đưa bạn tấm kính ảnh." },
-      { item: "q_hub_balloon", how: "ask", npc: "Tony – Toy Seller", place: "mall", label: "💬 Ask for a balloon", lines: ["A balloon with dots? Here!", "Blow it up and watch the dots."], vi: "Anh Tony bán đồ chơi đưa bạn quả bóng chấm bi." },
+      { item: "q_hub_plate", how: "pick", place: "observatory", rx: -7, rz: -12.4, area: "City Observatory", label: "🎞️ Take the glass plate", lines: ["This old glass plate is a photo of the night sky.", "That fuzzy cloud is a whole galaxy!"], vi: "Bạn lấy tấm kính ảnh trên bàn đèn soi ở Đài Thiên Văn." },
+      { item: "q_hub_balloon", how: "ask", npc: "Billy – Kid Shopper", place: "supermarket", label: "💬 Ask for a balloon", lines: ["A balloon with dots? I just bought two. Here!", "Blow it up and watch the dots."], vi: "Bé Billy ở Shop 24h cho bạn quả bóng chấm bi." },
       { item: "q_hub_star", how: "drop", mon: "echo-quetzal" } ],
-    make: { kind: "order", title: "From small to big", ask: "Put them in order, from the smallest to the biggest.", done: "The universe is huge, and it is getting bigger!",
+    make: { at: "observatory", kind: "order", title: "From small to big", ask: "Put them in order, from the smallest to the biggest.", done: "The universe is huge, and it is getting bigger!",
       steps: [["🌙", "The Moon", "Mặt Trăng"], ["🌍", "The Earth", "Trái Đất"], ["☀️", "The Sun", "Mặt Trời"], ["🌌", "Our galaxy, the Milky Way", "Dải Ngân Hà của chúng ta"], ["✨", "The universe", "Vũ trụ"]] },
     say: "The universe is getting bigger.", sayVi: "Vũ trụ đang ngày càng lớn hơn.", sayWrong: ["The universe are getting big.", "The bigger is getting universe."],
     note: "q_hub_note", teach: { thanks: "Galaxies moving apart… Yes! The universe is growing!" },
@@ -907,7 +938,8 @@ const QUESTS = {
     gifts: [["g_hub_photo", 45], ["g_hub_ball", 45], ["g_hub_gold", 10]] },
 
   armstrong: {
-    who: "Neil Armstrong", show: "Neil Armstrong", g: "he", lv: 66, ch: 4, skill: "moon_gravity",
+    who: "Neil Armstrong", show: "Neil Armstrong", g: "he", lv: 61, ch: 4, skill: "moon_gravity",
+    card: "On the Moon you weigh six times less.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the first person who walked on the Moon",
     meet: { ask: "Are you the first person who walked on the Moon?", yes: "The Moon… so quiet… yes! One small step…", question: "What does it feel like on the Moon?",
       clues: ["…Apollo…", "…one small step…", "…so quiet…"], vi: "Ông nhớ: Apollo, một bước chân nhỏ, rất yên tĩnh." },
@@ -915,10 +947,10 @@ const QUESTS = {
       q_arm_rock: ["🌑", "Moon rock", 40, "rare", "Dropped by the boss Silent Sphinx in Nile Rift. (Knowledge piece · Neil Armstrong)"], q_arm_note: ["📄", "Note page: the Moon landing", 30, "uncommon", "Give it to Neil Armstrong."],
       g_arm_rocket: ["🚀", "Rocket model", 40, "uncommon", "A gift from Neil Armstrong."], g_arm_flag: ["🏳️", "Moon footprint print", 40, "uncommon", "A gift from Neil Armstrong."], g_arm_gold: ["👨‍🚀", "★ Astronaut helmet", 150, "epic", "A rare gift from Neil Armstrong."] },
     find: [
-      { item: "q_arm_helmet", how: "ask", npc: "Captain Orion – Astronaut", place: "museum", label: "💬 Ask about space", lines: ["Astronauts need a helmet in space.", "Take this one. It's a copy of a real Moon helmet!"], vi: "Phi hành gia Orion đưa bạn mũ du hành." },
-      { item: "q_arm_tank", how: "ask", npc: "Captain Sky – Pilot", label: "💬 Ask for oxygen", lines: ["High in the sky, there is less air.", "In space, there is no air at all. Take this oxygen tank."], vi: "Cơ trưởng Sky đưa bạn bình ô-xy." },
+      { item: "q_arm_helmet", how: "ask", npc: "Commander Iris – Astronaut Trainer", place: "observatory", label: "💬 Ask about space", lines: ["Astronauts need a helmet in space.", "Take this one. It's a copy of a real Moon helmet!"], vi: "Chỉ huy Iris ở Đài Thiên Văn đưa bạn mũ du hành." },
+      { item: "q_arm_tank", how: "pick", place: "invent", rx: 12.7, rz: 12.6, area: "Invention Workshop", label: "🫧 Take an oxygen tank", lines: ["You take a small oxygen tank from the rack.", "In space, there is no air at all."], vi: "Bạn lấy bình ô-xy ở góc không gian trong Xưởng Phát Minh." },
       { item: "q_arm_rock", how: "drop", mon: "silent-sphinx" } ],
-    make: { kind: "order", title: "Fly to the Moon", ask: "Put the mission in order.", done: "On the Moon, you weigh six times less. You can jump so high!",
+    make: { at: "observatory", kind: "order", title: "Fly to the Moon", ask: "Put the mission in order.", done: "On the Moon, you weigh six times less. You can jump so high!",
       steps: [["🔟", "Count down: 10, 9, 8… 0!", "Đếm ngược: 10, 9, 8… 0!"], ["🚀", "The rocket takes off.", "Tên lửa cất cánh."], ["🌌", "Fly through space to the Moon.", "Bay qua vũ trụ tới Mặt Trăng."], ["🌕", "Land on the Moon.", "Đáp xuống Mặt Trăng."], ["👣", "Take a small step.", "Bước một bước nhỏ."]] },
     say: "On the Moon you weigh six times less.", sayVi: "Trên Mặt Trăng, bạn nhẹ hơn sáu lần.", sayWrong: ["On the Moon you weighs six time less.", "The Moon weighs you six times."],
     note: "q_arm_note", teach: { thanks: "One small step… one giant leap… Yes! The Moon!" },
@@ -936,7 +968,8 @@ const QUESTS = {
     gifts: [["g_arm_rocket", 45], ["g_arm_flag", 45], ["g_arm_gold", 10]] },
 
   einstein: {
-    who: "Albert Einstein", show: "Albert Einstein", g: "he", lv: 70, ch: 4, skill: "photon_lance",
+    who: "Albert Einstein", show: "Albert Einstein", g: "he", lv: 63, ch: 4, skill: "photon_lance",
+    card: "Imagination is a tool for science.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who imagined riding on a beam of light",
     meet: { ask: "Are you the one who imagined riding on a beam of light?", yes: "A beam of light… yes! I imagined it… a compass… when I was five…", question: "What if you could ride on a beam of light?",
       clues: ["…a compass when I was five…", "…a patent office…", "…light…"], vi: "Ông nhớ: chiếc la bàn năm ông 5 tuổi, văn phòng cấp bằng sáng chế, ánh sáng." },
@@ -947,7 +980,7 @@ const QUESTS = {
       { item: "q_ein_compass", how: "ask", npc: "Mr. Huy – Teacher", place: "school", label: "💬 Ask about the compass", lines: ["A compass always points north. Why? An invisible force!", "A compass made a famous scientist curious when he was five."], vi: "Thầy Huy đưa bạn chiếc la bàn cũ." },
       { item: "q_ein_plate", how: "ask", npc: "Dr. Minh – Physicist", place: "museum", label: "💬 Ask about light", lines: ["Light is amazing. It can push tiny things out of metal!", "Try it with this metal plate."], vi: "Tiến sĩ Minh ở Bảo tàng đưa bạn tấm kim loại." },
       { item: "q_ein_crystal", how: "drop", mon: "medusa" } ],
-    make: { kind: "sort", title: "Light on metal", ask: "Can this light push electrons out of the metal?", bins: [["⚡", "Yes"], ["🚫", "No"]], done: "Only strong light (blue, violet, ultraviolet) can push electrons out!",
+    make: { at: "lab", kind: "sort", title: "Light on metal", ask: "Can this light push electrons out of the metal?", bins: [["⚡", "Yes"], ["🚫", "No"]], done: "Only strong light (blue, violet, ultraviolet) can push electrons out!",
       items: [["🟣", "violet light", 0], ["🔵", "blue light", 0], ["🌈", "ultraviolet light", 0], ["🔴", "red light", 1], ["🟠", "orange light", 1]] },
     say: "Light can push out electrons.", sayVi: "Ánh sáng có thể đẩy electron ra ngoài.", sayWrong: ["Light can pushes out electron.", "Electrons can push out light."],
     note: "q_ein_note", teach: { thanks: "Light pushing electrons… imagination… Yes! I remember!" },
@@ -965,7 +998,8 @@ const QUESTS = {
     gifts: [["g_ein_compass", 45], ["g_ein_violin", 45], ["g_ein_gold", 10]] },
 
   lovelace: {
-    who: "Ada Lovelace", show: "Ada Lovelace", g: "she", lv: 74, ch: 4, skill: "analytical_engine",
+    who: "Ada Lovelace", show: "Ada Lovelace", g: "she", lv: 64, ch: 4, skill: "analytical_engine",
+    card: "A program is a list of instructions.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the woman who wrote the first computer program",
     meet: { ask: "Are you the woman who wrote the first computer program?", yes: "A program… for a machine… yes! Numbers… and maybe music…", question: "Can a machine make music?",
       clues: ["…Mr. Babbage…", "…numbers…", "…musical notes…"], vi: "Bà nhớ: ông Babbage, những con số, nốt nhạc." },
@@ -973,10 +1007,10 @@ const QUESTS = {
       q_ada_gear: ["⚙️", "Brass gear", 25, "uncommon", "Dropped by Shabti Squad in Nile Rift. (Knowledge piece · Ada Lovelace)"], q_ada_note: ["📄", "Note page: the first program", 30, "uncommon", "Give it to Ada Lovelace."],
       g_ada_box: ["🎶", "Music box", 40, "uncommon", "A gift from Ada Lovelace."], g_ada_cards: ["🃏", "Punched card set", 40, "uncommon", "A gift from Ada Lovelace."], g_ada_gold: ["🏵️", "★ Golden gear", 150, "epic", "A rare gift from Ada Lovelace."] },
     find: [
-      { item: "q_ada_card", how: "pick", place: "archive", rx: 1.5, rz: -5, area: "Grand Archive", label: "🎴 Pick up the card", lines: ["You found an old card with many holes.", "Machines read the holes like instructions!"], vi: "Bạn tìm thấy tấm thẻ đục lỗ trong Grand Archive." },
-      { item: "q_ada_music", how: "ask", npc: "Ruby – Art Teacher", place: "school", label: "💬 Ask about music", lines: ["Music is a pattern of notes, like numbers!", "Here is a sheet of music."], vi: "Cô Ruby ở trường đưa bạn bản nhạc." },
+      { item: "q_ada_card", how: "pick", place: "codebreak", rx: -8.5, rz: 9.7, area: "Codebreak Room", label: "🎴 Pick up the card", lines: ["You found an old card with many holes.", "Machines read the holes like instructions!"], vi: "Bạn tìm thấy tấm thẻ đục lỗ ở bàn đục thẻ, Phòng máy Codebreak." },
+      { item: "q_ada_music", how: "ask", npc: "Lena – Street Musician", label: "💬 Ask about music", lines: ["Music is a pattern of notes, like numbers!", "Here is a sheet of music."], vi: "Nhạc công Lena ở quảng trường đưa bạn bản nhạc." },
       { item: "q_ada_gear", how: "drop", mon: "shabti-squad" } ],
-    make: { kind: "order", title: "Write a program for a robot", ask: "The robot makes tea. Put the instructions in order.", done: "A program is a list of instructions, in the right order!",
+    make: { at: "codebreak", kind: "order", title: "Write a program for a robot", ask: "The robot makes tea. Put the instructions in order.", done: "A program is a list of instructions, in the right order!",
       steps: [["🫖", "Fill the kettle with water.", "Đổ nước vào ấm."], ["🔥", "Boil the water.", "Đun sôi nước."], ["🍵", "Put a tea bag in the cup.", "Bỏ túi trà vào cốc."], ["💧", "Pour the hot water into the cup.", "Rót nước nóng vào cốc."], ["⏱️", "Wait three minutes.", "Đợi ba phút."]] },
     say: "A program is a list of instructions.", sayVi: "Chương trình là một danh sách các lệnh.", sayWrong: ["A program are a list of instruction.", "A list is a program of instructions."],
     note: "q_ada_note", teach: { thanks: "Instructions in order… numbers, maybe music… Yes! My program!" },
@@ -994,7 +1028,8 @@ const QUESTS = {
     gifts: [["g_ada_box", 45], ["g_ada_cards", 45], ["g_ada_gold", 10]] },
 
   lamarr: {
-    who: "Hedy Lamarr", show: "Hedy Lamarr", g: "she", lv: 78, ch: 4, skill: "frequency_hop",
+    who: "Hedy Lamarr", show: "Hedy Lamarr", g: "she", lv: 66, ch: 4, skill: "frequency_hop",
+    card: "Wi-Fi sends data by jumping between channels.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the film star who invented a secret signal",
     meet: { ask: "Are you the film star who invented a secret signal?", yes: "Films… and a secret signal… yes! Jumping like piano music…", question: "How can a secret message hide?",
       clues: ["…movies…", "…a piano…", "…radio…"], vi: "Bà nhớ: phim điện ảnh, cây đàn piano, sóng radio." },
@@ -1002,10 +1037,10 @@ const QUESTS = {
       q_hed_wave: ["〰️", "Noisy wave", 40, "rare", "Dropped by the boss Siren in Marble Rift. (Knowledge piece · Hedy Lamarr)"], q_hed_note: ["📄", "Note page: jumping channels", 30, "uncommon", "Give it to Hedy Lamarr."],
       g_hed_proj: ["📽️", "Film projector", 40, "uncommon", "A gift from Hedy Lamarr."], g_hed_radio: ["📻", "Secret radio toy", 40, "uncommon", "A gift from Hedy Lamarr."], g_hed_gold: ["🌟", "★ Film star", 150, "epic", "A rare gift from Hedy Lamarr."] },
     find: [
-      { item: "q_hed_film", how: "ask", npc: "Mrs. Rose – Art Guide", place: "museum", label: "💬 Ask about films", lines: ["This film reel is from an old movie.", "The star of this film was also an inventor!"], vi: "Cô Rose ở Bảo tàng đưa bạn cuộn phim." },
-      { item: "q_hed_roll", how: "ask", npc: "Mrs. Molly – Souvenir Seller", place: "post", label: "💬 Ask about the piano roll", lines: ["Long ago, a paper roll with holes could play a piano by itself.", "Here's one. Each hole is a note!"], vi: "Bà Molly ở Bưu điện đưa bạn cuộn giấy piano." },
+      { item: "q_hed_film", how: "ask", npc: "Oscar – Projectionist", place: "cinema", label: "💬 Ask about films", lines: ["This film reel is from an old movie.", "The star of this film was also an inventor!"], vi: "Chú Oscar ở rạp Star Cinema đưa bạn cuộn phim." },
+      { item: "q_hed_roll", how: "pick", place: "codebreak", rx: 9.5, rz: 10.4, area: "Codebreak Room", label: "📜 Take the piano roll", lines: ["Long ago, a paper roll with holes could play a piano by itself.", "Each hole is a note!"], vi: "Bạn lấy cuộn giấy piano ở đàn piano tự chơi, Phòng máy Codebreak." },
       { item: "q_hed_wave", how: "drop", mon: "siren" } ],
-    make: { kind: "sort", title: "Can the enemy block it?", ask: "Is the message easy or hard to block?", bins: [["😟", "Easy to block"], ["🛡️", "Hard to block"]], done: "Jumping channels keeps the message safe!",
+    make: { at: "codebreak", kind: "sort", title: "Can the enemy block it?", ask: "Is the message easy or hard to block?", bins: [["😟", "Easy to block"], ["🛡️", "Hard to block"]], done: "Jumping channels keeps the message safe!",
       items: [["📻", "one channel all the time", 0], ["📢", "one very loud channel", 0], ["🎶", "jumping channels with a secret song", 1], ["🔀", "jumping fast between many channels", 1]] },
     say: "Jumping channels keeps the message safe.", sayVi: "Nhảy kênh liên tục giữ cho tin nhắn an toàn.", sayWrong: ["Jumping channel keep the message safe.", "The message keeps channels jumping."],
     note: "q_hed_note", teach: { thanks: "Jumping channels… like piano music… Yes! My invention!" },
@@ -1023,7 +1058,8 @@ const QUESTS = {
     gifts: [["g_hed_proj", 45], ["g_hed_radio", 45], ["g_hed_gold", 10]] },
 
   turing: {
-    who: "Alan Turing", show: "Alan Turing", g: "he", lv: 82, ch: 4, skill: "code_breaker",
+    who: "Alan Turing", show: "Alan Turing", g: "he", lv: 67, ch: 4, skill: "code_breaker",
+    card: "A code changes letters to keep a message secret.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who broke secret codes with a machine",
     meet: { ask: "Are you the one who broke secret codes with a machine?", yes: "Secret codes… a machine… yes! Enigma…", question: "Can a machine think?",
       clues: ["…secret letters…", "…Bletchley Park…", "…a machine called Enigma…"], vi: "Ông nhớ: những bức thư bí mật, Bletchley Park, cỗ máy tên Enigma." },
@@ -1034,7 +1070,7 @@ const QUESTS = {
       { item: "q_tur_letter", how: "ask", npc: "Mr. Brown – Postman", place: "post", label: "💬 Ask about the letter", lines: ["This letter is strange. The words make no sense!", "Maybe it's a secret code. Can you read it?"], vi: "Bác đưa thư Brown đưa bạn bức thư bí mật." },
       { item: "q_tur_rotor", how: "ask", npc: "Uncle Peter – Security Guard", place: "museum", label: "💬 Ask about code machines", lines: ["This wheel is from an old code machine.", "Each turn changes the letters!"], vi: "Chú bảo vệ Peter ở Bảo tàng đưa bạn bánh xe mã." },
       { item: "q_tur_key", how: "drop", mon: "ammit" } ],
-    make: { kind: "order", title: "Break the code", ask: "Put the code breaker's steps in order.", done: "You broke the code! A code changes letters to keep a message secret.",
+    make: { at: "codebreak", kind: "order", title: "Break the code", ask: "Put the code breaker's steps in order.", done: "You broke the code! A code changes letters to keep a message secret.",
       steps: [["✉️", "Collect many secret messages.", "Thu thập nhiều tin nhắn bí mật."], ["🔁", "Look for patterns.", "Tìm quy luật lặp lại."], ["💡", "Guess one word.", "Đoán một từ."], ["⚙️", "Test it with a machine.", "Kiểm tra bằng máy."], ["📖", "Read the message!", "Đọc được tin nhắn!"]] },
     say: "A code changes letters to keep a message secret.", sayVi: "Mật mã thay đổi các chữ cái để giữ bí mật tin nhắn.", sayWrong: ["A code change letter to keep a message secret.", "A message changes codes to keep letters."],
     note: "q_tur_note", teach: { thanks: "Patterns… a machine… Yes! We broke Enigma!" },
@@ -1052,7 +1088,8 @@ const QUESTS = {
     gifts: [["g_tur_box", 45], ["g_tur_book", 45], ["g_tur_gold", 10]] },
 
   baran: {
-    who: "Paul Baran", show: "Paul Baran", g: "he", lv: 86, ch: 4, skill: "packet_storm",
+    who: "Paul Baran", show: "Paul Baran", g: "he", lv: 69, ch: 4, skill: "packet_storm",
+    card: "The Internet sends messages in small packets.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man who cut messages into small packets",
     meet: { ask: "Are you the one who cut messages into small packets?", yes: "Small packets… many roads… yes! A net that never breaks…", question: "What if one road is broken?",
       clues: ["…a net…", "…small pieces…", "…many roads…"], vi: "Ông nhớ: một tấm lưới, những mẩu nhỏ, nhiều con đường." },
@@ -1061,9 +1098,9 @@ const QUESTS = {
       g_bar_net: ["🕸️", "Network model", 40, "uncommon", "A gift from Paul Baran."], g_bar_box: ["📦", "Packet box", 40, "uncommon", "A gift from Paul Baran."], g_bar_gold: ["🌐", "★ Golden globe network", 150, "epic", "A rare gift from Paul Baran."] },
     find: [
       { item: "q_bar_letter", how: "ask", npc: "Ms. Laura – Counter Clerk", place: "post", label: "💬 Ask about letters", lines: ["This letter is too long for one envelope!", "Maybe you can cut it into small pieces."], vi: "Cô Laura ở Bưu điện đưa bạn bức thư rất dài." },
-      { item: "q_bar_map", how: "pick", place: "archive", rx: -1.5, rz: 15, area: "Grand Archive", label: "🗺️ Pick up the map", lines: ["You found a map with many stations and many roads.", "If one road breaks, there are other ways!"], vi: "Bạn tìm thấy bản đồ mạng lưới trong Grand Archive." },
+      { item: "q_bar_map", how: "pick", place: "codebreak", rx: -6.8, rz: -13.6, area: "Codebreak Room", label: "🗺️ Pick up the map", lines: ["You found a map with many stations and many roads.", "If one road breaks, there are other ways!"], vi: "Bạn tìm thấy bản đồ mạng lưới trong Phòng máy Codebreak." },
       { item: "q_bar_node", how: "drop", mon: "jiuying" } ],
-    make: { kind: "order", title: "Send a message like the Internet", ask: "Put the steps in order.", done: "The Internet sends messages in small packets!",
+    make: { at: "codebreak", kind: "order", title: "Send a message like the Internet", ask: "Put the steps in order.", done: "The Internet sends messages in small packets!",
       steps: [["✂️", "Cut the message into small packets.", "Cắt tin nhắn thành các gói nhỏ."], ["🔢", "Put a number on each packet.", "Đánh số từng gói."], ["🛣️", "Send them on different roads.", "Gửi chúng theo nhiều đường khác nhau."], ["🚧", "If one road breaks, go another way.", "Nếu một đường hỏng, đi đường khác."], ["🧩", "Put the packets back in order.", "Ghép các gói lại theo thứ tự."]] },
     say: "The Internet sends messages in small packets.", sayVi: "Internet gửi tin nhắn thành các gói nhỏ.", sayWrong: ["The Internet send message in small packet.", "Small packets send the Internet."],
     note: "q_bar_note", teach: { thanks: "Small packets, many roads… Yes! A network that doesn't break!" },
@@ -1081,7 +1118,8 @@ const QUESTS = {
     gifts: [["g_bar_net", 45], ["g_bar_box", 45], ["g_bar_gold", 10]] },
 
   khwarizmi: {
-    who: "Al-Khwarizmi", show: "Al-Khwarizmi", g: "he", lv: 92, ch: 4, skill: "zero_void",
+    who: "Al-Khwarizmi", show: "Al-Khwarizmi", g: "he", lv: 70, ch: 4, skill: "zero_void",
+    card: "An algorithm is a list of steps in order.",   // 🎴 câu kiến thức của chiêu: 10 lần đầu dùng chiêu phải nói câu này (không tính sao), sau đó thành thẻ sưu tầm
     hint: "the man whose name became the word “algorithm”",
     meet: { ask: "Are you the one whose name became the word algorithm?", yes: "My name… algorithm… yes! And a little circle that means nothing…", question: "How many is nothing?",
       clues: ["…Baghdad…", "…a House of Wisdom…", "…a dot that means nothing…"], vi: "Ông nhớ: Baghdad, Nhà Thông Thái, một dấu chấm có nghĩa là không có gì." },
@@ -1092,7 +1130,7 @@ const QUESTS = {
       { item: "q_khw_roman", how: "ask", npc: "Mr. Huy – Teacher", place: "school", label: "💬 Ask about numbers", lines: ["Romans wrote numbers like this: I, V, X.", "Try to write two thousand and twenty-six! It's long. And there is no zero!"], vi: "Thầy Huy đưa bạn bảng số La Mã." },
       { item: "q_khw_book", how: "pick", place: "archive", rx: 1.5, rz: 10, area: "Grand Archive", label: "📕 Pick up the book", lines: ["You found a very old maths book.", "Inside, there are numbers from 0 to 9!"], vi: "Bạn tìm thấy cuốn sách toán cổ trong Grand Archive." },
       { item: "q_khw_last", how: "drop", mon: "oblivia" } ],
-    make: { kind: "order", title: "An algorithm for a sandwich", ask: "An algorithm is a list of steps. Put them in order.", done: "Zero and ten digits make maths easy, and steps in order make algorithms!",
+    make: { at: "codebreak", kind: "order", title: "An algorithm for a sandwich", ask: "An algorithm is a list of steps. Put them in order.", done: "Zero and ten digits make maths easy, and steps in order make algorithms!",
       steps: [["🍞", "Take two slices of bread.", "Lấy hai lát bánh mì."], ["🧈", "Put butter on one slice.", "Phết bơ lên một lát."], ["🍓", "Add some jam.", "Thêm chút mứt."], ["🥪", "Put the other slice on top.", "Đặt lát còn lại lên trên."], ["😋", "Eat your sandwich!", "Ăn bánh thôi!"]] },
     say: "Zero and ten digits make maths easy.", sayVi: "Số 0 và mười chữ số giúp toán học trở nên dễ dàng.", sayWrong: ["Zero and ten digit makes math easy.", "Maths makes zero and ten digits easy."],
     note: "q_khw_note", teach: { thanks: "Zero… ten digits… algorithms… Yes! Now all knowledge comes back!" },
