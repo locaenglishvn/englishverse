@@ -306,6 +306,7 @@ button{font:inherit;cursor:pointer}
 <script src="parts/interiors/fire.js"></script>
 <script src="parts/interiors/electronics.js"></script>
 <script src="parts/interiors/observatory.js"></script>
+<script src="parts/interiors/codebreak.js"></script>
 <script>
 /* ===== 2. DỰNG CẢNH 3D ===== */
 const scene = new THREE.Scene();
@@ -2662,6 +2663,7 @@ function buildCustom(P) {   // dựng ngoại thất riêng rồi xoay theo hư�
   P.ext = g; camBlockers.push(g);
 }
 function buildHouse(P) {   // ngoại thất: tường, mái dốc, cửa, cửa sổ, mái hiên, biển tên
+  if (P.inside) { const Q = CITY.find(c => c.id === P.inside); P.ext = new THREE.Group(); P.doorPos = Q.doorPos; P.door = Q.door; P.mapParts = []; return; }   // phòng tầng trên trong nhà khác (vd Codebreak trên Grand Archive): không có ngoại thất riêng
   if (P.exterior && EXTERIOR[P.exterior]) return buildCustom(P);
   const g = new THREE.Group(), H = P.type === "townhall" || P.type === "hospital" ? 4.2 : 3.4, w = P.w, d = P.d;
   addBox(g, w, H, d, P.color, 0, H / 2, 0);
@@ -3176,11 +3178,16 @@ function enterRoom(P) {
   speak(P.type === "home" ? "Welcome home, " + (myName || "friend") + "!" : "Welcome to " + P.name + "!");
 }
 function exitRoom() {
+  if (room.P.inside) return goRoom(CITY.find(c => c.id === room.P.inside), "down");   // phòng tầng trên: ra cửa = xuống cầu thang về nhà chính
   const P = room.P; P.int.visible = false; room = null; lodT = 1;
   player.position.set(P.doorPos.x, 0, P.doorPos.z); camAngle = ROT[P.door]; camPitch = 0.75; camSnap = true;
   camera.fov = 55; camera.updateProjectionMatrix();
   indoorLook(false); sky.visible = true; clouds.forEach(c => c.visible = true); scene.background = new THREE.Color(0xcfe8ff); scene.fog = outdoorFog();
   $("askBtn").style.display = "block";
+}
+function goRoom(Q, how) {   // đi cầu thang giữa 2 phòng trong cùng toà nhà (Grand Archive ⇄ Codebreak); how = "down": đứng ở chân cầu thang (Q.room.stairs)
+  room.P.int.visible = false; enterRoom(Q);
+  if (how === "down" && Q.room.stairs) { player.position.set(Q.room.stairs.x, 0, Q.room.stairs.z); camAngle = Math.PI; camSnap = true; }
 }
 $("actBtn").onclick = () => { if (nearSpot) nearSpot.fn(); };
 $("doorBtn").onclick = () => { if (room) exitRoom(); else if (nearDoor) enterRoom(nearDoor); };
@@ -3202,7 +3209,7 @@ function updateCity(dt) {
     if (room.P.keeperMesh && Math.hypot(player.position.x - room.P.keeperMesh.position.x, player.position.z - room.P.keeperMesh.position.z) < 4.3) nearKeeper = room.P;   // người bán đứng sau quầy nên cho phép xa hơn chút
     let bd = 1.8; (room.spots || []).forEach(S => { const d = Math.hypot(player.position.x - S.x, player.position.z - S.z); if (d < bd) { bd = d; nearSpot = S; } });   // rương, gương, đồ trưng bày… (chọn chỗ gần nhất)
   } else {
-    CITY.forEach(P => { if (Math.hypot(player.position.x - P.doorPos.x, player.position.z - P.doorPos.z) < 2) nearDoor = P; });
+    CITY.forEach(P => { if (!P.inside && Math.hypot(player.position.x - P.doorPos.x, player.position.z - P.doorPos.z) < 2) nearDoor = P; });
     METRO.forEach(M => { if (M.doorPos && Math.hypot(player.position.x - M.doorPos.x, player.position.z - M.doorPos.z) < 3) nearSpot = { label: "🚇 Metro", fn: () => openMetro(M) }; });
     if (typeof RIFTS !== "undefined") { const rs = RIFTS.nearSpot(); if (rs) nearSpot = rs; }   // cổng vết rách sang khu văn hoá / về thành phố   // trạm metro
   }
@@ -3438,7 +3445,7 @@ function drawBig(keepScroll) {   // bản đồ lớn (26/11 làm lại: chữ k
   ZONES.forEach(Z => { if (Z.id === "arena") return; const zw = (Z.x1 - Z.x0) * bigK - 8; let fs = 13; x.font = "bold " + fs + "px system-ui"; const tw = x.measureText(Z.name.toUpperCase()).width; if (tw > zw) fs = Math.floor(fs * zw / tw); if (fs < 8) return;   // tên khu: co cho vừa ô khu
     pill(Z.name.toUpperCase(), (Z.x0 + Z.x1) / 2, Z.z0 + 9 / bigK, { size: fs, color: "#5f3dc4", bg: null }); });
   if (bigZoom >= 2) {
-    CITY.forEach(P => pill((P.id === "home" ? "🏠 " : "") + P.name, P.x, P.z, { size: 11 }));
+    CITY.forEach(P => P.inside || pill((P.id === "home" ? "🏠 " : "") + P.name, P.x, P.z, { size: 11 }));
     SPOTS.forEach(S => { if (S.type !== "busstop") pill(S.name, S.x, S.z + (S.type === "market" ? 6 : 0), { size: 10.5, color: "#2b8a3e" }); });
   }
   if (bigZoom >= 3) {

@@ -231,6 +231,9 @@ const CITY = [
   // 30/11: nhiệm vụ danh nhân – Grand Archive (nhà The Knowledge Collector, ô đất cũ "Verse Hotel") + Đền Danh Nhân (cả ô phía nam, chỗ cũ nhà ga + hồ)
   { id: "archive", name: "Grand Archive", type: "archive", x: 34, z: 1, w: 30, d: 18, door: "west", exterior: "archive", layout: "archivehall", size: { w: 32, d: 44, h: 14 },
     color: 0xe9dcc0, roof: 0x3d4f5c, awning: 0x2f5d3a, floor: 0x6b4a32, wall: 0xe9dcc0, goods: [], keeper: null, sells: [] },
+  // 01/12: Phòng máy Codebreak = TẦNG TRÊN Grand Archive (inside: không có nhà riêng; lên bằng cầu thang xoắn trong Archive, mở từ minLv)
+  { id: "codebreak", name: "Codebreak Room", type: "computer room", inside: "archive", minLv: 74, x: 34, z: 1, w: 30, d: 18, door: "west", layout: "codebreakhall", size: { w: 26, d: 30, h: 6 },
+    color: 0x24332c, roof: 0x24332c, awning: 0x51cf66, floor: 0x4a3628, wall: 0x24332c, goods: [], keeper: null, sells: [] },
   { id: "scholars", name: "Hall of Scholars", type: "hall of scholars", x: 0, z: 112, w: 56, d: 56, door: "north", exterior: "scholarhall", layout: "scholarhall", size: { w: 108, d: 108, h: 22 },
     color: 0xd9a441, roof: 0x6e3326, awning: 0x9b1c1c, floor: 0x7a3b2a, wall: 0xd9a441, goods: [], keeper: null, sells: [] }
 ];
@@ -320,6 +323,37 @@ const AMBIENT = [
    kind = nhóm đồ: từ Lv.20 người chơi hỏi rõ hơn "What is this drink / food / tool / machine / plant / furniture / thing?"
    at = đồ bày ở khu nào trong nơi đó (đúng ngữ cảnh) – xem anchors trong index.html */
 const VOCAB = {
+  // PHÒNG MÁY CODEBREAK (01/12, tầng trên Grand Archive): 24 món, thứ tự khớp chỗ bày trong parts/interiors/codebreak.js
+  codebreak: [
+    // thẻ đục lỗ & máy bánh răng (cards)
+    { w: "punch card",       pic: "🎫", pos: "noun", kind: "thing",   at: "cards", say: "It's a punch card.",       ex: "The holes in a punch card tell the machine what to do." },
+    { w: "loom",             pic: "🧶", pos: "noun", kind: "machine", at: "cards", say: "It's a loom.",             ex: "The loom makes cloth with a pattern." },
+    { w: "gear",             pic: "⚙️", pos: "noun", kind: "thing",   at: "cards", say: "It's a gear.",             ex: "One gear turns the next gear." },
+    { w: "crank",            pic: "🔃", pos: "noun", kind: "thing",   at: "cards", say: "It's a crank.",            ex: "Turn the crank to start the machine." },
+    { w: "card punch",       pic: "🕳️", pos: "noun", kind: "machine", at: "cards", say: "It's a card punch.",       ex: "The card punch makes small holes." },
+    { w: "stack of cards",   pic: "🗂️", pos: "noun", kind: "thing",   at: "cards", say: "It's a stack of cards.",   ex: "Keep the stack of cards in order." },
+    // máy mật mã & đàn piano (codes)
+    { w: "code machine",     pic: "🔐", pos: "noun", kind: "machine", at: "codes", say: "It's a code machine.",     ex: "The code machine hides a message." },
+    { w: "rotor",            pic: "🎡", pos: "noun", kind: "thing",   at: "codes", say: "It's a rotor.",            ex: "The rotor turns after every letter." },
+    { w: "secret message",   pic: "✉️", pos: "noun", kind: "thing",   at: "codes", say: "It's a secret message.",   ex: "Can you read this secret message?" },
+    { w: "codebreaking machine", pic: "🧮", pos: "noun", kind: "machine", at: "codes", say: "It's a codebreaking machine.", ex: "The codebreaking machine found the key." },
+    { w: "player piano",     pic: "🎹", pos: "noun", kind: "machine", at: "codes", say: "It's a player piano.",     ex: "A player piano plays by itself." },
+    { w: "piano roll",       pic: "📜", pos: "noun", kind: "thing",   at: "codes", say: "It's a piano roll.",       ex: "The holes in the piano roll make music." },
+    // mạng lưới (network)
+    { w: "network map",      pic: "🕸️", pos: "noun", kind: "thing",   at: "network", say: "It's a network map.",    ex: "The network map shows many paths." },
+    { w: "server rack",      pic: "🗄️", pos: "noun", kind: "machine", at: "network", say: "It's a server rack.",    ex: "The server rack is full of computers." },
+    { w: "network cable",    pic: "🔌", pos: "noun", kind: "thing",   at: "network", say: "It's a network cable.",  ex: "Plug in the network cable, please." },
+    { w: "modem",            pic: "📟", pos: "noun", kind: "machine", at: "network", say: "It's a modem.",          ex: "The modem sends messages down the line." },
+    { w: "status light",     pic: "🟢", pos: "noun", kind: "thing",   at: "network", say: "It's a status light.",   ex: "A green status light means OK." },
+    { w: "node",             pic: "🔵", pos: "noun", kind: "thing",   at: "network", say: "It's a node.",           ex: "Each node talks to the nodes near it." },
+    // toán học (math)
+    { w: "equation",         pic: "🟰", pos: "noun", kind: "thing",   at: "math", say: "It's an equation.",         ex: "Can you solve this equation?" },
+    { w: "Roman numerals",   pic: "🏛️", pos: "noun", kind: "thing",   at: "math", say: "They're Roman numerals.",  ex: "IV and VI are Roman numerals." },
+    { w: "astrolabe",        pic: "🧭", pos: "noun", kind: "tool",    at: "math", say: "It's an astrolabe.",        ex: "People used an astrolabe to read the stars." },
+    { w: "algebra book",     pic: "📕", pos: "noun", kind: "thing",   at: "math", say: "It's an algebra book.",     ex: "The algebra book is very old." },
+    { w: "book rack",        pic: "📚", pos: "noun", kind: "furniture", at: "math", say: "It's a book rack.",       ex: "The math books are on the book rack." },
+    { w: "digit",            pic: "🔢", pos: "noun", kind: "thing",   at: "math", say: "It's a digit.",             ex: "Seven is a digit." }
+  ],
   // ĐÀI THIÊN VĂN (01/12): 28 món, thứ tự khớp chỗ bày trong parts/interiors/observatory.js
   observatory: [
     // kính thiên văn lớn (telescope)

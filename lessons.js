@@ -4,6 +4,103 @@
    Mỗi bước có thể có "card": trả lời đúng bước đó thì người chơi nhận thẻ từ vựng.
    w = từ/cụm từ, pic = hình (emoji), ex = câu ví dụ. */
 const LESSONS = [
+/* ===== CODEBREAK ROOM (Phòng máy Codebreak, tầng trên Grand Archive, 01/12 – 26 × 30 m) ===== */
+{
+  name: "Ms. Kira – Codebreaker", color: 0x2f9e44, place: "codebreak", x: 5.2, z: 5.4,
+  steps: [
+    { say: "Psst! This is a secret message. Can you help me read it?",
+      card: { w: "secret", pic: "🤫", ex: "This is a secret message." },
+      choices: [
+        { t: "Sure! I love puzzles.",   ok: true,  fb: "Great! +10" },
+        { t: "Sure! I loving puzzles.", ok: false, fb: "Hãy nói: “I love puzzles.”" },
+        { t: "I will tell everyone.",   ok: false, fb: "Shh! Bí mật thì phải giữ kín nhé :)" } ] },
+    { say: "Each letter moves one step. B is A, C is B. So what is “DBU”?",
+      q: { w: "What is…?", pic: "❓", ex: "What is this word?" },
+      card: { w: "code", pic: "🔐", ex: "We break the code letter by letter." },
+      choices: [
+        { t: "It’s “CAT”!",  ok: true,  fb: "You broke the code! +10" },
+        { t: "It’s “DOG”!",  ok: false, fb: "Lùi mỗi chữ 1 bước: D→C, B→A, U→T." },
+        { t: "It are cat.",  ok: false, fb: "Hãy nói: “It’s CAT!”" } ] },
+    { say: "Well done! Long ago, codebreakers worked here day and night.",
+      card: { w: "day and night", pic: "🌗", ex: "They worked day and night." },
+      choices: [
+        { t: "They worked very hard!", ok: true,  fb: "Yes, they did! +10" },
+        { t: "They work very hard yesterday.", ok: false, fb: "Chuyện đã qua dùng quá khứ: “They worked…”" },
+        { t: "Night is for sleeping only.", ok: false, fb: "Haha! Nhưng họ phải làm việc rất chăm chỉ." } ] }
+  ]
+},
+{
+  name: "Mr. Long – Network Engineer", color: 0x1971c2, place: "codebreak", x: -4.2, z: -7.8,
+  steps: [
+    { say: "Hello! This map shows a network. Computers talk to each other on it.",
+      card: { w: "network", pic: "🕸️", ex: "The computers are on the same network." },
+      choices: [
+        { t: "How do they talk?",      ok: true,  fb: "Good question! +10" },
+        { t: "How they talking?",      ok: false, fb: "Câu hỏi cần “do”: “How do they talk?”" },
+        { t: "Computers can’t talk.",  ok: false, fb: "Chúng “nói chuyện” bằng tin nhắn qua dây cáp đấy!" } ] },
+    { say: "A message goes from node to node. If one road is broken, it takes another road.",
+      card: { w: "another road", pic: "🛣️", ex: "If one road is broken, take another road." },
+      choices: [
+        { t: "So the message still arrives!", ok: true,  fb: "Exactly! That’s the big idea. +10" },
+        { t: "So the message stop forever.",  ok: false, fb: "Không đâu! Tin nhắn đi đường khác và vẫn tới nơi." },
+        { t: "Message is road.",              ok: false, fb: "Hãy nói: “The message still arrives!”" } ] },
+    { say: "Please plug in this network cable for me.",
+      q: { w: "Please plug in…", pic: "🔌", ex: "Please plug in the cable." },
+      card: { w: "plug in", pic: "🔌", ex: "Plug in the network cable." },
+      choices: [
+        { t: "OK. It’s plugged in now.", ok: true,  fb: "Thanks! The light is green. +10" },
+        { t: "OK. I plug it yesterday.", ok: false, fb: "Hãy nói: “It’s plugged in now.”" },
+        { t: "I eat the cable.",         ok: false, fb: "Ối! Cáp không ăn được đâu :)" } ] }
+  ]
+},
+{
+  name: "Khang – Young Coder", color: 0xfab005, place: "codebreak", x: -5.6, z: 3.2,
+  steps: [
+    { say: "Hi! Look, this card has holes. The holes tell the machine what to do.",
+      card: { w: "hole", pic: "🕳️", ex: "The card has many small holes." },
+      choices: [
+        { t: "Wow! Like a secret code for machines!", ok: true,  fb: "Yes! +10" },
+        { t: "Holes is broken card.",                 ok: false, fb: "Lỗ không phải bị hỏng đâu, đó là “lệnh” cho máy." },
+        { t: "Wow! The holes tells it.",              ok: false, fb: "“The holes” số nhiều → “tell” (không có s)." } ] },
+    { say: "A program is a list of steps. The computer follows the steps in order.",
+      card: { w: "in order", pic: "🔢", ex: "Follow the steps in order." },
+      choices: [
+        { t: "Like a recipe for a cake!",   ok: true,  fb: "Great example! +10" },
+        { t: "Computer follow step order.", ok: false, fb: "Hãy nói: “The computer follows the steps in order.”" },
+        { t: "Steps are for stairs only.",  ok: false, fb: "Haha! Ở đây “steps” là các bước làm việc." } ] },
+    { say: "Do you want to learn coding with me?",
+      q: { w: "Do you want to…?", pic: "💻", ex: "Do you want to learn coding?" },
+      card: { w: "learn coding", pic: "💻", ex: "I want to learn coding." },
+      choices: [
+        { t: "Yes, I’d love to!", ok: true,  fb: "Let’s start! +10" },
+        { t: "Yes, I love to learning.", ok: false, fb: "Hãy nói: “Yes, I’d love to!”" },
+        { t: "No, coding is a fish.", ok: false, fb: "Haha! Coding là lập trình nhé." } ] }
+  ]
+},
+{
+  name: "Professor Elsa – Math Teacher", color: 0x862e9c, place: "codebreak", x: 4.2, z: -8.6, minLv: 5,
+  steps: [
+    { say: "Good afternoon! Can you solve this? x plus three equals seven.",
+      card: { w: "solve", pic: "🟰", ex: "Can you solve this equation?" },
+      choices: [
+        { t: "x is four, because seven minus three is four.", ok: true,  fb: "Perfect reasoning! +10" },
+        { t: "x is ten.",                                     ok: false, fb: "Thử lại: 7 − 3 = ?" },
+        { t: "x are four.",                                   ok: false, fb: "“x” là số ít: “x is four.”" } ] },
+    { say: "Our numbers 0 to 9 travelled from India to Arab lands, then to Europe.",
+      card: { w: "travel", pic: "🧳", ex: "The numbers travelled a long way." },
+      choices: [
+        { t: "Wow, numbers are great travellers!", ok: true,  fb: "Ha! They are. +10" },
+        { t: "Numbers travel by bus.",             ok: false, fb: "Haha! Ý là cách viết số được truyền từ nơi này sang nơi khác." },
+        { t: "They travel yesterday.",             ok: false, fb: "Chuyện đã qua: “They travelled…”" } ] },
+    { say: "Which is easier to write: “XLVIII” or “48”?",
+      q: { w: "Which is easier…?", pic: "🤔", ex: "Which is easier to write?" },
+      card: { w: "easier", pic: "✍️", ex: "48 is easier to write than XLVIII." },
+      choices: [
+        { t: "“48” is much easier!",     ok: true,  fb: "That’s why the world uses these numbers. +10" },
+        { t: "“48” is more easy.",       ok: false, fb: "So sánh của “easy” là “easier”." },
+        { t: "“XLVIII” is a pizza.",     ok: false, fb: "Haha! Đó là số La Mã: 48." } ] }
+  ]
+},
 /* ===== CITY OBSERVATORY (Đài Thiên Văn, 01/12 – 28 × 34 m, kính thiên văn giữa phòng, vòm sao) ===== */
 {
   name: "Dr. Celeste – Astronomer", color: 0x364fc7, place: "observatory", x: -1.6, z: 2.6,
