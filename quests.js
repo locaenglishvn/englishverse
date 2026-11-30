@@ -23,6 +23,7 @@ const QUEST_MON = {
   "medusa": ["Medusa", "Marble Rift", "gr", "elite"], "siren": ["Siren", "Marble Rift", "gr", "boss"], "jiuying": ["Jiuying", "Ink Rift", "cn", "boss"],
   "oblivia": ["Oblivia", "The Mute Realm", "mute", "boss"]
 };
+const QUEST_CHAPTER_GATE = true;   // cổng cấp: lên Lv.21 / 37 / 53 / 93 phải xong HẾT nhiệm vụ chương 1 / 2 / 3 / 4 (parts/ui/progress.js; false = tắt)
 const QUEST_SOON_COPY = true;   // quái chưa có mô hình: Collector đưa bản sao mảnh để chơi thử không bị kẹt (false = phải chờ có quái)
 const QUESTS = {
   ltv: {

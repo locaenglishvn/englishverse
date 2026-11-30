@@ -1769,6 +1769,7 @@ function checkLevel() {
     const g = typeof levelGate === "function" ? levelGate() : null;   // từ Lv.3: mỗi loại thẻ cần ≥ 70% hạn mức đạt ⭐⭐ (parts/ui/progress.js)
     if (g && g.missing) {   // chưa đủ thẻ → EXP dừng ở 100%, không tích luỹ
       clampXp();
+      if (!lvBlockedShown && g.chap) { lvBlockedShown = true; flash("🔒 EXP full! Finish Chapter " + ["I", "II", "III", "IV"][g.chap.ch - 1] + " to reach Lv." + g.to + "<div style='font-size:13px;font-weight:400'>Còn " + g.chap.left + " nhiệm vụ danh nhân của chương này. Gặp The Knowledge Collector ở Grand Archive.</div>"); }
       if (!lvBlockedShown) { lvBlockedShown = true; flash("🔒 EXP full! Collect & practice cards to reach Lv." + g.to + "<div style='font-size:13px;font-weight:400'>Còn thiếu " + g.missing + " thẻ đạt ⭐⭐. Bấm chip tím 🔒 trên góc màn hình để xem cần làm gì.</div>"); }
       return;
     }

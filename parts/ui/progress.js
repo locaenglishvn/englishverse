@@ -12,11 +12,18 @@ function gateRows(L) {
   return ["p", "q", "v"].map(t => ({ t, need: gateNeed(t, L), have: owned.filter(id => id[0] === t && stars(id) >= 2).length, own: owned.filter(id => id[0] === t).length, cap: cardCap(t, L) }));
 }
 function xpSpan() { const L = save.level || 1; if (typeof XP_CUM === "undefined" || L >= 100) return null; return [XP_CUM[L], XP_CUM[L + 1]]; }
+/* CỔNG CHƯƠNG (chủ dự án chốt 30/11): lên Lv.21 / 37 / 53 / 93 phải xong hết nhiệm vụ danh nhân chương 1 / 2 / 3 / 4 (QUEST_CHAPTER_GATE trong quests.js) */
+const CHAPTER_GATES = { 21: 1, 37: 2, 53: 3, 93: 4 };
+function chapterLeft(to) {
+  const c = CHAPTER_GATES[to]; if (!c || typeof QUESTS === "undefined" || (typeof QUEST_CHAPTER_GATE !== "undefined" && !QUEST_CHAPTER_GATE)) return null;
+  const done = (save.quests && save.quests.done) || {}, all = Object.keys(QUESTS).filter(k => QUESTS[k].ch === c);
+  return { ch: c, all: all.length, left: all.filter(k => !done[k]).length };
+}
 function levelGate() {
   const L = save.level || 1, sp = xpSpan(); if (!sp) return null;
-  const rows = gateRows(L), missing = rows.reduce((a, r) => a + Math.max(0, r.need - r.have), 0);
+  const rows = gateRows(L), chap = chapterLeft(L + 1), missing = rows.reduce((a, r) => a + Math.max(0, r.need - r.have), 0) + (chap ? chap.left : 0);
   const frac = Math.max(0, Math.min(1, (score - sp[0]) / (sp[1] - sp[0])));
-  return { blocked: missing > 0 && score >= sp[1], near: missing > 0 && frac >= 0.8, missing, to: L + 1, rows, frac };
+  return { blocked: missing > 0 && score >= sp[1], near: missing > 0 && frac >= 0.8, missing, to: L + 1, rows, frac, chap: chap && chap.left ? chap : null };
 }
 function clampXp() {   // EXP không vượt quá mốc cấp kế tiếp khi còn thiếu thẻ
   const g = levelGate(); if (!g || !g.missing) return;
@@ -46,6 +53,8 @@ function levelPanelHtml() {
   const vi = viHelp();   // tiếng Việt chỉ là gợi ý phụ, hiện 3 lần mở bảng đầu tiên
   if (L < GATE_FROM) return "<div class='ev-title'>⬆️ Level up to Lv." + g.to + "</div><p style='font-size:14px'>Just fight monsters to get EXP. From Lv." + GATE_FROM + " you also need cards with ⭐⭐.</p>";
   let h = "<div class='ev-title' style='display:flex;justify-content:space-between;gap:8px'><span>" + (g.blocked ? "🔒 " : "⬆️ ") + "To reach Lv." + g.to + " you need</span><span style='color:var(--ev-xp);font-size:13px'>EXP " + Math.round(g.frac * 100) + "%</span></div>";
+  if (g.chap) h += "<div style='background:var(--ev-panel);padding:9px 11px;margin-top:8px'><div style='display:flex;justify-content:space-between;font-weight:700;font-size:14px'><span>📜 Finish Chapter " + ["I", "II", "III", "IV"][g.chap.ch - 1] + " quests</span><span style='color:var(--ev-bad)'>" + (g.chap.all - g.chap.left) + " / " + g.chap.all + "</span></div>" +
+    "<div style='font-size:12.5px;color:var(--ev-mut);margin-top:5px'>Help the great minds in the Hall of Scholars. Talk to the Knowledge Collector in the Grand Archive." + (vi ? "<br><i>Hoàn thành các nhiệm vụ danh nhân của chương này để mở cấp tiếp theo.</i>" : "") + "</div></div>";
   g.rows.forEach(r => {
     const T = CARD_TYPES[r.t], done = r.have >= r.need, col = done ? "var(--ev-ok)" : r.own < r.need ? "var(--ev-bad)" : "var(--ev-gold)";
     h += "<div style='background:var(--ev-panel);padding:9px 11px;margin-top:8px'><div style='display:flex;justify-content:space-between;font-weight:700;font-size:14px'><span>" + T.icon + " " + T.name + " with ⭐⭐</span><span style='color:" + col + "'>" + r.have + " / " + r.need + (done ? " ✓" : "") + "</span></div>" +
@@ -76,6 +85,7 @@ function openLevelPanel() {
 function viHelp() { return ((save.viSeen && save.viSeen.lvPanel) || 0) < 3; }
 function levelGateText() {   // 1 dòng tóm tắt cho bảng kỹ năng
   const g = levelGate(); if (!g || !g.missing || (save.level || 1) < GATE_FROM) return "";
+  if (g.chap) return "<span style='color:var(--ev-know);font-weight:700'>" + (g.blocked ? "🔒" : "⬆️") + " Lv." + g.to + ": finish Chapter " + ["I", "II", "III", "IV"][g.chap.ch - 1] + " (" + g.chap.left + " quest" + (g.chap.left > 1 ? "s" : "") + " left) ›</span>";
   return "<span style='color:var(--ev-know);font-weight:700'>" + (g.blocked ? "🔒" : "⬆️") + " Lv." + g.to + ": need " + g.missing + " more ⭐⭐ card" + (g.missing > 1 ? "s" : "") + " ›</span>";
 }
 
