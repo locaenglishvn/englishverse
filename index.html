@@ -260,6 +260,7 @@ button{font:inherit;cursor:pointer}
 <script src="parts/registry.js"></script>
 <script src="parts/world/nature.js"></script>
 <script src="parts/world/wilds.js"></script>
+<script src="parts/world/questspots.js"></script>
 <script src="parts/world/look25.js"></script>
 <script src="parts/world/rifts.js"></script>
 <script src="parts/world/rift-jp.js"></script>
@@ -3645,6 +3646,7 @@ function bakeWorld() {
   const seen = new Set(); for (let i = camBlockers.length - 1; i >= 0; i--) { if (seen.has(camBlockers[i])) camBlockers.splice(i, 1); else seen.add(camBlockers[i]); }
 }
 if (typeof buildWilds === "function") buildWilds();   // vùng hoang dã (parts/world/wilds.js)
+if (typeof buildQuestSpots === "function") buildQuestSpots();   // điểm nhiệm vụ ngoài trời: mỏ, trại bò + giếng, nhạc công (parts/world/questspots.js)
 if (typeof initCombat === "function") initCombat();   // chiến đấu thời gian thực (parts/combat/engine.js)
 shade(scene); bakeWorld(); renderHud();
 loop();

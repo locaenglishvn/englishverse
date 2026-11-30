@@ -4,6 +4,79 @@
    Mỗi bước có thể có "card": trả lời đúng bước đó thì người chơi nhận thẻ từ vựng.
    w = từ/cụm từ, pic = hình (emoji), ex = câu ví dụ. */
 const LESSONS = [
+/* ===== ĐIỂM NHIỆM VỤ NGOÀI TRỜI (01/12, parts/world/questspots.js): thợ mỏ Sunset Canyon, bác nông dân Maple Highlands, nhạc công quảng trường ===== */
+{
+  name: "Rocco – Miner", color: 0xe8590c, x: 192, z: -5.2,
+  steps: [
+    { say: "Hello there! Be careful. This is an old mine.",
+      card: { w: "mine", pic: "⛏️", ex: "People dig for rocks in a mine." },
+      choices: [
+        { t: "OK, I’ll be careful. What do you dig for?", ok: true,  fb: "Good question! +10" },
+        { t: "I careful be.",                             ok: false, fb: "Hãy nói: “I’ll be careful.”" },
+        { t: "I want to sleep in the mine.",              ok: false, fb: "Ối, trong mỏ tối và nguy hiểm lắm :)" } ] },
+    { say: "We dig for coal. Coal burns and makes heat for trains.",
+      card: { w: "coal", pic: "🪨", ex: "Coal is black and it burns." },
+      choices: [
+        { t: "So old trains used coal!",  ok: true,  fb: "Yes, steam trains! +10" },
+        { t: "Coal are white.",           ok: false, fb: "Than màu đen: “Coal is black.”" },
+        { t: "So trains eat coal for lunch.", ok: false, fb: "Haha! Than được đốt để tạo hơi nước." } ] },
+    { say: "Some rocks here are special. Scientists study them in labs.",
+      q: { w: "What do … study?", pic: "🔬", ex: "What do scientists study?" },
+      card: { w: "study", pic: "📚", ex: "Scientists study rocks in the lab." },
+      choices: [
+        { t: "Can I take a rock to the lab?", ok: true,  fb: "Sure! Take one from the cart. +10" },
+        { t: "Can I taking a rock?",          ok: false, fb: "Sau “can” dùng động từ nguyên mẫu: “Can I take…?”" },
+        { t: "Rocks are boring.",             ok: false, fb: "Không đâu! Có những viên đá rất đặc biệt đấy." } ] }
+  ]
+},
+{
+  name: "Grandpa Hai – Dairy Farmer", color: 0x8d5a2b, x: 181.5, z: -167.2,
+  steps: [
+    { say: "Good morning! My cows give fresh milk every day.",
+      card: { w: "fresh milk", pic: "🥛", ex: "The cows give fresh milk every day." },
+      choices: [
+        { t: "Wow! Can I see the cows?", ok: true,  fb: "Of course! +10" },
+        { t: "Cows gives milk.",         ok: false, fb: "“Cows” số nhiều → “give”." },
+        { t: "Milk comes from the shop only.", ok: false, fb: "Haha! Sữa đến từ những chú bò này đấy." } ] },
+    { say: "Milk goes bad fast on hot days. So I keep it cold.",
+      card: { w: "go bad", pic: "🤢", ex: "Milk goes bad on hot days." },
+      choices: [
+        { t: "Good idea! Cold milk stays fresh longer.", ok: true,  fb: "That’s right! +10" },
+        { t: "Milk go bad cold.",                        ok: false, fb: "Hãy nói: “Cold milk stays fresh longer.”" },
+        { t: "I put my milk in the sun.",                ok: false, fb: "Ối! Để ngoài nắng sữa sẽ hỏng nhanh." } ] },
+    { say: "Can you help me carry this milk can to the gate?",
+      q: { w: "Can you help me…?", pic: "🤝", ex: "Can you help me carry this?" },
+      card: { w: "carry", pic: "🫴", ex: "I can carry the milk can." },
+      choices: [
+        { t: "Sure! I can carry it for you.", ok: true,  fb: "Thank you, kind helper! +10" },
+        { t: "Sure! I carrying it.",          ok: false, fb: "Hãy nói: “I can carry it.”" },
+        { t: "No, I am a cow.",               ok: false, fb: "Haha! Hãy giúp bác nhé :)" } ] }
+  ]
+},
+{
+  name: "Lena – Street Musician", color: 0xae3ec9, x: -3.4, z: 19.6,
+  steps: [
+    { say: "Hi! Do you like my song? I play the violin every afternoon.",
+      card: { w: "violin", pic: "🎻", ex: "She plays the violin in the square." },
+      choices: [
+        { t: "Yes! It’s beautiful.",   ok: true,  fb: "Thank you! +10" },
+        { t: "Yes! It beautiful.",     ok: false, fb: "Thiếu “is”: “It’s beautiful.”" },
+        { t: "I play the violin yesterday.", ok: false, fb: "Chuyện hôm qua dùng quá khứ: “I played…”" } ] },
+    { say: "Music is like math. The notes follow a pattern.",
+      card: { w: "pattern", pic: "🔁", ex: "The notes follow a pattern." },
+      choices: [
+        { t: "Cool! Music and math go together.", ok: true,  fb: "Exactly! +10" },
+        { t: "Music is not sound.",               ok: false, fb: "Âm nhạc là âm thanh có quy luật (pattern) đấy." },
+        { t: "Pattern is a food.",                ok: false, fb: "Haha! Pattern là quy luật lặp lại." } ] },
+    { say: "Can you clap the rhythm with me? One, two, three!",
+      q: { w: "Can you clap…?", pic: "👏", ex: "Can you clap with me?" },
+      card: { w: "clap", pic: "👏", ex: "Let’s clap the rhythm together." },
+      choices: [
+        { t: "Sure! One, two, three!",    ok: true,  fb: "Great rhythm! +10" },
+        { t: "Sure! I clapping.",         ok: false, fb: "Hãy nói: “Sure! Let’s clap!”" },
+        { t: "No, my hands are sleeping.", ok: false, fb: "Haha! Thử vỗ tay cùng nhé :)" } ] }
+  ]
+},
 /* ===== CODEBREAK ROOM (Phòng máy Codebreak, tầng trên Grand Archive, 01/12 – 26 × 30 m) ===== */
 {
   name: "Ms. Kira – Codebreaker", color: 0x2f9e44, place: "codebreak", x: 5.2, z: 5.4,
