@@ -4105,6 +4105,202 @@ const LESSONS = [
 
 
 /* ===== 01/12 đợt 4: NPC HEART & MIND CENTER (place: "mindcenter") – thêm ngay dưới dòng này ===== */
+{
+  name: "Ms. Hope – School Counselor", color: 0xae3ec9, place: "mindcenter", x: -12, z: 22.4,
+  steps: [
+    { say: "Hello! Welcome to the Heart & Mind Center. How do you feel today?",
+      card: { w: "I feel happy.", pic: "😊", ex: "I feel happy today." },
+      choices: [
+        { t: "I feel happy.", ok: true, fb: "Lovely! All feelings are OK. +10" },
+        { t: "I am feel happy.", ok: false, fb: "Say “I feel happy.” (no “am”)" },
+        { t: "I feel a banana.", ok: false, fb: "Haha! Name a feeling: happy, sad, calm…" } ] },
+    { say: "Thank you for telling me. Why do you feel happy?",
+      q: { w: "Why do you feel …?", pic: "❓", ex: "Why do you feel happy?" },
+      card: { w: "I feel happy because I see my friends.", pic: "👭", ex: "I feel happy because I see my friends." },
+      choices: [
+        { t: "I feel happy because I see my friends.", ok: true, fb: "Great reason! Friends are special. +10" },
+        { t: "I feel happy because see my friends.", ok: false, fb: "Say “because I see my friends.” (add I)" },
+        { t: "Because the cat drives a bus.", ok: false, fb: "Haha! Give a real reason." } ] },
+    { say: "Good! Some days we feel nervous. When do you feel nervous?",
+      q: { w: "When do you feel …?", pic: "❓", ex: "When do you feel nervous?" },
+      card: { w: "I feel nervous before a test.", pic: "😬", ex: "I feel nervous before a test, and that is OK." },
+      choices: [
+        { t: "I feel nervous before a test.", ok: true, fb: "Yes! It is normal to feel nervous. +10" },
+        { t: "I feeling nervous before a test.", ok: false, fb: "Say “I feel nervous.” (feel, not feeling)" },
+        { t: "I am nervous the test before.", ok: false, fb: "Say “before a test.”" } ] }
+  ]
+},
+{
+  name: "Tom – Boy After the Match", color: 0x1c7ed6, place: "mindcenter", x: -26, z: 22.4,
+  steps: [
+    { say: "Hi… My team lost the football match today. I feel sad.",
+      card: { w: "I am sorry you feel sad.", pic: "🤗", ex: "I am sorry you feel sad. I am here." },
+      choices: [
+        { t: "I am sorry you feel sad.", ok: true, fb: "That is kind. Tom smiles a little. +10" },
+        { t: "You are sad is bad.", ok: false, fb: "Say “I am sorry you feel sad.”" },
+        { t: "Ha ha, you lost!", ok: false, fb: "That is not kind. Try “I am sorry you feel sad.”" } ] },
+    { say: "Thanks. I tried my best, but we lost. What can I say to myself?",
+      q: { w: "What can I say to myself?", pic: "💭", ex: "What can I say to myself?" },
+      card: { w: "You did your best.", pic: "💪", ex: "You did your best. Next time will be better." },
+      choices: [
+        { t: "You did your best.", ok: true, fb: "Yes! Be kind to yourself. +10" },
+        { t: "You are the worst.", ok: false, fb: "Be kind to yourself. Say “You did your best.”" },
+        { t: "Did you best your.", ok: false, fb: "Say “You did your best.”" } ] },
+    { say: "I feel a little better. Will you play with me tomorrow?",
+      card: { w: "Yes, let's play together.", pic: "⚽", ex: "Yes, let's play together tomorrow." },
+      choices: [
+        { t: "Yes, let's play together.", ok: true, fb: "A good friend! Tom feels happy. +10" },
+        { t: "Yes, let's playing together.", ok: false, fb: "Say “let's play” (no -ing)" },
+        { t: "No, play alone is fine.", ok: false, fb: "Try to be a good friend: “Yes, let's play together.”" } ] }
+  ]
+},
+{
+  name: "Mia – Girl Before a Test", color: 0xf08c00, place: "mindcenter", x: -20, z: -1.2,
+  steps: [
+    { say: "Tomorrow I have a big test. I feel nervous. My hands are cold!",
+      card: { w: "Don't worry. Take a deep breath.", pic: "🌬️", ex: "Don't worry. Take a deep breath." },
+      choices: [
+        { t: "Don't worry. Take a deep breath.", ok: true, fb: "Good advice! Mia breathes slowly. +10" },
+        { t: "Don't worrying. Take deep breath.", ok: false, fb: "Say “Don't worry. Take a deep breath.”" },
+        { t: "Worry more! The test is scary.", ok: false, fb: "Be kind: help her feel calm." } ] },
+    { say: "My heart goes fast. What can I do?",
+      q: { w: "What can I do?", pic: "❓", ex: "What can I do to calm down?" },
+      card: { w: "You can count to ten.", pic: "🔟", ex: "You can count to ten slowly." },
+      choices: [
+        { t: "You can count to ten.", ok: true, fb: "One, two, three… Mia feels calmer. +10" },
+        { t: "You can to count ten.", ok: false, fb: "Say “You can count to ten.”" },
+        { t: "You can eat ten pizzas.", ok: false, fb: "Haha! Try something calm." } ] },
+    { say: "I studied a lot. I think I can do it!",
+      card: { w: "I believe in you.", pic: "⭐", ex: "I believe in you. Good luck!" },
+      choices: [
+        { t: "I believe in you.", ok: true, fb: "Mia smiles. Good luck, Mia! +10" },
+        { t: "I believing you.", ok: false, fb: "Say “I believe in you.”" },
+        { t: "I no believe you.", ok: false, fb: "Be kind: “I believe in you.”" } ] }
+  ]
+},
+{
+  name: "Coach Ben – Team Coach", color: 0x2f9e44, place: "mindcenter", x: 20.6, z: -1.2, minLv: 5,
+  steps: [
+    { say: "Look at Sam! He always helps his team. What is Sam like?",
+      card: { w: "He is helpful and kind.", pic: "🤗", ex: "He is helpful and kind." },
+      choices: [
+        { t: "He is helpful and kind.", ok: true, fb: "Right! Sam is a great teammate. +10" },
+        { t: "He helpful and kind.", ok: false, fb: "Say “He is helpful.” (add “is”)" },
+        { t: "He is rude and selfish.", ok: false, fb: "Not this time! Sam is good to people." } ] },
+    { say: "Anna practises every day. She never gives up. What is she like?",
+      q: { w: "What is she like?", pic: "❓", ex: "What is she like?" },
+      card: { w: "She is hard-working.", pic: "💪", ex: "She is hard-working and never gives up." },
+      choices: [
+        { t: "She is hard-working.", ok: true, fb: "Yes! Hard work makes us stronger. +10" },
+        { t: "She is lazy.", ok: false, fb: "Lazy is the opposite. Anna works hard!" },
+        { t: "She work hardly.", ok: false, fb: "Say “She is hard-working.”" } ] },
+    { say: "I want to praise Sam. What can I say to him?",
+      q: { w: "What can I say?", pic: "❓", ex: "What can I say to Sam?" },
+      card: { w: "Thank you for helping us.", pic: "🙏", ex: "Thank you for helping us, Sam." },
+      choices: [
+        { t: "Thank you for helping us.", ok: true, fb: "Great! Kind words make a team strong. +10" },
+        { t: "Thank you for help we.", ok: false, fb: "Say “Thank you for helping us.”" },
+        { t: "You are selfish, Sam.", ok: false, fb: "Praise good things: “Thank you for helping us.”" } ] }
+  ]
+},
+{
+  name: "Lan – Calm Corner Guide", color: 0x0c8599, place: "mindcenter", x: -3.8, z: -16.8,
+  steps: [
+    { say: "Welcome to the Calm Corner. When you feel angry, stop and breathe. Show me.",
+      card: { w: "I breathe in and out.", pic: "🌬️", ex: "I breathe in slowly and out slowly." },
+      choices: [
+        { t: "I breathe in and out.", ok: true, fb: "Good! Slow and quiet. +10" },
+        { t: "I shout in and out.", ok: false, fb: "Shouting does not help. Breathe slowly." },
+        { t: "I breathing in and out.", ok: false, fb: "Say “I breathe in and out.”" } ] },
+    { say: "Well done! What else helps you feel calm?",
+      q: { w: "What helps you feel calm?", pic: "❓", ex: "What helps you feel calm?" },
+      card: { w: "Music helps me feel calm.", pic: "🎧", ex: "Listening to music helps me feel calm." },
+      choices: [
+        { t: "Music helps me feel calm.", ok: true, fb: "Yes! Soft music is relaxing. +10" },
+        { t: "Music help me calm feel.", ok: false, fb: "Say “Music helps me feel calm.”" },
+        { t: "A big fight helps me feel calm.", ok: false, fb: "Fighting is not calm. Try music, a hug or a journal." } ] },
+    { say: "A journal is a good friend. What do you write in it?",
+      q: { w: "What do you write?", pic: "📔", ex: "What do you write in your journal?" },
+      card: { w: "I write about my day.", pic: "📔", ex: "I write about my day in my journal." },
+      choices: [
+        { t: "I write about my day.", ok: true, fb: "Lovely! Writing helps your heart. +10" },
+        { t: "I writing about my day.", ok: false, fb: "Say “I write about my day.”" },
+        { t: "I eat my journal.", ok: false, fb: "Haha! A journal is for writing." } ] }
+  ]
+},
+{
+  name: "Leo – Boy Who Broke a Toy", color: 0xe8590c, place: "mindcenter", x: -8.6, z: 12.4,
+  steps: [
+    { say: "Oh no! I broke my friend's toy car by accident. I feel bad. What should I say?",
+      card: { w: "I'm sorry. It was an accident.", pic: "💐", ex: "I'm sorry. It was an accident." },
+      choices: [
+        { t: "I'm sorry. It was an accident.", ok: true, fb: "Good! Saying sorry is brave. +10" },
+        { t: "Sorry I am it was accident.", ok: false, fb: "Say “I'm sorry. It was an accident.”" },
+        { t: "It's not my problem.", ok: false, fb: "That is not kind. Say sorry." } ] },
+    { say: "My friend is a little sad. How can I help him?",
+      q: { w: "How can I help?", pic: "❓", ex: "How can I help my friend?" },
+      card: { w: "I can fix it for you.", pic: "🔧", ex: "I can fix it for you. I'm sorry." },
+      choices: [
+        { t: "I can fix it for you.", ok: true, fb: "Nice idea! Leo feels better. +10" },
+        { t: "I can fixing it you.", ok: false, fb: "Say “I can fix it for you.”" },
+        { t: "I can break another toy.", ok: false, fb: "Haha! No more broken toys." } ] },
+    { say: "My friend says: “It's OK. I forgive you.” What do I say?",
+      card: { w: "Thank you for forgiving me.", pic: "🕊️", ex: "Thank you for forgiving me." },
+      choices: [
+        { t: "Thank you for forgiving me.", ok: true, fb: "Perfect! Friends are back together. +10" },
+        { t: "Thank you for forgive me.", ok: false, fb: "After “for”, say “forgiving me.”" },
+        { t: "Whatever.", ok: false, fb: "Be polite. Say thank you." } ] }
+  ]
+},
+{
+  name: "Dr. Sunny – Mood Meter Guide", color: 0xf59f00, place: "mindcenter", x: 7.4, z: 19.8, minLv: 5,
+  steps: [
+    { say: "This is the mood meter. Yellow means happy with lots of energy. How do you feel on your birthday?",
+      card: { w: "I feel excited and happy.", pic: "🤩", ex: "On my birthday I feel excited and happy." },
+      choices: [
+        { t: "I feel excited and happy.", ok: true, fb: "Yes! That is the yellow zone. +10" },
+        { t: "I feel exciting and happy.", ok: false, fb: "Use “excited” for a feeling, not “exciting”." },
+        { t: "I feel sad and lonely.", ok: false, fb: "Think of your birthday. It is a happy day!" } ] },
+    { say: "Green means calm and relaxed. Where do you feel calm at school?",
+      q: { w: "Where do you feel calm?", pic: "❓", ex: "Where do you feel calm at school?" },
+      card: { w: "I feel calm in the library.", pic: "📚", ex: "I feel calm in the library." },
+      choices: [
+        { t: "I feel calm in the library.", ok: true, fb: "Quiet books, calm heart. +10" },
+        { t: "I feel calm on the library.", ok: false, fb: "Say “in the library.”" },
+        { t: "I feel calm in a noisy storm.", ok: false, fb: "Think of a quiet place, like a library." } ] },
+    { say: "Blue means sad or tired. If a friend is in the blue, what can you do?",
+      q: { w: "What can you do?", pic: "❓", ex: "What can you do for a sad friend?" },
+      card: { w: "I can listen to my friend.", pic: "👂", ex: "I can listen to my friend and help." },
+      choices: [
+        { t: "I can listen to my friend.", ok: true, fb: "Wonderful! Listening is a gift. +10" },
+        { t: "I can listening my friend.", ok: false, fb: "Say “I can listen to my friend.”" },
+        { t: "I can laugh at my friend.", ok: false, fb: "That is not kind. Try listening." } ] }
+  ]
+},
+{
+  name: "Grace – Gratitude Club Leader", color: 0xd6336c, place: "mindcenter", x: 15.8, z: 9.6,
+  steps: [
+    { say: "In our club we say thank you every day. Your friend gives you a gift. What do you say?",
+      card: { w: "Thank you for the gift.", pic: "🎁", ex: "Thank you for the gift. I love it!" },
+      choices: [
+        { t: "Thank you for the gift.", ok: true, fb: "So polite! Grace claps. +10" },
+        { t: "Thank you to the gift.", ok: false, fb: "Say “Thank you for the gift.”" },
+        { t: "I do not like it.", ok: false, fb: "Be polite. Say “Thank you for the gift.”" } ] },
+    { say: "Feeling grateful makes us happy. What are you grateful for?",
+      q: { w: "What are you grateful for?", pic: "❓", ex: "What are you grateful for?" },
+      card: { w: "I am grateful for my family.", pic: "👪", ex: "I am grateful for my family and friends." },
+      choices: [
+        { t: "I am grateful for my family.", ok: true, fb: "Beautiful! Family is a treasure. +10" },
+        { t: "I grateful my family.", ok: false, fb: "Say “I am grateful for my family.”" },
+        { t: "I am grateful about my family.", ok: false, fb: "Say “grateful for”, not “about”." } ] },
+    { say: "A new classmate looks shy. How can you help him feel welcome?",
+      card: { w: "I smile and say hello.", pic: "😄", ex: "I smile and say hello to a new friend." },
+      choices: [
+        { t: "I smile and say hello.", ok: true, fb: "A kind start to a new friendship! +10" },
+        { t: "I smiling and say hello.", ok: false, fb: "Say “I smile and say hello.”" },
+        { t: "I look away and say nothing.", ok: false, fb: "Be friendly: smile and say hello!" } ] }
+  ]
+},
 /* ===== hết NPC Heart & Mind ===== */
 
 ];
