@@ -4101,6 +4101,232 @@ const LESSONS = [
 
 
 /* ===== 01/12 đợt 4: NPC WORLD FOOD EXPO (place: "foodexpo") – thêm ngay dưới dòng này ===== */
+{
+  name: "Chef Sakura – Japan Stand", color: 0xd7263d, place: "foodexpo", x: 37.4, z: -32.3,
+  steps: [
+    { say: "Welcome to the Japan stand! This is hot ramen. Would you like to try it?",
+      card: { w: "Can I try the ramen, please?", pic: "🍜", ex: "Can I try the ramen, please?" },
+      choices: [
+        { t: "Can I try the ramen, please?", ok: true, fb: "Sure! Careful, it's hot. +10" },
+        { t: "I try ramen can please.", ok: false, fb: "Say “Can I try the ramen, please?”" },
+        { t: "Give me the ramen now!", ok: false, fb: "Be polite. Say “Can I try …, please?”" } ] },
+    { say: "Look at this white triangle. It's rice with seaweed. What is it?",
+      q: { w: "What is it?", pic: "❓", ex: "What is this food?" },
+      card: { w: "It's an onigiri.", pic: "🍙", ex: "It's an onigiri. It's a rice ball." },
+      choices: [
+        { t: "It's an onigiri.", ok: true, fb: "Yes! An onigiri is a rice ball. +10" },
+        { t: "It an onigiri is.", ok: false, fb: "Say “It's an onigiri.”" },
+        { t: "It's an elephant.", ok: false, fb: "Haha! Look at the white rice ball." } ] },
+    { say: "In Japan, we eat noodles with chopsticks. What do you use?",
+      q: { w: "What do you use?", pic: "❓", ex: "What do you use to eat noodles?" },
+      card: { w: "I use chopsticks.", pic: "🥢", ex: "I use chopsticks to eat noodles." },
+      choices: [
+        { t: "I use chopsticks.", ok: true, fb: "Great! You eat like a Japanese chef. +10" },
+        { t: "I use chopsticks eat.", ok: false, fb: "Say “I use chopsticks.”" },
+        { t: "I use a bicycle.", ok: false, fb: "Haha! A bicycle is not for eating." } ] }
+  ]
+},
+{
+  name: "Chef Bao – Vietnam Stand", color: 0xd62828, place: "foodexpo", x: -1, z: -32.3,
+  steps: [
+    { say: "Hello! Welcome to Vietnam! This is bun cha. Where is it from?",
+      q: { w: "Where is it from?", pic: "❓", ex: "Where is bun cha from?" },
+      card: { w: "Bun cha is from Vietnam.", pic: "🍜", ex: "Bun cha is from Vietnam." },
+      choices: [
+        { t: "Bun cha is from Vietnam.", ok: true, fb: "Yes! Bun cha is from Hanoi. +10" },
+        { t: "Bun cha from Vietnam is.", ok: false, fb: "Say “Bun cha is from Vietnam.”" },
+        { t: "Bun cha is from the moon.", ok: false, fb: "Haha! It's from Vietnam." } ] },
+    { say: "Egg coffee is my favourite drink. Is it sweet or bitter?",
+      q: { w: "Is it … or …?", pic: "❓", ex: "Is it sweet or bitter?" },
+      card: { w: "It's sweet and creamy.", pic: "☕", ex: "It's sweet and creamy." },
+      choices: [
+        { t: "It's sweet and creamy.", ok: true, fb: "Right! Egg coffee is like a dessert. +10" },
+        { t: "It sweet creamy and.", ok: false, fb: "Say “It's sweet and creamy.”" },
+        { t: "It's a big blue car.", ok: false, fb: "Haha! Think about the taste." } ] },
+    { say: "Please take a fresh summer roll. It's for you!",
+      card: { w: "Thank you very much!", pic: "🌯", ex: "Thank you very much! It's delicious." },
+      choices: [
+        { t: "Thank you very much!", ok: true, fb: "You're welcome! Enjoy it. +10" },
+        { t: "You very thank much.", ok: false, fb: "Say “Thank you very much!”" },
+        { t: "No. Go away.", ok: false, fb: "Be kind. Say “Thank you.”" } ] }
+  ]
+},
+{
+  name: "Chef Priya – India Stand", color: 0xff9933, place: "foodexpo", x: -26.6, z: -32.3, minLv: 5,
+  steps: [
+    { say: "Namaste! It's a hot day. Which drink is cold and sweet?",
+      card: { w: "I'd like a mango lassi, please.", pic: "🥛", ex: "I'd like a mango lassi, please." },
+      choices: [
+        { t: "I'd like a mango lassi, please.", ok: true, fb: "Nice! A lassi is cold and sweet. +10" },
+        { t: "I like a mango lassi please would.", ok: false, fb: "Say “I'd like a mango lassi, please.”" },
+        { t: "I'd like a hot soup, please.", ok: false, fb: "Soup is hot. We want a cold drink." } ] },
+    { say: "This curry is very spicy. Can you eat spicy food?",
+      q: { w: "Can you …?", pic: "❓", ex: "Can you eat spicy food?" },
+      card: { w: "Yes, I can, but not too spicy.", pic: "🌶️", ex: "Yes, I can, but not too spicy." },
+      choices: [
+        { t: "Yes, I can, but not too spicy.", ok: true, fb: "Good! Drink some water if it's hot. +10" },
+        { t: "Yes, I can eat not too spicy.", ok: false, fb: "Say “Yes, I can, but not too spicy.”" },
+        { t: "No, I can fly.", ok: false, fb: "Haha! Answer about spicy food." } ] },
+    { say: "Naan is soft bread. What do we eat with naan?",
+      q: { w: "What do we …?", pic: "❓", ex: "What do we eat with naan?" },
+      card: { w: "We eat naan with curry.", pic: "🫓", ex: "We eat naan with curry." },
+      choices: [
+        { t: "We eat naan with curry.", ok: true, fb: "Yes! Naan and curry are best friends. +10" },
+        { t: "We eat with curry naan.", ok: false, fb: "Say “We eat naan with curry.”" },
+        { t: "We eat naan with a shoe.", ok: false, fb: "Haha! Not a shoe. Think of food." } ] }
+  ]
+},
+{
+  name: "Chef Giulia – Italy Stand", color: 0x2f9e44, place: "foodexpo", x: -34.3, z: -8.9,
+  steps: [
+    { say: "Welcome to Italy! We have pasta and lasagna. What would you like?",
+      card: { w: "I'd like pasta, please.", pic: "🍝", ex: "I'd like pasta, please." },
+      choices: [
+        { t: "I'd like pasta, please.", ok: true, fb: "Perfetto! Here you are. +10" },
+        { t: "I like pasta would please.", ok: false, fb: "Say “I'd like pasta, please.”" },
+        { t: "I'd like a bicycle, please.", ok: false, fb: "Haha! We have food here." } ] },
+    { say: "Great choice! Do you want cheese on your pasta?",
+      q: { w: "Do you want …?", pic: "❓", ex: "Do you want cheese?" },
+      card: { w: "Yes, please. A little cheese.", pic: "🧀", ex: "Yes, please. A little cheese." },
+      choices: [
+        { t: "Yes, please. A little cheese.", ok: true, fb: "Bene! A little cheese is nice. +10" },
+        { t: "Yes, please. Cheese a little.", ok: false, fb: "Say “A little cheese.”" },
+        { t: "Yes, I'm a cheese.", ok: false, fb: "Haha! You are not a cheese." } ] },
+    { say: "Gelato is Italian ice cream. What flavour do you like?",
+      q: { w: "What flavour do you like?", pic: "❓", ex: "What flavour do you like?" },
+      card: { w: "I like chocolate gelato.", pic: "🍨", ex: "I like chocolate gelato." },
+      choices: [
+        { t: "I like chocolate gelato.", ok: true, fb: "Yum! Chocolate is a good flavour. +10" },
+        { t: "I like gelato chocolate the.", ok: false, fb: "Say “I like chocolate gelato.”" },
+        { t: "I like blue chairs.", ok: false, fb: "Haha! Tell me an ice cream flavour." } ] }
+  ]
+},
+{
+  name: "Chef Lupe – Mexico Stand", color: 0x17a2b8, place: "foodexpo", x: 34.3, z: -11.6,
+  steps: [
+    { say: "Hola! Welcome to Mexico! This is a taco. What is in a taco?",
+      q: { w: "What is in …?", pic: "❓", ex: "What is in a taco?" },
+      card: { w: "A taco has meat and lettuce.", pic: "🌮", ex: "A taco has meat, tomato and lettuce." },
+      choices: [
+        { t: "A taco has meat and lettuce.", ok: true, fb: "Yes! And tomato, too. +10" },
+        { t: "A taco has meat lettuce and.", ok: false, fb: "Say “A taco has meat and lettuce.”" },
+        { t: "A taco has a green frog.", ok: false, fb: "Haha! No frogs in tacos." } ] },
+    { say: "Do you like guacamole? It is made from avocado.",
+      q: { w: "Do you like …?", pic: "❓", ex: "Do you like guacamole?" },
+      card: { w: "Yes, I do. It's delicious!", pic: "🥑", ex: "Yes, I do. It's delicious!" },
+      choices: [
+        { t: "Yes, I do. It's delicious!", ok: true, fb: "Great! Guacamole is good with nachos. +10" },
+        { t: "Yes, I does. It's delicious!", ok: false, fb: "Say “Yes, I do.”" },
+        { t: "Yes, I like do. It delicious.", ok: false, fb: "Say “Yes, I do. It's delicious!”" } ] },
+    { say: "You want more? Ask me politely!",
+      card: { w: "Can I have a burrito, please?", pic: "🌯", ex: "Can I have a burrito, please?" },
+      choices: [
+        { t: "Can I have a burrito, please?", ok: true, fb: "Of course! Here is your burrito. +10" },
+        { t: "I can have burrito please a?", ok: false, fb: "Say “Can I have a burrito, please?”" },
+        { t: "Give me a burrito, now!", ok: false, fb: "Be polite. Say “Can I have …, please?”" } ] }
+  ]
+},
+{
+  name: "Waiter Theo – Tableware Corner", color: 0x4dabf7, place: "foodexpo", x: -18, z: -7.3,
+  steps: [
+    { say: "Welcome to the tableware corner! You want some hot tea. What do you use?",
+      card: { w: "I use a teacup.", pic: "🍵", ex: "I use a teacup for hot tea." },
+      choices: [
+        { t: "I use a teacup.", ok: true, fb: "Yes! A small teacup is perfect. +10" },
+        { t: "I use teacup a.", ok: false, fb: "Say “I use a teacup.”" },
+        { t: "I use a pillow.", ok: false, fb: "Haha! A pillow is for sleeping." } ] },
+    { say: "The soup is hot! What do you use to eat soup?",
+      q: { w: "What do you use to …?", pic: "❓", ex: "What do you use to eat soup?" },
+      card: { w: "I use a spoon.", pic: "🥄", ex: "I use a spoon to eat soup." },
+      choices: [
+        { t: "I use a spoon.", ok: true, fb: "Right! A spoon is best for soup. +10" },
+        { t: "I use soup a spoon.", ok: false, fb: "Say “I use a spoon.”" },
+        { t: "I use a pencil.", ok: false, fb: "Haha! Not a pencil. Think of tableware." } ] },
+    { say: "Now we eat pasta. Do you use chopsticks or a fork?",
+      q: { w: "Do you use … or …?", pic: "❓", ex: "Do you use chopsticks or a fork?" },
+      card: { w: "I use a fork for pasta.", pic: "🍴", ex: "I use a fork for pasta." },
+      choices: [
+        { t: "I use a fork for pasta.", ok: true, fb: "Great! Chopsticks are good for noodles. +10" },
+        { t: "I use for pasta a fork.", ok: false, fb: "Say “I use a fork for pasta.”" },
+        { t: "I use a fork for the moon.", ok: false, fb: "Haha! The question is about pasta." } ] }
+  ]
+},
+{
+  name: "Trader Omar – Spice Market", color: 0xe8590c, place: "foodexpo", x: 18, z: -7.2,
+  steps: [
+    { say: "Smell this! It's cinnamon. How does it smell?",
+      q: { w: "How does it smell?", pic: "❓", ex: "How does cinnamon smell?" },
+      card: { w: "It smells sweet.", pic: "🍂", ex: "It smells sweet and warm." },
+      choices: [
+        { t: "It smells sweet.", ok: true, fb: "Yes! Cinnamon is sweet and warm. +10" },
+        { t: "It smell sweets.", ok: false, fb: "Say “It smells sweet.”" },
+        { t: "It smells like a car.", ok: false, fb: "Haha! Smell the spice again." } ] },
+    { say: "Black pepper is in this jar. What does pepper taste like?",
+      q: { w: "What does … taste like?", pic: "❓", ex: "What does pepper taste like?" },
+      card: { w: "It tastes hot and spicy.", pic: "🌶️", ex: "It tastes hot and spicy." },
+      choices: [
+        { t: "It tastes hot and spicy.", ok: true, fb: "Right! A little pepper is enough. +10" },
+        { t: "It taste hot spicy and.", ok: false, fb: "Say “It tastes hot and spicy.”" },
+        { t: "It tastes like ice cream.", ok: false, fb: "Haha! Ice cream is sweet. Pepper is hot." } ] },
+    { say: "Soy sauce is dark and salty. Do you want some?",
+      q: { w: "Do you want …?", pic: "❓", ex: "Do you want some soy sauce?" },
+      card: { w: "Just a little, please.", pic: "🍶", ex: "Just a little, please." },
+      choices: [
+        { t: "Just a little, please.", ok: true, fb: "Good! It is very salty. +10" },
+        { t: "Just little please a.", ok: false, fb: "Say “Just a little, please.”" },
+        { t: "Just a little, go away!", ok: false, fb: "Be polite. Say “Just a little, please.”" } ] }
+  ]
+},
+{
+  name: "Chef Wren – Cooking Class", color: 0xf59f00, place: "foodexpo", x: -18, z: 1.5, minLv: 5,
+  steps: [
+    { say: "Let's cook fried rice today! First, what do we need?",
+      q: { w: "What do we need?", pic: "❓", ex: "What do we need to cook fried rice?" },
+      card: { w: "We need a pan and rice.", pic: "🍳", ex: "We need a pan, rice and an egg." },
+      choices: [
+        { t: "We need a pan and rice.", ok: true, fb: "Yes! And an egg, too. +10" },
+        { t: "We need pan and a rice we.", ok: false, fb: "Say “We need a pan and rice.”" },
+        { t: "We need a pan and a rocket.", ok: false, fb: "Haha! A rocket is not for cooking." } ] },
+    { say: "Now we cut the carrots. Where do you cut them?",
+      q: { w: "Where do you …?", pic: "❓", ex: "Where do you cut the carrots?" },
+      card: { w: "I cut them on the cutting board.", pic: "🪵", ex: "I cut them on the cutting board." },
+      choices: [
+        { t: "I cut them on the cutting board.", ok: true, fb: "Good! Always use a cutting board. +10" },
+        { t: "I cut on them cutting board the.", ok: false, fb: "Say “I cut them on the cutting board.”" },
+        { t: "I cut them on the roof.", ok: false, fb: "Haha! Not on the roof!" } ] },
+    { say: "The pan is very hot! What do you wear?",
+      card: { w: "I wear an oven mitt.", pic: "🧤", ex: "I wear an oven mitt. The pan is hot!" },
+      choices: [
+        { t: "I wear an oven mitt.", ok: true, fb: "Safe cooking! Well done. +10" },
+        { t: "I wear oven a mitt.", ok: false, fb: "Say “I wear an oven mitt.”" },
+        { t: "I wear a swimming hat.", ok: false, fb: "Haha! A mitt keeps your hand safe." } ] }
+  ]
+},
+{
+  name: "Ms. Kim – Expo Guide", color: 0x7048e8, place: "foodexpo", x: 7.6, z: 31,
+  steps: [
+    { say: "Welcome to the World Food Expo! There are eleven countries here. Where are you from?",
+      q: { w: "Where are you from?", pic: "❓", ex: "Where are you from?" },
+      card: { w: "I'm from Vietnam.", pic: "🌏", ex: "I'm from Vietnam. I like noodles." },
+      choices: [
+        { t: "I'm from Vietnam.", ok: true, fb: "Nice! Vietnam has a stand here. +10" },
+        { t: "I from Vietnam am.", ok: false, fb: "Say “I'm from Vietnam.”" },
+        { t: "I'm from the sun.", ok: false, fb: "Haha! Tell me your country." } ] },
+    { say: "Look at the big globe. Which food is from Italy?",
+      q: { w: "Which … is from …?", pic: "❓", ex: "Which food is from Italy?" },
+      card: { w: "Pasta is from Italy.", pic: "🍝", ex: "Pasta is from Italy." },
+      choices: [
+        { t: "Pasta is from Italy.", ok: true, fb: "Yes! Italy's stand is on the left. +10" },
+        { t: "Pasta from is Italy.", ok: false, fb: "Say “Pasta is from Italy.”" },
+        { t: "Pasta is from Mars.", ok: false, fb: "Haha! Look at the globe again." } ] },
+    { say: "The Expo is big. Can I help you find a stand?",
+      card: { w: "Where is the Japan stand?", pic: "🗺️", ex: "Excuse me, where is the Japan stand?" },
+      choices: [
+        { t: "Where is the Japan stand?", ok: true, fb: "It's at the back, on the right. Have fun! +10" },
+        { t: "Where the Japan stand is?", ok: false, fb: "Say “Where is the Japan stand?”" },
+        { t: "Japan stand where you?", ok: false, fb: "Say “Where is the Japan stand?”" } ] }
+  ]
+},
 /* ===== hết NPC Food Expo ===== */
 
 

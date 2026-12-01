@@ -252,7 +252,7 @@ const CITY = [
   // 01/12 (đợt 4): góc đường sau Bảo tàng, đối diện hông Green Garden (khu Maple Town, phía nam): 2 toà lớn quay mặt về phía nam (Green Garden – chỗ Green Farm cũ)
   { id: "mindcenter", name: "Heart & Mind Center", type: "personality and emotion center", x: -61, z: 43, w: 21, d: 28, door: "south", exterior: "mindcenter", layout: "mindhall", size: { w: 60, d: 60, h: 14 },
     color: 0xf3d9fa, roof: 0x9c36b5, awning: 0xf783ac, floor: 0xf8f0fc, wall: 0xfff0f6, goods: [], keeper: null, sells: [] },
-  { id: "foodexpo", name: "World Food Expo", type: "food exhibition center", x: -86, z: 43, w: 21, d: 28, door: "south", exterior: "foodexpo", layout: "foodhall", size: { w: 76, d: 72, h: 14 },
+  { id: "foodexpo", name: "World Food Expo", type: "food exhibition center", x: -86, z: 43, w: 21, d: 28, door: "south", exterior: "foodexpo", layout: "foodhall", size: { w: 80, d: 76, h: 14 },
     color: 0xfff4e6, roof: 0xe8590c, awning: 0xfab005, floor: 0xf1e4cf, wall: 0xfff9f0, goods: [], keeper: null, sells: [] },
   // 01/12: GREEN GARDEN – cổng vườn gỗ dây leo cạnh Green Farm, phía đông, quay ra đường vành đai x = -47 (SPOT farm giữ nguyên); vào là khu vườn lớn 80 × 80 m học trái cây, rau củ, hoa, bộ phận cây, dụng cụ
   { id: "greengarden", name: "Green Garden", type: "garden", x: -55, z: 80, w: 16, d: 6, door: "east", exterior: "gardengate", layout: "greengardenhall", size: { w: 80, d: 80, h: 20 },
@@ -1648,6 +1648,98 @@ const VOCAB = {
      ...... */
   /* ---- 01/12 đợt 4: WORLD FOOD EXPO (parts/interiors/foodexpo.js) ---- */
   foodexpo: [
+    // ---- VIETNAM ----
+    { w: "bun cha",           pic: "🍜", pos: "noun", kind: "food",  at: "vietnam",  say: "It's bun cha.",            ex: "Bun cha is from Vietnam." },
+    { w: "egg coffee",        pic: "☕", pos: "noun", kind: "drink", at: "vietnam",  say: "It's egg coffee.",         ex: "Egg coffee is sweet and creamy." },
+    { w: "summer roll",       pic: "🌯", pos: "noun", kind: "food",  at: "vietnam",  say: "It's a summer roll.",      ex: "I dip my summer roll in sauce." },
+    { w: "rice noodles",      pic: "🍜", pos: "noun", kind: "food",  at: "vietnam",  say: "They're rice noodles.",    ex: "Rice noodles are thin and soft." },
+    // ---- THAILAND ----
+    { w: "pad thai",          pic: "🍝", pos: "noun", kind: "food",  at: "thailand", say: "It's pad thai.",           ex: "Pad thai is from Thailand." },
+    { w: "tom yum",           pic: "🍲", pos: "noun", kind: "food",  at: "thailand", say: "It's tom yum soup.",       ex: "Tom yum is hot and sour." },
+    { w: "green curry",       pic: "🍛", pos: "noun", kind: "food",  at: "thailand", say: "It's green curry.",        ex: "Green curry is spicy. I drink water." },
+    { w: "mango sticky rice", pic: "🥭", pos: "noun", kind: "food",  at: "thailand", say: "It's mango sticky rice.",  ex: "Mango sticky rice is a sweet dessert." },
+    // ---- JAPAN ----
+    { w: "ramen",             pic: "🍜", pos: "noun", kind: "food",  at: "japan",    say: "It's ramen.",              ex: "Ramen is a hot noodle soup from Japan." },
+    { w: "tempura",           pic: "🍤", pos: "noun", kind: "food",  at: "japan",    say: "It's tempura.",            ex: "I like shrimp tempura." },
+    { w: "onigiri",           pic: "🍙", pos: "noun", kind: "food",  at: "japan",    say: "It's an onigiri.",         ex: "An onigiri is a rice ball." },
+    { w: "mochi",             pic: "🍡", pos: "noun", kind: "food",  at: "japan",    say: "It's mochi.",              ex: "Mochi is soft and sweet." },
+    // ---- KOREA ----
+    { w: "kimchi",            pic: "🥬", pos: "noun", kind: "food",  at: "korea",    say: "It's kimchi.",             ex: "Kimchi is spicy cabbage from Korea." },
+    { w: "bibimbap",          pic: "🍚", pos: "noun", kind: "food",  at: "korea",    say: "It's bibimbap.",           ex: "I mix my bibimbap with a spoon." },
+    { w: "gimbap",            pic: "🍙", pos: "noun", kind: "food",  at: "korea",    say: "It's gimbap.",             ex: "Gimbap is a rice roll with vegetables." },
+    // ---- CHINA ----
+    { w: "dumplings",         pic: "🥟", pos: "noun", kind: "food",  at: "china",    say: "They're dumplings.",       ex: "We eat dumplings with chopsticks." },
+    { w: "dim sum",           pic: "🥟", pos: "noun", kind: "food",  at: "china",    say: "It's dim sum.",            ex: "Dim sum comes in small baskets." },
+    { w: "hot pot",           pic: "🍲", pos: "noun", kind: "food",  at: "china",    say: "It's a hot pot.",          ex: "We cook meat and vegetables in the hot pot." },
+    { w: "fried rice",        pic: "🍚", pos: "noun", kind: "food",  at: "china",    say: "It's fried rice.",         ex: "Fried rice has egg and peas." },
+    // ---- INDIA ----
+    { w: "naan",              pic: "🫓", pos: "noun", kind: "food",  at: "india",    say: "It's naan.",               ex: "Naan is soft bread from India." },
+    { w: "samosa",            pic: "🥟", pos: "noun", kind: "food",  at: "india",    say: "It's a samosa.",           ex: "A samosa is crispy and spicy." },
+    { w: "biryani",           pic: "🍛", pos: "noun", kind: "food",  at: "india",    say: "It's biryani.",            ex: "Biryani is rice with spices and chicken." },
+    { w: "lassi",             pic: "🥛", pos: "noun", kind: "drink", at: "india",    say: "It's a lassi.",            ex: "A mango lassi is a cold, sweet drink." },
+    // ---- TURKEY ----
+    { w: "kebab",             pic: "🍢", pos: "noun", kind: "food",  at: "turkey",   say: "It's a kebab.",            ex: "Kebab is from Turkey." },
+    { w: "baklava",           pic: "🍯", pos: "noun", kind: "food",  at: "turkey",   say: "It's baklava.",            ex: "Baklava is very sweet." },
+    { w: "turkish delight",   pic: "🍬", pos: "noun", kind: "food",  at: "turkey",   say: "It's Turkish delight.",    ex: "Turkish delight is a soft candy." },
+    // ---- ITALY ----
+    { w: "pasta",             pic: "🍝", pos: "noun", kind: "food",  at: "italy",    say: "It's pasta.",              ex: "Pasta is from Italy." },
+    { w: "lasagna",           pic: "🍝", pos: "noun", kind: "food",  at: "italy",    say: "It's lasagna.",            ex: "Lasagna has cheese and tomato sauce." },
+    { w: "gelato",            pic: "🍨", pos: "noun", kind: "food",  at: "italy",    say: "It's gelato.",             ex: "Gelato is Italian ice cream." },
+    { w: "tiramisu",          pic: "🍰", pos: "noun", kind: "food",  at: "italy",    say: "It's tiramisu.",           ex: "Tiramisu is a cake with coffee." },
+    // ---- FRANCE ----
+    { w: "crepe",             pic: "🥞", pos: "noun", kind: "food",  at: "france",   say: "It's a crepe.",            ex: "I'd like a crepe with strawberries." },
+    { w: "eclair",            pic: "🍫", pos: "noun", kind: "food",  at: "france",   say: "It's an eclair.",          ex: "An eclair has cream inside." },
+    { w: "quiche",            pic: "🥧", pos: "noun", kind: "food",  at: "france",   say: "It's a quiche.",           ex: "A quiche has eggs and vegetables." },
+    // ---- MEXICO ----
+    { w: "taco",              pic: "🌮", pos: "noun", kind: "food",  at: "mexico",   say: "It's a taco.",             ex: "Can I try a taco, please?" },
+    { w: "burrito",           pic: "🌯", pos: "noun", kind: "food",  at: "mexico",   say: "It's a burrito.",          ex: "A burrito is big. I eat it with my hands." },
+    { w: "nachos",            pic: "🧀", pos: "noun", kind: "food",  at: "mexico",   say: "They're nachos.",          ex: "Nachos have cheese on top." },
+    { w: "guacamole",         pic: "🥑", pos: "noun", kind: "food",  at: "mexico",   say: "It's guacamole.",          ex: "Guacamole is made from avocado." },
+    // ---- USA ----
+    { w: "burger",            pic: "🍔", pos: "noun", kind: "food",  at: "usa",      say: "It's a burger.",           ex: "I'd like a burger, please." },
+    { w: "hot dog",           pic: "🌭", pos: "noun", kind: "food",  at: "usa",      say: "It's a hot dog.",          ex: "A hot dog has mustard and ketchup." },
+    { w: "donut",             pic: "🍩", pos: "noun", kind: "food",  at: "usa",      say: "It's a donut.",            ex: "The donut is pink and sweet." },
+    { w: "waffle",            pic: "🧇", pos: "noun", kind: "food",  at: "usa",      say: "It's a waffle.",           ex: "I eat a waffle with syrup." },
+    // ---- CUTLERY: đồ ăn uống ----
+    { w: "teaspoon",          pic: "🥄", pos: "noun", kind: "tool",  at: "cutlery",  say: "It's a teaspoon.",         ex: "Use a teaspoon for your tea." },
+    { w: "steak knife",       pic: "🔪", pos: "noun", kind: "tool",  at: "cutlery",  say: "It's a steak knife.",      ex: "A steak knife is sharp. Be careful!" },
+    { w: "saucer",            pic: "🍽️", pos: "noun", kind: "thing", at: "cutlery",  say: "It's a saucer.",           ex: "The cup is on the saucer." },
+    { w: "teapot",            pic: "🫖", pos: "noun", kind: "thing", at: "cutlery",  say: "It's a teapot.",           ex: "The teapot is full of hot tea." },
+    { w: "teacup",            pic: "🍵", pos: "noun", kind: "thing", at: "cutlery",  say: "It's a teacup.",           ex: "My teacup is small and white." },
+    { w: "jug",               pic: "🏺", pos: "noun", kind: "thing", at: "cutlery",  say: "It's a jug.",              ex: "There is cold water in the jug." },
+    { w: "placemat",          pic: "🧺", pos: "noun", kind: "thing", at: "cutlery",  say: "It's a placemat.",         ex: "Put the plate on the placemat." },
+    { w: "wine glass",        pic: "🍷", pos: "noun", kind: "thing", at: "cutlery",  say: "It's a wine glass.",       ex: "The wine glass is tall." },
+    { w: "salad bowl",        pic: "🥗", pos: "noun", kind: "thing", at: "cutlery",  say: "It's a salad bowl.",       ex: "We mix the salad in a big salad bowl." },
+    { w: "toothpick",         pic: "🪥", pos: "noun", kind: "thing", at: "cutlery",  say: "It's a toothpick.",        ex: "A toothpick is small and thin." },
+    // ---- KITCHEN: bếp, dụng cụ nấu ----
+    { w: "frying pan",        pic: "🍳", pos: "noun", kind: "tool",  at: "kitchen",  say: "It's a frying pan.",       ex: "I fry an egg in the frying pan." },
+    { w: "pot",               pic: "🥘", pos: "noun", kind: "tool",  at: "kitchen",  say: "It's a pot.",              ex: "The soup is in the big pot." },
+    { w: "cutting board",     pic: "🪵", pos: "noun", kind: "tool",  at: "kitchen",  say: "It's a cutting board.",    ex: "Cut the carrots on the cutting board." },
+    { w: "whisk",             pic: "🥣", pos: "noun", kind: "tool",  at: "kitchen",  say: "It's a whisk.",            ex: "I mix the eggs with a whisk." },
+    { w: "grater",            pic: "🧀", pos: "noun", kind: "tool",  at: "kitchen",  say: "It's a grater.",           ex: "Use the grater for cheese." },
+    { w: "chef's hat",        pic: "👨‍🍳", pos: "noun", kind: "thing", at: "kitchen",  say: "It's a chef's hat.",       ex: "The chef wears a tall white hat." },
+    { w: "wok",               pic: "🥘", pos: "noun", kind: "tool",  at: "kitchen",  say: "It's a wok.",              ex: "We cook fried rice in a wok." },
+    { w: "spatula",           pic: "🍳", pos: "noun", kind: "tool",  at: "kitchen",  say: "It's a spatula.",          ex: "Turn the pancake with the spatula." },
+    { w: "colander",          pic: "🥣", pos: "noun", kind: "tool",  at: "kitchen",  say: "It's a colander.",         ex: "Put the pasta in the colander." },
+    { w: "oven mitt",         pic: "🧤", pos: "noun", kind: "thing", at: "kitchen",  say: "It's an oven mitt.",       ex: "Wear an oven mitt. The pan is hot!" },
+    // ---- SPICE: gia vị ----
+    { w: "pepper",            pic: "🌶️", pos: "noun", kind: "food",  at: "spice",    say: "It's black pepper.",       ex: "Add a little pepper to the soup." },
+    { w: "cinnamon",          pic: "🍂", pos: "noun", kind: "food",  at: "spice",    say: "It's cinnamon.",           ex: "Cinnamon smells sweet and warm." },
+    { w: "turmeric",          pic: "🟡", pos: "noun", kind: "food",  at: "spice",    say: "It's turmeric.",           ex: "Turmeric makes curry yellow." },
+    { w: "star anise",        pic: "⭐", pos: "noun", kind: "food",  at: "spice",    say: "It's star anise.",         ex: "Star anise looks like a little star." },
+    { w: "basil",             pic: "🌿", pos: "noun", kind: "plant", at: "spice",    say: "It's basil.",              ex: "I put fresh basil on my pizza." },
+    { w: "mint",              pic: "🍃", pos: "noun", kind: "plant", at: "spice",    say: "It's mint.",               ex: "Mint tea is cool and fresh." },
+    { w: "soy sauce",         pic: "🍶", pos: "noun", kind: "food",  at: "spice",    say: "It's soy sauce.",          ex: "Soy sauce is salty and dark." },
+    { w: "vanilla",           pic: "🌼", pos: "noun", kind: "food",  at: "spice",    say: "It's vanilla.",            ex: "I like vanilla ice cream." },
+    { w: "mustard",           pic: "🌭", pos: "noun", kind: "food",  at: "spice",    say: "It's mustard.",            ex: "Mustard is yellow and a bit spicy." },
+    { w: "vinegar",           pic: "🍾", pos: "noun", kind: "food",  at: "spice",    say: "It's vinegar.",            ex: "Vinegar tastes sour." },
+    { w: "curry powder",      pic: "🥄", pos: "noun", kind: "food",  at: "spice",    say: "It's curry powder.",       ex: "Curry powder is a mix of spices." },
+    // ---- TASTE: vị ----
+    { w: "sweet",             pic: "🧁", pos: "adj",  kind: "thing", at: "taste",    say: "It's sweet.",              ex: "The cupcake is very sweet." },
+    { w: "sour",              pic: "🍋", pos: "adj",  kind: "thing", at: "taste",    say: "It's sour.",               ex: "A lemon is sour." },
+    { w: "salty",             pic: "🧂", pos: "adj",  kind: "thing", at: "taste",    say: "It's salty.",              ex: "The chips are too salty." },
+    { w: "bitter",            pic: "☕", pos: "adj",  kind: "thing", at: "taste",    say: "It's bitter.",             ex: "Black coffee is bitter." },
+    { w: "spicy",             pic: "🔥", pos: "adj",  kind: "thing", at: "taste",    say: "It's spicy.",              ex: "Chili is hot and spicy." }
   ],
   /* ---- (ngăn cách) ----
      ......
