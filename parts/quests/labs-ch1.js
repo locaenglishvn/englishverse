@@ -27,13 +27,13 @@
     const spots = Array.from({ length: 34 }, (_, i) => ({ x: 250 + rn(i) * 140, y: 70 + rn(i + 50) * 190, r: 7 + rn(i + 9) * 8, a: 1 }));
     let ph = 0, glueT = 0, pos = [320, 200], clean = 0, t0 = 0;
     const bone = () => { const g = x.createLinearGradient(0, 120, 0, 240); g.addColorStop(0, "#fff4d6"); g.addColorStop(1, "#d9c18c"); x.fillStyle = g; L.rr(x, 60, 160, 400, 40, 18); x.fill(); L.rr(x, 420, 118, 180, 124, 34); x.fill(); x.strokeStyle = "#b39a63"; x.lineWidth = 3; L.rr(x, 420, 118, 180, 124, 34); x.stroke(); };
-    L.loop((t) => {
+    L.loop((t, dt) => {
       if (ph < 4) {
         grad(x, "#5b3a22", "#3b2414"); x.fillStyle = "rgba(255,255,255,.06)"; for (let i = 0; i < 14; i++) x.fillRect(0, 20 + i * 26, W, 2); bone();
         holes.forEach(h => { if (h.open) { circ(x, h.x, h.y, 11, "#3a2a14"); circ(x, h.x - 2, h.y - 2, 6, "#1e1408"); } else if (ph === 0) { circ(x, h.x, h.y, 9 + 3 * Math.sin(t * 5), "rgba(255,212,59,.85)"); T(x, "tap", h.x, h.y - 24, 11, "#ffe9a8"); }
           if (h.tuft) { x.strokeStyle = glueT > 0.5 ? "#fff8e6" : "#f1e3c3"; x.lineWidth = 2; for (let k = -5; k <= 5; k++) { x.beginPath(); x.moveTo(h.x + k * 1.2, h.y); x.lineTo(h.x + k * 2.6, h.y - 24 + Math.abs(k) * 1.5); x.stroke(); } if (glueT > 0) circ(x, h.x, h.y + 2, 8 * Math.min(1, glueT), "rgba(255,255,255,.55)"); } });
         if (ph === 1) tufts.forEach(f => { if (f.placed) return; x.strokeStyle = "#f1e3c3"; x.lineWidth = 3; for (let k = -6; k <= 6; k++) { x.beginPath(); x.moveTo(f.x + k * 1.6, f.y + 14); x.lineTo(f.x + k * 2.8, f.y - 18); x.stroke(); } circ(x, f.x, f.y + 16, 4, "#a67c52"); });
-        if (ph === 2 && glueT > 0 && glueT < 1) glueT += 0.012; if (ph === 2 && glueT >= 1) { ph = 3; L.fb("✅ The bristles are fixed!"); setTimeout(startBrush, 1100); }
+        if (ph === 2 && glueT > 0 && glueT < 1) glueT += dt * 0.9; if (ph === 2 && glueT >= 1) { ph = 3; L.fb("✅ The bristles are fixed!"); setTimeout(startBrush, 1100); }
         x.fillStyle = "rgba(0,0,0,.35)"; L.rr(x, 14, 14, 150, 28, 14); x.fill(); T(x, "holes " + holes.filter(h => h.open).length + "/6 · bristles " + holes.filter(h => h.tuft).length + "/6", 89, 28, 11);
       } else {   // chà răng
         grad(x, "#bde7f5", "#e9f7fb"); x.fillStyle = "#ffb3ba"; L.rr(x, 150, 250, 340, 90, 40); x.fill();
@@ -209,14 +209,12 @@
     let ph = 0, mx = 120, mat = null, g = null, tt = 0, tried = {};
     const MATS = { stone: ["🧱 Stone", 6, 0], wood: ["🪵 Wood", 3.2, 0.1], light: ["🪶 Feathers + paper", 0.5, 1] };
     L.loop((t, dt) => {
-      if (ph <= 1) { grad(x, "#f4e6c4", "#e2c98d"); x.fillStyle = "#3a2a10"; for (let i = 0; i < 7; i++) x.fillRect(40, 60 + i * 38, 560, 1); x.save(); x.beginPath(); x.rect(mx - 70, 40, 140, 280); x.clip(); x.restore();
-        const lines = ["I want to fly", "like a bird."]; lines.forEach((s, i) => { x.save(); x.translate(560, 110 + i * 70); x.scale(-1, 1); x.fillStyle = "#4a2f10"; x.font = "italic 44px Georgia, serif"; x.textAlign = "left"; x.textBaseline = "middle"; x.fillText(s, 0, 0); x.restore(); });
-        x.save(); x.beginPath(); L.rr(x, mx - 70, 40, 140, 280, 12); x.clip(); x.fillStyle = "rgba(220,240,255,.88)"; x.fillRect(mx - 70, 40, 140, 280);
-        lines.forEach((s, i) => { x.save(); x.translate(560, 110 + i * 70); x.scale(-1, 1); x.fillStyle = "#4a2f10"; x.font = "italic 44px Georgia, serif"; x.textAlign = "left"; x.textBaseline = "middle"; x.save(); x.translate(560 - mx * 0 , 0); x.restore(); x.restore(); });
-        x.fillStyle = "#1c3d5a"; x.font = "italic 44px Georgia, serif"; x.textAlign = "left"; x.textBaseline = "middle"; const reflect = (s, rx, ry) => { x.save(); x.translate(2 * mx - 0, 0); x.scale(-1, 1); x.translate(0, 0); x.restore(); };
-        lines.forEach((s, i) => { x.save(); x.translate(2 * mx, 0); x.scale(-1, 1); x.translate(0, 0); x.fillStyle = "#1c3d5a"; x.save(); x.translate(0, 0); x.restore(); x.restore(); }); x.restore();
-        x.save(); x.beginPath(); L.rr(x, mx - 70, 40, 140, 280, 12); x.clip(); lines.forEach((s, i) => { x.save(); x.translate(2 * mx - 560, 0); x.scale(1, 1); x.restore(); }); x.restore();
-        x.strokeStyle = "#8fa8bd"; x.lineWidth = 8; L.rr(x, mx - 70, 40, 140, 280, 12); x.stroke(); T(x, "🪞", mx, 340, 22); }
+      if (ph <= 1) { grad(x, "#f4e6c4", "#e2c98d"); x.fillStyle = "rgba(58,42,16,.25)"; for (let i = 0; i < 7; i++) x.fillRect(40, 60 + i * 38, 560, 1);
+        const lines = ["I want to fly", "like a bird."];
+        lines.forEach((s2, i) => { x.save(); x.translate(560, 120 + i * 80); x.scale(-1, 1); x.fillStyle = "#4a2f10"; x.font = "italic 40px Georgia, serif"; x.textAlign = "left"; x.textBaseline = "middle"; x.fillText(s2, 0, 0); x.restore(); });   // chữ gương của Leonardo
+        x.save(); L.rr(x, mx - 150, 40, 300, 280, 12); x.clip(); x.fillStyle = "rgba(225,242,255,.95)"; x.fillRect(mx - 150, 40, 300, 280);
+        lines.forEach((s2, i) => { x.fillStyle = "#1c3d5a"; x.font = "italic 40px Georgia, serif"; x.textAlign = "right"; x.textBaseline = "middle"; x.fillText(s2, 560, 120 + i * 80); }); x.restore();   // trong gương: chữ xuôi
+        x.strokeStyle = "#8fa8bd"; x.lineWidth = 8; L.rr(x, mx - 150, 40, 300, 280, 12); x.stroke(); T(x, "🪞 drag me", mx, 340, 16, "#4a2f10"); }
       else {
         grad(x, "#a8d8f0", "#e6f4fa"); x.fillStyle = "#6fae52"; x.beginPath(); x.moveTo(0, 360); x.lineTo(0, 120); x.quadraticCurveTo(160, 110, 300, 250); x.lineTo(640, 300); x.lineTo(640, 360); x.fill(); x.fillStyle = "#4f8f3a"; x.beginPath(); x.moveTo(0, 360); x.lineTo(0, 300); x.lineTo(640, 330); x.lineTo(640, 360); x.fill();
         if (ph === 2 && g) { tt += dt; const m = MATS[mat]; let gx = g.x, gy = g.y; if (m[2] === 0) { g.vy += 500 * dt; g.vx *= 0.99; } else { g.vy = Math.min(g.vy + 100 * dt, 26); g.vx = Math.min(g.vx + 60 * dt, 120); }
@@ -226,12 +224,10 @@
         else if (ph === 3) { const bx = 80 + ((t * 80) % 480), flap = (t % 4) < 2.2; const by = 120 - (flap ? Math.sin(t * 10) * 6 : 0) + ((t % 4) > 2.2 ? ((t % 4) - 2.2) * 14 : 0); x.save(); x.translate(bx, by); x.fillStyle = "#e9ecef"; x.beginPath(); const w = flap ? Math.sin(t * 10) * 26 : 8; x.moveTo(-34, 0); x.quadraticCurveTo(-14, -26 - w, 0, -4); x.quadraticCurveTo(14, -26 - w, 34, 0); x.quadraticCurveTo(0, 12, -34, 0); x.fill(); circ(x, 36, -2, 6, "#e9ecef"); x.restore(); T(x, flap ? "flap, flap!" : "glide…", bx, by + 40, 16, "#1864ab"); }
         if (ph === 2 || ph === 1) { x.fillStyle = "rgba(0,0,0,.25)"; L.rr(x, 14, 12, 200, 26, 12); x.fill(); T(x, mat ? MATS[mat][0] + " · weight " + MATS[mat][1] : "Pick a material", 114, 25, 12); } }
     });
-    // chữ gương: vẽ lại đúng phần nhìn qua gương (chữ ngược → xuôi) bằng 2 lớp clip
-    const baseLoop = null;
     L.step(1, 4, "Leonardo wrote backwards. Drag the mirror and read.", "Leonardo viết ngược. Kéo chiếc gương để đọc.");
     L.word("mirror", "🪞", "gương"); L.word("backwards", "↔️", "ngược");
-    scrub(L, (X, Y, d) => { mx = Math.max(90, Math.min(520, X)); });
-    setTimeout(function chk() { if (!L.alive() || ph !== 0) return; if (mx > 330 && mx < 480) { ph = 1; L.fb("✅ I can read it: “I want to fly like a bird.”"); setTimeout(wings, 1800); } else setTimeout(chk, 300); }, 1500);
+    scrub(L, (X, Y, d) => { mx = Math.max(150, Math.min(500, X)); });
+    setTimeout(function chk() { if (!L.alive() || ph !== 0) return; if (mx > 380 && mx < 500) { ph = 1; L.fb("✅ I can read it: “I want to fly like a bird.”"); setTimeout(wings, 1800); } else setTimeout(chk, 300); }, 1500);
     function wings() { ph = 1; L.step(2, 4, "Build wings. Which material is best? Guess!", "Làm cánh. Vật liệu nào tốt nhất? Đoán xem!"); L.word("wings", "🪽", "cánh"); L.word("light", "🪶", "nhẹ"); L.word("heavy", "🧱", "nặng");
       L.predict("Which wings can glide like a bird?", "Cánh nào lượn được như chim?", [["Light wings.", true, "Let's test them on the hill!"], ["Heavy wings.", false, "Let's test them!"]], () => { L.step(3, 4, "Choose a material. Then drop it from the hill.", "Chọn vật liệu rồi thả từ đồi."); pick(); }); }
     function pick() { ph = 1; mat = null; g = null; L.btns(Object.keys(MATS).map(k => [MATS[k][0], (b) => { mat = k; launch(); }, k === "light" ? "ok" : "alt"])); }
