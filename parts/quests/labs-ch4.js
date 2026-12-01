@@ -163,3 +163,105 @@ LABS.mendeleev = function (L) {
     else if (ph === 4) { [[140, 250], [260, 250], [400, 250]].forEach(([ax, ay], k) => { if (Math.hypot(X - ax, Y - ay) < 45) atom(k); }); } } });
   L.expose({ tapCard: s => tapCard(deck.findIndex(c => c.s === s)), putFriend, atom, ph: () => ph });
 };
+
+/* 🌌 HUBBLE – soi tấm kính ảnh: "đám mây mờ" thực ra là cả 1 thiên hà; bơm quả bóng chấm bi: các chấm rời xa nhau, chấm càng xa càng chạy nhanh → vũ trụ đang lớn dần. */
+LABS.hubble = function (L) {
+  const { x } = L.stage({ title: "Is the universe getting bigger?" }), W = 640, H = 360;
+  let ph = 0, zoom = 0, size = 1, ruler = [], pumps = 0;
+  const rnd = i => { const v = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return v - Math.floor(v); }, stars = Array.from({ length: 90 }, (_, i) => [rnd(i) * W, rnd(i + 500) * H, i]);
+  const dots = [[0, 0, "#ffd43b", "us"], [40, -10, "#ff8787", "A"], [-75, 35, "#74c0fc", "B"], [95, 60, "#b197fc", "C"]];
+  L.loop((t, dt) => {
+    if (ph <= 1) { x.fillStyle = "#0a0a0a"; x.fillRect(0, 0, W, H); x.fillStyle = "#e9ecef"; L.rr(x, 30, 20, 580, 320, 6); x.fill();
+      x.fillStyle = "#f8f9fa"; stars.forEach(([sx, sy]) => { x.fillStyle = "#222"; x.fillRect(40 + sx * 0.88, 30 + sy * 0.83, 2, 2); });
+      const cx = 400, cy = 160, z = 1 + zoom * 2.4; x.save(); x.beginPath(); x.rect(30, 20, 580, 320); x.clip(); x.translate(cx, cy); x.scale(z, z); x.rotate(-0.5);
+      x.fillStyle = "rgba(60,60,60,.35)"; x.beginPath(); x.ellipse(0, 0, 40, 14, 0, 0, 7); x.fill(); x.fillStyle = "rgba(30,30,30,.6)"; x.beginPath(); x.ellipse(0, 0, 12, 5, 0, 0, 7); x.fill();
+      if (zoom > 0.5) for (let i = 0; i < 160; i++) { const a = i * 2.4, r = (i % 40); x.fillStyle = "#111"; x.fillRect(Math.cos(a) * r, Math.sin(a) * r * 0.35, 0.7, 0.7); }
+      x.restore(); if (ph === 1) zoom = Math.min(1, zoom + dt * 0.6);
+      x.fillStyle = "#555"; x.font = "12px Georgia"; x.textAlign = "left"; x.fillText("Glass plate · Mount Wilson · 1923", 44, 332); }
+    else { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#081030"); g.addColorStop(1, "#1d2b5c"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      if (ph === 3) size += (1 + pumps * 0.35 - size) * Math.min(1, dt * 3);
+      const cx = 250, cy = 170, R = 70 * size; const bg = x.createRadialGradient(cx - R * 0.3, cy - R * 0.3, 5, cx, cy, R); bg.addColorStop(0, "#ff8fab"); bg.addColorStop(1, "#c2255c"); x.fillStyle = bg; x.beginPath(); x.ellipse(cx, cy, R, R * 1.1, 0, 0, 7); x.fill();
+      x.strokeStyle = "#862e9c"; x.lineWidth = 2; x.beginPath(); x.moveTo(cx, cy + R * 1.1); x.lineTo(cx, cy + R * 1.1 + 14); x.stroke();
+      const pt = d => [cx + d[0] * size * 0.62, cy + d[1] * size * 0.62];
+      dots.forEach(d => { const [X, Y] = pt(d); x.fillStyle = d[2]; x.beginPath(); x.arc(X, Y, 6 + size, 0, 7); x.fill(); x.fillStyle = "#fff"; x.font = "bold 12px system-ui"; x.textAlign = "center"; x.fillText(d[3], X, Y - 12 - size); });
+      const [ux, uy] = pt(dots[0]); dots.slice(1).forEach(d => { const [X, Y] = pt(d); x.strokeStyle = "rgba(255,255,255,.5)"; x.setLineDash([4, 4]); x.beginPath(); x.moveTo(ux, uy); x.lineTo(X, Y); x.stroke(); x.setLineDash([]); });
+      x.fillStyle = "#f4ead2"; L.rr(x, 400, 30, 230, 190, 8); x.fill(); x.fillStyle = "#3a2a10"; x.font = "bold 18px Georgia"; x.textAlign = "left"; x.fillText("Distance from us", 414, 60);
+      dots.slice(1).forEach((d, i) => { const base = Math.round(Math.hypot(d[0], d[1]) * 0.1), now = Math.round(base * size); x.font = "bold 17px Georgia"; x.fillStyle = "#3a2a10"; x.fillText(d[3] + ": " + base + " → " + now + " cm", 432, 98 + i * 42); x.fillStyle = d[2]; x.beginPath(); x.arc(420, 92 + i * 42, 6, 0, 7); x.fill(); x.fillStyle = "#2b8a3e"; x.font = "bold 15px system-ui"; x.fillText("+" + (now - base), 580, 98 + i * 42); });
+      L.emoji(x, "🎈", 560, 290, 46); }
+  });
+  L.step(1, 4, "This is an old photo of the night sky. Tap the fuzzy cloud.", "Đây là ảnh bầu trời đêm trên tấm kính. Chạm vào 'đám mây mờ'."); L.word("glass plate", "🎞️", "tấm kính ảnh");
+  const tapCloud = () => { if (ph !== 0) return; ph = 1; L.say("Zoom in… It is not a cloud. It is millions of stars!", "Phóng to… Không phải mây, mà là hàng triệu ngôi sao!"); L.word("galaxy", "🌌", "thiên hà"); L.word("far", "🔭", "xa");
+    setTimeout(() => { L.fb("Hubble showed it is far, far away – another galaxy like our Milky Way!"); L.btns([["➡️ Next", balloonStep, "ok"]]); }, 2200); };
+  function balloonStep() { ph = 2; L.btns([]); L.step(2, 4, "The dots on this balloon are galaxies. We live on the yellow dot.", "Các chấm trên quả bóng là thiên hà. Chúng ta ở chấm vàng.");
+    setTimeout(() => L.predict("If we blow up the balloon, what happens to the dots?", "Nếu thổi quả bóng to ra, các chấm sẽ ra sao?",
+      [["They move away from each other.", true, "Let's try it!"], ["They come closer.", false, "Let's try it!"], ["Nothing happens.", false, "Let's try it!"]], () => { ph = 3; L.step(3, 4, "Tap the pump three times. Watch the numbers.", "Bấm bơm 3 lần. Xem các con số."); L.word("balloon", "🎈", "quả bóng"); L.btns([["💨 Pump", pump, "ok"]]); }), 1600); }
+  function pump() { pumps++; if (pumps >= 3) { L.btns([]); L.word("move away", "↔️", "ra xa"); L.fb("✅ All dots move away. The far dot C moves the most!");
+      setTimeout(() => L.choose("Hubble saw far galaxies moving away faster. So the universe is…", "Hubble thấy thiên hà càng xa càng ra xa nhanh hơn. Vậy vũ trụ đang…", [["getting bigger.", true, "Yes! The universe is getting bigger."], ["getting smaller.", false, "Look at the numbers again 🙂"], ["standing still.", false, "The dots moved, right? 🙂"]], L.finish), 1800); } }
+  L.pointer({ down(X, Y) { if (ph === 0 && Math.hypot(X - 400, Y - 160) < 70) tapCloud(); else if (ph === 0) L.fb("Find the fuzzy cloud on the right 🙂"); } });
+  L.expose({ tapCloud, pump });
+};
+
+/* 🚀 ARMSTRONG – phóng tên lửa (giữ nút đổ đầy lực đẩy, tách tầng), hạ cánh tàu Eagle nhẹ nhàng (giữ để phanh), cân trên Trái Đất vs Mặt Trăng (1/6), nhảy thử. */
+LABS.armstrong = function (L) {
+  const { x } = L.stage({ title: "Fly to the Moon" }), W = 640, H = 360;
+  let ph = 0, fuel = 0, hold = false, ry = 0, alt = 260, vy = 0, burn = 1, landed = false, kg = 60, jump = [0, 0], jv = [0, 0];
+  const stars = Array.from({ length: 60 }, (_, i) => [(i * 97.1) % W, (i * 41.3) % 220]);
+  L.loop((t, dt) => {
+    const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, ph === 0 ? "#6fb7ff" : "#02040e"); g.addColorStop(1, ph === 0 ? "#cfe8ff" : "#10183a"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    if (ph > 0) { x.fillStyle = "#fff"; stars.forEach(([a, b]) => x.fillRect(a, b, 1.5, 1.5)); }
+    if (ph === 0) { x.fillStyle = "#6c757d"; x.fillRect(0, 320, W, 40); x.fillStyle = "#adb5bd"; x.fillRect(250, 120 - ry, 12, 200);
+      if (hold) fuel = Math.min(100, fuel + dt * 45); const X = 320, Y = 300 - ry; x.fillStyle = "#f8f9fa"; L.rr(x, X - 16, Y - 150, 32, 150, 6); x.fill(); x.fillStyle = "#e03131"; x.beginPath(); x.moveTo(X - 16, Y - 150); x.lineTo(X, Y - 185); x.lineTo(X + 16, Y - 150); x.fill(); x.fillStyle = "#343a40"; x.fillRect(X - 16, Y - 60, 32, 6);
+      if (hold || ry > 0) { x.fillStyle = "#ffa94d"; x.beginPath(); x.moveTo(X - 14, Y); x.lineTo(X, Y + 30 + fuel * 0.6 + Math.random() * 10); x.lineTo(X + 14, Y); x.fill(); }
+      if (fuel >= 100) ry += dt * 160; x.fillStyle = "#2c365f"; L.rr(x, 470, 80, 30, 220, 8); x.fill(); x.fillStyle = "#ffd43b"; L.rr(x, 470, 300 - fuel * 2.2, 30, fuel * 2.2, 8); x.fill(); x.fillStyle = "#13315c"; x.font = "bold 13px system-ui"; x.textAlign = "center"; x.fillText("thrust", 485, 318);
+      if (ry > 420 && ph === 0) { ph = 1; landStep(); } }
+    if (ph === 1 || ph === 2) { x.fillStyle = "#868e96"; x.beginPath(); x.moveTo(0, 330); for (let i = 0; i <= W; i += 40) x.lineTo(i, 322 + Math.sin(i) * 6); x.lineTo(W, H); x.lineTo(0, H); x.fill();
+      if (ph === 1 && !landed) { vy += (1.62 - (hold && burn > 0 ? 4 : 0)) * dt * 6; if (hold) burn = Math.max(0, burn - dt * 0.08); alt -= vy * dt * 10;
+        if (alt <= 0) { alt = 0; landed = true; if (vy > 9) { L.fb("Bump! Too fast. Hold the button longer to slow down 🙂"); setTimeout(() => { alt = 260; vy = 0; burn = 1; landed = false; }, 1500); } else touchDown(); } }
+      const X = 320, Y = 300 - alt; x.fillStyle = "#e0b33a"; x.fillRect(X - 22, Y - 22, 44, 22); x.fillStyle = "#ced4da"; x.beginPath(); x.arc(X, Y - 34, 18, 0, 7); x.fill(); x.strokeStyle = "#adb5bd"; x.lineWidth = 3; [-1, 1].forEach(s => { x.beginPath(); x.moveTo(X + s * 18, Y - 6); x.lineTo(X + s * 30, Y + 18); x.stroke(); });
+      if (hold && burn > 0 && !landed) { x.fillStyle = "#ffa94d"; x.beginPath(); x.moveTo(X - 8, Y); x.lineTo(X, Y + 26); x.lineTo(X + 8, Y); x.fill(); }
+      x.fillStyle = vy > 9 ? "#ff6b6b" : "#8ce99a"; x.font = "bold 15px system-ui"; x.textAlign = "left"; x.fillText("speed " + vy.toFixed(1), 20, 30); x.fillText("height " + Math.round(alt) + " m", 20, 52);
+      if (ph === 1 && !landed) { const e = x.createRadialGradient(560, 70, 5, 560, 70, 40); e.addColorStop(0, "#74c0fc"); e.addColorStop(1, "#1864ab"); x.fillStyle = e; x.beginPath(); x.arc(560, 70, 34, 0, 7); x.fill(); } }
+    if (ph === 3) { x.fillStyle = "#6c757d"; x.fillRect(0, 300, 320, 60); x.fillStyle = "#adb5bd"; x.fillRect(320, 300, 320, 60); x.fillStyle = "#fff"; x.font = "bold 16px system-ui"; x.textAlign = "center"; x.fillText("EARTH 🌍", 160, 335); x.fillText("MOON 🌕", 480, 335);
+      [0, 1].forEach(k => { jump[k] += jv[k] * dt * 60; jv[k] -= (k ? 0.16 : 1) * dt * 60 * 0.06; if (jump[k] <= 0) { jump[k] = 0; jv[k] = 0; } const X = 160 + k * 320, Y = 296 - jump[k];
+        L.emoji(x, "🧑‍🚀", X, Y - 30, 54); x.fillStyle = "#343a40"; L.rr(x, X - 40, 300, 80, 10, 3); x.fill(); x.fillStyle = "#ffd43b"; x.font = "bold 18px system-ui"; x.fillText(k ? kg : 60, X + 70, 290); x.fillText("kg", X + 98, 290); }); }
+  });
+  L.step(1, 4, "Hold the button to fill the thrust. Then the rocket can go up!", "Giữ nút để nạp lực đẩy. Đủ lực thì tên lửa bay lên!"); L.word("rocket", "🚀", "tên lửa"); L.word("launch", "🔥", "phóng");
+  const holdBtn = (lbl) => { const [b] = L.btns([[lbl, () => {}, "ok"]]); b.onpointerdown = () => hold = true; ["pointerup", "pointerleave", "pointercancel"].forEach(e => b.addEventListener(e, () => hold = false)); };
+  holdBtn("🔥 Hold to launch");
+  function landStep() { L.step(2, 4, "Land the Eagle softly. Hold the button to slow down.", "Hạ tàu Eagle thật nhẹ. Giữ nút để giảm tốc (tốc độ dưới 9)."); L.word("land", "🛬", "hạ cánh"); holdBtn("🔥 Hold to slow down"); }
+  function touchDown() { ph = 2; L.btns([]); L.fb("✅ “The Eagle has landed.” – July 20, 1969"); L.word("the Moon", "🌕", "Mặt Trăng");
+    setTimeout(() => { ph = 3; kg = "?"; L.step(3, 4, "On Earth, the astronaut weighs 60 kilograms.", "Trên Trái Đất, phi hành gia nặng 60 kg."); L.word("weigh", "⚖️", "cân nặng");
+      L.predict("How much will he weigh on the Moon?", "Trên Mặt Trăng anh ấy nặng bao nhiêu?", [["10 kg", true, "Yes! Six times less."], ["60 kg", false, "Let's look at the scale!"], ["360 kg", false, "Let's look at the scale!"]], () => {
+        kg = 10; L.fb("⚖️ 60 ÷ 6 = 10 kg. The Moon pulls six times less."); L.step(4, 4, "Now jump on Earth and on the Moon!", "Giờ thử nhảy trên Trái Đất và trên Mặt Trăng!"); L.word("jump", "🦘", "nhảy");
+        L.btns([["🦘 Jump!", () => { jv = [3, 3]; setTimeout(() => L.choose("Where can you jump higher?", "Ở đâu nhảy cao hơn?", [["On the Moon, because I weigh less.", true, "Yes – about six times higher!"], ["On Earth.", false, "Watch the jump again 🙂"]], L.finish), 2600); }, "ok"]]); }); }, 1800); }
+  L.expose({ fuel: () => { fuel = 100; }, land: () => { landed = true; alt = 0; vy = 0; touchDown(); }, ph: () => ph });
+};
+
+/* 💡 EINSTEIN – hiệu ứng quang điện (Nobel 1921): chiếu ánh sáng ĐỎ rất mạnh vào tấm kim loại → không có electron; ánh sáng TÍM yếu thôi → electron bật ra.
+   Ánh sáng là những "gói" nhỏ (photon): gói tím mạnh hơn gói đỏ. */
+LABS.einstein = function (L) {
+  const { x } = L.stage({ title: "Light on metal" }), W = 640, H = 360;
+  let ph = 0, col = "red", bright = 0.2, el = [], tried = { red: false, violet: false }, packets = [];
+  const C = { red: ["#ff4d4d", 0], green: ["#51cf66", 0], violet: ["#9c36b5", 1] };
+  L.loop((t, dt) => {
+    x.fillStyle = "#11152a"; x.fillRect(0, 0, W, H);
+    x.fillStyle = "#adb5bd"; L.rr(x, 420, 90, 26, 200, 4); x.fill(); x.fillStyle = "#e9ecef"; x.fillRect(423, 94, 6, 192); x.fillStyle = "#fff"; x.font = "bold 13px system-ui"; x.textAlign = "center"; x.fillText("metal", 433, 310);
+    x.fillStyle = "#495057"; L.rr(x, 40, 160, 90, 60, 8); x.fill(); x.fillStyle = C[col][0]; x.beginPath(); x.arc(130, 190, 16, 0, 7); x.fill();
+    if (ph >= 1) { const a = 0.08 + bright * 0.35; const g = x.createLinearGradient(130, 0, 420, 0); g.addColorStop(0, C[col][0]); g.addColorStop(1, C[col][0]); x.globalAlpha = a; x.fillStyle = g; x.beginPath(); x.moveTo(130, 175); x.lineTo(420, 110); x.lineTo(420, 270); x.lineTo(130, 205); x.fill(); x.globalAlpha = 1;
+      if (Math.random() < bright * 0.9) packets.push({ x: 140, y: 190 + (Math.random() - 0.5) * 20, vy: (Math.random() - 0.5) * 60 });
+      packets.forEach(p => { p.x += 260 * dt; p.y += p.vy * dt; x.fillStyle = C[col][0]; x.beginPath(); x.arc(p.x, p.y, 3, 0, 7); x.fill(); if (p.x > 418) { p.dead = true; if (C[col][1] && Math.random() < 0.8) el.push({ x: 448, y: p.y, vx: 90 + Math.random() * 80, vy: (Math.random() - 0.5) * 80, a: 1.5 }); } });
+      packets = packets.filter(p => !p.dead);
+      el.forEach(e => { e.x += e.vx * dt; e.y += e.vy * dt; e.a -= dt; x.fillStyle = "#ffe066"; x.beginPath(); x.arc(e.x, e.y, 5, 0, 7); x.fill(); x.fillStyle = "#333"; x.font = "bold 8px system-ui"; x.fillText("e", e.x, e.y + 3); }); el = el.filter(e => e.a > 0);
+      x.fillStyle = "#2c365f"; L.rr(x, 40, 320, 300, 14, 7); x.fill(); x.fillStyle = "#ffd43b"; x.beginPath(); x.arc(40 + bright * 300, 327, 16, 0, 7); x.fill(); x.fillStyle = "#fff"; x.font = "12px system-ui"; x.fillText("bright", 40 + bright * 300, 300);
+      x.fillStyle = "#8ce99a"; x.font = "bold 15px system-ui"; x.textAlign = "left"; x.fillText("electrons: " + (C[col][1] ? "YES ✨" : "none"), 470, 40); }
+  });
+  L.step(1, 4, "This lamp shines light on a metal plate.", "Đèn chiếu ánh sáng vào tấm kim loại."); L.word("light", "💡", "ánh sáng"); L.word("metal", "🔩", "kim loại");
+  setTimeout(() => L.predict("Very bright red light hits the metal. Will tiny electrons jump out?", "Ánh sáng ĐỎ rất mạnh chiếu vào. Các electron bé xíu có bật ra không?",
+    [["Yes, bright light is strong.", false, "Let's test it!"], ["No.", true, "Let's test it!"]], () => { ph = 1; col = "red"; L.word("electron", "⚛️", "electron (hạt rất nhỏ)"); L.step(2, 4, "Drag the slider. Make the red light very bright.", "Kéo thanh trượt cho ánh sáng đỏ thật mạnh."); }), 1500);
+  function setBright(v) { bright = Math.max(0, Math.min(1, v)); if (col === "red" && bright > 0.9 && !tried.red) { tried.red = true; L.fb("😮 Very bright… but no electrons!"); L.btns([["🟣 Try violet light", () => { col = "violet"; bright = 0.15; L.btns([]); L.step(3, 4, "Now a weak violet light. Look at the metal!", "Giờ ánh sáng TÍM rất yếu. Nhìn tấm kim loại!"); L.word("violet", "🟣", "tím"); setTimeout(() => { tried.violet = true; L.fb("✨ Even weak violet light pushes electrons out!"); L.btns([["➡️ Why?", why, "ok"]]); }, 2500); }, "ok"]]); } }
+  function why() { L.btns([]); L.step(4, 4, "Einstein said: light comes in tiny packets. Violet packets are stronger than red ones.", "Einstein: ánh sáng gồm những 'gói' nhỏ. Gói tím mạnh hơn gói đỏ."); L.word("packet", "📦", "gói");
+    setTimeout(() => L.choose("So what can light do?", "Vậy ánh sáng làm được gì?", [["Light can push out electrons.", true, "Yes! This idea won Einstein the Nobel Prize in 1921."], ["Light makes metal cold.", false, "Look at the yellow dots 🙂"], ["Light is too slow.", false, "Light is the fastest thing! 🙂"]], L.finish), 2500); }
+  let drag = false;
+  L.pointer({ down(X, Y) { if (ph === 1 && Y > 290) { drag = true; setBright((X - 40) / 300); } }, move(X, Y, held) { if (drag && held) setBright((X - 40) / 300); }, up() { drag = false; } });
+  L.expose({ setBright, ph: () => ph });
+};
