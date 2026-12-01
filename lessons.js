@@ -249,6 +249,157 @@ const LESSONS = [
         { t: "Beautiful small looks it.", ok: false, fb: "Say “It looks beautiful.”" } ] }
   ]
 },
+/* ===== GREEN GARDEN (khu vườn lớn học trái cây – rau củ – hoa – bộ phận cây, 01/12 – 80 × 80 m; x, z tính từ giữa vườn) ===== */
+{
+  name: "Uncle Xuan – Fruit Grower", color: 0xe8590c, place: "greengarden", x: -19.5, z: -8.5,
+  steps: [
+    { say: "Hello! Welcome to my orchard. Which fruit do you like?",
+      card: { w: "I like mangoes.", pic: "🥭", ex: "I like mangoes. They are sweet." },
+      choices: [
+        { t: "I like mangoes.", ok: true, fb: "Yummy choice! +10" },
+        { t: "Like I mango.", ok: false, fb: "Say “I like mangoes.”" },
+        { t: "I am a mango tree.", ok: false, fb: "Haha, you are not a tree!" } ] },
+    { say: "Good! Mangoes are yellow. What color are the apples?",
+      q: { w: "What color…?", pic: "🎨", ex: "What color are the apples?" },
+      card: { w: "Apples are red.", pic: "🍎", ex: "Apples are red and round." },
+      choices: [
+        { t: "Apples are red.", ok: true, fb: "Right! Red apples. +10" },
+        { t: "Apples are blue music.", ok: false, fb: "Haha! Think of a red fruit." },
+        { t: "Red are apples they.", ok: false, fb: "Say “Apples are red.”" } ] },
+    { say: "The oranges are ready. Can you pick some for me?",
+      q: { w: "Can you…?", pic: "🙋", ex: "Can you pick some oranges?" },
+      card: { w: "Sure, I can.", pic: "🧺", ex: "Sure, I can pick some oranges." },
+      choices: [
+        { t: "Sure, I can pick some oranges.", ok: true, fb: "Thank you! Here is a basket. +10" },
+        { t: "Yes, I picks orange.", ok: false, fb: "Try “I can pick some oranges.”" },
+        { t: "No, I am sleeping in the tree.", ok: false, fb: "Haha! Please help me pick them." } ] }
+  ]
+},
+{
+  name: "Aunt Mai – Vegetable Farmer", color: 0x2f9e44, place: "greengarden", x: 18.75, z: -8.5,
+  steps: [
+    { say: "Good morning! My garden has many vegetables. What do you see?",
+      card: { w: "I see carrots and tomatoes.", pic: "🥕", ex: "I see carrots and tomatoes." },
+      choices: [
+        { t: "I see carrots and tomatoes.", ok: true, fb: "Good eyes! +10" },
+        { t: "I see carrot is tomato.", ok: false, fb: "Say “I see carrots and tomatoes.”" },
+        { t: "I see a flying pizza.", ok: false, fb: "Haha! Look at the beds." } ] },
+    { say: "Carrots grow under the ground. Where do tomatoes grow?",
+      q: { w: "Where do … grow?", pic: "❓", ex: "Where do tomatoes grow?" },
+      card: { w: "They grow on the plant.", pic: "🍅", ex: "Tomatoes grow on the plant." },
+      choices: [
+        { t: "They grow on the plant.", ok: true, fb: "Correct! Red and round. +10" },
+        { t: "They grow in the sea.", ok: false, fb: "Haha! Not in the sea." },
+        { t: "Grow they plant on.", ok: false, fb: "Say “They grow on the plant.”" } ] },
+    { say: "I make a salad for lunch. What do you want in your salad?",
+      q: { w: "What do you want…?", pic: "🥗", ex: "What do you want in your salad?" },
+      card: { w: "I want lettuce and cucumber.", pic: "🥒", ex: "I want lettuce and cucumber." },
+      choices: [
+        { t: "I want lettuce and cucumber.", ok: true, fb: "Fresh and healthy! +10" },
+        { t: "I want lettuce cucumber want.", ok: false, fb: "Say “I want lettuce and cucumber.”" },
+        { t: "I want a shoe in my salad.", ok: false, fb: "Haha! Not a shoe, please!" } ] }
+  ]
+},
+{
+  name: "Ms. Violet – Flower Seller", color: 0xf06595, place: "greengarden", x: -23.5, z: 28,
+  steps: [
+    { say: "Hello! These flowers are beautiful. What is your favorite flower?",
+      card: { w: "My favorite flower is the rose.", pic: "🌹", ex: "My favorite flower is the rose." },
+      choices: [
+        { t: "My favorite flower is the rose.", ok: true, fb: "Lovely! Roses smell sweet. +10" },
+        { t: "My favorite is rose flower the.", ok: false, fb: "Say “My favorite flower is the rose.”" },
+        { t: "My favorite flower is a car.", ok: false, fb: "Haha! A car is not a flower." } ] },
+    { say: "Be careful! This rose has sharp thorns. Is it OK to touch them?",
+      q: { w: "Is it OK to…?", pic: "❓", ex: "Is it OK to touch the thorns?" },
+      card: { w: "No, it isn’t.", pic: "🚫", ex: "No, it isn’t. It is sharp." },
+      choices: [
+        { t: "No, it isn’t. It is sharp.", ok: true, fb: "Right! Be careful. +10" },
+        { t: "Yes, it is soft like a cat.", ok: false, fb: "Careful! Thorns are sharp." },
+        { t: "No it not sharp is.", ok: false, fb: "Say “No, it isn’t. It is sharp.”" } ] },
+    { say: "Do you want some flowers for your mom?",
+      q: { w: "Would you like…?", pic: "💐", ex: "Would you like some flowers?" },
+      card: { w: "I’d like some tulips.", pic: "🌷", ex: "I’d like some tulips, please." },
+      choices: [
+        { t: "I’d like some tulips, please.", ok: true, fb: "What a nice gift! +10" },
+        { t: "I like buy tulips some.", ok: false, fb: "Say “I’d like some tulips, please.”" },
+        { t: "I’d like some rocks, please.", ok: false, fb: "Haha! Flowers, please!" } ] }
+  ]
+},
+{
+  name: "Dr. Fern – Botanist", color: 0x0b7285, place: "greengarden", x: 3.6, z: -24, minLv: 5,
+  steps: [
+    { say: "Welcome to the Plant Lab! Plants make their own food. What do plants need?",
+      card: { w: "Plants need sunlight and water.", pic: "☀️", ex: "Plants need sunlight and water." },
+      choices: [
+        { t: "Plants need sunlight and water.", ok: true, fb: "Exactly! Sun and water. +10" },
+        { t: "Plants need pizza and candy.", ok: false, fb: "Haha! Plants don’t eat pizza." },
+        { t: "Need plants sunlight water.", ok: false, fb: "Say “Plants need sunlight and water.”" } ] },
+    { say: "Good! Now look at this plant. What does the root do?",
+      q: { w: "What does … do?", pic: "❓", ex: "What does the root do?" },
+      card: { w: "The root takes water.", pic: "💧", ex: "The root takes water from the soil." },
+      choices: [
+        { t: "It takes water from the soil.", ok: true, fb: "Well done! +10" },
+        { t: "It sings a song.", ok: false, fb: "Haha! Think about water." },
+        { t: "Water soil from takes it.", ok: false, fb: "Say “It takes water from the soil.”" } ] },
+    { say: "Excellent! And the leaves? What do leaves do?",
+      q: { w: "What do … do?", pic: "❓", ex: "What do leaves do?" },
+      card: { w: "Leaves make food.", pic: "🍃", ex: "Leaves use sunlight to make food." },
+      choices: [
+        { t: "They use sunlight to make food.", ok: true, fb: "You think like a scientist! +10" },
+        { t: "They make shoes for plants.", ok: false, fb: "Haha! Not shoes. Think of food." },
+        { t: "Use sunlight food make they.", ok: false, fb: "Say “They use sunlight to make food.”" } ] }
+  ]
+},
+{
+  name: "Zack – Strawberry Picker", color: 0xe03131, place: "greengarden", x: -28.5, z: 0.5,
+  steps: [
+    { say: "Hi! I am picking strawberries. Do you want to help me?",
+      q: { w: "Do you want to…?", pic: "🙋", ex: "Do you want to help me?" },
+      card: { w: "Yes, I do.", pic: "🍓", ex: "Yes, I do. I want to help." },
+      choices: [
+        { t: "Yes, I do. I want to help.", ok: true, fb: "Thanks! Let’s pick together. +10" },
+        { t: "Yes, I am strawberry.", ok: false, fb: "Haha! Say “Yes, I do.”" },
+        { t: "No, I want do help.", ok: false, fb: "Try “Yes, I want to help.”" } ] },
+    { say: "Put the red strawberries in the basket. What about the green ones?",
+      card: { w: "Leave the green ones.", pic: "🟢", ex: "Leave the green ones. They aren’t ready." },
+      choices: [
+        { t: "Leave the green ones. They aren’t ready.", ok: true, fb: "Smart! Wait for red. +10" },
+        { t: "Eat the green ones with a shoe.", ok: false, fb: "Haha! Wait until they are red." },
+        { t: "Green ones leave the.", ok: false, fb: "Say “Leave the green ones.”" } ] },
+    { say: "We have ten strawberries. You eat two. How many are left?",
+      q: { w: "How many…?", pic: "🔢", ex: "How many strawberries are left?" },
+      card: { w: "Eight are left.", pic: "8️⃣", ex: "Eight strawberries are left." },
+      choices: [
+        { t: "Eight are left.", ok: true, fb: "Correct! Ten minus two. +10" },
+        { t: "Twelve are left.", ok: false, fb: "Count again: ten minus two." },
+        { t: "Eight left are.", ok: false, fb: "Say “Eight are left.”" } ] }
+  ]
+},
+{
+  name: "Hugo – Beekeeper", color: 0xf59f00, place: "greengarden", x: 30, z: 27.5, minLv: 5,
+  steps: [
+    { say: "Shh! The bees are working. They fly to flowers. What do bees make?",
+      card: { w: "Bees make honey.", pic: "🍯", ex: "Bees make honey." },
+      choices: [
+        { t: "Bees make honey.", ok: true, fb: "Sweet answer! +10" },
+        { t: "Bees make milk tea.", ok: false, fb: "Haha! Think of something golden and sweet." },
+        { t: "Honey make bees.", ok: false, fb: "Say “Bees make honey.”" } ] },
+    { say: "Bees visit many flowers. Why do flowers need bees?",
+      q: { w: "Why do … need …?", pic: "❓", ex: "Why do flowers need bees?" },
+      card: { w: "Bees carry pollen.", pic: "🌼", ex: "Bees carry pollen to other flowers." },
+      choices: [
+        { t: "Because bees carry pollen.", ok: true, fb: "Great! Bees help flowers make seeds. +10" },
+        { t: "Because bees want pizza.", ok: false, fb: "Haha! Think about pollen." },
+        { t: "Because pollen carry bees.", ok: false, fb: "Say “Because bees carry pollen.”" } ] },
+    { say: "I wear a hat and gloves near the hive. Why do I wear them?",
+      q: { w: "Why do you…?", pic: "🧤", ex: "Why do you wear gloves?" },
+      card: { w: "To stay safe.", pic: "🧤", ex: "You wear gloves to stay safe." },
+      choices: [
+        { t: "To stay safe.", ok: true, fb: "Yes! Safety first. +10" },
+        { t: "To look like a robot.", ok: false, fb: "Haha! It is for safety." },
+        { t: "Safe to stay wear.", ok: false, fb: "Say “To stay safe.”" } ] }
+  ]
+},
 /* ===== CODEBREAK ROOM (Phòng máy Codebreak, tầng trên Grand Archive, 01/12 – 26 × 30 m) ===== */
 {
   name: "Ms. Kira – Codebreaker", color: 0x2f9e44, place: "codebreak", x: 5.2, z: 5.4,
