@@ -281,6 +281,7 @@ button{font:inherit;cursor:pointer}
 <script src="parts/ui/progress.js"></script>
 <script src="parts/ui/settings.js"></script>
 <script src="parts/ui/tester.js"></script>
+<script src="parts/ui/skymap.js"></script>
 <script src="parts/ui/music.js"></script>
 <script src="parts/exteriors/furniturebig.js"></script>
 <script src="parts/exteriors/electronics.js"></script>
@@ -3239,7 +3240,7 @@ let lodT = 0;
 function updateCity(dt) {
   if ((lodT += dt) > 0.5) {   // chỉ vẽ nhà trong bán kính 90 m
     lodT = 0;
-    const far = camWide ? 150 : 95;   // góc rộng: vẽ xa hơn
+    const far = typeof SKY_ALL !== "undefined" && SKY_ALL ? 1e5 : camWide ? 150 : 95;   // góc rộng: vẽ xa hơn · 🛰️ bay lên trời / chụp bản đồ (parts/ui/skymap.js): vẽ hết
     CITY.forEach(P => P.ext.visible = !room && Math.hypot(player.position.x - P.x, player.position.z - P.z) < far);
     PROPS.forEach(g => g.visible = !room && Math.hypot(player.position.x - g.position.x, player.position.z - g.position.z) < far - 20);
     const near = (o) => Math.hypot(player.position.x - o.position.x, player.position.z - o.position.z) < far;   // nhân vật: cùng tầm nhìn với nhà cửa; NPC trong phòng khác không vẽ
@@ -3470,38 +3471,40 @@ function drawBig(keepScroll) {   // bản đồ lớn (26/11 làm lại: chữ k
   const x = cv.getContext("2d"); bigK = w / BIG.w;
   x.setTransform(dpr * bigK, 0, 0, dpr * bigK, -dpr * BIG.x0 * bigK, -dpr * BIG.z0 * bigK);
   x.fillStyle = "#6fae64"; x.fillRect(BIG.x0, BIG.z0, BIG.w, BIG.h);
-  x._big = true; drawCity(x, bigK, true); drawDots(x, 1.3 + 1.6 / bigZoom);
+  const SKY = typeof SKYMAP !== "undefined" ? SKYMAP.img : null;   // 🛰️ ảnh chụp thật từ trên trời (parts/ui/skymap.js); không có thì vẽ như cũ
+  x._big = true; if (SKY) { x.imageSmoothingEnabled = true; x.drawImage(SKY, BIG.x0, BIG.z0, BIG.w, BIG.h); } else drawCity(x, bigK, true); drawDots(x, 1.3 + 1.6 / bigZoom);
   x.setTransform(dpr, 0, 0, dpr, 0, 0);   // chữ: cỡ cố định theo điểm ảnh
   const sx = X => (X - BIG.x0) * bigK, sz = Z => (Z - BIG.z0) * bigK, boxes = [];
   const free = (b) => !boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
   const pill = (t, X, Z, o) => {   // nhãn có nền; o: { size, color, bg, force }; đè lên nhãn khác thì bỏ
-    x.font = "bold " + o.size + "px system-ui, sans-serif"; const tw = x.measureText(t).width, px = sx(X), py = sz(Z), b = [px - tw / 2 - 4, py - o.size * 0.7 - 2, px + tw / 2 + 4, py + o.size * 0.7 + 2];
+    x.font = "bold " + o.size + "px system-ui, sans-serif"; const tw = x.measureText(t).width, px = sx(X), py = sz(Z), b = [px - tw / 2 - 3, py - o.size * 0.65 - 1.5, px + tw / 2 + 3, py + o.size * 0.65 + 1.5];
     if (!o.force && !free(b)) return false; boxes.push(b);
-    if (o.bg !== null) { x.fillStyle = o.bg || "rgba(255,255,255,.88)"; x.beginPath(); const r = 6, [l, tp, rt, bt] = b; x.moveTo(l + r, tp); x.arcTo(rt, tp, rt, bt, r); x.arcTo(rt, bt, l, bt, r); x.arcTo(l, bt, l, tp, r); x.arcTo(l, tp, rt, tp, r); x.fill(); }
+    if (o.bg !== null) { x.fillStyle = o.bg || (SKY ? "rgba(255,255,255,.78)" : "rgba(255,255,255,.88)"); x.beginPath(); const r = 4, [l, tp, rt, bt] = b; x.moveTo(l + r, tp); x.arcTo(rt, tp, rt, bt, r); x.arcTo(rt, bt, l, bt, r); x.arcTo(l, bt, l, tp, r); x.arcTo(l, tp, rt, tp, r); x.fill(); }
     else { x.lineWidth = 3.5; x.strokeStyle = "rgba(255,255,255,.9)"; x.lineJoin = "round"; x.strokeText(t, px, py); }
     x.fillStyle = o.color || "#212529"; x.fillText(t, px, py); return true; };
   x.textAlign = "center"; x.textBaseline = "middle";
   const me = room ? room.P.doorPos : player.position;
-  pill("📍 You", me.x, me.z - 6 / bigK * 1.6, { size: 12, color: "#fff", bg: "rgba(232,89,12,.95)", force: true });   // mình: luôn hiện
-  if (goal) pill("🎯 " + (goal.name || "Target"), goal.x, goal.z - 5 / bigK * 1.6, { size: 11, color: "#fff", bg: "rgba(224,49,49,.92)" });
-  if (typeof WILDS !== "undefined" && WILDS.labels) WILDS.labels().forEach(([t, X, Z, ring]) => pill(t, X, Z, { size: ring === 1 ? 13 : 11.5, color: ring === 1 ? "#3b2a1a" : "#5a1d6e" }));   // tên vùng hoang dã
-  ZONES.forEach(Z => { if (Z.id === "arena") return; const zw = (Z.x1 - Z.x0) * bigK - 8; let fs = 13; x.font = "bold " + fs + "px system-ui"; const tw = x.measureText(Z.name.toUpperCase()).width; if (tw > zw) fs = Math.floor(fs * zw / tw); if (fs < 8) return;   // tên khu: co cho vừa ô khu
-    pill(Z.name.toUpperCase(), (Z.x0 + Z.x1) / 2, Z.z0 + 9 / bigK, { size: fs, color: "#5f3dc4", bg: null }); });
+  pill("📍 You", me.x, me.z - 6 / bigK * 1.6, { size: 10.5, color: "#fff", bg: "rgba(232,89,12,.95)", force: true });   // mình: luôn hiện
+  if (goal) pill("🎯 " + (goal.name || "Target"), goal.x, goal.z - 5 / bigK * 1.6, { size: 9.5, color: "#fff", bg: "rgba(224,49,49,.92)" });
+  if (typeof WILDS !== "undefined" && WILDS.labels) WILDS.labels().forEach(([t, X, Z, ring]) => pill(t, X, Z, { size: ring === 1 ? 10 : 9, color: ring === 1 ? "#3b2a1a" : "#5a1d6e" }));   // tên vùng hoang dã
+  ZONES.forEach(Z => { if (Z.id === "arena") return; const zw = (Z.x1 - Z.x0) * bigK - 8; let fs = 10; x.font = "bold " + fs + "px system-ui"; const tw = x.measureText(Z.name.toUpperCase()).width; if (tw > zw) fs = Math.floor(fs * zw / tw); if (fs < 7) return;   // tên khu: co cho vừa ô khu
+    pill(Z.name.toUpperCase(), (Z.x0 + Z.x1) / 2, Z.z0 + 9 / bigK, { size: fs, color: SKY ? "#fff" : "#5f3dc4", bg: SKY ? "rgba(95,61,196,.55)" : null }); });
   if (bigZoom >= 2) {
-    CITY.forEach(P => P.inside || pill((P.id === "home" ? "🏠 " : "") + P.name, P.x, P.z, { size: 11 }));
-    SPOTS.forEach(S => { if (S.type !== "busstop") pill(S.name, S.x, S.z + (S.type === "market" ? 6 : 0), { size: 10.5, color: "#2b8a3e" }); });
+    CITY.forEach(P => P.inside || pill((P.id === "home" ? "🏠 " : "") + P.name, P.x, P.z, { size: 8.5 }));   // chữ nhỏ (chủ dự án 01/12)
+    SPOTS.forEach(S => { if (S.type !== "busstop") pill(S.name, S.x, S.z + (S.type === "market" ? 6 : 0), { size: 8, color: "#2b8a3e" }); });
   }
   if (bigZoom >= 3) {
-    PLACES.forEach(P => pill(P.name.replace("the ", "").replace(/^./, c => c.toUpperCase()), P.x, P.z + 3, { size: 10, color: "#495057" }));
-    LOTS.forEach(L => pill("🚧 " + L.name, L.x, L.z, { size: 9.5, color: "#868e96", bg: "rgba(255,255,255,.7)" }));
+    PLACES.forEach(P => pill(P.name.replace("the ", "").replace(/^./, c => c.toUpperCase()), P.x, P.z + 3, { size: 8, color: "#495057" }));
+    LOTS.forEach(L => pill("🚧 " + L.name, L.x, L.z, { size: 7.5, color: "#868e96", bg: "rgba(255,255,255,.7)" }));
   }
   if (keepScroll) { const k = w / oldW; wr.scrollLeft = sl * k - wr.clientWidth / 2; wr.scrollTop = st * k - wr.clientHeight / 2; }
   else { wr.scrollLeft = sx(me.x) - wr.clientWidth / 2; wr.scrollTop = sz(me.z) - wr.clientHeight / 2; }   // cuộn tới chỗ mình đang đứng
 }
-$("bigIn").onclick = () => { bigZoom = bigZoom >= 3.5 ? 3.5 : bigZoom >= 2 ? 3.5 : 2; drawBig(true); };
-$("bigOut").onclick = () => { bigZoom = bigZoom <= 1 ? 1 : bigZoom <= 2 ? 1 : 2; drawBig(true); };
+const BIG_Z = [1, 2, 3.5, 6];   // các mức phóng bản đồ lớn (6 = nhìn rõ từng toà nhà trên ảnh chụp từ trên trời)
+$("bigIn").onclick = () => { bigZoom = BIG_Z.find(z => z > bigZoom + 0.01) || BIG_Z[BIG_Z.length - 1]; drawBig(true); };
+$("bigOut").onclick = () => { bigZoom = BIG_Z.slice().reverse().find(z => z < bigZoom - 0.01) || BIG_Z[0]; drawBig(true); };
 $("bigMe").onclick = () => drawBig(false);
-$("mini").onclick = () => { if (maze) return; $("bigmap").style.display = "block"; drawBig(); };
+$("mini").onclick = () => { if (maze) return; if (typeof SKYMAP !== "undefined" && SKYMAP.open()) return; $("bigmap").style.display = "block"; drawBig(); };   // ngoài trời: bay lên trời rồi mở bản đồ ảnh chụp từ trên cao
 $("bigClose").onclick = () => $("bigmap").style.display = "none";
 $("bigCv").onclick = e => {   // chạm địa điểm trên bản đồ lớn → chỉ đường tới đó
   const r = $("bigCv").getBoundingClientRect(), wx = (e.clientX - r.left) / bigK + BIG.x0, wz = (e.clientY - r.top) / bigK + BIG.z0;
@@ -3538,11 +3541,14 @@ function loop() {
     }
     player.rotation.y = camAngle + Math.PI;
   } else if (!maze && !talking && len > 0.1) {
-    const k = Math.min(len, 1) / len * 6 * (1 + gear().speed / 100) * dt;   // tốc độ đi: 6 m/giây (+ % chạy nhanh của trang bị)
+    const fast = typeof TESTER !== "undefined" && TESTER.on ? (room ? 3 : 10) : 1;   // 🧪 nhân vật thử "Go go": chạy nhanh gấp 10 ngoài trời, gấp 3 trong nhà (parts/ui/tester.js)
+    const k = Math.min(len, 1) / len * 6 * fast * (1 + gear().speed / 100) * dt;   // tốc độ đi: 6 m/giây (+ % chạy nhanh của trang bị)
     const c = Math.cos(camAngle), s = Math.sin(camAngle);
-    const wx = (mx * c + mz * s) * k, wz = (-mx * s + mz * c) * k;
-    if (!blocked(player.position.x + wx, player.position.z)) player.position.x += wx;
-    if (!blocked(player.position.x, player.position.z + wz)) player.position.z += wz;
+    const wx = (mx * c + mz * s) * k, wz = (-mx * s + mz * c) * k, n = Math.ceil(Math.hypot(wx, wz) / 0.3);   // đi nhanh: chia bước nhỏ ≤ 0,3 m để không xuyên tường
+    for (let i = 0; i < n; i++) {
+      if (!blocked(player.position.x + wx / n, player.position.z)) player.position.x += wx / n;
+      if (!blocked(player.position.x, player.position.z + wz / n)) player.position.z += wz / n;
+    }
     player.rotation.y = Math.atan2(wx, wz);
   }
   LESSONS.forEach(L => L.mark.position.set(L.x, 3.05 + Math.sin(t * 3) * 0.12, L.z));
@@ -3609,10 +3615,11 @@ function loop() {
       const hit = camRay.intersectObjects(camBlockers, true).find(h => h.object.isMesh && !h.object.isSprite && !h.object.userData.flag);   // bỏ qua chữ nổi, cờ
       if (hit) want.copy(head).addScaledVector(dir, Math.max(2.5, hit.distance - 0.4));   // không sát quá 2,5 m
     }
-    if (camSnap) { camera.position.copy(want); camSnap = false; } else camera.position.lerp(want, 0.12);
+    if (camSnap) { camera.position.copy(want); camSnap = false; } else camera.position.lerp(want, typeof TESTER !== "undefined" && TESTER.on ? 0.3 : 0.12);   // Go go chạy nhanh: camera bám sát hơn
     if (creating) camera.lookAt(p.x, 0.35, p.z); else
     camera.lookAt(p.x, p.y + 0.9 + (1 - camPitch / 1.35) * 1.4, p.z);   // càng nhìn ngang càng ngẩng lên thấy trời
   }
+  if (typeof SKYMAP !== "undefined") SKYMAP.cam();   // 🛰️ bấm bản đồ nhỏ: camera bay thẳng lên trời (parts/ui/skymap.js)
   sky.position.set(camera.position.x, 0, camera.position.z);   // trời luôn bao quanh camera
   renderer.render(scene, camera);
 }

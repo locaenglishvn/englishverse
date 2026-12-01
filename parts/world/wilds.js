@@ -716,10 +716,11 @@ const WILDS = (function () {
   }
   function updateVis() {
     try {
-      const inside = (typeof room !== "undefined" && room) || (typeof maze !== "undefined" && maze), p = player.position, far = (typeof camWide !== "undefined" && camWide ? 178 : 96);
+      const inside = (typeof room !== "undefined" && room) || (typeof maze !== "undefined" && maze), p = player.position, far = typeof SKY_ALL !== "undefined" && SKY_ALL ? 1e9 : (typeof camWide !== "undefined" && camWide ? 178 : 96);   // 🛰️ bản đồ trên trời: hiện hết
       managed.forEach(it => { it.o.visible = !inside && Math.hypot(it.x - p.x, it.z - p.z) - it.r < far; });
-      if (ground) ground.visible = !inside && cheb(p.x, p.z) > CITY - 110;
-      if (ground2) ground2.visible = !inside && cheb(p.x, p.z) > R1 - 150;
+      const all = typeof SKY_ALL !== "undefined" && SKY_ALL;
+      if (ground) ground.visible = !inside && (all || cheb(p.x, p.z) > CITY - 110);
+      if (ground2) ground2.visible = !inside && (all || cheb(p.x, p.z) > R1 - 150);
     } catch (e) {}
   }
   let ground = null, ground2 = null;
