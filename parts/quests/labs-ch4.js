@@ -265,3 +265,163 @@ LABS.einstein = function (L) {
   L.pointer({ down(X, Y) { if (ph === 1 && Y > 290) { drag = true; setBright((X - 40) / 300); } }, move(X, Y, held) { if (drag && held) setBright((X - 40) / 300); }, up() { drag = false; } });
   L.expose({ setBright, ph: () => ph });
 };
+
+/* 🤖 ADA LOVELACE – viết chương trình bằng thẻ lệnh (đi thẳng / rẽ trái / rẽ phải / lặp lại) cho rô-bốt tới hộp quà; máy làm ĐÚNG những gì ta viết. */
+LABS.lovelace = function (L) {
+  const { x } = L.stage({ title: "Write a program for a robot" }), W = 640, H = 360, N = 5, S = 56, OX = 30, OY = 30;
+  const LV = [{ start: [0, 4, 0], goal: [3, 1], walls: [[1, 3], [2, 3]] }, { start: [0, 4, 0], goal: [4, 0], walls: [[1, 1], [3, 3], [2, 2]] }];
+  let lv = 0, prog = [], run = null, bot = null, ph = 0, trail = [];
+  const DIR = [[0, -1], [1, 0], [0, 1], [-1, 0]], CARD = { F: "⬆️ forward", L: "↰ left", R: "↱ right", "2": "🔁 ×4 (next card)" };
+  const reset = () => { const s = LV[lv].start; bot = { x: s[0], y: s[1], d: s[2], ok: true }; trail = []; };
+  reset();
+  L.loop((t, dt) => {
+    x.fillStyle = "#1b2138"; x.fillRect(0, 0, W, H); const Lv = LV[lv];
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { x.fillStyle = (i + j) % 2 ? "#2c365f" : "#323d6b"; x.fillRect(OX + i * S, OY + j * S, S - 2, S - 2); }
+    Lv.walls.forEach(([i, j]) => { x.fillStyle = "#868e96"; L.rr(x, OX + i * S + 4, OY + j * S + 4, S - 10, S - 10, 6); x.fill(); L.emoji(x, "🪨", OX + i * S + S / 2, OY + j * S + S / 2, 30); });
+    L.emoji(x, "🎁", OX + Lv.goal[0] * S + S / 2, OY + Lv.goal[1] * S + S / 2, 34);
+    trail.forEach(([i, j]) => { x.fillStyle = "rgba(255,212,59,.35)"; x.beginPath(); x.arc(OX + i * S + S / 2, OY + j * S + S / 2, 6, 0, 7); x.fill(); });
+    x.save(); x.translate(OX + bot.x * S + S / 2, OY + bot.y * S + S / 2); x.rotate(bot.d * Math.PI / 2); L.emoji(x, "🤖", 0, 0, 36); x.fillStyle = "#ffd43b"; x.beginPath(); x.moveTo(0, -26); x.lineTo(-7, -16); x.lineTo(7, -16); x.fill(); x.restore();
+    x.fillStyle = "#f4ead2"; L.rr(x, 330, 30, 290, 290, 8); x.fill(); x.fillStyle = "#3a2a10"; x.font = "bold 17px Georgia"; x.textAlign = "left"; x.fillText("My program (" + prog.length + "/8)", 344, 56);
+    prog.forEach((c, i) => { const y = 70 + i * 30; x.fillStyle = run && run.i === i ? "#ffd43b" : "#e9dcc0"; L.rr(x, 344, y, 262, 26, 5); x.fill(); x.fillStyle = "#3a2a10"; x.font = "15px system-ui"; x.fillText((i + 1) + ". " + CARD[c], 352, y + 18);
+      x.fillStyle = "#3a2a10"; for (let h = 0; h < 4; h++) if ("FLR2".indexOf(c) === h) { x.beginPath(); x.arc(580 - h * 9, y + 13, 3, 0, 7); x.fill(); } });
+    if (run && t >= run.at) tick(t);
+  });
+  function tick(now) { const c = prog[run.i]; if (c === undefined) return done(); let times = 1; if (c === "2") { run.rep = 4; run.i++; run.at = now + 0.2; return; }
+    times = run.rep || 1; run.rep = 0;
+    for (let k = 0; k < times; k++) { if (c === "L") bot.d = (bot.d + 3) % 4; if (c === "R") bot.d = (bot.d + 1) % 4;
+      if (c === "F") { const nx = bot.x + DIR[bot.d][0], ny = bot.y + DIR[bot.d][1]; if (nx < 0 || ny < 0 || nx >= N || ny >= N || LV[lv].walls.some(w => w[0] === nx && w[1] === ny)) { bot.ok = false; return done("bump"); } bot.x = nx; bot.y = ny; trail.push([nx, ny]); } }
+    run.i++; run.at = now + 0.55; }
+  function done(why) { run = null; const g = LV[lv].goal, ok = bot.x === g[0] && bot.y === g[1];
+    if (ok) { L.fb("✅ The robot found the gift!"); if (lv === 0) { setTimeout(() => { lv = 1; prog = []; reset(); L.step(3, 4, "Level 2: use 🔁 ×4 to repeat the next card 4 times. Make the program short!", "Màn 2: thẻ 🔁 ×4 lặp lại thẻ kế tiếp 4 lần. Viết chương trình thật ngắn!"); L.word("repeat", "🔁", "lặp lại"); pad(); }, 1500); }
+      else setTimeout(() => L.choose("The robot did exactly what you wrote. So a program is…", "Rô-bốt làm đúng y những gì bạn viết. Vậy chương trình là…", [["a list of instructions.", true, "Yes! Ada Lovelace wrote the first one in 1843."], ["a toy.", false, "Think about your cards 🙂"], ["a robot's dream.", false, "Robots follow steps, not dreams 🙂"]], L.finish), 1400); }
+    else { L.fb(why === "bump" ? "Bump! The robot hit a rock. Fix your program 🙂" : "The robot stopped, but not at the gift. Fix your program 🙂"); L.btns([["↩ Try again", () => { reset(); pad(); }, "ok"]]); } }
+  function pad() { L.btns([["⬆️", () => add("F")], ["↰", () => add("L")], ["↱", () => add("R")], ...(lv ? [["🔁×4", () => add("2")]] : []), ["⌫", () => { prog.pop(); }, "alt"], ["▶ Run", go, "ok"]]); }
+  const add = c => { if (prog.length < 8 && !run) prog.push(c); };
+  function go() { if (!prog.length) return; reset(); run = { i: 0, at: performance.now() / 1000 + 0.4, rep: 0 }; L.btns([]); L.fb(""); }
+  L.step(1, 4, "The robot wants the gift. A robot can't think – it only follows instructions.", "Rô-bốt muốn lấy hộp quà. Rô-bốt không biết nghĩ – chỉ làm theo lệnh."); L.word("robot", "🤖", "rô-bốt"); L.word("instruction", "📋", "lệnh / chỉ dẫn");
+  setTimeout(() => L.predict("If your program has a mistake, what will the robot do?", "Nếu chương trình viết sai, rô-bốt sẽ làm gì?", [["It will do the mistake too.", true, "Yes – it follows the program exactly."], ["It will fix it by itself.", false, "Let's see!"]], () => {
+    L.step(2, 4, "Tap the cards to write a program. Then tap Run.", "Chạm các thẻ để viết chương trình, rồi bấm Run."); L.word("program", "💾", "chương trình"); pad(); }), 1500);
+  L.expose({ set: p => { prog = p.split(""); }, go, lv: () => lv });
+};
+
+/* 📻 HEDY LAMARR (1942, cùng George Antheil) – nhảy tần: kẻ địch chặn 1 kênh; gửi trên 1 kênh cố định bị chặn; hai bên cùng "bản nhạc" đổi kênh liên tục → tin nhắn qua được. */
+LABS.lamarr = function (L) {
+  const { x } = L.stage({ title: "Can the enemy block it?" }), W = 640, H = 360, CH = 5;
+  let ph = 0, jam = 2, sent = [], fixed = true, song = [3, 0, 4, 1, 2, 4, 0, 3], k = 0, msg = "HELP IS COMING", got = "";
+  L.loop((t, dt) => {
+    x.fillStyle = "#0f172a"; x.fillRect(0, 0, W, H);
+    for (let c = 0; c < CH; c++) { const y = 60 + c * 52; x.fillStyle = c === jam ? "rgba(224,49,49,.35)" : "rgba(116,192,252,.12)"; x.fillRect(110, y - 18, 420, 36); x.fillStyle = "#adb5bd"; x.font = "bold 13px system-ui"; x.textAlign = "left"; x.fillText("ch " + (c + 1), 70, y + 5);
+      if (c === jam) { x.fillStyle = "#ff6b6b"; x.font = "bold 13px system-ui"; x.fillText("⚡ jammed", 455, y + 5); } }
+    L.emoji(x, "📡", 60, 330, 34); L.emoji(x, "🚢", 580, 330, 40); L.emoji(x, "👾", 320, 340, 30);
+    sent.forEach(p => { p.x += dt * 260; const y = 60 + p.c * 52; if (p.c === jam && p.x > 300 && !p.dead) { p.dead = true; }
+      if (!p.dead && p.x > 530 && !p.arr) { p.arr = true; got += p.ch; } x.globalAlpha = p.dead ? Math.max(0, 1 - (p.x - 300) / 60) : 1; x.fillStyle = "#ffd43b"; L.rr(x, p.x - 12, y - 12, 24, 24, 5); x.fill(); x.fillStyle = "#222"; x.font = "bold 14px monospace"; x.textAlign = "center"; x.fillText(p.ch, p.x, y + 5); x.globalAlpha = 1; });
+    sent = sent.filter(p => p.x < 560);
+    x.fillStyle = "#f8f9fa"; x.font = "bold 16px monospace"; x.textAlign = "left"; x.fillText("ship gets: " + got, 110, 26);
+    if (ph === 3) { x.fillStyle = "#2c365f"; L.rr(x, 110, 318, 420, 34, 6); x.fill(); song.forEach((c, i) => { x.fillStyle = i === k % song.length ? "#ffd43b" : "#495057"; x.fillRect(118 + i * 51, 322 + (4 - c) * 5, 40, 6); }); x.fillStyle = "#fff"; x.font = "11px system-ui"; x.fillText("piano roll", 118, 315); }
+  });
+  function sendLetter(c) { const i = (got.length + sent.filter(p => !p.dead && !p.arr).length); if (i >= msg.length) return; sent.push({ x: 110, c, ch: msg[i] }); }
+  L.step(1, 4, "Send a message to the ship. The enemy jams one channel.", "Gửi tin tới tàu. Kẻ địch 'phá sóng' một kênh."); L.word("message", "✉️", "tin nhắn"); L.word("channel", "📶", "kênh");
+  setTimeout(() => L.predict("We send all letters on channel 3. What will happen?", "Gửi hết các chữ trên kênh 3. Chuyện gì xảy ra?", [["The enemy finds it and blocks it.", true, "Let's see!"], ["The ship gets it all.", false, "Let's see!"]], () => {
+    ph = 1; jam = 2; let n = 0; const iv = setInterval(() => { if (!L.alive() || n > 6) { clearInterval(iv); if (L.alive()) after(); return; } if (n === 2) { jam = 2; L.fb("⚡ The enemy found channel 3!"); } sendLetter(2); n++; }, 450); }), 1500);
+  function after() { got = ""; sent = []; L.fb("❌ The message was blocked."); L.word("block", "⛔", "chặn");
+    L.step(2, 4, "Hedy's idea: jump channels again and again, like notes on a piano!", "Ý tưởng của Hedy: nhảy kênh liên tục, như các nốt trên đàn piano!"); L.word("piano", "🎹", "đàn piano");
+    setTimeout(() => { ph = 3; got = ""; L.step(3, 4, "Tap the lit key on the piano roll. Both radios jump together.", "Chạm phím đang sáng trên cuộn nhạc. Hai máy cùng nhảy kênh."); L.word("jump", "🦘", "nhảy"); keys(); }, 1800); }
+  function keys() { L.btns([0, 1, 2, 3, 4].map(c => ["ch " + (c + 1), () => press(c)])); }
+  function press(c) { if (c !== song[k % song.length]) { L.fb("Follow the piano roll: the yellow note 🙂"); return; } jam = k ? song[(k - 1) % song.length] : jam === c ? (c + 1) % CH : jam; sendLetter(c); k++;   // địch đuổi theo kênh vừa dùng – luôn chậm 1 nhịp
+    if (k >= msg.length) { L.btns([]); setTimeout(() => { L.fb("✅ The ship got: " + got); L.choose("Why couldn't the enemy block it?", "Vì sao địch không chặn được?", [["The message jumped channels too fast.", true, "Yes! Today Wi-Fi and Bluetooth use this idea."], ["The enemy was sleeping.", false, "The enemy was there! Think about the channels 🙂"]], L.finish); }, 2200); } }
+  L.expose({ press: () => press(song[k % song.length]), k: () => k });
+};
+
+/* 🔐 TURING – bánh xe mã (dịch chữ): tự mã hoá CAT; giải mật thư địch bằng "từ đoán trước" (crib: thư thời tiết luôn có chữ WEATHER), máy thử rất nhanh mọi chìa. */
+LABS.turing = function (L) {
+  const { x } = L.stage({ title: "Break the code" }), W = 640, H = 360, A = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  let ph = 0, key = 0, spin = 0, target = 0, auto = false, tries = 0;
+  const enc = (s, k) => s.replace(/[A-Z]/g, c => A[(A.indexOf(c) + k + 26) % 26]), SECRET = "WEATHER IS COLD", KEY = 3, CODE = enc(SECRET, KEY);
+  L.loop((t, dt) => {
+    spin += (key - spin) * Math.min(1, dt * 8);
+    const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#1f2b1f"); g.addColorStop(1, "#2f3f2a"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const cx = 170, cy = 180; [[130, "#e9dcc0", 0], [96, "#c9a227", spin]].forEach(([R, c, off], ring) => { x.fillStyle = c; x.beginPath(); x.arc(cx, cy, R, 0, 7); x.fill(); x.strokeStyle = "#3a2a10"; x.lineWidth = 2; x.stroke();
+      for (let i = 0; i < 26; i++) { const a = (i - (ring ? off : 0)) / 26 * Math.PI * 2 - Math.PI / 2, r = R - 16; x.fillStyle = "#2b1d12"; x.font = "bold " + (ring ? 13 : 15) + "px monospace"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(A[i], cx + Math.cos(a) * r, cy + Math.sin(a) * r); } });
+    x.fillStyle = "#2b1d12"; x.beginPath(); x.arc(cx, cy, 64, 0, 7); x.fill(); x.fillStyle = "#ffd43b"; x.font = "bold 22px system-ui"; x.fillText("key " + key, cx, cy); x.textBaseline = "alphabetic";
+    x.fillStyle = "#e03131"; x.beginPath(); x.moveTo(cx, cy - 136); x.lineTo(cx - 8, cy - 150); x.lineTo(cx + 8, cy - 150); x.fill();
+    x.fillStyle = "#f4ead2"; L.rr(x, 330, 30, 290, 300, 8); x.fill(); x.fillStyle = "#3a2a10"; x.textAlign = "left"; x.font = "bold 16px Georgia";
+    if (ph <= 1) { x.fillText("Your word:  CAT", 346, 70); x.font = "bold 26px monospace"; x.fillText("→ " + enc("CAT", key), 346, 120); x.font = "14px Georgia"; x.fillText("Outer letter → inner letter", 346, 160); }
+    else { x.fillText("Enemy message:", 346, 60); x.font = "bold 20px monospace"; x.fillText(CODE, 346, 92); x.font = "bold 16px Georgia"; x.fillText("Try key " + key + ":", 346, 140); x.font = "bold 20px monospace"; const dec = enc(CODE, -key);
+      x.fillStyle = dec.startsWith("WEATHER") ? "#2b8a3e" : "#3a2a10"; x.fillText(dec, 346, 172); x.fillStyle = "#3a2a10"; x.font = "14px Georgia"; x.fillText("Crib: weather reports start with", 346, 220); x.fillText("“WEATHER”.", 346, 240);
+      if (ph === 3) { x.fillText("Machine tries: " + tries + " keys", 346, 290); } }
+    if (auto && t >= auto) { { auto = t + 0.1; tries++; key = (key + 1) % 26; if (key === KEY && tries > 20) { auto = false; L.fb("✅ The machine found key " + KEY + " in a moment!"); setTimeout(endQ, 1400); } } }
+  });
+  const turn = d => { if (auto) return; key = (key + d + 26) % 26; if (ph === 0 && key === 3) { ph = 1; L.fb("✅ With key 3, CAT becomes FDW."); L.word("secret", "🤫", "bí mật"); setTimeout(crack, 1600); }
+    if (ph === 2 && enc(CODE, -key).startsWith("WEATHER")) { ph = 3; L.fb("✅ “" + SECRET + "”!"); L.word("break", "🔓", "phá (mã)"); setTimeout(machine, 1600); } };
+  L.step(1, 4, "Turn the inner wheel to key 3. Watch CAT change.", "Xoay vòng trong tới chìa số 3. Xem chữ CAT biến đổi."); L.word("code", "🔐", "mật mã"); L.word("key", "🔑", "chìa (khoá mã)");
+  L.btns([["◀ −1", () => turn(-1)], ["+1 ▶", () => turn(1), "ok"]]);
+  function crack() { ph = 2; key = 0; L.step(2, 4, "Now read the enemy message. Turn the wheel until you see WEATHER.", "Giờ đọc thư của địch. Xoay tới khi thấy chữ WEATHER."); L.word("message", "✉️", "thư / tin nhắn"); }
+  function machine() { L.btns([]); L.predict("There are 26 keys. Real enemy machines had millions! How can we try them all?", "Có 26 chìa. Máy thật của địch có hàng triệu! Làm sao thử hết?",
+      [["Build a machine to try them fast.", true, "That's what Turing did!"], ["Try them by hand for 100 years.", false, "Too slow! Let's see Turing's idea."]], () => { ph = 3; key = 0; tries = 0; auto = performance.now() / 1000; L.step(3, 4, "Turing's machine tries keys very fast.", "Máy của Turing thử các chìa rất nhanh."); L.word("machine", "⚙️", "máy"); }); }
+  function endQ() { L.step(4, 4, "The secret message is “weather is cold”.", "Thư bí mật là “trời lạnh”.");
+    L.choose("So what does a code do?", "Vậy mật mã làm gì?", [["It changes letters to keep a message secret.", true, "Yes! Turing's work helped end the war sooner."], ["It makes letters bigger.", false, "Look at CAT → FDW 🙂"], ["It deletes the message.", false, "The message is still there – just hidden 🙂"]], L.finish); }
+  L.pointer({ down(X, Y) { if (X < 320) turn(X < 170 ? -1 : 1); } });
+  L.expose({ turn, key: () => key, ph: () => ph });
+};
+
+/* 🌐 PAUL BARAN (1960s) – mạng phân tán: cả bức thư đi 1 đường qua 1 trạm → trạm hỏng là mất; chia thư thành GÓI nhỏ có số, mỗi gói tự tìm đường vòng, bên nhận xếp lại đúng thứ tự. */
+LABS.baran = function (L) {
+  const { x } = L.stage({ title: "Send a message like the Internet" }), W = 640, H = 360;
+  const NODES = [[70, 180], [180, 80], [180, 280], [320, 180], [320, 60], [320, 300], [460, 80], [460, 280], [570, 180]];
+  const EDGES = [[0, 1], [0, 2], [1, 3], [2, 3], [1, 4], [2, 5], [3, 6], [3, 7], [4, 6], [5, 7], [6, 8], [7, 8]];
+  const PATHS = [[0, 1, 4, 6, 8], [0, 2, 5, 7, 8], [0, 1, 4, 6, 8], [0, 2, 5, 7, 8]];
+  let ph = 0, broken = -1, packets = [], inbox = [], order = [], MSG = ["HEL", "LO ", "FRI", "END"];
+  L.loop((t, dt) => {
+    x.fillStyle = "#0b1a14"; x.fillRect(0, 0, W, H);
+    EDGES.forEach(([a, b]) => { x.strokeStyle = (a === broken || b === broken) ? "rgba(224,49,49,.35)" : "rgba(140,233,154,.5)"; x.lineWidth = 3; x.beginPath(); x.moveTo(...NODES[a]); x.lineTo(...NODES[b]); x.stroke(); });
+    NODES.forEach(([X, Y], i) => { x.fillStyle = i === broken ? "#e03131" : i === 0 ? "#ffd43b" : i === 8 ? "#4dabf7" : "#2b8a3e"; x.beginPath(); x.arc(X, Y, i === 0 || i === 8 ? 24 : 16, 0, 7); x.fill(); if (i === broken) L.emoji(x, "💥", X, Y, 26); });
+    L.emoji(x, "🏠", 70, 180, 22); L.emoji(x, "🏫", 570, 180, 22);
+    packets.forEach(p => { if (p.dead) return; p.s = (t - p.t0) * 1.3; if (p.s < 0) return; const k = Math.floor(p.s), f = p.s - k; if (k >= p.path.length - 1) { if (!p.arr) { p.arr = true; inbox.push(p); } return; }
+      const A2 = NODES[p.path[k]], B = NODES[p.path[k + 1]]; if (p.path[k + 1] === broken && f > 0.7) { p.dead = true; return; } const X = A2[0] + (B[0] - A2[0]) * f, Y = A2[1] + (B[1] - A2[1]) * f;
+      x.fillStyle = "#ffd43b"; L.rr(x, X - (p.big ? 40 : 18), Y - 12, p.big ? 80 : 36, 24, 5); x.fill(); x.fillStyle = "#222"; x.font = "bold 12px monospace"; x.textAlign = "center"; x.fillText(p.big ? "HELLO FRIEND" : p.n + ":" + p.txt, X, Y + 4); });
+    if (ph === 4) { x.fillStyle = "#f4ead2"; L.rr(x, 140, 120, 360, 120, 8); x.fill(); x.fillStyle = "#3a2a10"; x.font = "bold 15px Georgia"; x.textAlign = "center"; x.fillText("Inbox – tap the packets 1, 2, 3, 4", 320, 145);
+      L.shuffle; inboxOrder.forEach((p, i) => { const X = 175 + i * 82, done = order.includes(p.n); x.fillStyle = done ? "#b2f2bb" : "#ffd43b"; L.rr(x, X, 165, 70, 30, 5); x.fill(); x.fillStyle = "#222"; x.font = "bold 14px monospace"; x.fillText(p.n + ":" + p.txt, X + 35, 186); });
+      x.font = "bold 18px monospace"; x.fillText(order.map(n => MSG[n - 1]).join(""), 320, 225); }
+  });
+  let inboxOrder = [];
+  L.step(1, 4, "Send “HELLO FRIEND” from home to school.", "Gửi “HELLO FRIEND” từ nhà tới trường."); L.word("network", "🕸️", "mạng lưới"); L.word("send", "📤", "gửi");
+  setTimeout(() => L.predict("The whole message goes on one road. What if one station breaks?", "Cả bức thư đi 1 đường. Nếu 1 trạm hỏng thì sao?", [["The message is lost.", true, "Let's see!"], ["Nothing happens.", false, "Let's see!"]], () => {
+    ph = 1; packets = [{ path: [0, 1, 3, 6, 8], s: 0, t0: performance.now() / 1000, big: true }]; setTimeout(() => { broken = 3; L.fb("💥 Oh no! The middle station broke."); }, 900);
+    setTimeout(() => { L.fb("❌ The message is lost."); L.btns([["✂️ Cut it into packets", split, "ok"]]); }, 3600); }), 1500);
+  function split() { L.btns([]); ph = 2; packets = []; inbox = []; L.step(2, 4, "Cut the message into small packets. Give each packet a number.", "Cắt thư thành các gói nhỏ, đánh số từng gói."); L.word("packet", "📦", "gói (dữ liệu)"); L.word("number", "🔢", "số");
+    setTimeout(() => { ph = 3; L.step(3, 4, "Each packet finds its own road around the broken station.", "Mỗi gói tự tìm đường vòng qua trạm hỏng.");
+      packets = PATHS.map((path, i) => ({ path, s: 0, t0: performance.now() / 1000 + i * 0.45, n: i + 1, txt: MSG[i] })); const iv = setInterval(() => { if (!L.alive()) return clearInterval(iv); if (inbox.length === 4) { clearInterval(iv); ph = 4; inboxOrder = L.shuffle(inbox); L.step(4, 4, "The packets arrived in a mixed order. Put them in order: 1, 2, 3, 4.", "Các gói tới lộn xộn. Xếp lại theo số 1, 2, 3, 4."); } }, 300); }, 1600); }
+  const tapPacket = n => { if (ph !== 4 || order.includes(n)) return; if (n !== order.length + 1) { L.fb("Look at the numbers. Which comes next? 🙂"); return; } order.push(n);
+    if (order.length === 4) { L.fb("✅ “HELLO FRIEND” – the whole message!"); setTimeout(() => L.choose("How does the Internet send messages?", "Internet gửi tin nhắn thế nào?", [["In small packets.", true, "Yes! Every photo and video travels this way."], ["In one big piece.", false, "Remember the broken station 🙂"], ["By post.", false, "The Internet is much faster 🙂"]], L.finish), 1400); } };
+  L.pointer({ down(X, Y) { if (ph === 4 && Y > 160 && Y < 200) { const i = Math.floor((X - 175) / 82); if (inboxOrder[i]) tapPacket(inboxOrder[i].n); } } });
+  L.expose({ split, tapPacket, ph: () => ph });
+};
+
+/* 🔢 AL-KHWARIZMI (~820) – số La Mã khó cộng; 10 chữ số + SỐ 0 giữ chỗ (2_5 cần 0 thành 205); cộng theo cột có nhớ = một "algorithm" (từ tên ông). */
+LABS.khwarizmi = function (L) {
+  const { x } = L.stage({ title: "Ten digits and a zero" }), W = 640, H = 360;
+  let ph = 0, slots = [null, null, null], ans = [null, null], carry = false;
+  L.loop(() => {
+    const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#f4e4c1"); g.addColorStop(1, "#e2c99a"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.strokeStyle = "#b08d57"; x.lineWidth = 6; x.strokeRect(10, 10, W - 20, H - 20); x.fillStyle = "#3a2a10"; x.textAlign = "center";
+    if (ph <= 1) { x.font = "bold 34px Georgia"; x.fillText("XLVIII + XXVII = ?", 320, 110); x.font = "bold 34px Georgia"; x.fillText("48 + 27 = ?", 320, 220); x.font = "15px Georgia"; x.fillText("Roman numbers", 320, 70); x.fillText("Our numbers (from India, through Baghdad)", 320, 180); }
+    if (ph === 2) { x.font = "bold 20px Georgia"; x.fillText("Two hundreds, NO tens, five ones", 320, 60);
+      ["hundreds", "tens", "ones"].forEach((lb, i) => { const X = 200 + i * 120; x.fillStyle = "#fffaf0"; L.rr(x, X - 45, 90, 90, 110, 8); x.fill(); x.strokeStyle = "#b08d57"; x.lineWidth = 3; x.stroke(); x.fillStyle = "#3a2a10"; x.font = "14px Georgia"; x.fillText(lb, X, 225);
+        x.font = "bold 64px Georgia"; x.fillText(slots[i] == null ? "" : slots[i], X, 170); });
+      for (let i = 0; i < 2; i++) for (let k = 0; k < 10; k++) {} x.font = "bold 24px system-ui"; x.fillText("Tap a box, then a digit below 👇", 320, 290); }
+    if (ph === 3) { x.font = "bold 46px monospace"; x.textAlign = "right"; x.fillText("48", 380, 100); x.fillText("+ 27", 380, 155); x.fillRect(250, 172, 140, 4); x.fillText((ans[0] == null ? "_" : ans[0]) + "" + (ans[1] == null ? "_" : ans[1]), 380, 230);
+      if (carry) { x.fillStyle = "#e03131"; x.font = "bold 22px monospace"; x.fillText("1", 322, 60); } x.fillStyle = "#3a2a10"; x.textAlign = "left"; x.font = "15px Georgia"; x.fillText(ans[1] == null ? "Step 1: ones: 8 + 7 = ?" : ans[0] == null ? "Step 2: tens: 4 + 2 + 1 = ?" : "Done!", 420, 130); }
+  });
+  L.step(1, 4, "Look at the two sums. They are the same numbers!", "Nhìn hai phép cộng. Chúng là cùng những con số!"); L.word("number", "🔢", "số");
+  setTimeout(() => L.predict("Which sum is easier?", "Phép cộng nào dễ hơn?", [["48 + 27", true, "Yes! Our digits make it easy."], ["XLVIII + XXVII", false, "Try it… it's very hard! 🙂"]], () => {
+    ph = 2; L.step(2, 4, "Write two hundred and five. Tap a box, then a digit.", "Viết số hai trăm linh năm: chạm 1 ô rồi chạm chữ số."); L.word("digit", "🔟", "chữ số"); L.word("zero", "0️⃣", "số không"); digits(); }), 1500);
+  let sel = 0;
+  function digits() { L.btns([..."0123456789"].map(d => [d, () => put(+d)])); }
+  function put(d) { if (ph === 2) { slots[sel] = d; sel = Math.min(2, sel + 1); if (slots.every(v => v != null)) { if (slots.join("") === "205") { L.fb("✅ 205! The zero keeps the tens place empty."); setTimeout(addStep, 1700); } else { L.fb(slots[1] !== 0 ? "No tens… what digit means “nothing”? 🙂" : "Two hundreds and five ones 🙂"); slots = [null, null, null]; sel = 0; } } }
+    else if (ph === 3) { if (ans[1] == null) { if (d === 5) { ans[1] = 5; carry = true; L.fb("✅ 8 + 7 = 15. Write 5, carry 1!"); L.word("carry", "➕", "nhớ (sang cột bên)"); } else L.fb("8 + 7 = 15. Write the ones digit 🙂"); }
+      else if (ans[0] == null) { if (d === 7) { ans[0] = 7; L.btns([]); L.fb("✅ 48 + 27 = 75"); L.word("algorithm", "📜", "thuật toán"); setTimeout(() => L.say("Steps in order to solve a problem are an “algorithm” – from his name, al-Khwarizmi!", "Các bước theo thứ tự để giải bài gọi là “algorithm” – từ tên al-Khwarizmi!"), 900);
+          setTimeout(() => L.choose("What makes maths easy?", "Điều gì làm toán dễ?", [["Zero and ten digits.", true, "Yes! 0 1 2 3 4 5 6 7 8 9."], ["Roman letters.", false, "Remember XLVIII 🙂"], ["Big numbers.", false, "Think about the zero 🙂"]], L.finish), 4200); } else L.fb("4 + 2 + the carried 1 = ? 🙂"); } } }
+  function addStep() { ph = 3; L.step(3, 4, "Add like al-Khwarizmi: ones first, then tens.", "Cộng như al-Khwarizmi: hàng đơn vị trước, rồi hàng chục."); L.word("add", "➕", "cộng"); digits(); }
+  L.pointer({ down(X, Y) { if (ph === 2 && Y > 90 && Y < 200) { const i = Math.round((X - 200) / 120); if (i >= 0 && i < 3) { sel = i; L.fb("Box: " + ["hundreds", "tens", "ones"][i]); } } } });
+  L.expose({ put, ph: () => ph });
+};
