@@ -255,7 +255,7 @@ const QUEST = (function () {
     S().done[id] = Date.now(); S().cur = null; delete S().st[id]; saveNow();
     if (typeof SCHOLAR_HALL !== "undefined") SCHOLAR_HALL.refresh();
     const it = ITEMS[gift], known = save.combat && save.combat.learned && save.combat.learned[q.skill];
-    dialog({ kick: "✨ Memory restored", who: q.show, lines: [q.thanks], vi: "Danh nhân đã nhớ lại! Quà: " + it.icon + " " + it.name + " · +50 🪙", btn: "Thank you!", closable: false,
+    dialog({ kick: "✨ Memory restored", who: q.show, lines: [q.thanks], vi: "Danh nhân đã nhớ lại! Quà: " + it.icon + " " + it.name + " · +50 🪙 · 📘 Trang mới trong Sổ Tri Thức (nút 📘)", btn: "Thank you!", closable: false,
       done: () => { close(); if (!known && typeof LORE !== "undefined") LORE.learn(q.skill); else flash(it.icon + " <b>" + esc(it.name) + "</b> · +50 🪙", 2400); } });
   }
 
