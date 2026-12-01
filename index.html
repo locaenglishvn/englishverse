@@ -2853,15 +2853,18 @@ function furnishHome(P, g, cx, cz, W, D, fur) {
   addBox(g, 1.8, 0.1, 0.12, 0xfab005, cx + 6.2, 0.7, back + 1.26);
   const cl = emojiSprite("🧰", 0.6); cl.position.set(cx + 6.2, 1.5, back + 0.8); g.add(cl);
   P.room.solids.push({ x: cx + 6.2, z: back + 0.8, hw: 0.85, hd: 0.5 });
-  addBox(g, 0.1, 2.2, 1.2, 0xd0ebff, cx - W / 2 + 0.06, 1.4, cz + 1.4); addBox(g, 0.12, 2.4, 1.4, 0x8d5a2b, cx - W / 2 + 0.03, 1.4, cz + 1.4);   // gương soi
+  const mx = W > 20 ? cx - W / 2 + 1.6 : null;   // nhà to (có góc trưng bày danh nhân): gương soi dời lên tường sau, góc trái (tường trái dành cho bục Chapter I)
+  if (mx !== null) { addBox(g, 1.2, 2.2, 0.1, 0xd0ebff, mx, 1.4, back + 0.06); addBox(g, 1.4, 2.4, 0.12, 0x8d5a2b, mx, 1.4, back + 0.03); }
+  else { addBox(g, 0.1, 2.2, 1.2, 0xd0ebff, cx - W / 2 + 0.06, 1.4, cz + 1.4); addBox(g, 0.12, 2.4, 1.4, 0x8d5a2b, cx - W / 2 + 0.03, 1.4, cz + 1.4); }   // gương soi
   const gt = textPlate("MY GALLERY", 3, 0.5, "#fff8e7", "#6c4a2f"); gt.position.set(cx, 3, back + 0.04); g.add(gt);
   P.room.spots = [
     { x: cx + 6.2, z: back + 2, label: "🧰 Open chest", fn: () => { drawChest(); $("chest").style.display = "block"; } },
-    { x: cx - W / 2 + 1.2, z: cz + 1.4, label: "🪞 Wardrobe", fn: () => { bagSel = null; openBag(); } },
+    { x: mx !== null ? mx : cx - W / 2 + 1.2, z: mx !== null ? back + 1.4 : cz + 1.4, label: "🪞 Wardrobe", fn: () => { bagSel = null; openBag(); } },
     { x: cx, z: back + 1.6, label: "🖼️ My Gallery", fn: openGallery },
     { x: cx - 6, z: back + 3.3, label: "🛏️ Sleep / Ngủ", fn: sleepAtHome }
   ];
   P.dyn = new THREE.Group(); g.add(P.dyn);
+  if (typeof HOME_GALLERY !== "undefined" && HOME_GALLERY.build) HOME_GALLERY.build(P, g, cx, cz, W, D);   // góc trưng bày danh nhân: bục, tủ kính, bục sách (parts/interiors/homegallery.js)
 }
 function sleepAtHome() {   // ngủ ở giường nhà riêng: hồi đầy máu, miễn phí (lưới an toàn cho người hết xu)
   if (save.energy >= 100) { flash("😊 You are full of energy! / Máu đang đầy rồi."); return; }
