@@ -400,6 +400,157 @@ const LESSONS = [
         { t: "Safe to stay wear.", ok: false, fb: "Say “To stay safe.”" } ] }
   ]
 },
+/* ===== CITY ZOO PARK (công viên sở thú lớn, 01/12 – 90 × 90 m; x, z tính từ giữa sở thú) ===== */
+{
+  name: "Uncle Giang – Elephant Keeper", color: 0x5c940d, place: "bigzoo", x: -13.4, z: -27.5,
+  steps: [
+    { say: "Hello! This is Mimi, our big elephant. What can you see?",
+      card: { w: "I see a big elephant.", pic: "🐘", ex: "I see a big elephant with a long trunk." },
+      choices: [
+        { t: "I see a big elephant.", ok: true, fb: "Right! Mimi says hello. +10" },
+        { t: "I see big a elephant.", ok: false, fb: "Say “I see a big elephant.”" },
+        { t: "I see a purple airplane.", ok: false, fb: "Haha! Look at the grey animal." } ] },
+    { say: "Mimi is hungry. What does an elephant eat?",
+      q: { w: "What does … eat?", pic: "❓", ex: "What does an elephant eat?" },
+      card: { w: "It eats grass and fruit.", pic: "🍌", ex: "It eats grass and fruit." },
+      choices: [
+        { t: "It eats grass and fruit.", ok: true, fb: "Yes! Elephants love bananas, too. +10" },
+        { t: "It eats pizza and ice cream.", ok: false, fb: "Haha! Not pizza. Think of plants." },
+        { t: "Eats it grass fruit and.", ok: false, fb: "Say “It eats grass and fruit.”" } ] },
+    { say: "Look! She drinks water with her trunk. What can she do with it?",
+      q: { w: "What can … do?", pic: "❓", ex: "What can an elephant do with its trunk?" },
+      card: { w: "She can pick things up.", pic: "🥜", ex: "She can pick things up with her trunk." },
+      choices: [
+        { t: "She can pick things up.", ok: true, fb: "Great! A trunk is like a hand. +10" },
+        { t: "She can drive a car.", ok: false, fb: "Haha! Not a car. Think of a hand." },
+        { t: "Can she up pick things.", ok: false, fb: "Say “She can pick things up.”" } ] }
+  ]
+},
+{
+  name: "Dr. Willow – Zoo Vet", color: 0x0ca678, place: "bigzoo", x: 35, z: 41, minLv: 5,
+  steps: [
+    { say: "Hello! I am the zoo vet. Today a little monkey is sick. How does it feel?",
+      card: { w: "It has a fever.", pic: "🌡️", ex: "The monkey has a fever and feels hot." },
+      choices: [
+        { t: "It has a fever.", ok: true, fb: "Yes, it feels hot. Let’s help it. +10" },
+        { t: "It have a fever.", ok: false, fb: "Say “It has a fever.” (it → has)" },
+        { t: "It is a fever.", ok: false, fb: "Try “It has a fever.”" } ] },
+    { say: "I check the monkey every morning. What do I check first?",
+      q: { w: "What do I check…?", pic: "🩺", ex: "What do I check first?" },
+      card: { w: "You check its heart.", pic: "💓", ex: "You check its heart and its tail." },
+      choices: [
+        { t: "You check its heart.", ok: true, fb: "Correct! Listen to the heartbeat. +10" },
+        { t: "You check its shoes.", ok: false, fb: "Haha! Monkeys don’t wear shoes." },
+        { t: "Heart you its check.", ok: false, fb: "Say “You check its heart.”" } ] },
+    { say: "The monkey must rest and drink water. What should it do?",
+      q: { w: "What should … do?", pic: "❓", ex: "What should the monkey do?" },
+      card: { w: "It should rest.", pic: "😴", ex: "It should rest and drink water." },
+      choices: [
+        { t: "It should rest and drink water.", ok: true, fb: "Good advice, Doctor! +10" },
+        { t: "It should run a marathon.", ok: false, fb: "Haha! A sick monkey needs rest." },
+        { t: "Rest should it water.", ok: false, fb: "Say “It should rest and drink water.”" } ] }
+  ]
+},
+{
+  name: "Ranger Dax – Safari Guide", color: 0xd9480f, place: "bigzoo", x: -5.5, z: 7.2,
+  steps: [
+    { say: "Welcome, explorer! I am a safari guide. Which animal is the tallest?",
+      card: { w: "The giraffe is the tallest.", pic: "🦒", ex: "The giraffe is the tallest animal." },
+      choices: [
+        { t: "The giraffe is the tallest.", ok: true, fb: "Right! Up, up, up! +10" },
+        { t: "The giraffe is most tall.", ok: false, fb: "Say “the tallest.”" },
+        { t: "The mouse is the tallest.", ok: false, fb: "Haha! The mouse is tiny." } ] },
+    { say: "Look at the zebra! How is it different from a horse?",
+      q: { w: "How is it different?", pic: "❓", ex: "How is a zebra different from a horse?" },
+      card: { w: "It has stripes.", pic: "🦓", ex: "A zebra has black and white stripes." },
+      choices: [
+        { t: "A zebra has stripes.", ok: true, fb: "Exactly! No two zebras are the same. +10" },
+        { t: "A zebra have stripe.", ok: false, fb: "Say “A zebra has stripes.”" },
+        { t: "A zebra has wheels.", ok: false, fb: "Haha! Zebras don’t have wheels." } ] },
+    { say: "Our jeep tour starts soon. Which animal do you want to see first?",
+      q: { w: "Which … do you want…?", pic: "🚙", ex: "Which animal do you want to see?" },
+      card: { w: "I want to see the lions.", pic: "🦁", ex: "I want to see the lions first." },
+      choices: [
+        { t: "I want to see the lions.", ok: true, fb: "Brave choice! Hold on tight. +10" },
+        { t: "I want see the lions.", ok: false, fb: "Say “I want to see the lions.”" },
+        { t: "I want to see my bed.", ok: false, fb: "Haha! We are on safari!" } ] }
+  ]
+},
+{
+  name: "Ms. Coco – Penguin Feeder", color: 0x1971c2, place: "bigzoo", x: 7.2, z: -12.2,
+  steps: [
+    { say: "Brrr! It is cold here. It is time to feed the penguins. What do they eat?",
+      card: { w: "They eat fish.", pic: "🐟", ex: "Penguins eat small fish." },
+      choices: [
+        { t: "They eat fish.", ok: true, fb: "Yes! Fresh fish for lunch. +10" },
+        { t: "They eats fish.", ok: false, fb: "Say “They eat fish.” (they + eat)" },
+        { t: "They eat chocolate.", ok: false, fb: "Haha! Penguins like fish." } ] },
+    { say: "Penguins can’t fly. But they are great at something. What?",
+      q: { w: "Can penguins…?", pic: "❓", ex: "Can penguins fly? Can they swim?" },
+      card: { w: "They can swim.", pic: "🏊", ex: "They can’t fly, but they can swim." },
+      choices: [
+        { t: "They can’t fly, but they can swim.", ok: true, fb: "Great! Fast swimmers. +10" },
+        { t: "They can fly, but can’t swim.", ok: false, fb: "Careful! It’s the other way." },
+        { t: "They can swims fly not.", ok: false, fb: "Say “They can swim.”" } ] },
+    { say: "Be gentle with them. Please give the fish to the little one. Who is it?",
+      q: { w: "Who is it?", pic: "🐧", ex: "Who is the little one?" },
+      card: { w: "He is the baby.", pic: "🍼", ex: "He is the baby penguin." },
+      choices: [
+        { t: "He is the baby penguin.", ok: true, fb: "Awww! So cute. +10" },
+        { t: "He baby is penguin.", ok: false, fb: "Say “He is the baby penguin.”" },
+        { t: "He is a big truck.", ok: false, fb: "Haha! Look at the small penguin." } ] }
+  ]
+},
+{
+  name: "Bobby – Little Visitor", color: 0xe8590c, place: "bigzoo", x: -4.2, z: 15,
+  steps: [
+    { say: "Hi! I am Bobby. I am at the zoo with my mom. What animal do you like?",
+      card: { w: "I like pandas.", pic: "🐼", ex: "I like pandas. They are cute." },
+      choices: [
+        { t: "I like pandas.", ok: true, fb: "Me too! They are so fluffy. +10" },
+        { t: "I likes pandas.", ok: false, fb: "Say “I like pandas.”" },
+        { t: "I like pandas are.", ok: false, fb: "Try “I like pandas.”" } ] },
+    { say: "Look at my map! Where is the monkey house?",
+      q: { w: "Where is…?", pic: "🗺️", ex: "Where is the monkey house?" },
+      card: { w: "It is next to the tigers.", pic: "📍", ex: "It is next to the tigers." },
+      choices: [
+        { t: "It is next to the tigers.", ok: true, fb: "Found it! Thank you. +10" },
+        { t: "It next the tigers is.", ok: false, fb: "Say “It is next to the tigers.”" },
+        { t: "It is under the moon.", ok: false, fb: "Haha! Look at the map again." } ] },
+    { say: "I am tired. Let’s have a picnic! What do you have in your bag?",
+      q: { w: "What do you have…?", pic: "🧺", ex: "What do you have in your bag?" },
+      card: { w: "I have a sandwich.", pic: "🥪", ex: "I have a sandwich and some juice." },
+      choices: [
+        { t: "I have a sandwich and some juice.", ok: true, fb: "Yummy! Let’s share. +10" },
+        { t: "I has sandwich and juice.", ok: false, fb: "Say “I have a sandwich.”" },
+        { t: "I have a sleeping lion.", ok: false, fb: "Haha! Not a lion in a bag!" } ] }
+  ]
+},
+{
+  name: "Wanda – Wildlife Photographer", color: 0x364fc7, place: "bigzoo", x: 8, z: 18.5, minLv: 5,
+  steps: [
+    { say: "Shh! I am taking a photo of the flamingos. Why are they pink?",
+      card: { w: "They are pink because of their food.", pic: "🦩", ex: "They are pink because of their food." },
+      choices: [
+        { t: "They are pink because of their food.", ok: true, fb: "Wow, you are right! Shrimp makes them pink. +10" },
+        { t: "They are pink because they paint.", ok: false, fb: "Haha! Think about what they eat." },
+        { t: "Because food their pink are.", ok: false, fb: "Say “They are pink because of their food.”" } ] },
+    { say: "Good light is important. When is the best time for photos?",
+      q: { w: "When is the best time…?", pic: "📸", ex: "When is the best time for photos?" },
+      card: { w: "In the early morning.", pic: "🌅", ex: "I take photos in the early morning." },
+      choices: [
+        { t: "In the early morning.", ok: true, fb: "Yes! Soft, golden light. +10" },
+        { t: "At the middle of night.", ok: false, fb: "Hmm, too dark! Try the morning." },
+        { t: "Morning early in the.", ok: false, fb: "Say “In the early morning.”" } ] },
+    { say: "I waited for two hours. The eagle opened its wings. What did I do?",
+      q: { w: "What did you do?", pic: "❓", ex: "What did you do when the eagle opened its wings?" },
+      card: { w: "You took a photo.", pic: "🦅", ex: "You took a photo of the eagle." },
+      choices: [
+        { t: "You took a photo.", ok: true, fb: "Click! A perfect picture. +10" },
+        { t: "You taked a photo.", ok: false, fb: "Say “took” (take → took)." },
+        { t: "You sing to the eagle.", ok: false, fb: "Haha! Shh, the eagle is shy." } ] }
+  ]
+},
 /* ===== CODEBREAK ROOM (Phòng máy Codebreak, tầng trên Grand Archive, 01/12 – 26 × 30 m) ===== */
 {
   name: "Ms. Kira – Codebreaker", color: 0x2f9e44, place: "codebreak", x: 5.2, z: 5.4,
