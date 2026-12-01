@@ -14,7 +14,7 @@
   }
   function drag(L, items, onDrop, onTap) {   // kéo thả: items = [{x, y, r, locked}], onDrop(item, X, Y), onTap(X, Y) khi chạm ra ngoài vật
     let cur = null;
-    L.pointer({ down(X, Y) { const it = items().filter(i => !i.locked && !i.hidden).reverse().find(i => Math.hypot(X - i.x, Y - i.y) < (i.r || 36)); if (it) { cur = it; it.ox = X - it.x; it.oy = Y - it.y; it.drag = true; } else if (onTap) onTap(X, Y); },
+    L.pointer({ down(X, Y) { const it = items().filter(i => !i.locked && !i.hidden).reverse().find(i => Math.hypot(X - i.x, Y - i.y) < (i.hr || i.r || 36)); if (it) { cur = it; it.ox = X - it.x; it.oy = Y - it.y; it.drag = true; } else if (onTap) onTap(X, Y); },
       move(X, Y, h) { if (cur && h) { cur.x = X - cur.ox; cur.y = Y - cur.oy; } }, up(X, Y) { if (cur) { const c = cur; cur = null; c.drag = false; onDrop && onDrop(c, X, Y); } } });
   }
   function scrub(L, onMove, onDown) {   // vuốt chà trên canvas: onMove(X, Y, quãng đường)
@@ -27,7 +27,7 @@
     const { x } = L.stage({ title: "Make the first toothbrush" });
     const holes = []; for (let j = 0; j < 2; j++) for (let i = 0; i < 3; i++) holes.push({ x: 462 + i * 46, y: 152 + j * 44, open: false, tuft: false });
     const tufts = Array.from({ length: 6 }, (_, i) => ({ x: 90 + i * 66, y: 305, r: 34, home: [90 + i * 66, 305], placed: false }));
-    const spots = Array.from({ length: 34 }, (_, i) => ({ x: 250 + rn(i) * 140, y: 70 + rn(i + 50) * 190, r: 7 + rn(i + 9) * 8, a: 1 }));
+    const spots = Array.from({ length: 34 }, (_, i) => ({ x: 250 + rn(i) * 140, y: 75 + rn(i + 50) * 115, r: 7 + rn(i + 9) * 8, a: 1 }));
     let ph = 0, glueT = 0, pos = [320, 200], clean = 0, t0 = 0;
     const bone = () => { const g = x.createLinearGradient(0, 120, 0, 240); g.addColorStop(0, "#fff4d6"); g.addColorStop(1, "#d9c18c"); x.fillStyle = g; L.rr(x, 60, 160, 400, 40, 18); x.fill(); L.rr(x, 420, 118, 180, 124, 34); x.fill(); x.strokeStyle = "#b39a63"; x.lineWidth = 3; L.rr(x, 420, 118, 180, 124, 34); x.stroke(); };
     loopR(L, (t, dt) => {
@@ -51,7 +51,7 @@
       if (holes.every(o => o.open)) { ph = 1; setTimeout(() => { L.step(2, 4, "Drag the bristles into the holes.", "Kéo từng túm lông vào các lỗ."); L.word("bristles", "🪥", "lông bàn chải"); drag(L, () => tufts, (f) => { const h = holes.find(o => o.open && !o.tuft && Math.hypot(f.x - o.x, f.y - 10 - o.y) < 46); if (h) { h.tuft = true; f.placed = true; f.hidden = true; L.fb("✅ " + holes.filter(o => o.tuft).length + "/6"); if (holes.every(o => o.tuft)) { ph = 2; L.step(3, 4, "Put glue in the holes to hold them.", "Bơm keo vào các lỗ để giữ chặt lông."); L.word("glue", "🧴", "keo"); L.btns([["🧴 Add glue", (b) => { b.disabled = true; glueT = 0.01; }, "ok"]]); } } else { f.x = f.home[0]; f.y = f.home[1]; L.fb("Put it in an empty hole 🙂"); } }); }, 600); } } });
     function startBrush() { ph = 4; L.btns([]); L.step(4, 4, "How long should we brush? Guess!", "Chúng ta nên đánh răng bao lâu? Đoán xem!"); L.word("tooth", "🦷", "răng"); L.word("plaque", "🟤", "mảng bám");
       L.predict("How long should we brush our teeth?", "Chúng ta nên đánh răng bao lâu?", [["Two minutes.", true, "Right! Let's brush for two minutes."], ["Five seconds.", false, "Too short! Let's try two minutes."], ["One hour.", false, "Too long! Two minutes is enough."]], () => { ph = 5; L.step(4, 4, "Brush up and down. Clean the tooth!", "Chà lên xuống để làm sạch răng!");
-        scrub(L, (X, Y, d, dx, dy) => { pos = [X, Y]; if (Math.abs(dy) > Math.abs(dx) * 0.6) { spots.forEach(s => { if (Math.hypot(s.x - X, s.y - Y) < 50) s.a = Math.max(0, s.a - d * 0.0045); }); clean = 1 - spots.reduce((a, s) => a + s.a, 0) / spots.length; if (clean > 0.97 && ph === 5) { ph = 6; clean = 1; spots.forEach(s => s.a = 0); L.fb("✨ Clean teeth!");
+        scrub(L, (X, Y, d, dx, dy) => { pos = [X, Y]; if (Math.abs(dy) > Math.abs(dx) * 0.6) { spots.forEach(s => { if (Math.hypot(s.x - X, s.y - Y) < 50) s.a = Math.max(0, s.a - d * 0.0045); }); clean = 1 - spots.reduce((a, s) => a + s.a, 0) / spots.length; if (clean > 0.92 && ph === 5) { ph = 6; clean = 1; spots.forEach(s => s.a = 0); L.fb("✨ Clean teeth!");
           setTimeout(() => L.choose("How many times a day should we brush?", "Mỗi ngày nên đánh răng mấy lần?", [["Two times a day.", true, "Yes! Morning and night."], ["Only on Sunday.", false, "No, every day 🙂"], ["Never.", false, "Teeth need brushing 🙂"]], L.finish), 1200); } } }); }); }
   };
 
@@ -159,18 +159,18 @@
     const bones = P.map(([n, X, Y, r, c], i) => ({ n, hx: X, hy: Y, r, c, x: X, y: Y, locked: true, placed: false }));
     const cells = new Set(); let ph = 0, prog = 0, brush = [-99, -99], total = 0;
     const need = new Set(); bones.forEach(b => { for (let a = -b.r; a <= b.r; a += 20) for (let c = -34; c <= 34; c += 20) need.add(Math.round((b.hx + a) / 20) + "," + Math.round((b.hy + c) / 20)); });
-    function draw(b, X, Y, a) { x.globalAlpha = a || 1; x.fillStyle = b.c; x.strokeStyle = "#8b7a52"; x.lineWidth = 2;
+    function draw(b, X, Y, a, sc) { x.save(); if (sc) { x.translate(X, Y); x.scale(sc, sc); x.translate(-X, -Y); } x.globalAlpha = a || 1; x.fillStyle = b.c; x.strokeStyle = "#8b7a52"; x.lineWidth = 2;
       if (b.n === "skull") { x.beginPath(); x.moveTo(X - 70, Y + 2); x.quadraticCurveTo(X - 10, Y - 30, X + 32, Y - 22); x.quadraticCurveTo(X + 48, Y + 6, X + 30, Y + 26); x.quadraticCurveTo(X - 10, Y + 20, X - 70, Y + 2); x.fill(); x.stroke(); circ(x, X + 16, Y - 4, 8, "#3a2a10"); x.fillStyle = "#3a2a10"; for (let k = 0; k < 7; k++) x.fillRect(X - 56 + k * 9, Y + 2, 2, 6); }
       else if (b.n === "neck" || b.n === "hip") { for (let k = 0; k < 3; k++) { x.beginPath(); x.ellipse(X - 20 + k * 20, Y, 8, 17, 0, 0, 7); x.fill(); x.stroke(); } }
       else if (b.n === "ribs") { for (let k = 0; k < 4; k++) { x.beginPath(); x.ellipse(X - 33 + k * 22, Y + 8, 7, 34, 0, 0, 7); x.fill(); x.stroke(); } }
       else if (b.n === "flipper") { x.beginPath(); x.moveTo(X - 30, Y - 14); x.quadraticCurveTo(X + 10, Y + 22, X + 36, Y + 26); x.quadraticCurveTo(X + 10, Y - 4, X - 30, Y - 14); x.fill(); x.stroke(); for (let k = 0; k < 4; k++) circ(x, X - 18 + k * 16, Y + 2 + k * 5, 5, "#fffaf0"); }
       else { for (let k = 0; k < 6; k++) { x.beginPath(); x.ellipse(X - 50 + k * 18, Y + k * 3 - 6, 7 - k * 0.6, 14 - k * 1.5, 0.2, 0, 7); x.fill(); x.stroke(); } x.beginPath(); x.moveTo(X + 52, Y + 8); x.lineTo(X + 78, Y - 20); x.lineTo(X + 78, Y + 38); x.closePath(); x.fill(); x.stroke(); }
-      x.globalAlpha = 1; }
+      x.globalAlpha = 1; x.restore(); }
     L.loop((t) => {
       grad(x, "#8fd0ee", "#cfeaf5", 0, 120); x.fillStyle = "#7a7468"; x.fillRect(0, 80, W, 280); x.fillStyle = "#8d8576"; for (let i = 0; i < 30; i++) x.fillRect(rn(i) * W, 90 + rn(i + 2) * 260, 40 + rn(i + 3) * 60, 3);
       x.fillStyle = "#5f7f95"; x.fillRect(0, 0, W, 38); x.fillStyle = "rgba(255,255,255,.4)"; for (let i = 0; i < 8; i++) x.fillRect((i * 100 + t * 30) % W, 12 + (i % 2) * 8, 60, 3); T(x, "🌊 low tide · Lyme Regis, 1811", 140, 20, 12, "#eaf6fb");
       if (ph <= 1) { bones.forEach(b => draw(b, b.hx, b.hy)); x.drawImage(cov, 0, 0); if (ph === 0) { x.save(); x.translate(brush[0], brush[1]); x.rotate(-0.6); L.emoji(x, "🖌️", 0, 0, 40); x.restore(); T(x, Math.round(prog * 100) + "%", 600, 60, 16, "#fff"); } }
-      else { x.fillStyle = "rgba(0,0,0,.28)"; x.fillRect(0, 80, W, 280); x.setLineDash([8, 6]); x.strokeStyle = "rgba(255,255,255,.7)"; x.lineWidth = 2; bones.forEach(b => { x.strokeRect(b.hx - b.r, b.hy - 40, b.r * 2, 80); }); x.setLineDash([]); bones.forEach(b => { if (!b.placed) { draw(b, b.x, b.y); } else draw(b, b.hx, b.hy); }); if (ph === 3) { sparkle(x, t, 320, 120, 7); T(x, "ICHTHYOSAUR", 320, 300, 20, "#fffaf0"); } T(x, "sea dragon", 320, 62, 16, "#ffe9a8"); }
+      else { x.fillStyle = "rgba(0,0,0,.28)"; x.fillRect(0, 80, W, 280); x.setLineDash([8, 6]); x.strokeStyle = "rgba(255,255,255,.7)"; x.lineWidth = 2; bones.forEach(b => { x.strokeRect(b.hx - b.r, b.hy - 40, b.r * 2, 80); }); x.setLineDash([]); bones.forEach(b => { if (!b.placed) { draw(b, b.x, b.y, 1, 0.55); } else draw(b, b.hx, b.hy); }); if (ph === 3) { sparkle(x, t, 320, 120, 7); T(x, "ICHTHYOSAUR", 320, 300, 20, "#fffaf0"); } T(x, "sea dragon", 320, 62, 16, "#ffe9a8"); }
     });
     L.step(1, 4, "Look at the rock. What is inside? Guess!", "Nhìn vách đá. Bên trong có gì? Đoán xem!"); L.word("rock", "🪨", "đá"); L.word("tide", "🌊", "thủy triều");
     L.predict("Mary finds something in the rock. What is it?", "Mary tìm thấy gì trong đá?", [["Old bones.", true, "Let's brush the sand and see!"], ["A hot drink.", false, "Let's brush and see 🙂"], ["A new toy.", false, "Let's brush and see 🙂"]], () => {
@@ -178,8 +178,8 @@
       scrub(L, (X, Y, d) => { brush = [X, Y]; cx.globalCompositeOperation = "destination-out"; cx.beginPath(); cx.arc(X, Y, 26, 0, 7); cx.fill(); cx.globalCompositeOperation = "source-over"; for (let a = -1; a <= 1; a++) for (let c = -1; c <= 1; c++) { const k = Math.round((X + a * 18) / 20) + "," + Math.round((Y + c * 18) / 20); if (need.has(k)) cells.add(k); } prog = Math.min(1, cells.size / (need.size * 0.7));
         if (prog >= 1 && ph === 0) { ph = 1; L.fb("🦴 Bones!"); setTimeout(assemble, 800); } }); });
     function assemble() { ph = 2; x.globalAlpha = 1; L.step(3, 4, "Drag the bones to the dotted boxes. Make the skeleton.", "Kéo xương vào các ô nét đứt để ghép bộ xương."); L.word("skeleton", "💀", "bộ xương"); L.word("fossil", "🦴", "hoá thạch");
-      bones.forEach((b, i) => { b.locked = false; b.x = 90 + i * 100; b.y = 322; });
-      drag(L, () => bones, (b) => { if (Math.abs(b.x - b.hx) < 56 && Math.abs(b.y - b.hy) < 56) { b.placed = true; b.locked = true; L.fb("✅ " + bones.filter(o => o.placed).length + "/" + bones.length); if (bones.every(o => o.placed)) { ph = 3; L.fb("🎉 A sea dragon!"); setTimeout(() => { L.step(4, 4, "It is an ichthyosaur. It lived in the sea long ago.", "Đây là ngư long. Nó sống ở biển từ rất lâu rồi."); setTimeout(() => L.choose("What is a fossil?", "Hoá thạch là gì?", [["A very old animal turned into stone.", true, "Yes! Mary found a fossil."], ["A new toy.", false, "No 🙂 Think of the bones in the rock."], ["A kind of fish food.", false, "No 🙂"]], L.finish), 1800); }, 1500); } } else { L.fb("Try the dotted box that fits 🙂"); b.x = 90 + bones.indexOf(b) * 100; b.y = 322; } }); }
+      bones.forEach((b, i) => { b.locked = false; b.hr = 36; b.x = 70 + i * 100; b.y = 322; });
+      drag(L, () => bones, (b) => { if (Math.abs(b.x - b.hx) < 56 && Math.abs(b.y - b.hy) < 56) { b.placed = true; b.locked = true; L.fb("✅ " + bones.filter(o => o.placed).length + "/" + bones.length); if (bones.every(o => o.placed)) { ph = 3; L.fb("🎉 A sea dragon!"); setTimeout(() => { L.step(4, 4, "It is an ichthyosaur. It lived in the sea long ago.", "Đây là ngư long. Nó sống ở biển từ rất lâu rồi."); setTimeout(() => L.choose("What is a fossil?", "Hoá thạch là gì?", [["A very old animal turned into stone.", true, "Yes! Mary found a fossil."], ["A new toy.", false, "No 🙂 Think of the bones in the rock."], ["A kind of fish food.", false, "No 🙂"]], L.finish), 1800); }, 1500); } } else { L.fb("Try the dotted box that fits 🙂"); b.x = 70 + bones.indexOf(b) * 100; b.y = 322; } }); }
   };
 
   /* 📖 GUTENBERG (~1450): xếp chữ kim loại NGƯỢC → lăn mực → ép → chữ xuôi trên giấy → in nhiều bản. */
@@ -324,13 +324,14 @@
         T(x, "heat " + Math.round(heat * 100) + "%", 90, 30, 14); bar(L, x, 150, 18, 200, 14, heat, "#ff922b"); T(x, "⚠️ Ask an adult for fire!", 480, 28, 13, "#ffd43b");
         if (holding && ph === 0 && Math.abs(rodX - 300) < 70 && Math.abs(rodY - 250) < 60) { heat = Math.min(1, heat + dt * 0.4); if (heat >= 1) { bead = Math.min(1, bead + dt * 0.8); if (bead >= 1 && ph === 0) { ph = 1; setTimeout(look, 1100); } } } else if (!holding) heat = Math.max(0, heat - dt * 0.3); }
       else { grad(x, "#1c2a38", "#2d4258"); x.fillStyle = "#0b1118"; x.beginPath(); x.arc(320, 180, 150, 0, 7); x.fill(); const blur = Math.abs(focus - target) * 36; x.save(); x.beginPath(); x.arc(320, 180, 146, 0, 7); x.clip(); const wgd = x.createRadialGradient(320, 180, 10, 320, 180, 146); wgd.addColorStop(0, "#c9e6d6"); wgd.addColorStop(1, "#7fb69c"); x.fillStyle = wgd; x.fillRect(170, 30, 300, 300);
-        if (ph === 2) { x.filter = "blur(" + blur.toFixed(1) + "px)"; } else x.filter = "none"; sw.forEach(s => { if (ph === 2 || true) { s.a += (rn(Math.floor(t * 1.5 + s.s * 9)) - 0.5) * dt * 4; s.x += Math.cos(s.a) * dt * 30 * s.s; s.y += Math.sin(s.a) * dt * 30 * s.s; if (s.x < 190 || s.x > 450) s.a += 3; if (s.y < 50 || s.y > 310) s.a += 3; s.x = Math.max(185, Math.min(455, s.x)); s.y = Math.max(45, Math.min(315, s.y));
+        if (ph === 2) { x.filter = "blur(" + blur.toFixed(1) + "px)"; } else x.filter = "none"; sw.forEach(s => { if (ph === 2 || true) { s.a += (rn(Math.floor(t * 1.5 + s.s * 9)) - 0.5) * dt * 4; s.x += Math.cos(s.a) * dt * 20 * s.s; s.y += Math.sin(s.a) * dt * 20 * s.s; if (s.x < 190 || s.x > 450) s.a += 3; if (s.y < 50 || s.y > 310) s.a += 3; s.x = Math.max(185, Math.min(455, s.x)); s.y = Math.max(45, Math.min(315, s.y));
           x.save(); x.translate(s.x, s.y); x.rotate(s.a); x.fillStyle = s.got ? "rgba(255,212,59,.95)" : "rgba(70,120,70,.9)"; x.beginPath(); x.ellipse(0, 0, 13 * (0.6 + s.s * 0.5), 6, 0, 0, 7); x.fill(); x.strokeStyle = x.fillStyle; x.lineWidth = 1.5; for (let k = -2; k <= 2; k++) { x.beginPath(); x.moveTo(k * 4, 5); x.lineTo(k * 4 + Math.sin(t * 16 + k) * 3, 10); x.stroke(); } x.restore(); } }); x.filter = "none"; x.restore();
         x.strokeStyle = "#c9a227"; x.lineWidth = 8; x.beginPath(); x.arc(320, 180, 150, 0, 7); x.stroke();
         if (ph === 2) { x.fillStyle = "#2c365f"; L.rr(x, 80, 338, 480, 14, 7); x.fill(); const kx = 80 + focus * 480; x.fillStyle = "#ffd43b"; circ(x, kx, 345, 15, "#ffd43b"); T(x, "focus", kx, 345, 10, "#2a1a00"); }
         if (ph >= 3) { T(x, "🐛 " + found + " / " + sw.length, 580, 24, 16); } }
     });
     let rodX = 230, rodY = 150;
+    L.expose({ swimmers: () => sw.map(o => ({ x: o.x, y: o.y, got: o.got })), ph: () => ph });   // cho script kiểm thử
     L.step(1, 4, "Heat the glass in the flame. Hold it there.", "Hơ thanh thuỷ tinh trong ngọn lửa. Giữ yên ở đó."); L.word("glass", "🪟", "thuỷ tinh"); L.word("lens", "🔍", "thấu kính");
     L.pointer({ down(X, Y) { if (ph === 0) { holding = true; rodX = X; rodY = Y; } }, move(X, Y, h) { if (ph === 0 && holding) { rodX = Math.max(160, Math.min(560, X)); rodY = Math.max(80, Math.min(300, Y)); } }, up() { holding = false; } });
     function look() { ph = 2; L.step(2, 4, "Now look at a drop of well water. Turn the focus.", "Giờ soi giọt nước giếng. Chỉnh cho nét."); L.word("focus", "🎯", "chỉnh nét"); L.word("well water", "💧", "nước giếng");
