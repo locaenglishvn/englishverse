@@ -311,6 +311,8 @@ button{font:inherit;cursor:pointer}
 <script src="parts/quests/labs-ch3.js"></script>
 <script src="parts/quests/labs-ch4.js"></script>
 <script src="parts/quests/quest.js"></script>
+<script src="parts/ui/kbook.js"></script>
+<script src="parts/interiors/homegallery.js"></script>
 <script src="parts/interiors/clothes.js"></script>
 <script src="parts/interiors/barber.js"></script>
 <script src="parts/interiors/furniture.js"></script>
@@ -2889,6 +2891,7 @@ function homeRefresh(P) {   // vẽ lại phần thay đổi: thẻ trên tườ
     gltfModel("furniture", it.decor, m => { m.position.set(R.cx + S[0], 0, R.cz + S[1]); m.rotation.y = S[2]; dyn.add(m); shade(m); });
     R.solids.push({ x: R.cx + S[0], z: R.cz + S[1], hw: 0.6, hd: 0.6, decor: true });
   });
+  if (typeof HOME_GALLERY !== "undefined") HOME_GALLERY.refresh(P);   // góc trưng bày danh nhân + Sổ Tri Thức (parts/interiors/homegallery.js)
 }
 function openGallery() {   // phòng trưng bày: các bộ sưu tập + đồ huyền thoại
   const all = allCards(), outfits = Object.keys(ITEMS).filter(k => ITEMS[k].slot);
