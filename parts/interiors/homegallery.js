@@ -51,8 +51,10 @@ const HOME_GALLERY = (function () {
     const rug = (x, z, w, d) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshLambertMaterial({ color: 0x7a2f2f })); m.rotation.x = -Math.PI / 2; m.position.set(x, 0.012, z); m.userData.flat = true; g.add(m);
       const e = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.16 * (w < d ? 1 : 0) , d - 0.16 * (w < d ? 0 : 1)), new THREE.MeshLambertMaterial({ color: 0xc9a227, transparent: true, opacity: 0.0 })); };
     rug(cx - W / 2 + 2.2, cz, 2.0, 18.2); rug(cx + W / 2 - 2.2, cz, 2.0, 15.6); rug(cx - W / 2 + 9.4, cz + D / 2 - 2.2, 14.2, 2.0); rug(cx + 10.0, cz + D / 2 - 2.2, 13.6, 2.0);
+    { const rn = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 15), new THREE.MeshLambertMaterial({ color: 0x2f4a7a })); rn.rotation.x = -Math.PI / 2; rn.position.set(cx, 0.011, cz + 3); rn.userData.flat = true; g.add(rn);   // thảm xanh từ cửa vào giữa nhà
+      [-1.6, 1.6].forEach(dx => { const e = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 15), new THREE.MeshLambertMaterial({ color: 0xc9a227 })); e.rotation.x = -Math.PI / 2; e.position.set(cx + dx, 0.013, cz + 3); e.userData.flat = true; g.add(e); }); }
     // 2 TỦ KÍNH quà (sát tường sau): gỗ + 3 kệ kính
-    [-11, 11].forEach((dx, ci) => { const x = cx + dx, z = cz - D / 2 + 0.55, wood = S.mats.wood || (S.mats.wood = new THREE.MeshLambertMaterial({ color: 0x8d5a2b })), glass = S.mats.glass || (S.mats.glass = new THREE.MeshLambertMaterial({ color: 0xcdeef7, transparent: true, opacity: 0.22 }));
+    [-11, 11].forEach((dx, ci) => { const x = cx + dx, z = cz - D / 2 + 0.55, wood = S.mats.wood || (S.mats.wood = new THREE.MeshLambertMaterial({ color: 0x8d5a2b })), glass = S.mats.glass || (S.mats.glass = new THREE.MeshLambertMaterial({ color: 0xcdeef7, transparent: true, opacity: 0.22, depthWrite: false }));
       const bx = (w, h, d, m, X, Y, Z) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(X, Y, Z); g.add(b); return b; };
       bx(5.8, 0.55, 0.9, wood, x, 0.275, z); bx(5.8, 0.1, 0.9, wood, x, 2.45, z); [-2.85, 2.85].forEach(o => bx(0.1, 2.5, 0.9, wood, x + o, 1.25, z)); bx(5.6, 2.0, 0.04, glass, x, 1.5, z + 0.44);
       [0.62, 1.22, 1.82].forEach(y => bx(5.6, 0.04, 0.8, glass, x, y, z)); bx(5.6, 2.0, 0.04, new THREE.MeshLambertMaterial({ color: 0xfff1d0 }), x, 1.5, z - 0.4);

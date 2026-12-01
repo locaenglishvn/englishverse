@@ -53,7 +53,9 @@ const LAB_KIT = function (q, api) {
   L.rr = (x, X, Y, w, h, r) => { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); };
   L.emoji = (x, e, X, Y, s) => { x.font = (s || 32) + "px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',system-ui"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(e, X, Y); };
   L.expose = o => { window.LAB_HOOK = o; };   // cho script kiểm thử gọi thẳng các thao tác (không dùng trong game)
-  L.finish = () => { if (!alive) return; alive = false; L.btns([]); L.say(q.say, q.sayVi);
+  L.finish = () => { if (!alive) return; alive = false;
+    try { if (typeof KBOOK !== "undefined" && KBOOK.keep && cvEl) { const c = document.createElement("canvas"); c.width = 320; c.height = Math.round(320 * cvEl.height / cvEl.width); c.getContext("2d").drawImage(cvEl, 0, 0, c.width, c.height);
+      KBOOK.keep(q.id || (save.quests && save.quests.cur), { img: c.toDataURL("image/jpeg", 0.62), words: words.map(o => [o.w, o.pic, o.vi]) }); } } catch (e) {}   // Sổ Tri Thức: ảnh thí nghiệm + từ đã học (lưu riêng trên máy) L.btns([]); L.say(q.say, q.sayVi);
     $("qStep").innerHTML = "✨ <b>" + L.esc(q.say) + "</b>"; L.fb(words.length ? "New words: " + words.map(o => o.w).join(" · ") : "");
     api.done(q, q.say); };
   return L;
