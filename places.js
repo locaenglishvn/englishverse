@@ -241,7 +241,10 @@ const CITY = [
     color: 0xd9a441, roof: 0x6e3326, awning: 0x9b1c1c, floor: 0x7a3b2a, wall: 0xd9a441, goods: [], keeper: null, sells: [] },
   // 30/11: nhiệm vụ danh nhân chương 3 – Xưởng Phát Minh (ô đất cũ "Tech Park"): xưởng gạch đỏ mái răng cưa, lắp ráp phát minh của Edison, Tesla, Carrier, Armstrong…
   { id: "invent", name: "Invention Workshop", type: "invention workshop", x: -125, z: -112, w: 20, d: 16, door: "south", exterior: "inventshop", layout: "inventhall", size: { w: 32, d: 40, h: 10 },
-    color: 0x9a4a37, roof: 0x4c5560, awning: 0xc9a227, floor: 0x6e5a46, wall: 0x9a4a37, goods: [], keeper: null, sells: [] }
+    color: 0x9a4a37, roof: 0x4c5560, awning: 0xc9a227, floor: 0x6e5a46, wall: 0x9a4a37, goods: [], keeper: null, sells: [] },
+  // 01/12: Ocean Aquarium (ô đất cũ "Fish Pond"): thuỷ cung lớn – rạn san hô, đường hầm kính, bờ biển, bể chạm
+  { id: "aquarium", name: "Ocean Aquarium", type: "aquarium", x: -80, z: 125, w: 18, d: 16, door: "north", exterior: "aquarium", layout: "aquariumhall", size: { w: 50, d: 64, h: 12 },
+    color: 0x1c8fa8, roof: 0x2bb3c0, awning: 0x4dd0e1, floor: 0x2b6f86, wall: 0x0b4a63, goods: [], keeper: null, sells: [] }
 ];
 
 /* ĐỊA ĐIỂM NGOÀI TRỜI (không có nhà, đi thẳng vào): x, z = tâm khu; keys = từ khóa khi hỏi "Where is …?" */
@@ -301,7 +304,6 @@ const LOTS = [
   { name: "Bookshop",         x: 145,  z: -10,  w: 9,  d: 10, door: "south" },
   { name: "Toy Store",        x: 145,  z: 11,   w: 9,  d: 10, door: "north" },
   { name: "Orchard",          x: -125, z: 80,   w: 20, d: 18, door: "north", big: true },
-  { name: "Fish Pond",        x: -80,  z: 125,  w: 18, d: 16, door: "north" },
   { name: "Rice Field",       x: -125, z: 125,  w: 20, d: 18, door: "north" },
   // Đảo đấu trường: các trạm trò chơi đồng đội sẽ làm (mê cung The Maze đã có)
   { name: "Quiz Tower",       x: -240, z: -52, w: 16, d: 14, door: "east",  big: true },
@@ -1399,5 +1401,57 @@ const VOCAB = {
     { w: "rice paper",       pic: "📄", pos: "noun", kind: "thing",     at: "desk", say: "It's rice paper.",           ex: "Write your name on the rice paper." },
     { w: "paperweight",      pic: "🪨", pos: "noun", kind: "thing",     at: "desk", say: "It's a paperweight.",       ex: "The paperweight keeps the paper flat." },
     { w: "brush stand",      pic: "🖌️", pos: "noun", kind: "thing",     at: "desk", say: "It's a brush stand.",       ex: "Put the ink brush in the brush stand." },
+  ],
+  // OCEAN AQUARIUM (01/12): 45 món, thứ tự khớp chỗ bày trong parts/interiors/aquarium.js
+  aquarium: [
+    // rạn san hô: hồ san hô (reef) rồi bể dài sát tường
+    { w: "starfish", pic: "⭐", pos: "noun", kind: "thing", at: "reef", say: "It's a starfish.", ex: "A starfish has five arms." },
+    { w: "sea urchin", pic: "🟣", pos: "noun", kind: "thing", at: "reef", say: "It's a sea urchin.", ex: "Do not touch the sea urchin. It has spines." },
+    { w: "sea anemone", pic: "🌺", pos: "noun", kind: "thing", at: "reef", say: "It's a sea anemone.", ex: "The sea anemone moves like a flower." },
+    { w: "coral", pic: "🪸", pos: "noun", kind: "thing", at: "reef", say: "It's a coral.", ex: "The coral is pink and orange." },
+    { w: "clownfish", pic: "🐠", pos: "noun", kind: "thing", at: "reef", say: "It's a clownfish.", ex: "The clownfish hides in the sea anemone." },
+    { w: "stingray", pic: "🦈", pos: "noun", kind: "thing", at: "reef", say: "It's a stingray.", ex: "The stingray glides over the sand." },
+    { w: "sea turtle", pic: "🐢", pos: "noun", kind: "thing", at: "reef", say: "It's a sea turtle.", ex: "The sea turtle swims very slowly." },
+    { w: "seahorse", pic: "🐴", pos: "noun", kind: "thing", at: "reef", say: "It's a seahorse.", ex: "The seahorse holds the plant with its tail." },
+    { w: "angelfish", pic: "🐟", pos: "noun", kind: "thing", at: "reef", say: "It's an angelfish.", ex: "The angelfish is yellow and blue." },
+    { w: "pufferfish", pic: "🐡", pos: "noun", kind: "thing", at: "reef", say: "It's a pufferfish.", ex: "The pufferfish gets big and round." },
+    { w: "parrotfish", pic: "🦜", pos: "noun", kind: "thing", at: "reef", say: "It's a parrotfish.", ex: "The parrotfish eats the coral." },
+    // đường hầm kính dưới đáy biển (deep)
+    { w: "shark", pic: "🦈", pos: "noun", kind: "thing", at: "deep", say: "It's a shark.", ex: "Look up! A shark swims over us." },
+    { w: "whale", pic: "🐋", pos: "noun", kind: "thing", at: "deep", say: "It's a whale.", ex: "The whale is the biggest animal." },
+    { w: "octopus", pic: "🐙", pos: "noun", kind: "thing", at: "deep", say: "It's an octopus.", ex: "An octopus has eight arms." },
+    { w: "jellyfish", pic: "🪼", pos: "noun", kind: "thing", at: "deep", say: "It's a jellyfish.", ex: "The jellyfish glows in the dark." },
+    { w: "squid", pic: "🦑", pos: "noun", kind: "thing", at: "deep", say: "It's a squid.", ex: "The squid swims fast." },
+    { w: "sunfish", pic: "🌕", pos: "noun", kind: "thing", at: "deep", say: "It's a sunfish.", ex: "The sunfish is round and flat." },
+    { w: "dolphin", pic: "🐬", pos: "noun", kind: "thing", at: "deep", say: "It's a dolphin.", ex: "The dolphin jumps and plays." },
+    { w: "manta ray", pic: "🦅", pos: "noun", kind: "thing", at: "deep", say: "It's a manta ray.", ex: "The manta ray looks like a big kite." },
+    { w: "eel", pic: "🐍", pos: "noun", kind: "thing", at: "deep", say: "It's an eel.", ex: "The eel hides between the rocks." },
+    { w: "glass tunnel", pic: "🚇", pos: "noun", kind: "thing", at: "deep", say: "It's a glass tunnel.", ex: "We walk in a glass tunnel under the sea." },
+    { w: "bubbles", pic: "🫧", pos: "noun", kind: "thing", at: "deep", say: "They're bubbles.", ex: "Bubbles go up to the top of the tank." },
+    { w: "scuba diver", pic: "🤿", pos: "noun", kind: "thing", at: "deep", say: "It's a scuba diver.", ex: "The scuba diver feeds the fish." },
+    { w: "anglerfish", pic: "💡", pos: "noun", kind: "thing", at: "deep", say: "It's an anglerfish.", ex: "The anglerfish has a light on its head." },
+    // bờ biển (shore)
+    { w: "crab", pic: "🦀", pos: "noun", kind: "thing", at: "shore", say: "It's a crab.", ex: "The crab walks sideways on the sand." },
+    { w: "shrimp", pic: "🦐", pos: "noun", kind: "thing", at: "shore", say: "It's a shrimp.", ex: "The shrimp is very small." },
+    { w: "clam", pic: "🦪", pos: "noun", kind: "thing", at: "shore", say: "It's a clam.", ex: "The clam closes its shell." },
+    { w: "seaweed", pic: "🌿", pos: "noun", kind: "plant", at: "shore", say: "It's a seaweed.", ex: "The seaweed moves with the water." },
+    { w: "penguin", pic: "🐧", pos: "noun", kind: "thing", at: "shore", say: "It's a penguin.", ex: "The penguin walks and swims." },
+    { w: "seal", pic: "🦭", pos: "noun", kind: "thing", at: "shore", say: "It's a seal.", ex: "The seal lies in the sun." },
+    { w: "seagull", pic: "🕊️", pos: "noun", kind: "thing", at: "shore", say: "It's a seagull.", ex: "A seagull flies over the beach." },
+    { w: "lobster", pic: "🦞", pos: "noun", kind: "thing", at: "shore", say: "It's a lobster.", ex: "The lobster has two big claws." },
+    { w: "oyster", pic: "🐚", pos: "noun", kind: "thing", at: "shore", say: "It's an oyster.", ex: "An oyster can make a pearl." },
+    { w: "pearl", pic: "⚪", pos: "noun", kind: "thing", at: "shore", say: "It's a pearl.", ex: "The pearl is white and round." },
+    // bể chạm + bảng khoa học (touch)
+    { w: "gills", pic: "🫁", pos: "noun", kind: "thing", at: "touch", say: "They're gills.", ex: "Fish breathe with their gills." },
+    { w: "fin", pic: "🔺", pos: "noun", kind: "thing", at: "touch", say: "It's a fin.", ex: "A fish moves its fin to turn." },
+    { w: "ocean", pic: "🌊", pos: "noun", kind: "thing", at: "touch", say: "It's an ocean.", ex: "The ocean is very big and deep." },
+    { w: "plankton", pic: "🔬", pos: "noun", kind: "thing", at: "touch", say: "It's a plankton.", ex: "Plankton is food for small fish." },
+    { w: "school of fish", pic: "🐟", pos: "noun", kind: "thing", at: "touch", say: "It's a school of fish.", ex: "A school of fish swims together." },
+    { w: "fish scales", pic: "🐠", pos: "noun", kind: "thing", at: "touch", say: "They're fish scales.", ex: "Fish scales are small and shiny." },
+    { w: "wave", pic: "🌊", pos: "noun", kind: "thing", at: "touch", say: "It's a wave.", ex: "A big wave comes to the beach." },
+    { w: "tide", pic: "🌙", pos: "noun", kind: "thing", at: "touch", say: "It's a tide.", ex: "The tide goes in and out." },
+    { w: "shell", pic: "🐚", pos: "noun", kind: "thing", at: "touch", say: "It's a shell.", ex: "The snail has a hard shell." },
+    { w: "tentacle", pic: "🦑", pos: "noun", kind: "thing", at: "touch", say: "It's a tentacle.", ex: "The jellyfish has long tentacles." },
+    { w: "flipper", pic: "🪭", pos: "noun", kind: "thing", at: "touch", say: "It's a flipper.", ex: "A flipper helps the turtle swim." }
   ]
 };

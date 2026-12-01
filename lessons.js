@@ -3505,5 +3505,149 @@ const LESSONS = [
         { t: "Interesting! I want build a plane.", ok: false, fb: "Sau “want” cần “to”: “want to build”." },
         { t: "Interesting! I want to eat a plane.", ok: false, fb: "Haha! Máy bay không ăn được. Thử “I want to build a plane.”" } ] }
   ]
+},
+{
+  name: "Rex – Reef Diver", color: 0x4063fd, place: "aquarium", x: -16, z: 21.4,
+  steps: [
+    { say: "Hello! I'm a diver. I feed the fish every day.",
+      card: { w: "feed", pic: "🍤", ex: "I feed the fish at ten o'clock." },
+      choices: [
+        { t: "Wow! Can I help you feed them?", ok: true, fb: "Nice and polite! +10" },
+        { t: "Wow! Can I help you feeding them?", ok: false, fb: "Sau “help you” dùng “feed”, không thêm -ing." },
+        { t: "Wow! I am a fish, too.", ok: false, fb: "Haha! Bạn không phải cá đâu. Thử “Can I help you feed them?”" } ] },
+    { say: "Look! The small fish eat first. The big fish wait.",
+      card: { w: "wait", pic: "⏳", ex: "Please wait for me." },
+      q: { w: "What do … eat?", pic: "🍽️", ex: "What do turtles eat?" },
+      choices: [
+        { t: "What do the big fish eat?", ok: true, fb: "Good question! +10" },
+        { t: "What the big fish eat?", ok: false, fb: "Thiếu “do”: “What do the big fish eat?”" },
+        { t: "I eat the big fish.", ok: false, fb: "Haha! Đừng ăn cá nhé. Hỏi “What do the big fish eat?”" } ] },
+    { say: "They eat small shrimp and fish food. I swim and drop it.",
+      card: { w: "drop", pic: "⬇️", ex: "Drop the food slowly." },
+      choices: [
+        { t: "That sounds fun! I like swimming.", ok: true, fb: "Me too! +10" },
+        { t: "That sounds fun! I like swim.", ok: false, fb: "Sau “like” dùng “swimming” (động từ + -ing)." },
+        { t: "That sounds fun! I like swims.", ok: false, fb: "Sau “I like” dùng “swimming”." } ] }
+  ]
+},
+{
+  name: "Dr. Nia – Marine Biologist", color: 0x1492a7, place: "aquarium", x: -8.4, z: 20.4, minLv: 5,
+  steps: [
+    { say: "I study sea animals. This reef is a home for many fish.",
+      card: { w: "study", pic: "📚", ex: "I study English every day." },
+      q: { w: "Why is … important?", pic: "❓", ex: "Why is water important?" },
+      choices: [
+        { t: "Really? Why is the reef important?", ok: true, fb: "Great question! +10" },
+        { t: "Really? Why the reef is important?", ok: false, fb: "Đưa “is” lên trước: “Why is the reef important?”" },
+        { t: "Really? Why important is the reef?", ok: false, fb: "Thứ tự từ: “Why is the reef important?”" } ] },
+    { say: "Fish hide in the coral. They find food and stay safe there.",
+      card: { w: "safe", pic: "🛟", ex: "The fish are safe in the coral." },
+      choices: [
+        { t: "I see. The coral is their home.", ok: true, fb: "Exactly! +10" },
+        { t: "I see. The coral are their home.", ok: false, fb: "“The coral” là số ít nên dùng “is”." },
+        { t: "I see. The coral is their house of eat.", ok: false, fb: "Nói đơn giản: “The coral is their home.”" } ] },
+    { say: "Warm water and trash can hurt the coral. We must take care of it.",
+      card: { w: "take care of", pic: "🤲", ex: "I take care of my little dog." },
+      choices: [
+        { t: "I will take care of the ocean.", ok: true, fb: "Lovely promise! +10" },
+        { t: "I will taking care of the ocean.", ok: false, fb: "Sau “will” dùng động từ nguyên mẫu: “take”." },
+        { t: "I will take care the ocean.", ok: false, fb: "Thiếu “of”: “take care of”." } ] }
+  ]
+},
+{
+  name: "Quynh – Tunnel Guide", color: 0x10b981, place: "aquarium", x: 5.6, z: 0.4,
+  steps: [
+    { say: "Welcome to the glass tunnel! Please walk slowly and look up.",
+      card: { w: "look up", pic: "👀", ex: "Look up! There is a bird." },
+      choices: [
+        { t: "Thank you! I can see a big shark.", ok: true, fb: "Yes, it's right above you! +10" },
+        { t: "Thank you! I can saw a big shark.", ok: false, fb: "Sau “can” dùng “see”, không dùng “saw”." },
+        { t: "Thank you! I can see a big sharks.", ok: false, fb: "“a big shark” – dùng “a” thì danh từ số ít." } ] },
+    { say: "That big shark swims over our heads. It looks scary, but it is calm.",
+      card: { w: "calm", pic: "😌", ex: "The sea is calm today." },
+      q: { w: "Is it …?", pic: "🤔", ex: "Is it a fish?" },
+      choices: [
+        { t: "Is the shark dangerous?", ok: true, fb: "Good question! +10" },
+        { t: "The shark is dangerous?", ok: false, fb: "Câu hỏi: đưa “Is” lên trước: “Is the shark dangerous?”" },
+        { t: "Are the shark dangerous?", ok: false, fb: "“The shark” là số ít nên dùng “Is”." } ] },
+    { say: "The jellyfish glows in the dark. Many deep sea animals make light.",
+      card: { w: "glow", pic: "✨", ex: "The star glows at night." },
+      choices: [
+        { t: "Wow! It glows blue.", ok: true, fb: "So pretty! +10" },
+        { t: "Wow! It glow blue.", ok: false, fb: "“It” là số ít nên “glows”." },
+        { t: "Wow! It glowing blue.", ok: false, fb: "Thiếu “is”: “It is glowing” hoặc “It glows”." } ] }
+  ]
+},
+{
+  name: "Sandy – Turtle Keeper", color: 0xe67e22, place: "aquarium", x: -4.2, z: 8, minLv: 5,
+  steps: [
+    { say: "This turtle ate a plastic bag. It thought the bag was a jellyfish.",
+      card: { w: "plastic", pic: "🛍️", ex: "Plastic bags are bad for the sea." },
+      choices: [
+        { t: "Oh no! Is the turtle OK now?", ok: true, fb: "Kind question! +10" },
+        { t: "Oh no! The turtle is OK now?", ok: false, fb: "Câu hỏi: đưa “Is” lên trước: “Is the turtle OK now?”" },
+        { t: "Oh no! Are turtle OK now?", ok: false, fb: "Dùng “Is the turtle OK now?”" } ] },
+    { say: "Yes, it is better now. We helped it and it can swim again.",
+      card: { w: "better", pic: "📈", ex: "I feel better today." },
+      q: { w: "How can we …?", pic: "🙋", ex: "How can we help animals?" },
+      choices: [
+        { t: "How can we help the ocean?", ok: true, fb: "Great idea! +10" },
+        { t: "How we can help the ocean?", ok: false, fb: "Thứ tự từ: “How can we help the ocean?”" },
+        { t: "How can we helping the ocean?", ok: false, fb: "Sau “can” dùng “help”." } ] },
+    { say: "Use a bottle, not a bag. Pick up trash on the beach, too.",
+      card: { w: "pick up", pic: "🧤", ex: "Please pick up the trash." },
+      choices: [
+        { t: "I will pick up the trash.", ok: true, fb: "Thank you! +10" },
+        { t: "I will picks up the trash.", ok: false, fb: "Sau “will” dùng động từ nguyên mẫu: “pick up”." },
+        { t: "I will pick up trash the.", ok: false, fb: "Thứ tự từ: “pick up the trash”." } ] }
+  ]
+},
+{
+  name: "Poppy – Young Visitor", color: 0xfc776c, place: "aquarium", x: 6.4, z: 15.2,
+  steps: [
+    { say: "Hi! I'm Poppy. Look! I found a crab. It walks sideways!",
+      card: { w: "sideways", pic: "↔️", ex: "The crab walks sideways." },
+      choices: [
+        { t: "Wow! It is so funny.", ok: true, fb: "It is! +10" },
+        { t: "Wow! It so funny.", ok: false, fb: "Thiếu “is”: “It is so funny.”" },
+        { t: "Wow! It are so funny.", ok: false, fb: "“It” đi với “is”." } ] },
+    { say: "I like the penguins best. They look like little waiters!",
+      card: { w: "waiter", pic: "🤵", ex: "The waiter brings the food." },
+      q: { w: "Which … do you like?", pic: "👉", ex: "Which animal do you like?" },
+      choices: [
+        { t: "Which animal do you like best?", ok: true, fb: "Nice question! +10" },
+        { t: "Which animal you like best?", ok: false, fb: "Thiếu “do”: “Which animal do you like best?”" },
+        { t: "Which animal do you likes best?", ok: false, fb: "Sau “do you” dùng “like”, không thêm s." } ] },
+    { say: "My favourite is the seahorse. The dad seahorse carries the babies!",
+      card: { w: "carry", pic: "🎒", ex: "I carry my bag to school." },
+      choices: [
+        { t: "Really? That is amazing!", ok: true, fb: "It is amazing! +10" },
+        { t: "Really? That is amazed!", ok: false, fb: "Nói về sự việc: “amazing”." },
+        { t: "Really? That amazing!", ok: false, fb: "Thiếu “is”: “That is amazing!”" } ] }
+  ]
+},
+{
+  name: "Stella – Touch Pool Staff", color: 0xca5e83, place: "aquarium", x: -21.8, z: -27.2,
+  steps: [
+    { say: "Welcome to the touch pool! Use two fingers and be gentle.",
+      card: { w: "gentle", pic: "🤏", ex: "Be gentle with the baby." },
+      choices: [
+        { t: "OK. Can I touch the starfish?", ok: true, fb: "Polite question! +10" },
+        { t: "OK. I can touch the starfish?", ok: false, fb: "Hỏi lịch sự: “Can I touch the starfish?”" },
+        { t: "OK. Can I touching the starfish?", ok: false, fb: "Sau “Can I” dùng “touch”." } ] },
+    { say: "Yes, you can. But wash your hands first, and don't pick it up.",
+      card: { w: "wash", pic: "🧼", ex: "Wash your hands before lunch." },
+      q: { w: "Can I …?", pic: "🙋", ex: "Can I try?" },
+      choices: [
+        { t: "OK. I will wash my hands.", ok: true, fb: "Good habit! +10" },
+        { t: "OK. I will washing my hands.", ok: false, fb: "Sau “will” dùng “wash”." },
+        { t: "OK. I will wash me hands.", ok: false, fb: "Dùng “my” (của tôi): “my hands”." } ] },
+    { say: "Now feel the starfish. It has tiny feet under its arms.",
+      card: { w: "feel", pic: "🖐️", ex: "Feel the soft sand." },
+      choices: [
+        { t: "Wow! It feels rough.", ok: true, fb: "Yes, a bit rough! +10" },
+        { t: "Wow! It feel rough.", ok: false, fb: "“It” là số ít nên “feels”." },
+        { t: "Wow! It feels roughly.", ok: false, fb: "Sau “feels” dùng tính từ “rough”." } ] }
+  ]
 }
 ];
