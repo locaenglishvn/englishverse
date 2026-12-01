@@ -1010,7 +1010,7 @@ const LESSONS = [
   ]
 },
 {
-  name: "Hank – Mechanic", color: 0x495057, place: "workshop", x: 0, z: -3.6,
+  name: "Hank – Mechanic", color: 0x495057, place: "workshop", x: -9.0, z: 12.0,
   steps: [
     { say: "Hi there! What’s the problem?",
       card: { w: "flat tire", pic: "🚲", ex: "My bike has a flat tire." },
@@ -4097,6 +4097,199 @@ const LESSONS = [
   ]
 },
 /* ===== 01/12 đợt 4: NPC CÔNG XƯỞNG CƠ KHÍ (place: "workshop") – thêm ngay dưới dòng này ===== */
+{
+  name: "Bruno – Bike Mechanic", color: 0x1971c2, place: "workshop", x: -24.4, z: 15.6,
+  steps: [
+    { say: "Hi! Your bike looks sad. What is wrong with it?",
+      card: { w: "The chain is loose.", pic: "🚲", ex: "The chain is loose, so the bike is slow." },
+      choices: [
+        { t: "The chain is loose.", ok: true, fb: "I can fix it. +10" },
+        { t: "The chain are loose.", ok: false, fb: "“Chain” là số ít: “The chain is loose.”" },
+        { t: "My bike is eating.", ok: false, fb: "Haha! Tell me what is wrong with the chain." } ] },
+    { say: "I need a tool to fix it. What do you use to tighten a bolt?",
+      q: { w: "What do you use to …?", pic: "❓", ex: "What do you use to tighten a bolt?" },
+      card: { w: "I use a wrench.", pic: "🔧", ex: "I use a wrench to tighten a bolt." },
+      choices: [
+        { t: "I use a wrench.", ok: true, fb: "Right! A wrench turns the bolt. +10" },
+        { t: "I use a banana.", ok: false, fb: "Haha! Think of a tool." },
+        { t: "Use I a wrench.", ok: false, fb: "Thứ tự: “I use a wrench.”" } ] },
+    { say: "All done! Put some oil on the chain every week.",
+      card: { w: "Thank you very much!", pic: "🙏", ex: "Thank you very much for your help." },
+      choices: [
+        { t: "Thank you very much!", ok: true, fb: "You are welcome! +10" },
+        { t: "Thanks you very much.", ok: false, fb: "Nói “Thank you” hoặc “Thanks”, không ghép “Thanks you”." },
+        { t: "Very thank!", ok: false, fb: "Say “Thank you very much!”" } ] }
+  ]
+},
+{
+  name: "Uncle Bay – Bus Driver", color: 0xe8590c, place: "workshop", x: 3.2, z: -22.4,
+  steps: [
+    { say: "Hello! I drive the number 7 bus. How do you go to school?",
+      q: { w: "How do you go to …?", pic: "❓", ex: "How do you go to school?" },
+      card: { w: "I go to school by bus.", pic: "🚌", ex: "I go to school by bus." },
+      choices: [
+        { t: "I go to school by bus.", ok: true, fb: "Nice! Buses are fun. +10" },
+        { t: "I go to school on bus the.", ok: false, fb: "Thứ tự: “by bus”." },
+        { t: "I am go to school by bus.", ok: false, fb: "Sau “I” dùng “go”, không dùng “am go”." } ] },
+    { say: "Some children walk or ride a bike. Do you ever take a train?",
+      card: { w: "I sometimes go by train.", pic: "🚆", ex: "I sometimes go to the city by train." },
+      choices: [
+        { t: "Yes, I sometimes go by train.", ok: true, fb: "Great! +10" },
+        { t: "Yes, I sometimes by go train.", ok: false, fb: "Thứ tự: “go by train”." },
+        { t: "Yes, I sometimes goes by train.", ok: false, fb: "Với “I” dùng “go”, không phải “goes”." } ] },
+    { say: "The bus is full today. Please be kind to the other people.",
+      card: { w: "Can I sit here, please?", pic: "💺", ex: "Excuse me, can I sit here, please?" },
+      choices: [
+        { t: "Can I sit here, please?", ok: true, fb: "Very polite! +10" },
+        { t: "I sit here can?", ok: false, fb: "Câu hỏi: “Can I sit here?”" },
+        { t: "Where sit I?", ok: false, fb: "Try “Can I sit here, please?”" } ] }
+  ]
+},
+{
+  name: "Tomas – Tool Keeper", color: 0x7f5539, place: "workshop", x: -30.0, z: 7.8,
+  steps: [
+    { say: "Welcome to the tool wall! What do you need today?",
+      card: { w: "I need a screwdriver, please.", pic: "🪛", ex: "I need a screwdriver, please." },
+      choices: [
+        { t: "I need a screwdriver, please.", ok: true, fb: "Here you are. +10" },
+        { t: "I needs a screwdriver.", ok: false, fb: "Với “I” dùng “need”, không thêm s." },
+        { t: "Screwdriver need I.", ok: false, fb: "Thứ tự: “I need a screwdriver.”" } ] },
+    { say: "It has a yellow handle. What do you want to do with it?",
+      q: { w: "What do you want to do …?", pic: "❓", ex: "What do you want to do with it?" },
+      card: { w: "I want to fix my toy.", pic: "🧸", ex: "I want to fix my toy robot." },
+      choices: [
+        { t: "I want to fix my toy.", ok: true, fb: "A good plan! +10" },
+        { t: "I want fix my toy.", ok: false, fb: "Sau “want” cần “to”: “want to fix”." },
+        { t: "I want to fixing my toy.", ok: false, fb: "Sau “to” dùng động từ nguyên mẫu: “to fix”." } ] },
+    { say: "Be careful! Ask an adult before you use a power tool.",
+      card: { w: "Can you help me, please?", pic: "🤝", ex: "Can you help me, please?" },
+      choices: [
+        { t: "Can you help me, please?", ok: true, fb: "Safe and smart! +10" },
+        { t: "You can help me please?", ok: false, fb: "Câu hỏi: “Can you help me?”" },
+        { t: "Help me can you?", ok: false, fb: "Thứ tự: “Can you help me?”" } ] }
+  ]
+},
+{
+  name: "Wanda – Welder", color: 0xf03e3e, place: "workshop", x: -22.2, z: 24.0,
+  steps: [
+    { say: "Hi, I am a welder. I join metal with hot sparks. What do I wear on my face?",
+      q: { w: "What do I wear …?", pic: "❓", ex: "What do I wear on my face?" },
+      card: { w: "You wear a welding mask.", pic: "🥽", ex: "You wear a welding mask to protect your eyes." },
+      choices: [
+        { t: "You wear a welding mask.", ok: true, fb: "Yes! It protects your eyes. +10" },
+        { t: "You wear a swimming hat.", ok: false, fb: "Haha! Not for swimming. Think of sparks." },
+        { t: "You wearing a welding mask.", ok: false, fb: "Dùng “You wear …”, không dùng -ing." } ] },
+    { say: "Right! The machines are very loud. What do I put on my ears?",
+      card: { w: "You put on ear muffs.", pic: "🎧", ex: "You put on ear muffs near loud machines." },
+      choices: [
+        { t: "You put on ear muffs.", ok: true, fb: "Good job! +10" },
+        { t: "You put ear muffs on in.", ok: false, fb: "Nói “put on ear muffs”." },
+        { t: "You eat ear muffs.", ok: false, fb: "Haha! Not food. We wear them." } ] },
+    { say: "Safety first! Look, the metal is still hot. Can I touch it?",
+      card: { w: "You must not touch it.", pic: "🔥", ex: "You must not touch the hot metal." },
+      choices: [
+        { t: "No, you must not touch it.", ok: true, fb: "Correct! It can burn you. +10" },
+        { t: "Yes, you must touch it.", ok: false, fb: "Kim loại nóng sẽ làm bỏng tay!" },
+        { t: "No, you not must touch it.", ok: false, fb: "Dùng “must not”, không phải “not must”." } ] }
+  ]
+},
+{
+  name: "Maya – Helicopter Pilot", color: 0x1098ad, place: "workshop", x: -9.0, z: -9.5,
+  steps: [
+    { say: "Hello! I fly a helicopter. What can a helicopter do?",
+      q: { w: "What can … do?", pic: "❓", ex: "What can a helicopter do?" },
+      card: { w: "It can fly up and down.", pic: "🚁", ex: "A helicopter can fly up and down." },
+      choices: [
+        { t: "It can fly up and down.", ok: true, fb: "Yes! It can even stay in the air. +10" },
+        { t: "It can swims in the sea.", ok: false, fb: "Cá mới bơi; trực thăng thì bay." },
+        { t: "It can flying up and down.", ok: false, fb: "Sau “can” dùng động từ nguyên mẫu: “can fly”." } ] },
+    { say: "Today I will take a sick man to the hospital. Where will I fly?",
+      card: { w: "You will fly to the hospital.", pic: "🏥", ex: "You will fly to the hospital." },
+      choices: [
+        { t: "You will fly to the hospital.", ok: true, fb: "Right. Safe flight! +10" },
+        { t: "You will to fly to hospital.", ok: false, fb: "Sau “will” không có “to”: “will fly”." },
+        { t: "You will fly to the moon.", ok: false, fb: "Haha! Not that far." } ] },
+    { say: "It is windy today. What is the weather like?",
+      card: { w: "It's windy and cloudy.", pic: "☁️", ex: "It's windy and cloudy today." },
+      choices: [
+        { t: "It's windy and cloudy.", ok: true, fb: "Good! Hold on tight. +10" },
+        { t: "It windy and cloudy.", ok: false, fb: "Thiếu “is”: “It's windy”." },
+        { t: "It's wind and cloud.", ok: false, fb: "Dùng tính từ: windy, cloudy." } ] }
+  ]
+},
+{
+  name: "Captain Roy – Ship Captain", color: 0x1864ab, place: "workshop", x: 29.7, z: -27.4, minLv: 5,
+  steps: [
+    { say: "Ahoy! I am Captain Roy. Look at my big ship. What does a cargo ship carry?",
+      q: { w: "What does … carry?", pic: "❓", ex: "What does a ship carry?" },
+      card: { w: "It carries big boxes.", pic: "🚢", ex: "A cargo ship carries big boxes." },
+      choices: [
+        { t: "It carries big boxes.", ok: true, fb: "Yes! Boxes from far away. +10" },
+        { t: "It carry big boxes.", ok: false, fb: "Với “It” động từ thêm -s: “carries”." },
+        { t: "It carries big a box.", ok: false, fb: "Thứ tự: “a big box”." } ] },
+    { say: "Last week we sailed for five days. How did you travel on your last trip?",
+      q: { w: "How did you …?", pic: "❓", ex: "How did you travel on your last trip?" },
+      card: { w: "I travelled by train.", pic: "🚆", ex: "I travelled by train last summer." },
+      choices: [
+        { t: "I travelled by train.", ok: true, fb: "Nice trip! +10" },
+        { t: "I travel by train yesterday.", ok: false, fb: "Quá khứ: “travelled”." },
+        { t: "I did travelled by train.", ok: false, fb: "Sau “did” dùng nguyên mẫu; nói “I travelled”." } ] },
+    { say: "Look! A submarine is under the water. Would you like to go inside?",
+      card: { w: "Yes, I would like to go.", pic: "🌊", ex: "Yes, I would like to go inside the submarine." },
+      choices: [
+        { t: "Yes, I would like to go inside.", ok: true, fb: "Great! Hold your breath. +10" },
+        { t: "Yes, I would like go inside.", ok: false, fb: "Cần “to”: “would like to go”." },
+        { t: "Yes, I like would to go inside.", ok: false, fb: "Thứ tự: “would like to”." } ] }
+  ]
+},
+{
+  name: "Lina – Robot Technician", color: 0x7048e8, place: "workshop", x: 22.5, z: -2.8, minLv: 5,
+  steps: [
+    { say: "Hi! I program this robot arm. It works on the conveyor belt. What does it do?",
+      q: { w: "What does … do?", pic: "❓", ex: "What does the robot arm do?" },
+      card: { w: "It picks up the boxes.", pic: "🦾", ex: "The robot arm picks up the boxes." },
+      choices: [
+        { t: "It picks up the boxes.", ok: true, fb: "Yes! It never gets tired. +10" },
+        { t: "It pick up the boxes.", ok: false, fb: "Với “It” thêm -s: “picks up”." },
+        { t: "It picks the up boxes.", ok: false, fb: "Thứ tự: “picks up the boxes”." } ] },
+    { say: "The robot works all day. Who is faster at this job, a robot or a person?",
+      card: { w: "A robot is faster than me.", pic: "⚡", ex: "A robot is faster than a person at this job." },
+      choices: [
+        { t: "A robot is faster than me.", ok: true, fb: "True! Good comparison. +10" },
+        { t: "A robot is more fast than me.", ok: false, fb: "Nhanh hơn: fast → faster." },
+        { t: "A robot is fastest than me.", ok: false, fb: "So sánh hơn: “faster … than”." } ] },
+    { say: "But a person has ideas. Can a robot think like you?",
+      card: { w: "A robot can't think like me.", pic: "🧠", ex: "A robot can't think like a person." },
+      choices: [
+        { t: "No, a robot can't think like me.", ok: true, fb: "Right! You are creative. +10" },
+        { t: "No, a robot not can think.", ok: false, fb: "Dùng “can't”, không phải “not can”." },
+        { t: "Yes, a robot can thinking.", ok: false, fb: "Sau “can” dùng nguyên mẫu: “can think”." } ] }
+  ]
+},
+{
+  name: "Ms. Dung – Safety Officer", color: 0x2f9e44, place: "workshop", x: -6.2, z: 24.0,
+  steps: [
+    { say: "Good morning! Welcome to the workshop. We have safety rules here. Can we run in the workshop?",
+      card: { w: "No, we can't run here.", pic: "🚫", ex: "No, we can't run in the workshop." },
+      choices: [
+        { t: "No, we can't run here.", ok: true, fb: "Right! Walk, please. +10" },
+        { t: "Yes, we can running here.", ok: false, fb: "Chạy trong xưởng rất nguy hiểm!" },
+        { t: "No, we not run here.", ok: false, fb: "Dùng “can't” hoặc “don't”: “we don't run”." } ] },
+    { say: "Good! What should you do when you see a warning sign?",
+      q: { w: "What should you do …?", pic: "❓", ex: "What should you do when you see a warning sign?" },
+      card: { w: "I should read it.", pic: "⚠️", ex: "I should read the warning sign." },
+      choices: [
+        { t: "I should read it.", ok: true, fb: "Yes! Signs keep us safe. +10" },
+        { t: "I should to read it.", ok: false, fb: "Sau “should” không có “to”." },
+        { t: "I should eat it.", ok: false, fb: "Haha! Please read it." } ] },
+    { say: "Last one. The floor is wet. How do you walk?",
+      card: { w: "I walk slowly.", pic: "🐢", ex: "I walk slowly on a wet floor." },
+      choices: [
+        { t: "I walk slowly.", ok: true, fb: "Smart! You are safe. +10" },
+        { t: "I walk slow.", ok: false, fb: "Dùng trạng từ: “slowly”." },
+        { t: "I run fast.", ok: false, fb: "Sàn ướt thì dễ ngã!" } ] }
+  ]
+},
 /* ===== hết NPC công xưởng ===== */
 
 
