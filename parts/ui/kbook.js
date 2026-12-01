@@ -39,8 +39,8 @@ const KBOOK = (function () {
   function init() { if (ui) return; ui = true; const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
     const o = document.createElement("div"); o.id = "kb"; o.innerHTML = '<div class="ev-panel"><div class="ev-in" id="kbIn"></div></div>'; document.body.appendChild(o);
     o.addEventListener("pointerdown", e => { if (e.target === o) close(); }); }
-  function open(id) { init(); if (id && QUESTS[id]) { cur = id; tab = QUESTS[id].ch; } else cur = null; draw(); $("kb").style.display = "flex"; if (typeof talking !== "undefined") talking = true; }
-  function close() { $("kb").style.display = "none"; if (typeof talking !== "undefined") talking = false; if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel(); }
+  function open(id) { init(); if (id && QUESTS[id]) { cur = id; tab = QUESTS[id].ch; } else cur = null; draw(); $("kb").style.display = "flex"; }   // không đặt talking: vừa đi vừa đọc sổ được
+  function close() { $("kb").style.display = "none"; if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel(); }
   const say = t => { if (typeof speak === "function") speak(t); };
   function draw() { const el = $("kbIn"); el.innerHTML = cur ? pageHtml(cur) : indexHtml(); wire(el); el.scrollTop = 0; }
   function indexHtml() {
@@ -55,7 +55,8 @@ const KBOOK = (function () {
   }
   function pageHtml(id) {
     const q = QUESTS[id], ok = done(id), m = load()[id] || {}, list = ids().filter(k => QUESTS[k].ch === q.ch), i = list.indexOf(id);
-    const nav = `<div class="row"><button class="ev-btn alt" data-x="index">☰ All</button><span style="flex:1"></span>
+    const test = typeof TESTER !== "undefined" && TESTER.on ? `<div class="row"><button class="ev-btn alt" data-test="1">🧪 Test: start quest</button><button class="ev-btn alt" data-test="3">🧪 Test: experiment</button></div>` : "";
+    const nav = test + `<div class="row"><button class="ev-btn alt" data-x="index">☰ All</button><span style="flex:1"></span>
       <button class="ev-btn alt" data-go="${list[i - 1] || ""}" ${i > 0 ? "" : "disabled"}>◀</button><button class="ev-btn alt" data-go="${list[i + 1] || ""}" ${i < list.length - 1 ? "" : "disabled"}>▶</button></div>`;
     if (!ok) return `<div class="kick">📘 Knowledge Book · Chapter ${ROM[q.ch - 1]}</div><div class="page" style="text-align:center"><div style="font-size:54px">❔</div>
       <h3>A lost memory</h3><div class="sub">Lv.${q.lv} · Chapter ${ROM[q.ch - 1]}</div><p style="font-size:15px">Find ${esc(q.hint)} in the Hall of Scholars.</p>
@@ -78,6 +79,7 @@ const KBOOK = (function () {
     el.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = +b.dataset.tab; draw(); });
     el.querySelectorAll("[data-id]").forEach(b => b.onclick = () => { cur = b.dataset.id; draw(); });
     el.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { if (b.dataset.go) { cur = b.dataset.go; draw(); } });
+    el.querySelectorAll("[data-test]").forEach(b => b.onclick = () => TESTER.quest(cur, +b.dataset.test));
     el.querySelectorAll("[data-say]").forEach(b => b.onclick = () => say(b.dataset.say));
     el.querySelectorAll("[data-x]").forEach(b => b.onclick = () => { const x = b.dataset.x;
       if (x === "close") close(); if (x === "index") { cur = null; draw(); } if (x === "vi") { viOn = !viOn; draw(); }
@@ -101,11 +103,11 @@ const KBOOK = (function () {
       if (typeof flash === "function") flash("📸 Saved! / Đã lưu ảnh vào máy", 1800); };
     if (m.img) { const im = new Image(); im.onload = () => { const w = W - 260, h = w * im.height / im.width; x.fillStyle = "#fff"; x.fillRect(120, 690, w + 20, h + 20); x.drawImage(im, 130, 700, w, h); finish(); }; im.onerror = finish; im.src = m.img; } else finish();
   }
-  addEventListener("load", () => setTimeout(() => {   // nút 📘 bên phải nút 🎵
-    const ref = document.getElementById("musicBtn") || document.getElementById("bagBtn"); if (!ref) return;
+  addEventListener("load", () => setTimeout(() => {   // nút 📘 bên phải nút ⚙️
+    const ref = document.getElementById("setBtn") || document.getElementById("bagBtn"); if (!ref) return;
     const b = document.createElement("button"), cs = getComputedStyle(ref), r = ref.getBoundingClientRect(); b.id = "kbBtn"; b.textContent = "📘"; b.title = "Knowledge Book";
     ["background", "border", "borderRadius", "boxShadow", "color", "fontSize", "padding", "width", "height"].forEach(k => b.style[k] = cs[k]);
-    b.style.top = cs.top; b.style.left = (r.right + 10) + "px"; b.style.minWidth = r.width + "px"; b.style.height = r.height + "px";
+    b.style.position = "fixed"; b.style.zIndex = cs.zIndex || 5; b.style.top = cs.top; b.style.left = (r.right + 10) + "px"; b.style.minWidth = r.width + "px"; b.style.height = r.height + "px";
     b.onclick = e => { e.stopPropagation(); open(); }; document.body.appendChild(b);
   }, 2200));
   return { open, close, keep, done };

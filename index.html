@@ -168,7 +168,7 @@ button{font:inherit;cursor:pointer}
 </div></div>
 <div id="toast"></div>
 <div id="online">⚪ connecting…</div>
-<canvas id="mini" width="240" height="240"></canvas>
+<canvas id="mini" width="240" height="240" data-tap="1"></canvas>
 <button id="zoomBtn">🔭 Wide</button>
 <div id="zoneTag"></div>
 <div id="metrop" class="panel"></div>
@@ -278,6 +278,8 @@ button{font:inherit;cursor:pointer}
 <script src="parts/social/team.js"></script>
 <script src="parts/social/radio.js"></script>
 <script src="parts/ui/progress.js"></script>
+<script src="parts/ui/settings.js"></script>
+<script src="parts/ui/tester.js"></script>
 <script src="parts/ui/music.js"></script>
 <script src="parts/exteriors/furniturebig.js"></script>
 <script src="parts/exteriors/electronics.js"></script>
@@ -834,6 +836,12 @@ stick.addEventListener("pointermove", e => { if (dragging) moveKnob(e); });
 function endDrag() { dragging = false; input.x = 0; input.z = 0; knob.style.transform = ""; }
 stick.addEventListener("pointerup", endDrag);
 stick.addEventListener("pointercancel", endDrag);
+/* VỪA ĐI VỪA BẤM (chủ dự án 01/12): đang giữ cần điều khiển, chạm ngón thứ 2 vào nút → điện thoại thường KHÔNG sinh sự kiện "click" (cử chỉ nhiều ngón).
+   Ta tự bấm nút khi ngón thứ 2 nhấc lên đúng trên nút đó; nhân vật vẫn đi tiếp theo hướng đang giữ (bảng mở ra không chặn cần điều khiển). */
+const multiTap = { el: null, done: null, at: 0 }, tapEl = t => t && t.closest && t.closest("button, .ev-btn, [data-tap]");
+document.addEventListener("pointerdown", e => { multiTap.el = dragging && e.pointerType === "touch" && !stick.contains(e.target) ? tapEl(e.target) : null; }, true);
+document.addEventListener("pointerup", e => { const b = multiTap.el; multiTap.el = null; if (!b || tapEl(e.target) !== b || b.disabled) return; multiTap.done = b; multiTap.at = performance.now(); b.click(); }, true);
+document.addEventListener("click", e => { if (e.isTrusted && multiTap.done && performance.now() - multiTap.at < 700 && tapEl(e.target) === multiTap.done) { e.stopPropagation(); e.preventDefault(); multiTap.done = null; } }, true);   // nếu trình duyệt vẫn tự bấm: bỏ lần trùng
 
 /* Chặn trình duyệt tự phóng to trang (chụm 2 ngón, chạm 2 lần trên iPhone) – trước đây làm các nút bị đẩy ra ngoài màn hình */
 ["gesturestart", "gesturechange", "gestureend"].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive: false }));
@@ -3688,6 +3696,7 @@ function bakeWorld() {
 if (typeof buildWilds === "function") buildWilds();   // vùng hoang dã (parts/world/wilds.js)
 if (typeof buildQuestSpots === "function") buildQuestSpots();   // điểm nhiệm vụ ngoài trời: mỏ, trại bò + giếng, nhạc công (parts/world/questspots.js)
 if (typeof initCombat === "function") initCombat();   // chiến đấu thời gian thực (parts/combat/engine.js)
+if (typeof TESTER_INIT === "function") TESTER_INIT();   // nhân vật thử "Go go": mở khoá toàn bộ (parts/ui/tester.js)
 shade(scene); bakeWorld(); renderHud();
 loop();
 addEventListener("resize", () => {

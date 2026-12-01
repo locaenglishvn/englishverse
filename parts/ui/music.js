@@ -57,14 +57,6 @@
     if (!timer) { nextT = ctx.currentTime + 0.1; timer = setInterval(tick, 150); }
   }
   ["pointerdown", "keydown", "touchstart"].forEach(ev => addEventListener(ev, function first() { if (on) start(); removeEventListener(ev, first, true); }, true));
-  window.setMusic = v => { on = v; try { localStorage.setItem("ev_music", v ? "on" : "off"); } catch (e) {} if (v) start(); const b = document.getElementById("musicBtn"); if (b) b.textContent = v ? "🎵" : "🔇"; };
-  addEventListener("load", () => setTimeout(() => {   // nút 🎵 ngay bên phải nút 🌟 Skills (cùng hàng với 🎒), cùng kiểu dáng
-    const ref = document.getElementById("skBtn") || document.getElementById("bagBtn"); if (!ref) return;
-    const b = document.createElement("button"), cs = getComputedStyle(ref), r = ref.getBoundingClientRect();
-    b.id = "musicBtn"; b.textContent = on ? "🎵" : "🔇"; b.title = "Music";
-    ["background", "border", "borderRadius", "boxShadow", "color", "fontSize", "padding", "width", "height"].forEach(k => b.style[k] = cs[k]);
-    b.style.position = "fixed"; b.style.zIndex = cs.zIndex || 5; b.style.top = cs.top; b.style.left = (r.right + 10) + "px"; b.style.minWidth = r.width + "px"; b.style.height = r.height + "px";
-    b.onclick = e => { e.stopPropagation(); window.setMusic(!on); };
-    document.body.appendChild(b);
-  }, 1500));
+  window.setMusic = v => { on = v; try { localStorage.setItem("ev_music", v ? "on" : "off"); } catch (e) {} if (v) start(); if (typeof SETTINGS !== "undefined") SETTINGS.refresh(); };
+  if (typeof SETTINGS !== "undefined") SETTINGS.add({ id: "music", icon: "🎵", label: "Music", vi: "Nhạc nền", get: () => on, set: v => window.setMusic(v) });   // nút bật/tắt nằm trong ⚙️ Settings (parts/ui/settings.js)
 })();
