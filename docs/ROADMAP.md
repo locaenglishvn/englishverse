@@ -320,6 +320,16 @@ Verse City chia **9 khu như bàn cờ 3 × 3** (dữ liệu `ZONES`, `METRO`, `
 
 ## 6. Việc tiếp theo (theo thứ tự đề xuất) – cập nhật 30/11 khi bàn giao sang phiên mới
 
+### 🔁 BÀN GIAO PHIÊN 01/12 → PHIÊN SAU (main đã gộp tới PR #109) – ĐỌC PHẦN NÀY TRƯỚC
+**Phiên 01/12 đã xong (3 đợt, PR #107 · #108 · #109):** dựng đủ nơi nhiệm vụ (Science Lab, Xưởng Phát Minh, Vườn Khoa Học, Đài Thiên Văn + Mặt Trăng, Codebreak, mỏ / trại bò / giếng / nhạc công) và trả 36 nhiệm vụ về đúng nơi · thí nghiệm RIÊNG cho 36 danh nhân · câu kiến thức khi đánh quái (10 lần → thẻ) · cổng chương 80%, chương 4 Lv.58–70 · xáo đáp án NPC · khối bóng (tối ưu) · 📘 Sổ Tri Thức + góc trưng bày trong Nhà Của Tôi · giao diện (nút chiêu tròn, "?" + ⚙️ góc phải, vừa đi vừa bấm nút) · nhân vật thử "Go go" · 2.5D vòng 2 · 4 khu học mới (Green Garden, City Zoo Park, Ocean Aquarium, Earth & Nature Center). Chi tiết: 3 mục "PHIÊN 01/12" bên dưới.
+**Cách làm hiệu quả:** Opus chia việc + làm phần lõi; 2 Sonnet làm song song mỗi bé 1 nơi / 1 nhóm file (worktree riêng, đề bài theo mẫu TEAM.md, có BƯỚC 0 fetch nhánh làm việc, commit từng đợt vì hay bị giới hạn lượt 5 giờ); Opus ghép + QA (`node tools/qa/run.js`, `tools/qa/quests.js`, `tools/qa/labs.js`) rồi mới merge. Merge vào main chỉ khi chủ dự án nói "merge".
+**Việc tiếp theo (đề xuất, chờ chủ dự án chọn):**
+1. Chủ dự án chơi thử trên điện thoại bằng tên "Go go" → sửa theo góp ý (đặc biệt: thí nghiệm Wright cần phản xạ nhanh, Mendel / Tôn Thất Tùng hơi dài, ánh sáng Nature Center ngả vàng, emoji từ vựng nhỏ ở các khu lớn).
+2. 🔴 Cần quyết: ghi âm giọng trẻ cho Sổ Tri Thức (dữ liệu giọng trẻ em) · bạn bè thăm nhà + trao đổi mảnh tri thức (online + an toàn trẻ em).
+3. Còn khối 3D ở vòng 2 (hang băng, thác, đền, cầu, hải đăng, vách ranh) – cần ảnh vẽ tay cùng phong cách nếu muốn đổi.
+4. Mô hình quái thiết kế (chủ dự án làm): đặt GLB tên = mã quái trong QUEST_MON → mảnh tự rơi.
+5. Hộp mẫu đá trên Mặt Trăng (x 2293.8, z 0.9) chưa gắn nhiệm vụ; tiệm âm nhạc / bến cảng chưa dựng.
+
 ### 🔁 PHIÊN 01/12 – ĐỢT 3: GIAO DIỆN · 2.5D VÒNG NGOÀI · 4 KHU HỌC MỚI
 - **Giao diện (góp ý chủ dự án):** nút chiêu tròn, icon phóng ×1,34 che khung vuông (engine.js `.cbSk`); **⚙️ Settings** (`parts/ui/settings.js`, `SETTINGS.add({...})`) – MỌI cài đặt về sau gom vào đây (nhạc đã chuyển vào), nút ở góc trên phải cạnh nút **"?"** (Ask thu thành ô tròn); 📘 đứng sau 🌟; chân dung HUD nhắm thẳng vào đầu (hết lệch); **vừa giữ cần điều khiển vừa bấm nút** (index.html `multiTap`: ngón 2 nhấc lên trên nút → tự bấm; nhân vật vẫn đi; bản đồ nhỏ có `data-tap`).
 - **🧪 Nhân vật thử "Go go"** (`parts/ui/tester.js`): tên "Go go" → Lv.100, 99.999 xu, học mọi chiêu, điểm kỹ năng thoải mái, nói được với mọi NPC; trong 📘 Sổ Tri Thức có nút "🧪 Test: start quest / experiment".
