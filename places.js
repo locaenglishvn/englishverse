@@ -244,7 +244,10 @@ const CITY = [
     color: 0x9a4a37, roof: 0x4c5560, awning: 0xc9a227, floor: 0x6e5a46, wall: 0x9a4a37, goods: [], keeper: null, sells: [] },
   // 01/12: Ocean Aquarium (ô đất cũ "Fish Pond"): thuỷ cung lớn – rạn san hô, đường hầm kính, bờ biển, bể chạm
   { id: "aquarium", name: "Ocean Aquarium", type: "aquarium", x: -80, z: 125, w: 18, d: 16, door: "north", exterior: "aquarium", layout: "aquariumhall", size: { w: 50, d: 64, h: 12 },
-    color: 0x1c8fa8, roof: 0x2bb3c0, awning: 0x4dd0e1, floor: 0x2b6f86, wall: 0x0b4a63, goods: [], keeper: null, sells: [] }
+    color: 0x1c8fa8, roof: 0x2bb3c0, awning: 0x4dd0e1, floor: 0x2b6f86, wall: 0x0b4a63, goods: [], keeper: null, sells: [] },
+  // 01/12: Earth & Nature Center (ô đất cũ "Orchard"): thời tiết, địa lý, môi trường, bốn mùa + vòng tuần hoàn nước
+  { id: "nature", name: "Earth & Nature Center", type: "nature center", x: -125, z: 80, w: 20, d: 18, door: "north", exterior: "naturecenter", layout: "naturehall", size: { w: 50, d: 60, h: 14 },
+    color: 0x6bbf59, roof: 0x4f9d3a, awning: 0x94d36b, floor: 0xcfe6c4, wall: 0xe9f5e1, goods: [], keeper: null, sells: [] }
 ];
 
 /* ĐỊA ĐIỂM NGOÀI TRỜI (không có nhà, đi thẳng vào): x, z = tâm khu; keys = từ khóa khi hỏi "Where is …?" */
@@ -303,7 +306,6 @@ const LOTS = [
   { name: "Gift Shop",        x: 120,  z: -10,  w: 10, d: 10, door: "south" },   // chỗ cũ của Home & Cozy
   { name: "Bookshop",         x: 145,  z: -10,  w: 9,  d: 10, door: "south" },
   { name: "Toy Store",        x: 145,  z: 11,   w: 9,  d: 10, door: "north" },
-  { name: "Orchard",          x: -125, z: 80,   w: 20, d: 18, door: "north", big: true },
   { name: "Rice Field",       x: -125, z: 125,  w: 20, d: 18, door: "north" },
   // Đảo đấu trường: các trạm trò chơi đồng đội sẽ làm (mê cung The Maze đã có)
   { name: "Quiz Tower",       x: -240, z: -52, w: 16, d: 14, door: "east",  big: true },
@@ -1453,5 +1455,57 @@ const VOCAB = {
     { w: "shell", pic: "🐚", pos: "noun", kind: "thing", at: "touch", say: "It's a shell.", ex: "The snail has a hard shell." },
     { w: "tentacle", pic: "🦑", pos: "noun", kind: "thing", at: "touch", say: "It's a tentacle.", ex: "The jellyfish has long tentacles." },
     { w: "flipper", pic: "🪭", pos: "noun", kind: "thing", at: "touch", say: "It's a flipper.", ex: "A flipper helps the turtle swim." }
+  ],
+  // EARTH & NATURE CENTER (01/12): 45 món, thứ tự khớp chỗ bày trong parts/interiors/nature.js
+  nature: [
+    // phòng thời tiết (weather)
+    { w: "cloud", pic: "☁️", pos: "noun", kind: "thing", at: "weather", say: "It's a cloud.", ex: "The cloud is white and soft." },
+    { w: "raindrop", pic: "💧", pos: "noun", kind: "thing", at: "weather", say: "It's a raindrop.", ex: "One raindrop fell on my nose." },
+    { w: "lightning", pic: "⚡", pos: "noun", kind: "thing", at: "weather", say: "It's a lightning.", ex: "The lightning is very bright." },
+    { w: "thunder", pic: "🌩️", pos: "noun", kind: "thing", at: "weather", say: "It's thunder.", ex: "We hear thunder after the lightning." },
+    { w: "storm", pic: "⛈️", pos: "noun", kind: "thing", at: "weather", say: "It's a storm.", ex: "The storm will end soon." },
+    { w: "snowflake", pic: "❄️", pos: "noun", kind: "thing", at: "weather", say: "It's a snowflake.", ex: "Every snowflake is different." },
+    { w: "rainbow", pic: "🌈", pos: "noun", kind: "thing", at: "weather", say: "It's a rainbow.", ex: "A rainbow has seven colours." },
+    { w: "wind", pic: "💨", pos: "noun", kind: "thing", at: "weather", say: "It's wind.", ex: "The wind moves the leaves." },
+    { w: "temperature", pic: "🌡️", pos: "noun", kind: "thing", at: "weather", say: "It's temperature.", ex: "The temperature is twenty degrees." },
+    { w: "forecast", pic: "📋", pos: "noun", kind: "thing", at: "weather", say: "It's a forecast.", ex: "The forecast says it will be sunny." },
+    { w: "fog", pic: "🌫️", pos: "noun", kind: "thing", at: "weather", say: "It's fog.", ex: "There is thick fog on the road." },
+    // địa lý (geography)
+    { w: "Earth", pic: "🌍", pos: "noun", kind: "thing", at: "geography", say: "It's Earth.", ex: "Earth is our home planet." },
+    { w: "mountain", pic: "⛰️", pos: "noun", kind: "thing", at: "geography", say: "It's a mountain.", ex: "We climbed the mountain." },
+    { w: "volcano", pic: "🌋", pos: "noun", kind: "thing", at: "geography", say: "It's a volcano.", ex: "The volcano is hot inside." },
+    { w: "river", pic: "🏞️", pos: "noun", kind: "thing", at: "geography", say: "It's a river.", ex: "The river runs to the sea." },
+    { w: "lake", pic: "🛶", pos: "noun", kind: "thing", at: "geography", say: "It's a lake.", ex: "We swim in the lake." },
+    { w: "waterfall", pic: "🏔️", pos: "noun", kind: "thing", at: "geography", say: "It's a waterfall.", ex: "The waterfall is very tall." },
+    { w: "island", pic: "🏝️", pos: "noun", kind: "thing", at: "geography", say: "It's an island.", ex: "The island is small and green." },
+    { w: "desert", pic: "🏜️", pos: "noun", kind: "thing", at: "geography", say: "It's a desert.", ex: "It is hot and dry in the desert." },
+    { w: "rainforest", pic: "🌴", pos: "noun", kind: "thing", at: "geography", say: "It's a rainforest.", ex: "Many animals live in the rainforest." },
+    { w: "continent", pic: "🗺️", pos: "noun", kind: "thing", at: "geography", say: "It's a continent.", ex: "Asia is a big continent." },
+    { w: "wall map", pic: "📍", pos: "noun", kind: "thing", at: "geography", say: "It's a wall map.", ex: "Find Viet Nam on the wall map." },
+    { w: "compass rose", pic: "🧭", pos: "noun", kind: "thing", at: "geography", say: "It's a compass rose.", ex: "The compass rose shows north and south." },
+    // môi trường (environment)
+    { w: "plastic", pic: "🧴", pos: "noun", kind: "thing", at: "environment", say: "It's plastic.", ex: "Put the plastic in the yellow bin." },
+    { w: "paper", pic: "📄", pos: "noun", kind: "thing", at: "environment", say: "It's paper.", ex: "We can use paper again." },
+    { w: "glass bottle", pic: "🍾", pos: "noun", kind: "thing", at: "environment", say: "It's a glass bottle.", ex: "Wash the glass bottle first." },
+    { w: "metal can", pic: "🥫", pos: "noun", kind: "thing", at: "environment", say: "It's a metal can.", ex: "A metal can goes in the gray bin." },
+    { w: "compost", pic: "🍂", pos: "noun", kind: "thing", at: "environment", say: "It's compost.", ex: "Compost helps the plants grow." },
+    { w: "sorting bin", pic: "🗑️", pos: "noun", kind: "thing", at: "environment", say: "It's a sorting bin.", ex: "Use the right sorting bin." },
+    { w: "solar panel", pic: "🔆", pos: "noun", kind: "machine", at: "environment", say: "It's a solar panel.", ex: "The solar panel uses sunlight." },
+    { w: "wind turbine", pic: "🌬️", pos: "noun", kind: "machine", at: "environment", say: "It's a wind turbine.", ex: "The wind turbine makes electricity." },
+    { w: "LED bulb", pic: "💡", pos: "noun", kind: "machine", at: "environment", say: "It's a LED bulb.", ex: "An LED bulb saves energy." },
+    { w: "pollution", pic: "🏭", pos: "noun", kind: "thing", at: "environment", say: "It's pollution.", ex: "Pollution makes the air dirty." },
+    { w: "seedling", pic: "🌱", pos: "noun", kind: "plant", at: "environment", say: "It's a seedling.", ex: "Plant the seedling in the soil." },
+    { w: "rain barrel", pic: "🛢️", pos: "noun", kind: "thing", at: "environment", say: "It's a rain barrel.", ex: "The rain barrel saves water." },
+    // bốn mùa + vòng tuần hoàn nước (seasons)
+    { w: "spring", pic: "🌸", pos: "noun", kind: "thing", at: "seasons", say: "It's spring.", ex: "Flowers open in spring." },
+    { w: "summer", pic: "☀️", pos: "noun", kind: "thing", at: "seasons", say: "It's summer.", ex: "It is hot in summer." },
+    { w: "autumn", pic: "🍁", pos: "noun", kind: "thing", at: "seasons", say: "It's autumn.", ex: "The leaves fall in autumn." },
+    { w: "winter", pic: "🧣", pos: "noun", kind: "thing", at: "seasons", say: "It's winter.", ex: "We wear warm coats in winter." },
+    { w: "blossom", pic: "🌺", pos: "noun", kind: "plant", at: "seasons", say: "It's a blossom.", ex: "The cherry tree has pink blossom." },
+    { w: "snowman", pic: "⛄", pos: "noun", kind: "thing", at: "seasons", say: "It's a snowman.", ex: "We made a snowman." },
+    { w: "evaporation", pic: "♨️", pos: "noun", kind: "thing", at: "seasons", say: "It's evaporation.", ex: "In evaporation, water goes up as vapour." },
+    { w: "condensation", pic: "🫧", pos: "noun", kind: "thing", at: "seasons", say: "It's condensation.", ex: "Condensation makes the clouds." },
+    { w: "precipitation", pic: "🌧️", pos: "noun", kind: "thing", at: "seasons", say: "It's precipitation.", ex: "Rain and snow are precipitation." },
+    { w: "water cycle", pic: "🔁", pos: "noun", kind: "thing", at: "seasons", say: "It's a water cycle.", ex: "The water cycle never stops." }
   ]
 };

@@ -3531,7 +3531,7 @@ const LESSONS = [
   ]
 },
 {
-  name: "Dr. Nia – Marine Biologist", color: 0x1492a7, place: "aquarium", x: -8.4, z: 20.4, minLv: 5,
+  name: "Nia – Marine Biologist", color: 0x1492a7, place: "aquarium", x: -8.4, z: 20.4, minLv: 5,
   steps: [
     { say: "I study sea animals. This reef is a home for many fish.",
       card: { w: "study", pic: "📚", ex: "I study English every day." },
@@ -3648,6 +3648,150 @@ const LESSONS = [
         { t: "Wow! It feels rough.", ok: true, fb: "Yes, a bit rough! +10" },
         { t: "Wow! It feel rough.", ok: false, fb: "“It” là số ít nên “feels”." },
         { t: "Wow! It feels roughly.", ok: false, fb: "Sau “feels” dùng tính từ “rough”." } ] }
+  ]
+},
+{
+  name: "Nora – Weather Forecaster", color: 0x3b82f6, place: "nature", x: -17, z: -5.2,
+  steps: [
+    { say: "Good morning! I tell people about the weather. Today will be sunny.",
+      card: { w: "sunny", pic: "☀️", ex: "It is sunny and warm." },
+      choices: [
+        { t: "Great! Can I go to the park?", ok: true, fb: "Fun idea! +10" },
+        { t: "Great! Can I going to the park?", ok: false, fb: "Sau “Can I” dùng “go”." },
+        { t: "Great! I can to go to the park?", ok: false, fb: "Hỏi lịch sự: “Can I go to the park?”" } ] },
+    { say: "I read the degrees on this board. It shows how hot or cold the air is.",
+      card: { w: "degree", pic: "🌡️", ex: "It is thirty degrees today." },
+      q: { w: "What's the weather like …?", pic: "🌤️", ex: "What's the weather like today?" },
+      choices: [
+        { t: "What is the weather like tomorrow?", ok: true, fb: "Good question! +10" },
+        { t: "What the weather like tomorrow?", ok: false, fb: "Thiếu “is”: “What is the weather like?”" },
+        { t: "How the weather tomorrow?", ok: false, fb: "Hỏi thời tiết: “What is the weather like?”" } ] },
+    { say: "Tomorrow it will rain in the afternoon. Please take an umbrella!",
+      card: { w: "afternoon", pic: "🌇", ex: "I play games in the afternoon." },
+      choices: [
+        { t: "Thank you. I will take an umbrella.", ok: true, fb: "Good plan! +10" },
+        { t: "Thank you. I will taking an umbrella.", ok: false, fb: "Sau “will” dùng “take”." },
+        { t: "Thank you. I will take a umbrella.", ok: false, fb: "Trước nguyên âm dùng “an”: “an umbrella”." } ] }
+  ]
+},
+{
+  name: "Rowan – Geographer", color: 0xcc6600, place: "nature", x: 20.5, z: 15.8, minLv: 5,
+  steps: [
+    { say: "A geographer studies the Earth. We look at mountains, rivers and deserts.",
+      card: { w: "geographer", pic: "🧑‍🏫", ex: "A geographer reads many maps." },
+      choices: [
+        { t: "That sounds interesting! Where is the biggest desert?", ok: true, fb: "Great question! +10" },
+        { t: "That sounds interesting! Where the biggest desert is?", ok: false, fb: "Câu hỏi: “Where is the biggest desert?”" },
+        { t: "That sounds interesting! Where are the biggest desert?", ok: false, fb: "“desert” là số ít nên dùng “is”." } ] },
+    { say: "There are seven continents. Asia is the biggest one, and Viet Nam is in Asia.",
+      card: { w: "biggest", pic: "📏", ex: "Asia is the biggest continent." },
+      q: { w: "Which … is the …?", pic: "❓", ex: "Which animal is the biggest?" },
+      choices: [
+        { t: "Which continent is the smallest?", ok: true, fb: "Oceania! +10" },
+        { t: "Which continent the smallest is?", ok: false, fb: "Thứ tự từ: “Which continent is the smallest?”" },
+        { t: "Which continent is the small?", ok: false, fb: "So sánh nhất: “the smallest”." } ] },
+    { say: "A compass shows north, south, east and west. The needle points north.",
+      card: { w: "point", pic: "👉", ex: "The arrow points to the left." },
+      choices: [
+        { t: "Cool! Which way is east?", ok: true, fb: "That way! +10" },
+        { t: "Cool! Which way east is?", ok: false, fb: "Thứ tự từ: “Which way is east?”" },
+        { t: "Cool! Where way is east?", ok: false, fb: "Hỏi hướng đi: “Which way is east?”" } ] }
+  ]
+},
+{
+  name: "Ranger Pete – Forest Ranger", color: 0x2ca02c, place: "nature", x: 3.8, z: 3.6,
+  steps: [
+    { say: "I look after this forest. Trees give us clean air and homes for animals.",
+      card: { w: "forest", pic: "🌲", ex: "Many animals live in the forest." },
+      choices: [
+        { t: "Wow! Trees help us a lot.", ok: true, fb: "They do! +10" },
+        { t: "Wow! Trees helps us a lot.", ok: false, fb: "“Trees” là số nhiều nên dùng “help”." },
+        { t: "Wow! Trees help we a lot.", ok: false, fb: "Sau động từ dùng “us”." } ] },
+    { say: "Please don't pick the flowers. Don't leave rubbish in the forest, too.",
+      card: { w: "leave", pic: "🚮", ex: "Don't leave your bag here." },
+      q: { w: "Can I …?", pic: "🙋", ex: "Can I take a photo?" },
+      choices: [
+        { t: "OK. Can I take a photo?", ok: true, fb: "Yes, you can! +10" },
+        { t: "OK. I can take a photo?", ok: false, fb: "Hỏi lịch sự: “Can I take a photo?”" },
+        { t: "OK. Can I taking a photo?", ok: false, fb: "Sau “Can I” dùng “take”." } ] },
+    { say: "Every tree starts as a seed. We plant new trees every year.",
+      card: { w: "seed", pic: "🌰", ex: "A small seed grows into a big tree." },
+      choices: [
+        { t: "Can I plant a tree, too?", ok: true, fb: "Of course! +10" },
+        { t: "Can I plants a tree, too?", ok: false, fb: "Sau “Can I” dùng “plant”." },
+        { t: "Can I plant a tree to?", ok: false, fb: "“too” (cũng) viết có hai chữ o." } ] }
+  ]
+},
+{
+  name: "Sue – Recycling Guide", color: 0x109fba, place: "nature", x: -6, z: -26.5,
+  steps: [
+    { say: "Welcome! We sort our rubbish here. Plastic goes in the yellow bin.",
+      card: { w: "sort", pic: "🗂️", ex: "Sort the toys by colour." },
+      choices: [
+        { t: "Where does paper go?", ok: true, fb: "In the blue bin! +10" },
+        { t: "Where paper goes?", ok: false, fb: "Thiếu “does”: “Where does paper go?”" },
+        { t: "Where does paper goes?", ok: false, fb: "Sau “does” dùng “go”." } ] },
+    { say: "Paper goes in the blue bin. Glass goes in the green bin.",
+      card: { w: "throw away", pic: "🗑️", ex: "Don't throw away old books." },
+      q: { w: "What goes in …?", pic: "❓", ex: "What goes in the red bin?" },
+      choices: [
+        { t: "What goes in the gray bin?", ok: true, fb: "Metal cans! +10" },
+        { t: "What go in the gray bin?", ok: false, fb: "“What goes …” – dùng “goes” (số ít)." },
+        { t: "What goes the gray bin?", ok: false, fb: "Thiếu “in”: “What goes in the gray bin?”" } ] },
+    { say: "Metal cans go in the gray bin. Food waste can become compost.",
+      card: { w: "reuse", pic: "♻️", ex: "We reuse old jars." },
+      choices: [
+        { t: "Great! I will recycle at home.", ok: true, fb: "Lovely! +10" },
+        { t: "Great! I will recycling at home.", ok: false, fb: "Sau “will” dùng “recycle”." },
+        { t: "Great! I will recycle in home.", ok: false, fb: "Ở nhà: “at home”." } ] }
+  ]
+},
+{
+  name: "Nam – Little Gardener", color: 0x81d41a, place: "nature", x: -23, z: -8.6,
+  steps: [
+    { say: "Hi! I'm Nam. I'm planting a small tree. Do you want to help me?",
+      card: { w: "plant", pic: "🌳", ex: "We plant a tree today." },
+      choices: [
+        { t: "Yes, I do. What can I do?", ok: true, fb: "Thank you! +10" },
+        { t: "Yes, I want. What can I do?", ok: false, fb: "Trả lời “Yes, I do.”" },
+        { t: "Yes, I do. What I can do?", ok: false, fb: "Thứ tự từ: “What can I do?”" } ] },
+    { say: "First, dig a small hole. Then put the seedling in the soil.",
+      card: { w: "dig", pic: "⛏️", ex: "Dig a hole for the seed." },
+      q: { w: "How do you …?", pic: "🤔", ex: "How do you plant a seed?" },
+      choices: [
+        { t: "How do you water it?", ok: true, fb: "With a little water! +10" },
+        { t: "How you water it?", ok: false, fb: "Thiếu “do”: “How do you water it?”" },
+        { t: "How do you watering it?", ok: false, fb: "Sau “do you” dùng “water”." } ] },
+    { say: "Water it every day. In one month, it will grow big.",
+      card: { w: "grow", pic: "📈", ex: "Plants grow in the sun." },
+      choices: [
+        { t: "I will water it every day.", ok: true, fb: "Great helper! +10" },
+        { t: "I will waters it every day.", ok: false, fb: "Sau “will” dùng “water”." },
+        { t: "I will water it every days.", ok: false, fb: "“every day” – “day” ở số ít." } ] }
+  ]
+},
+{
+  name: "Piper – Climate Scientist", color: 0xb75355, place: "nature", x: 21.5, z: -5.5, minLv: 5,
+  steps: [
+    { say: "I study the weather over many years. We call that the climate.",
+      card: { w: "climate", pic: "🌐", ex: "The climate here is warm and wet." },
+      choices: [
+        { t: "What is the climate like in Viet Nam?", ok: true, fb: "Good question! +10" },
+        { t: "What the climate like in Viet Nam?", ok: false, fb: "Thiếu “is”: “What is the climate like …?”" },
+        { t: "How is the climate Viet Nam?", ok: false, fb: "Dùng “What is the climate like in Viet Nam?”" } ] },
+    { say: "Viet Nam is warm and wet. It has a rainy season and a dry season.",
+      card: { w: "season", pic: "🗓️", ex: "My favourite season is spring." },
+      q: { w: "What's your favourite …?", pic: "⭐", ex: "What's your favourite season?" },
+      choices: [
+        { t: "I like the dry season best.", ok: true, fb: "Nice answer! +10" },
+        { t: "I like dry season best.", ok: false, fb: "Dùng “the dry season”." },
+        { t: "I likes the dry season best.", ok: false, fb: "“I” đi với “like”." } ] },
+    { say: "The Earth is getting warmer, but we can help. Small things matter: save energy and plant trees.",
+      card: { w: "save energy", pic: "🔋", ex: "Turn off the light to save energy." },
+      choices: [
+        { t: "I will turn off the light.", ok: true, fb: "Every little helps! +10" },
+        { t: "I will turning off the light.", ok: false, fb: "Sau “will” dùng “turn off”." },
+        { t: "I will turn off light the.", ok: false, fb: "Thứ tự từ: “turn off the light”." } ] }
   ]
 }
 ];
