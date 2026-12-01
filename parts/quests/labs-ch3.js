@@ -20,7 +20,7 @@ LABS.fleming = function (L) {
   const { x } = L.stage({ title: "The lucky mistake" }), W = 640, H = 360, T = LAB3;
   const mk = (cx, cy, R) => ({ cx, cy, R, g: 0, mould: null, spore: null, col: Array.from({ length: 52 }, (_, i) => { const a = T.rnd(i + 1) * 6.283, r = Math.sqrt(0.12 + 0.88 * T.rnd(i + 60)) * (R - 20); return { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r, s: 4 + T.rnd(i + 120) * 5, tap: false }; }) });
   let D = mk(330, 190, 128), ph = 0, count = 0, day = 0, jar = { x: 560, y: 300 }, drag = null;
-  const clearR = d => 6 + 78 * d.g, mouldR = d => 4 + 20 * d.g;
+  const clearR = d => 6 + 66 * d.g, mouldR = d => 4 + 20 * d.g;
   const alpha = (d, c) => d.mould ? Math.max(0, Math.min(1, (Math.hypot(c.x - d.mould.x, c.y - d.mould.y) - clearR(d)) / 14 + 0.15)) : 1;
   function dish(d) {
     x.save(); x.shadowColor = "rgba(0,0,0,.35)"; x.shadowBlur = 16; x.shadowOffsetY = 8; T.disc(x, d.cx, d.cy, d.R + 8, "rgba(210,235,245,.55)"); x.restore();
@@ -35,7 +35,7 @@ LABS.fleming = function (L) {
     T.grad(x, 0, 250, W, 110, "#7a5a3a", "#5a3f28"); x.fillStyle = "#8a6a46"; x.fillRect(0, 250, W, 8); }
   L.loop(() => { room(); dish(D);
     if (ph === 1 || (ph === 3 && D.g > 0)) T.txt(x, "Day " + day, 560, 40, 26, "#2a3a4a");
-    if (ph === 2 && D.mould) { x.setLineDash([6, 5]); T.disc(x, D.mould.x, D.mould.y, clearR(D), null, "rgba(47,158,68,.8)", 3); x.setLineDash([]); }
+    if (ph === 2 && D.mould) { x.save(); x.beginPath(); x.arc(D.cx, D.cy, D.R, 0, 7); x.clip(); x.setLineDash([6, 5]); T.disc(x, D.mould.x, D.mould.y, clearR(D), null, "rgba(47,158,68,.9)", 3); x.setLineDash([]); x.restore(); }
     if (ph === 3 && !D.mould) { x.fillStyle = "#6b4a32"; x.fillRect(jar.x - 36, jar.y - 22, 72, 44); T.disc(x, drag ? drag.x : jar.x, drag ? drag.y : jar.y - 8, 13, "#59c46e", "#1f6a3a", 3); T.txt(x, "mould", jar.x, jar.y + 32, 14, "#fff"); } });
   // 1) đếm khuẩn lạc
   L.step(1, 4, "Look at the dish. Tap 5 germs.", "Nhìn đĩa. Chạm vào 5 khuẩn lạc (vi khuẩn)."); L.word("germ", "🦠", "vi khuẩn"); L.word("dish", "🧫", "đĩa");
@@ -50,7 +50,7 @@ LABS.fleming = function (L) {
   function holiday() { L.btns([]); LAB3.pred(L, "Fleming forgets to close the dish. He is away for two weeks. What will happen?", "Fleming quên đậy đĩa và đi vắng hai tuần. Điều gì sẽ xảy ra?",
     [["Something new may grow.", true, "Let's see what grows!"], ["Nothing will change.", false, "Let's see!"], ["The germs will all go away.", false, "Let's see!"]], step2); }
   function step2() { ph = 1; L.step(2, 4, "Fast forward two weeks.", "Tua nhanh hai tuần."); L.btns([["⏩ Fast forward", () => { D.spore = { x: 72, y: 60 }; L.btns([]); const t0 = performance.now(); const f = () => { const t = (performance.now() - t0) / 1000; if (!L.alive()) return;
-      if (t < 1) { D.spore.x = 72 + (D.cx + 50 - 72) * T.ease(t); D.spore.y = 60 + (D.cy - 60 - 60) * T.ease(t) * 1; } else { D.spore = null; if (!D.mould) D.mould = { x: D.cx + 50, y: D.cy - 60 }; D.g = Math.min(1, (t - 1) / 4); day = Math.round(14 * D.g); }
+      if (t < 1) { D.spore.x = 72 + (D.cx + 34 - 72) * T.ease(t); D.spore.y = 60 + (D.cy - 30 - 60) * T.ease(t); } else { D.spore = null; if (!D.mould) D.mould = { x: D.cx + 34, y: D.cy - 30 }; D.g = Math.min(1, (t - 1) / 4); day = Math.round(14 * D.g); }
       if (t < 5) requestAnimationFrame(f); else { D.g = 1; day = 14; ph = 2; L.word("spore", "✨", "bào tử"); L.step(3, 4, "Look closely. Tap the clear space around the mould.", "Nhìn kỹ. Chạm vào chỗ trống sạch quanh nấm mốc."); } }; f(); }, "ok"]]); }
   function why() { LAB3.ch(L, "There are no germs near the mould. Why?", "Quanh nấm mốc không có vi khuẩn. Tại sao?",
     [["The mould killed them.", true, "Yes! Fleming found penicillin."], ["The germs went home.", false, "Germs can't walk 🙂"], ["The germs are asleep.", false, "Look again: the clear ring is around the mould."]],
@@ -76,7 +76,7 @@ LABS.mendel = function (L) {
     if (ph <= 1) { [[WF, WHT], [PF, PUR]].forEach(([p, c]) => { x.fillStyle = "#b5651d"; x.beginPath(); x.moveTo(p.x - 32, p.y + 30); x.lineTo(p.x + 32, p.y + 30); x.lineTo(p.x + 24, p.y + 70); x.lineTo(p.x - 24, p.y + 70); x.fill(); plant(p.x, p.y + 30, 1.3, c, 1); });
       T.txt(x, "white parent", WF.x, 345, 14, "#fff"); T.txt(x, "purple parent", PF.x, 345, 14, "#fff");
       const b = brush || { x: 110, y: 140 }; x.save(); x.translate(b.x, b.y); x.rotate(-0.6); x.fillStyle = "#c98a3a"; x.fillRect(-4, -4, 8, 46); x.fillStyle = b.pollen ? "#ffd43b" : "#e9c46a"; x.beginPath(); x.ellipse(0, -10, 8, 14, 0, 0, 7); x.fill(); x.restore(); }
-    else { plants.forEach(p => { const g = Math.max(0, Math.min(1, grow * 1.3 - p.d)); plant(p.x, p.y, p.s, p.c, g); if (p.tap) T.disc(x, p.x, p.y - 90 * p.s * 0.85, 16 * p.s, null, "#2f9e44", 3); }); table();
+    else { if (grow < 0.1) plants.forEach(p => T.disc(x, p.x, p.y + 2, 5, "#8a5a2a", "#5a3a1a", 1.5)); plants.forEach(p => { const g = Math.max(0, Math.min(1, grow * 1.3 - p.d)); plant(p.x, p.y, p.s, p.c, g); if (p.tap) T.disc(x, p.x, p.y - 90 * p.s * 0.85, 16 * p.s, null, "#2f9e44", 3); }); table();
       T.txt(x, gen === 1 ? "Parents' children (1st)" : "Their children (2nd)", 460, 24, 15, "#2a3a4a"); } });
   // 1) lai: kéo cọ phấn hoa từ hoa trắng sang hoa tím
   L.step(1, 4, "Drag the brush from the white flower to the purple flower.", "Kéo cọ từ hoa trắng sang hoa tím."); L.word("pollen", "🌼", "phấn hoa"); L.word("parents", "👪", "bố mẹ");
@@ -166,7 +166,7 @@ LABS.tung = function (L) {
       if (full) { x.strokeStyle = v.c; x.lineWidth = v.w; x.stroke(); } else if (v.k > 0) { x.strokeStyle = "#ffd43b"; x.lineWidth = v.w; x.beginPath(); for (let i = 0; i <= v.k; i++) { const [a, b] = v.s[i]; i ? x.lineTo(a, b) : x.moveTo(a, b); } x.stroke(); } }); }
   L.loop((t) => { liver(); vessels();
     if (ph === 0) { V.filter(v => !v.done).forEach(v => { const [a, b] = v.p[0]; x.globalAlpha = 0.5 + 0.5 * Math.sin(t * 5); T.disc(x, a, b, 12, null, "#fff", 3); x.globalAlpha = 1; }); }
-    if (ph === 1) { T.disc(x, START[0], START[1], 15, "#2f9e44", "#fff", 3); T.txt(x, "start", START[0] + 40, START[1], 13, "#13315c"); T.disc(x, END[0], END[1], 15, "#e03131", "#fff", 3); T.txt(x, "🚩", END[0], END[1] - 2, 20, "#000");
+    if (ph >= 1) { if (ph === 1) { T.disc(x, START[0], START[1], 15, "#2f9e44", "#fff", 3); T.txt(x, "start", START[0] + 40, START[1], 13, "#13315c"); T.disc(x, END[0], END[1], 15, "#e03131", "#fff", 3); T.txt(x, "🚩", END[0], END[1] - 2, 20, "#000"); }
       if (cut) { x.strokeStyle = ok ? "#2f9e44" : "#ffd43b"; x.lineWidth = 5; x.setLineDash([2, 8]); x.beginPath(); cut.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.stroke(); x.setLineDash([]); } } });
   const hitV = (X, Y, m) => V.some(v => { for (let i = 0; i < v.p.length - 1; i++) if (T.segDist(X, Y, v.p[i][0], v.p[i][1], v.p[i + 1][0], v.p[i + 1][1]) < v.w / 2 + (m || 9)) return true; return false; });
   L.pointer({ down(X, Y) { if (ph === 0) { cur = V.find(v => !v.done && T.near(X, Y, v.p[0][0], v.p[0][1], 36)); if (!cur) L.fb("Start at a glowing circle 🙂"); else cur.k = 0; }
@@ -303,7 +303,7 @@ LABS.carrier = function (L) {
     parts.forEach(p => { if (fan) { p.x += p.v * dt * (0.6 + 0.8 * fan); if (p.x > 300 && p.x < 330 && pump && T.rnd(p.v) > 0.7 && drops.length < 20) drops.push({ x: 238 + T.rnd(p.v * 9) * 120, y: 150, v: 0 }); if (p.x > 400) { p.x = -10; p.y = 205 + Math.random() * 55; } }
       const k = pump && fan ? Math.max(0, Math.min(1, (p.x - 190) / 110)) : 0; const r = 255 - 150 * k | 0, b = 90 + 150 * k | 0; T.disc(x, p.x + 0, p.y - (p.x > 190 && pump && fan ? 20 : 0), 4.5, "rgb(" + r + ",110," + b + ")"); });
     drops.forEach(d => { d.v += 160 * dt; d.y += d.v * dt; T.disc(x, d.x, d.y, 3.5, "#7fc8f0"); }); drops = drops.filter(d => { if (d.y > 164) { tray = Math.min(2.5, tray + 0.12); return false; } return true; });
-    gauge(445, 70, "°C " + temp().toFixed(0), temp(), 40, "#e03131"); gauge(590, 70, "% " + hum().toFixed(0), hum(), 100, "#1c7ed6"); x.fillStyle = "#13315c"; x.font = "bold 12px system-ui"; x.textAlign = "center"; x.fillText("thermometer", 445, 136); x.fillText("humidity", 590, 136);
+    gauge(52, 64, "", temp(), 40, "#e03131"); gauge(122, 64, "", hum(), 100, "#1c7ed6"); x.font = "bold 12px system-ui"; x.textAlign = "center"; x.fillStyle = "#13315c"; x.fillText(temp().toFixed(0) + " °C", 52, 140); x.fillText(hum().toFixed(0) + " %", 122, 140); x.fillStyle = "#5a6a7a"; x.font = "11px system-ui"; x.fillText("thermometer", 52, 156); x.fillText("humidity", 122, 156);
     if (fan) spinA += dt * 14 * fan; if (fan && pump) cool = Math.min(1, cool + dt / 5); }
   const ck = LAB3.clock(); L.loop((t) => draw(t, ck()));
   L.step(1, 4, "Look: it is hot and wet. The paper is curly and the ink is blurry.", "Nhìn: nóng và ẩm. Giấy cong, mực nhoè."); L.word("thermometer", "🌡️", "nhiệt kế"); L.word("humid", "💧", "ẩm");
@@ -413,7 +413,7 @@ LABS.benz = function (L) {
     // bánh đà
     x.fillStyle = "#3a3d44"; x.beginPath(); x.arc(CX, CY, RC + 12, 0, 7); x.fill(); x.strokeStyle = "#c9a227"; x.lineWidth = 4; x.stroke(); T.disc(x, CX, CY, 6, "#c9a227"); T.disc(x, pinX, pinY, 8, "#ffd43b", "#7a5a12", 2);
     // cột: tên kỳ + bánh xe + khói
-    T.txt(x, (running ? STR[s] : need ? "Waiting…" : STR[s]) + " stroke", 440, 40, 20, "#ffe9a8");
+    T.txt(x, need && !running ? "Your turn!" : STR[s] + " stroke", 440, 40, 20, "#ffe9a8");
     STR.forEach((n2, i) => { x.fillStyle = i === s && (running || need) ? "#ffd43b" : "#2c365f"; L.rr(x, 330 + (i % 2) * 150, 70 + Math.floor(i / 2) * 50, 140, 40, 8); x.fill(); T.txt(x, (i + 1) + ". " + n2, 400 + (i % 2) * 150, 90 + Math.floor(i / 2) * 50, 15, i === s && (running || need) ? "#2a1a00" : "#fff"); });
     x.save(); x.translate(440, 250); x.rotate(spin); T.disc(x, 0, 0, 50, "#1a1a1a", "#c9ced6", 5); x.strokeStyle = "#c9ced6"; x.lineWidth = 3; for (let i = 0; i < 6; i++) { x.rotate(1.047); x.beginPath(); x.moveTo(0, 0); x.lineTo(46, 0); x.stroke(); } x.restore(); T.txt(x, "wheel", 440, 318, 13, "#ffe9a8");
     smoke = smoke.filter(q => q.a > 0); smoke.forEach(q => { q.y -= 40 * dt; q.x += 16 * dt; q.a -= dt * 0.5; x.globalAlpha = Math.max(0, q.a); T.disc(x, q.x, q.y, 8 + (1 - q.a) * 10, "#9aa0a8"); x.globalAlpha = 1; });
@@ -423,7 +423,7 @@ LABS.benz = function (L) {
     T.grad(x, 0, 0, W, 200, "#bfe4ff", "#eaf7ff"); T.grad(x, 0, 200, W, 160, "#7bbf5a", "#5a9a45"); x.fillStyle = "#555a63"; x.fillRect(0, 250, W, 56); x.fillStyle = "#ddd"; for (let i = 0; i < 10; i++) x.fillRect(((i * 80 - t * 40 * (drive ? 1 : 0)) % 700 + 700) % 700 - 30, 276, 40, 4);
     [["Mannheim", 40, "#c2453a"]].forEach(([n, X, c]) => { x.fillStyle = c; x.fillRect(X - 28, 190, 56, 54); x.fillStyle = "#6a2a20"; x.beginPath(); x.moveTo(X - 34, 190); x.lineTo(X, 160); x.lineTo(X + 34, 190); x.fill(); T.txt(x, n, X, 262 - 52, 13, "#fff"); });
     x.fillStyle = "#3b6fd6"; x.fillRect(570, 190, 56, 54); x.fillStyle = "#1f3f8a"; x.beginPath(); x.moveTo(564, 190); x.lineTo(598, 160); x.lineTo(632, 190); x.fill(); T.txt(x, "Pforzheim", 598, 210, 12, "#fff");
-    if (ph >= 4 || ph === 3) { x.fillStyle = "#fff"; x.fillRect(300, 180, 80, 70); x.fillStyle = "#2f9e44"; x.fillRect(300, 170, 80, 14); T.txt(x, "PHARMACY ✚", 340, 177, 11, "#fff"); T.txt(x, "pharmacy", 340, 262 - 12, 13, "#13315c"); x.fillStyle = "#eab8b8"; x.fillRect(200, 195, 55, 52); T.txt(x, "BAKERY", 227, 215, 11, "#6a2a20"); x.fillStyle = "#cfc8b0"; x.fillRect(430, 195, 60, 52); T.txt(x, "BANK", 460, 215, 11, "#3a3a2a"); }
+    if (ph >= 4 || ph === 3) { x.fillStyle = "#fff"; x.fillRect(300, 180, 80, 70); x.fillStyle = "#2f9e44"; x.fillRect(300, 170, 80, 14); T.txt(x, "PHARMACY ✚", 340, 177, 11, "#fff"); x.fillStyle = "#eab8b8"; x.fillRect(200, 195, 55, 52); T.txt(x, "BAKERY", 227, 215, 11, "#6a2a20"); x.fillStyle = "#cfc8b0"; x.fillRect(430, 195, 60, 52); T.txt(x, "BANK", 460, 215, 11, "#3a3a2a"); }
     T.txt(x, "🚗", cars.x, 262, 52, "#000"); x.fillStyle = "#fff"; L.rr(x, 20, 14, 150, 30, 8); x.fill(); x.fillStyle = "#e1e6ee"; x.fillRect(30, 24, 130, 10); x.fillStyle = cars.fuel > 0.3 ? "#2f9e44" : "#e03131"; x.fillRect(30, 24, 130 * cars.fuel, 10); T.txt(x, "fuel", 180, 29, 13, "#ffe9a8", "left");
     if (drive === 1) { cars.x += 70 * dt; cars.fuel = Math.max(0, 1 - (cars.x - 60) / 300); if (cars.fuel <= 0.02 || cars.x >= 330) { drive = 0; ph = 3; L.btns([]); L.step(3, 4, "No fuel! Where can Bertha buy fuel? Tap the shop.", "Hết nhiên liệu! Bertha mua nhiên liệu ở đâu? Chạm vào cửa hàng."); L.word("pharmacy", "💊", "hiệu thuốc"); L.fb("The fuel is low…"); } }
     else if (drive === 2) { cars.x += 90 * dt; if (cars.x > 520) cars.fuel = cars.fuel; if (cars.x >= 566) { drive = 0; ph = 5; L.fb("🎉 Bertha arrives in Pforzheim after about 106 km!"); setTimeout(step4, 2200); } } }
@@ -496,7 +496,7 @@ LABS.stephenson = function (L) {
 LABS.wright = function (L) {
   const { x } = L.stage({ title: "Test the wings" }), W = 640, H = 360, T = LAB3;
   let mode = "tunnel", ph = 0, sel = -1, fan = 0, lift = 0, tested = [false, false], parts = Array.from({ length: 36 }, (_, i) => [T.rnd(i + 1) * 380, T.rnd(i + 30) * 200, 80 + T.rnd(i + 70) * 60]);
-  const G = { x: 0, y: 0, w: 0, t: 0, ok: [false, false], tries: 0 }, RING = [[-95, 220], [105, 470]], SPEED = 105;
+  const G = { x: 0, y: 0, w: 0, t: 0, ok: [false, false], tries: 0 }, RING = [[-80, 200], [60, 540]], SPEED = 90;
   let knob = 0, dragK = false, flightT = 0, flying = false, fly = 0;
   function wing(X, Y, curved, s) { x.save(); x.translate(X, Y); x.scale(s, s); x.fillStyle = "#e8d9a8"; x.strokeStyle = "#7a5a2a"; x.lineWidth = 2; x.beginPath(); if (curved) { x.moveTo(-60, 4); x.quadraticCurveTo(-20, -26, 60, 6); x.quadraticCurveTo(0, -8, -60, 4); } else { x.moveTo(-60, 0); x.lineTo(60, 0); x.lineTo(60, 4); x.lineTo(-60, 4); } x.closePath(); x.fill(); x.stroke(); x.restore(); }
   function tunnelDraw(t, dt) {
@@ -510,12 +510,12 @@ LABS.wright = function (L) {
     const target = fan && sel >= 0 ? (sel === 1 ? 8 : 3) : 0; lift += (target - lift) * Math.min(1, dt * 2.2); }
   function glideDraw(t, dt) {
     T.grad(x, 0, 0, W, H, "#7fc3ee", "#cfe9f8"); const cam = G.y; for (let i = 0; i < 8; i++) { x.fillStyle = "rgba(255,255,255,.7)"; const Y = ((i * 120 - cam * 0.5) % 480 + 480) % 480 - 60; x.beginPath(); x.ellipse(60 + (i * 97) % 560, Y, 50, 14, 0, 0, 7); x.fill(); }
-    RING.forEach(([rx, ry], i) => { const Y = 300 - (ry - cam), X = 320 + rx; if (Y < -40 || Y > 420) return; x.strokeStyle = G.ok[i] ? "#51cf66" : "#ffd43b"; x.lineWidth = 7; x.beginPath(); x.ellipse(X, Y, 44, 14, 0, 0, 7); x.stroke(); T.txt(x, i + 1, X, Y - 26, 18, "#13315c"); });
+    RING.forEach(([rx, ry], i) => { const Y = 300 - (ry - cam), X = 320 + rx; if (Y < -40 || Y > 420) return; x.strokeStyle = G.ok[i] ? "#51cf66" : "#ffd43b"; x.lineWidth = 7; x.beginPath(); x.ellipse(X, Y, 54, 16, 0, 0, 7); x.stroke(); T.txt(x, i + 1, X, Y - 26, 18, "#13315c"); });
     const X = 320 + G.x; x.save(); x.translate(X, 300); x.rotate(knob * 0.35); x.fillStyle = "#e8d9a8"; x.strokeStyle = "#7a5a2a"; x.lineWidth = 2; x.fillRect(-70, -6, 140, 12); x.strokeRect(-70, -6, 140, 12); x.fillStyle = knob < 0 ? "#ff8787" : "#e8d9a8"; x.fillRect(-72, -6 - Math.max(0, -knob) * 6, 30, 12); x.fillStyle = knob > 0 ? "#ff8787" : "#e8d9a8"; x.fillRect(42, -6 - Math.max(0, knob) * 6, 30, 12); x.fillStyle = "#5a3f28"; x.fillRect(-6, -22, 12, 48); T.disc(x, 0, 28, 7, "#c92a2a"); x.restore();
     // cần vặn cánh
     x.fillStyle = "#2c365f"; L.rr(x, 90, 336, 460, 16, 8); x.fill(); T.disc(x, 320 + knob * 220, 344, 22, "#ffd43b", "#7a5a12", 3); T.txt(x, "twist ◀", 70, 344, 12, "#13315c", "right"); T.txt(x, "▶ twist", 570, 344, 12, "#13315c", "left");
-    if (flying) { G.t += dt; G.y += SPEED * dt; G.x += 100 * knob * dt; G.x = Math.max(-260, Math.min(260, G.x));
-      RING.forEach(([rx, ry], i) => { if (!G.ok[i] && G.y >= ry && G.y - SPEED * dt < ry) { if (Math.abs(G.x - rx) < 52) { G.ok[i] = true; L.fb("✅ Ring " + (i + 1) + "!"); } else { G.miss = i + 1; } } });
+    if (flying) { G.t += dt; G.y += SPEED * dt; G.x += 110 * knob * dt; G.x = Math.max(-260, Math.min(260, G.x));
+      RING.forEach(([rx, ry], i) => { if (!G.ok[i] && G.y >= ry && G.y - SPEED * dt < ry) { if (Math.abs(G.x - rx) < 70) { G.ok[i] = true; L.fb("✅ Ring " + (i + 1) + "!"); } else { G.miss = i + 1; } } });
       if (G.miss) { flying = false; G.tries++; L.fb("Missed ring " + G.miss + ". Try again 🙂" + (G.tries >= 2 ? (G.ok[0] ? " Twist right a lot." : " Twist left first.") : "")); G.x = 0; G.y = 0; G.ok = [false, false]; G.miss = 0; knob = 0; L.btns([["✈️ Fly again", () => { flying = true; L.btns([]); }, "ok"]]); }
       else if (G.ok[0] && G.ok[1]) { flying = false; setTimeout(step3, 1200); L.fb("🎉 Both rings! You steer with wing warping."); } } }
   function flyDraw(t, dt) {
@@ -533,8 +533,9 @@ LABS.wright = function (L) {
     move(X, Y, held) { if (dragK && held) { knob = Math.max(-1, Math.min(1, (X - 320) / 220)); } },
     up() { dragK = false; } });
   function step2() { mode = "glide"; ph = 2; fan = 0; L.step(2, 4, "Twist the wings to turn. Fly through ring 1, then ring 2.", "Vặn cánh để rẽ. Bay qua vòng 1, rồi vòng 2."); L.word("twist", "🌀", "vặn"); L.word("glider", "🪁", "tàu lượn"); L.fb("Drag the yellow knob left or right."); L.btns([["✈️ Fly!", () => { flying = true; L.btns([]); }, "ok"]]); }
-  function step3() { mode = "flight"; ph = 3; fly = 0; flying = false; L.step(3, 4, "17 December 1903. The Flyer takes off!", "Ngày 17/12/1903. Máy bay Flyer cất cánh!"); L.btns([["✈️ Take off", () => { flying = true; L.btns([]); }, "ok"]]); }
+  function step3() { mode = "flight"; ph = 3; fly = 0; flying = false; L.fb(""); L.step(3, 4, "17 December 1903. The Flyer takes off!", "Ngày 17/12/1903. Máy bay Flyer cất cánh!"); L.btns([["✈️ Take off", () => { flying = true; L.btns([]); }, "ok"]]); }
   function ask12() { LAB3.ch(L, "How long was the first flight?", "Chuyến bay đầu tiên kéo dài bao lâu?", [["12 seconds", true, "Yes! 12 seconds, and the world changed."], ["12 minutes", false, "It was much shorter 🙂"], ["12 hours", false, "It was much shorter 🙂"]], step4); }
   function step4() { L.step(4, 4, "Wings lift the plane up into the … ?", "Cánh nâng máy bay lên …?"); LAB3.ch(L, "Wings lift the plane up into the …", "Cánh nâng máy bay lên …", [["air", true, "Yes! Wings lift the plane up into the air."], ["sea", false, "A plane flies, it doesn't swim 🙂"], ["ground", false, "Up, not down 🙂"]], L.finish); }
+  L.setKnob = v => { knob = v; };   // chỉ để kiểm thử tự động
   L.dbg = () => ({ ph, mode, sel, tested, knob, flying, G: { x: G.x, y: G.y, ok: G.ok }, cards: [[135, 320], [325, 320]], fanBtn: true });
 };
