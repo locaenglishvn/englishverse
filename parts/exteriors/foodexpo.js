@@ -24,7 +24,7 @@ const FOOD_GFX = {
   }
 };
 EXTERIORS_EXTRA["foodexpo"] = function (g, P) {
-  const W = P.w, D = P.d, H = 8, FZ = D / 2, CREAM = 0xfff4e6, ORANGE = 0xe8590c, GOLD = 0xe0b13a, SILV = new THREE.MeshLambertMaterial({ color: 0xdfe5ea, emissive: 0x2e3238 });
+  const W = P.w, D = P.d, H = 8, FZ = D / 2, CREAM = 0xfff4e6, ORANGE = 0xe8590c, GOLD = 0xe0b13a, SILV = new THREE.MeshLambertMaterial({ color: 0xb4bec8, emissive: 0x1a1d22 });
   lb(g, W, H, D, CREAM, 0, H / 2, 0);
   lb(g, W + 0.3, 0.7, D + 0.3, 0xb08968, 0, 0.35, 0);   // chân tường gỗ
   [W / 2 + 0.04, -W / 2 - 0.04].forEach(x => [2.4, 4.6, 6.6].forEach(y => lb(g, 0.06, 0.18, D, 0xf0dcc0, x, y, 0))); [2.4, 4.6, 6.6].forEach(y => lb(g, W, 0.18, 0.06, 0xf0dcc0, 0, y, -FZ - 0.04));
