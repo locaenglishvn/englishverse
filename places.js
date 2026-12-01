@@ -247,7 +247,10 @@ const CITY = [
     color: 0x1c8fa8, roof: 0x2bb3c0, awning: 0x4dd0e1, floor: 0x2b6f86, wall: 0x0b4a63, goods: [], keeper: null, sells: [] },
   // 01/12: Earth & Nature Center (ô đất cũ "Orchard"): thời tiết, địa lý, môi trường, bốn mùa + vòng tuần hoàn nước
   { id: "nature", name: "Earth & Nature Center", type: "nature center", x: -125, z: 80, w: 20, d: 18, door: "north", exterior: "naturecenter", layout: "naturehall", size: { w: 50, d: 60, h: 14 },
-    color: 0x6bbf59, roof: 0x4f9d3a, awning: 0x94d36b, floor: 0xcfe6c4, wall: 0xe9f5e1, goods: [], keeper: null, sells: [] }
+    color: 0x6bbf59, roof: 0x4f9d3a, awning: 0x94d36b, floor: 0xcfe6c4, wall: 0xe9f5e1, goods: [], keeper: null, sells: [] },
+  // 01/12: GREEN GARDEN – cổng vườn gỗ dây leo cạnh Green Farm, phía đông, quay ra đường vành đai x = -47 (SPOT farm giữ nguyên); vào là khu vườn lớn 80 × 80 m học trái cây, rau củ, hoa, bộ phận cây, dụng cụ
+  { id: "greengarden", name: "Green Garden", type: "garden", x: -55, z: 80, w: 16, d: 6, door: "east", exterior: "gardengate", layout: "greengardenhall", size: { w: 80, d: 80, h: 20 },
+    color: 0xd3f9d8, roof: 0x2f9e44, awning: 0x51cf66, floor: 0x8ec97a, wall: 0xd3f9d8, goods: [], keeper: null, sells: [] }
 ];
 
 /* ĐỊA ĐIỂM NGOÀI TRỜI (không có nhà, đi thẳng vào): x, z = tâm khu; keys = từ khóa khi hỏi "Where is …?" */
@@ -1506,6 +1509,73 @@ const VOCAB = {
     { w: "evaporation", pic: "♨️", pos: "noun", kind: "thing", at: "seasons", say: "It's evaporation.", ex: "In evaporation, water goes up as vapour." },
     { w: "condensation", pic: "🫧", pos: "noun", kind: "thing", at: "seasons", say: "It's condensation.", ex: "Condensation makes the clouds." },
     { w: "precipitation", pic: "🌧️", pos: "noun", kind: "thing", at: "seasons", say: "It's precipitation.", ex: "Rain and snow are precipitation." },
-    { w: "water cycle", pic: "🔁", pos: "noun", kind: "thing", at: "seasons", say: "It's a water cycle.", ex: "The water cycle never stops." }
+    { w: "water cycle", pic: "🔁", pos: "noun", kind: "thing", at: "seasons", say: "It's a water cycle.", ex: "The water cycle never stops." },
+  ],
+  // GREEN GARDEN (01/12): 59 món, khớp chỗ bày trong parts/interiors/greengarden.js (anchors lấy theo thứ tự trong từng khu)
+  greengarden: [
+    // vườn cây ăn quả (fruit)
+    { w: "apple",         pic: "🍎", pos: "noun", kind: "food",   at: "fruit", say: "It's an apple.",            ex: "The apple tree has red apples." },
+    { w: "orange",        pic: "🍊", pos: "noun", kind: "food",   at: "fruit", say: "It's an orange.",           ex: "An orange is sweet and juicy." },
+    { w: "banana",        pic: "🍌", pos: "noun", kind: "food",   at: "fruit", say: "It's a banana.",            ex: "Monkeys love a ripe banana." },
+    { w: "mango",         pic: "🥭", pos: "noun", kind: "food",   at: "fruit", say: "It's a mango.",             ex: "I like a sweet yellow mango." },
+    { w: "grape",         pic: "🍇", pos: "noun", kind: "food",   at: "fruit", say: "It's a grape.",             ex: "A grape grows on the vine." },
+    { w: "strawberry",    pic: "🍓", pos: "noun", kind: "food",   at: "fruit", say: "It's a strawberry.",        ex: "The strawberry is small and red." },
+    { w: "watermelon",    pic: "🍉", pos: "noun", kind: "food",   at: "fruit", say: "It's a watermelon.",        ex: "We eat a cold watermelon in summer." },
+    { w: "pineapple",     pic: "🍍", pos: "noun", kind: "food",   at: "fruit", say: "It's a pineapple.",         ex: "A pineapple has a crown of leaves." },
+    { w: "papaya",        pic: "🍈", pos: "noun", kind: "food",   at: "fruit", say: "It's a papaya.",            ex: "The papaya is orange inside." },
+    { w: "lychee",        pic: "🔴", pos: "noun", kind: "food",   at: "fruit", say: "It's a lychee.",            ex: "A lychee has red, rough skin." },
+    { w: "peach",         pic: "🍑", pos: "noun", kind: "food",   at: "fruit", say: "It's a peach.",             ex: "The peach is soft and pink." },
+    { w: "coconut",       pic: "🥥", pos: "noun", kind: "food",   at: "fruit", say: "It's a coconut.",           ex: "A coconut grows on a tall palm tree." },
+    { w: "dragon fruit",  pic: "🐉", pos: "noun", kind: "food",   at: "fruit", say: "It's a dragon fruit.",      ex: "A dragon fruit is pink outside." },
+    { w: "cherry",        pic: "🍒", pos: "noun", kind: "food",   at: "fruit", say: "It's a cherry.",            ex: "A red cherry is on the top of the cake." },
+    { w: "lemon",         pic: "🍋", pos: "noun", kind: "food",   at: "fruit", say: "It's a lemon.",             ex: "A lemon is yellow and sour." },
+    // luống rau củ (veg)
+    { w: "carrot",        pic: "🥕", pos: "noun", kind: "food",   at: "veg", say: "It's a carrot.",            ex: "Rabbits like to eat a carrot." },
+    { w: "cabbage",       pic: "🥬", pos: "noun", kind: "food",   at: "veg", say: "It's a cabbage.",           ex: "The cabbage is big and green." },
+    { w: "tomato",        pic: "🍅", pos: "noun", kind: "food",   at: "veg", say: "It's a tomato.",            ex: "A tomato is red and round." },
+    { w: "corn",          pic: "🌽", pos: "noun", kind: "food",   at: "veg", say: "It's corn.",                ex: "The corn is tall and yellow." },
+    { w: "potato",        pic: "🥔", pos: "noun", kind: "food",   at: "veg", say: "It's a potato.",            ex: "We cook a potato and eat it with rice." },
+    { w: "onion",         pic: "🧅", pos: "noun", kind: "food",   at: "veg", say: "It's an onion.",            ex: "An onion can make you cry." },
+    { w: "chili",         pic: "🌶️", pos: "noun", kind: "food",   at: "veg", say: "It's a chili.",             ex: "The red chili is very hot." },
+    { w: "pumpkin",       pic: "🎃", pos: "noun", kind: "food",   at: "veg", say: "It's a pumpkin.",           ex: "A pumpkin is big and orange." },
+    { w: "bean",          pic: "🫘", pos: "noun", kind: "food",   at: "veg", say: "It's a bean.",              ex: "Every bean grows in a pod." },
+    { w: "cucumber",      pic: "🥒", pos: "noun", kind: "food",   at: "veg", say: "It's a cucumber.",          ex: "A cucumber is cool and green." },
+    { w: "garlic",        pic: "🧄", pos: "noun", kind: "food",   at: "veg", say: "It's garlic.",              ex: "Garlic has a strong smell." },
+    { w: "eggplant",      pic: "🍆", pos: "noun", kind: "food",   at: "veg", say: "It's an eggplant.",         ex: "An eggplant is purple and shiny." },
+    { w: "lettuce",       pic: "🥗", pos: "noun", kind: "food",   at: "veg", say: "It's lettuce.",             ex: "We put lettuce in a salad." },
+    { w: "broccoli",      pic: "🥦", pos: "noun", kind: "food",   at: "veg", say: "It's broccoli.",            ex: "Broccoli looks like a small tree." },
+    // vườn hoa & cây (flower)
+    { w: "sunflower",     pic: "🌻", pos: "noun", kind: "plant",  at: "flower", say: "It's a sunflower.",         ex: "A sunflower turns to the sun." },
+    { w: "rose",          pic: "🌹", pos: "noun", kind: "plant",  at: "flower", say: "It's a rose.",              ex: "A red rose has sharp thorns." },
+    { w: "tulip",         pic: "🌷", pos: "noun", kind: "plant",  at: "flower", say: "It's a tulip.",             ex: "The pink tulip is in the pot." },
+    { w: "orchid",        pic: "🪻", pos: "noun", kind: "plant",  at: "flower", say: "It's an orchid.",           ex: "An orchid is a beautiful flower." },
+    { w: "daisy",         pic: "🌼", pos: "noun", kind: "plant",  at: "flower", say: "It's a daisy.",             ex: "A white daisy has a yellow center." },
+    { w: "cactus",        pic: "🌵", pos: "noun", kind: "plant",  at: "flower", say: "It's a cactus.",            ex: "A cactus lives in the desert." },
+    { w: "bamboo",        pic: "🎋", pos: "noun", kind: "plant",  at: "flower", say: "It's bamboo.",              ex: "Pandas eat bamboo." },
+    { w: "grass",         pic: "🌾", pos: "noun", kind: "plant",  at: "flower", say: "It's grass.",               ex: "The cow eats green grass." },
+    { w: "mushroom",      pic: "🍄", pos: "noun", kind: "plant",  at: "flower", say: "It's a mushroom.",          ex: "A red mushroom grows in the shade." },
+    { w: "fern",          pic: "☘️", pos: "noun", kind: "plant",  at: "flower", say: "It's a fern.",              ex: "A fern has long green leaves." },
+    // bộ phận cây (plant)
+    { w: "root",          pic: "🫚", pos: "noun", kind: "plant",  at: "plant", say: "It's a root.",              ex: "The root drinks water from the soil." },
+    { w: "stem",          pic: "🌱", pos: "noun", kind: "plant",  at: "plant", say: "It's a stem.",              ex: "The stem holds up the flower." },
+    { w: "leaf",          pic: "🍃", pos: "noun", kind: "plant",  at: "plant", say: "It's a leaf.",              ex: "A green leaf makes food from sunlight." },
+    { w: "seed",          pic: "🌰", pos: "noun", kind: "plant",  at: "plant", say: "It's a seed.",              ex: "Plant a seed and it will grow." },
+    { w: "bud",           pic: "🌸", pos: "noun", kind: "plant",  at: "plant", say: "It's a bud.",               ex: "A flower bud opens in spring." },
+    { w: "bark",          pic: "🪵", pos: "noun", kind: "plant",  at: "plant", say: "It's bark.",                ex: "Bark protects the tree." },
+    { w: "branch",        pic: "🌲", pos: "noun", kind: "plant",  at: "plant", say: "It's a branch.",            ex: "A bird sits on the branch." },
+    { w: "petal",         pic: "🌺", pos: "noun", kind: "plant",  at: "plant", say: "It's a petal.",             ex: "Every petal is soft and pink." },
+    { w: "trunk",         pic: "🌳", pos: "noun", kind: "plant",  at: "plant", say: "It's a trunk.",             ex: "The tree trunk is thick and strong." },
+    { w: "vine",          pic: "🌿", pos: "noun", kind: "plant",  at: "plant", say: "It's a vine.",              ex: "The vine climbs up the wall." },
+    { w: "thorn",         pic: "🌹", pos: "noun", kind: "plant",  at: "plant", say: "It's a thorn.",             ex: "Be careful! The thorn is sharp." },
+    // nhà kho & dụng cụ (tools)
+    { w: "rake",          pic: "🧹", pos: "noun", kind: "tool",   at: "tools", say: "It's a rake.",              ex: "Use a rake to clean the leaves." },
+    { w: "wheelbarrow",   pic: "🛒", pos: "noun", kind: "tool",   at: "tools", say: "It's a wheelbarrow.",       ex: "Put the soil in the wheelbarrow." },
+    { w: "scarecrow",     pic: "🧑‍🌾", pos: "noun", kind: "thing",  at: "tools", say: "It's a scarecrow.",         ex: "A scarecrow keeps the birds away." },
+    { w: "compost bin",   pic: "🍂", pos: "noun", kind: "thing",  at: "tools", say: "It's a compost bin.",       ex: "Old leaves go into the compost bin." },
+    { w: "hose",          pic: "🚿", pos: "noun", kind: "tool",   at: "tools", say: "It's a hose.",              ex: "Use the hose to water the flowers." },
+    { w: "spade",         pic: "⛏️", pos: "noun", kind: "tool",   at: "tools", say: "It's a spade.",             ex: "Dig a hole with a spade." },
+    { w: "bucket",        pic: "🪣", pos: "noun", kind: "tool",   at: "tools", say: "It's a bucket.",            ex: "Fill the bucket with water." },
+    { w: "basket",        pic: "🧺", pos: "noun", kind: "tool",   at: "tools", say: "It's a basket.",            ex: "Pick the fruit and put it in the basket." },
+    { w: "beehive",       pic: "🐝", pos: "noun", kind: "thing",  at: "tools", say: "It's a beehive.",           ex: "Bees live in the beehive." }
   ]
 };
