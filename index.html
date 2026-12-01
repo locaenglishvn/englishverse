@@ -1682,7 +1682,7 @@ function targets() {
     return { name: n, say: n, keys: I.keys.concat(I.job ? [I.job.toLowerCase()] : []), x: P ? P.doorPos.x : L.x, z: P ? P.doorPos.z : L.z, npc: true, inName: P && P.name }; });
   const ENTRY = { zoo: -12, farm: -12, stadium: 14, power: 11, airfield: 11, market: -1, busstop: 1.5, park: -10, lake: -22 };   // đứng ở lối vào khu ngoài trời
   const spots = SPOTS.map(S => ({ name: S.name, say: "the " + S.name.replace("City ", "").replace("Green ", "").toLowerCase(), keys: S.keys.concat([S.name.toLowerCase()]), x: S.x, z: S.z + (ENTRY[S.type] || 0) }));
-  const city = CITY.filter(P => P.doorPos).sort((a, b) => (b.id === "home") - (a.id === "home")).map(P => ({ name: P.name, say: P.type === "home" ? "your home" : "the " + P.type.replace("townhall", "town hall").replace("clothes", "clothes shop"), keys: P.name.toLowerCase().split(" ").filter(w => w.length > 3).concat([P.type, P.type === "townhall" ? "town hall" : P.type]), x: P.doorPos.x, z: P.doorPos.z }));
+  const city = CITY.filter(P => P.doorPos).sort((a, b) => (b.id === "home") - (a.id === "home")).map(P => ({ name: P.name, say: P.type === "home" ? "your home" : "the " + P.type.replace("townhall", "town hall").replace("clothes", "clothes shop"), keys: P.name.toLowerCase().split(" ").filter(w => w.length > 3).concat([P.type, P.type === "townhall" ? "town hall" : P.type], P.keys || []), x: P.doorPos.x, z: P.doorPos.z }));
   return npcs.concat(PLACES, spots, city);   // địa điểm thành phố: dẫn tới trước cửa
 }
 let goal = null;   // nơi người chơi đang được dẫn tới

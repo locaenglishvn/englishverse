@@ -255,10 +255,10 @@ const CITY = [
   { id: "foodexpo", name: "World Food Expo", type: "food exhibition center", x: -86, z: 43, w: 21, d: 28, door: "south", exterior: "foodexpo", layout: "foodhall", size: { w: 76, d: 72, h: 14 },
     color: 0xfff4e6, roof: 0xe8590c, awning: 0xfab005, floor: 0xf1e4cf, wall: 0xfff9f0, goods: [], keeper: null, sells: [] },
   // 01/12: GREEN GARDEN – cổng vườn gỗ dây leo cạnh Green Farm, phía đông, quay ra đường vành đai x = -47 (SPOT farm giữ nguyên); vào là khu vườn lớn 80 × 80 m học trái cây, rau củ, hoa, bộ phận cây, dụng cụ
-  { id: "greengarden", name: "Green Garden", type: "garden", x: -55, z: 80, w: 16, d: 6, door: "east", exterior: "gardengate", layout: "greengardenhall", size: { w: 80, d: 80, h: 20 },
+  { id: "greengarden", name: "Green Garden", type: "garden", x: -55, z: 80, w: 16, d: 6, door: "east", exterior: "gardengate", keys: ["farm", "vegetable", "fruit", "flower"], layout: "greengardenhall", size: { w: 80, d: 80, h: 20 },
     color: 0xd3f9d8, roof: 0x2f9e44, awning: 0x51cf66, floor: 0x8ec97a, wall: 0xd3f9d8, goods: [], keeper: null, sells: [] },
   // 01/12: CITY ZOO lớn – cổng sở thú cạnh SPOT zoo (giữ nguyên), phía tây, quay ra đường vành đai x = 47; vào là công viên thú 90 × 90 m (thú cử động)
-  { id: "bigzoo", name: "City Zoo Park", type: "big zoo", x: 55, z: 80, w: 16, d: 6, door: "west", exterior: "zoogate", layout: "zoohall", size: { w: 90, d: 90, h: 20 },
+  { id: "bigzoo", name: "City Zoo Park", type: "big zoo", x: 55, z: 80, w: 16, d: 6, door: "west", exterior: "zoogate", keys: ["zoo", "animal"], layout: "zoohall", size: { w: 90, d: 90, h: 20 },
     color: 0xfff3bf, roof: 0xe8590c, awning: 0xfab005, floor: 0x8ec97a, wall: 0xfff3bf, goods: [], keeper: null, sells: [] }
 ];
 
