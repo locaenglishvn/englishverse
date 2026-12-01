@@ -55,3 +55,4 @@ Khôi phục: `git revert <mã merge lỗi>` (gỡ 1 đợt) hoặc đưa `main`
 | 2026-11-28 | `bb582b6` | PR #98 – đề xuất nhiệm vụ bản 1 (trước bản 2 + tab Lan truyền) | ✅ |
 | 2026-11-30 | `c275a2c` | PR #103 – bàn giao phiên 26–30/11 (trước khi dựng Grand Archive + Đền Danh Nhân, dời nhà ga) | ✅ |
 | 2026-12-01 | `72553ea` | Mốc trước khi gộp phiên 01/12 (Science Lab, Xưởng Phát Minh, Vườn Khoa Học, Đài Thiên Văn + Mặt Trăng, Codebreak, nhiệm vụ về đúng nơi, câu kiến thức, cổng chương 80%, xáo đáp án NPC) | ✅ |
+| 2026-12-01 | `85a6f55` | Mốc trước đợt 2 phiên 01/12 (thí nghiệm riêng 36 danh nhân, khối bóng, Sổ Tri Thức, góc trưng bày trong nhà) | ✅ |
