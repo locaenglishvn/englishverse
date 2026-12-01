@@ -68,6 +68,28 @@ EXTERIORS_EXTRA["gardengate"] = function (g, P) {
   [[-3.2, 0xff6b6b], [-2.8, 0xffa94d], [-2.4, 0xfcc419]].forEach(([x, c]) => { ball(0.2, c, x, 0.95, 3.2); ball(0.2, c, x + 0.05, 0.95, 3.45); });
   const em = (e, x, y, z, s) => { const sp = emojiSprite(e, s); sp.position.set(x, y, z); g.add(sp); };
   em("🍎", -0.6, 1.6, 4.0, 0.9); em("🥕", 0.7, 1.4, 4.0, 0.9); em("🌻", 3.9, 1.7, 2.6, 1.1);
-  return { solids: [[-R, 0, 0.4, 0.4], [R, 0, 0.4, 0.4], [-5.9, -0.2, 2.3, 1.1], [5.9, -0.2, 2.3, 1.1], [0, -1.15, R, 0.25], [-2.8, 3.2, 0.9, 0.5], [-8.3, 1.6, 0.2, 0.2], [8.3, 1.6, 0.2, 0.2], [-6.8, -2.3, 0.4, 0.4], [6.2, -2.4, 0.4, 0.4]],
-    door: [0, 2.6], map: [[0, 0, W, D]] };
+  // ---- 01/12 đợt 4: bỏ Green Farm cũ → CẢ Ô ĐẤT phía sau cổng thành khu vườn rào cây (enclosure.js); nhìn từ ngoài / từ trên trời ----
+  const ENC = typeof ENCLOSE !== "undefined" ? ENCLOSE.build(g, { x0: -24, x1: 13, z0: -41, z1: -0.2, gap: [-8.1, 8.1] }) : [];
+  if (ENC.length) { const K = ENCLOSE.kit(g);
+    K.flat(36.6, 39.4, 0x8ccf6e, -5.5, -20.7, 0.02);   // thảm cỏ trong vườn
+    K.flat(2.4, 37, 0xdcd6c8, 0, -20, 0.03); K.flat(36, 2.2, 0xdcd6c8, -5.5, -20, 0.031);   // lối đá chữ thập
+    [-21, -16, -11, -6].forEach((x, i) => [-37, -32, -26].forEach((z, j) => K.fruitTree(x, z, 1 + ((i + j) % 2) * 0.15, [0xe03131, 0xfd7e14, 0xfcc419][(i + j) % 3])));   // vườn cây ăn quả
+    for (let k = 0; k < 6; k++) { const z = -37.5 + k * 2.6; K.flat(8.4, 1.3, 0x7a5230, 6.8, z, 0.035);   // luống rau
+      for (let i = 0; i < 8; i++) { K.ball(0.32, k % 2 ? 0x40c057 : 0x2f9e44, 3.2 + i * 1.03, 0.2, z, 0.7); if ((i + k) % 3 === 0) K.ball(0.14, [0xfd7e14, 0xe03131, 0xfab005][k % 3], 3.2 + i * 1.03, 0.45, z + 0.25); } }
+    [-20, -13.5, -7].forEach((x, i) => [-16, -12.5, -9, -5.5].forEach((z, j) => { K.flat(5, 2.2, 0x5c4033, x, z, 0.035);   // luống hoa
+      for (let a = 0; a < 6; a++) K.ball(0.26, [0xff6b6b, 0xffd43b, 0xf783ac, 0xffffff, 0xb197fc, 0xff922b][(a + i * 2 + j) % 6], x - 2 + a * 0.8, 0.28, z + ((a % 2) - 0.5) * 0.7); }));
+    // nhà kính (khung trắng, kính trong) góc trước phải
+    { const GX = 7.5, GZ = -11, gw = 7, gd = 9, gh = 3.2, glass = new THREE.MeshLambertMaterial({ color: 0xd0f0ff, transparent: true, opacity: 0.45 });
+      lb(g, gw, gh, gd, glass, GX, gh / 2, GZ); const rf = new THREE.Mesh(new THREE.CylinderGeometry(gw / 2, gw / 2, gd, 3, 1), glass); rf.rotation.set(Math.PI / 2, 0, Math.PI / 2); rf.scale.set(1, 1, 0.45); rf.position.set(GX, gh + 0.4, GZ); g.add(rf);
+      [-gw / 2, 0, gw / 2].forEach(dx => [-gd / 2, 0, gd / 2].forEach(dz => lb(g, 0.1, gh, 0.1, 0xffffff, GX + dx, gh / 2, GZ + dz)));
+      lb(g, gw, 0.1, 0.1, 0xffffff, GX, gh, GZ - gd / 2); lb(g, gw, 0.1, 0.1, 0xffffff, GX, gh, GZ + gd / 2); lb(g, 0.12, 0.12, gd, 0xffffff, GX, gh + 1.4, GZ);
+      for (let i = 0; i < 4; i++) { lb(g, 1.2, 0.6, 7, 0x8d5a2b, GX - 2.4 + i * 1.6, 0.3, GZ); for (let k = 0; k < 5; k++) K.ball(0.3, k % 2 ? 0x51cf66 : 0x2b8a3e, GX - 2.4 + i * 1.6, 0.8, GZ - 2.8 + k * 1.4); } }
+    // cối xay gió (góc trước trái) + ao nhỏ
+    { const WX = -20; lc(g, 0.9, 1.4, 6, 0xf8f9fa, WX, 3, -3.4, 8); const cap = new THREE.Mesh(new THREE.ConeGeometry(1.3, 1.6, 8), mat(0xc92a2a)); cap.position.set(WX, 6.8, -3.4); g.add(cap);
+      [0, 1, 2, 3].forEach(i => { const b = lb(g, 0.35, 4.4, 0.06, 0xfff4e6, WX, 5.6, -2.3); b.rotation.z = i * Math.PI / 4 + 0.3; }); lb(g, 0.9, 1.4, 0.08, 0x8d5a2b, WX, 0.7, -2.4); }
+    K.disc(2.6, 0x4dabf7, -13.5, -29.5); K.disc(3.0, 0xb4ab9a, -13.5, -29.5, 0.022);
+    K.em("🍎", -13.5, 5.2, -32, 2.2); K.em("🥕", 7, 2.6, -31, 1.8); K.em("🌷", -13.5, 2.4, -10.5, 1.8); K.em("🍅", 7.5, 5.6, -11, 1.8);
+  }
+  return { solids: [...ENC, [-R, 0, 0.4, 0.4], [R, 0, 0.4, 0.4], [-5.9, -0.2, 2.3, 1.1], [5.9, -0.2, 2.3, 1.1], [0, -1.15, R, 0.25], [-2.8, 3.2, 0.9, 0.5], [-8.3, 1.6, 0.2, 0.2], [8.3, 1.6, 0.2, 0.2], [-6.8, -2.3, 0.4, 0.4], [6.2, -2.4, 0.4, 0.4]],
+    door: [0, 2.6], map: ENC.length ? [[-5.5, -20.6, 37, 41.2]] : [[0, 0, W, D]] };
 };

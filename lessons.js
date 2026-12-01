@@ -1125,7 +1125,7 @@ const LESSONS = [
   ]
 },
 {
-  name: "Zoe – Zookeeper", color: 0x5c940d, x: 80, z: 68,
+  name: "Zoe – Zookeeper", color: 0x5c940d, x: 51.5, z: 70.4,   // 01/12 đợt 4: bỏ City Zoo cũ → đứng cạnh cổng City Zoo Park
   steps: [
     { say: "Welcome to the zoo! Which animal do you want to see?",
       card: { w: "elephant", pic: "🐘", ex: "I want to see the elephants." },
@@ -1148,7 +1148,7 @@ const LESSONS = [
   ]
 },
 {
-  name: "Farmer Joe – Farmer", color: 0x8d5a2b, x: -80, z: 68,
+  name: "Farmer Joe – Farmer", color: 0x8d5a2b, x: -51.5, z: 70.4,   // 01/12 đợt 4: bỏ Green Farm cũ → đứng cạnh cổng Green Garden
   steps: [
     { say: "Good morning! Can you help me water the vegetables?",
       card: { w: "water the plants", pic: "🪴", ex: "I water the plants every morning." },
@@ -4095,5 +4095,16 @@ const LESSONS = [
         { t: "I will turning off the light.", ok: false, fb: "Sau “will” dùng “turn off”." },
         { t: "I will turn off light the.", ok: false, fb: "Thứ tự từ: “turn off the light”." } ] }
   ]
-}
+},
+/* ===== 01/12 đợt 4: NPC CÔNG XƯỞNG CƠ KHÍ (place: "workshop") – thêm ngay dưới dòng này ===== */
+/* ===== hết NPC công xưởng ===== */
+
+
+/* ===== 01/12 đợt 4: NPC WORLD FOOD EXPO (place: "foodexpo") – thêm ngay dưới dòng này ===== */
+/* ===== hết NPC Food Expo ===== */
+
+
+/* ===== 01/12 đợt 4: NPC HEART & MIND CENTER (place: "mindcenter") – thêm ngay dưới dòng này ===== */
+/* ===== hết NPC Heart & Mind ===== */
+
 ];

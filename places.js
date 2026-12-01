@@ -207,8 +207,9 @@ const CITY = [
     color: 0xebfbee, roof: 0x2f9e44, awning: 0x40c057, floor: 0xf1f3f5, wall: 0xf8f9fa, goods: ["🍎", "🍌", "🥛", "🍙", "💧", "🥕"],
     keeper: { name: "Nam – Cashier", color: 0x40c057, greet: "Hi! Shop 24h is open all day and all night. Can I help you?", hint: "Can I have an apple and some water, please?" },
     sells: ["apple", "banana", "water", "riceball", "milk", "lemon_tea", "coconut", "sugarcane"] },
-  { id: "workshop", name: "Fix-It Workshop", type: "workshop", x: 75, z: -86, w: 10, d: 10, door: "north", model: "building_B", layout: "lab",
-    color: 0xf1f3f5, roof: 0x495057, awning: 0xfab005, floor: 0xadb5bd, wall: 0xe9ecef, goods: ["🔧", "🔨", "🪛", "🚲", "⚙️", "🪚"], keeper: null, sells: [] },
+  // 01/12 (đợt 4): FIX-IT WORKSHOP thành CÔNG XƯỞNG CƠ KHÍ LỚN (cả ô khu công nghiệp): phương tiện giao thông + công cụ cơ khí. Nội thất parts/interiors/workshop.js, ngoại thất parts/exteriors/workshop.js
+  { id: "workshop", name: "Fix-It Workshop", type: "mechanical workshop", x: 72, z: -82, w: 38, d: 26, door: "north", exterior: "mechworks", layout: "mechhall", size: { w: 72, d: 64, h: 16 },
+    color: 0xe9ecef, roof: 0x495057, awning: 0xfab005, floor: 0x868e96, wall: 0xdee2e6, goods: [], keeper: null, sells: [] },
   { id: "police", name: "Police Station", type: "police station", x: -62, z: 12, w: 16, d: 12, door: "north", exterior: "police", layout: "policehall", size: { w: 24, d: 30, h: 5 },
     color: 0xe7f5ff, roof: 0x1864ab, awning: 0x1c7ed6, floor: 0xdee2e6, wall: 0xf1f3f5, goods: ["🚓", "🔦", "📋", "🗺️", "🔑", "🚨"], keeper: null, sells: [] },
   { id: "fire", name: "Fire Station", type: "fire station", x: -78, z: 12, w: 10, d: 10, door: "north", exterior: "fire", layout: "firehall", size: { w: 24, d: 32, h: 8 },
@@ -248,6 +249,11 @@ const CITY = [
   // 01/12: Earth & Nature Center (ô đất cũ "Orchard"): thời tiết, địa lý, môi trường, bốn mùa + vòng tuần hoàn nước
   { id: "nature", name: "Earth & Nature Center", type: "nature center", x: -125, z: 80, w: 20, d: 18, door: "north", exterior: "naturecenter", layout: "naturehall", size: { w: 50, d: 60, h: 14 },
     color: 0x6bbf59, roof: 0x4f9d3a, awning: 0x94d36b, floor: 0xcfe6c4, wall: 0xe9f5e1, goods: [], keeper: null, sells: [] },
+  // 01/12 (đợt 4): góc đường sau Bảo tàng, đối diện hông Green Garden (khu Maple Town, phía nam): 2 toà lớn quay mặt về phía nam (Green Garden – chỗ Green Farm cũ)
+  { id: "mindcenter", name: "Heart & Mind Center", type: "personality and emotion center", x: -61, z: 43, w: 21, d: 28, door: "south", exterior: "mindcenter", layout: "mindhall", size: { w: 60, d: 60, h: 14 },
+    color: 0xf3d9fa, roof: 0x9c36b5, awning: 0xf783ac, floor: 0xf8f0fc, wall: 0xfff0f6, goods: [], keeper: null, sells: [] },
+  { id: "foodexpo", name: "World Food Expo", type: "food exhibition center", x: -86, z: 43, w: 21, d: 28, door: "south", exterior: "foodexpo", layout: "foodhall", size: { w: 76, d: 72, h: 14 },
+    color: 0xfff4e6, roof: 0xe8590c, awning: 0xfab005, floor: 0xf1e4cf, wall: 0xfff9f0, goods: [], keeper: null, sells: [] },
   // 01/12: GREEN GARDEN – cổng vườn gỗ dây leo cạnh Green Farm, phía đông, quay ra đường vành đai x = -47 (SPOT farm giữ nguyên); vào là khu vườn lớn 80 × 80 m học trái cây, rau củ, hoa, bộ phận cây, dụng cụ
   { id: "greengarden", name: "Green Garden", type: "garden", x: -55, z: 80, w: 16, d: 6, door: "east", exterior: "gardengate", layout: "greengardenhall", size: { w: 80, d: 80, h: 20 },
     color: 0xd3f9d8, roof: 0x2f9e44, awning: 0x51cf66, floor: 0x8ec97a, wall: 0xd3f9d8, goods: [], keeper: null, sells: [] },
@@ -260,8 +266,6 @@ const CITY = [
 const SPOTS = [
   { id: "busstop",  name: "Bus Stop",    type: "busstop",  x: 104, z: -97, keys: ["bus"] },   // 30/11: dời theo nhà ga lên khu công nghiệp
   { id: "market",   name: "Wet Market",  type: "market",   x: 120, z: 6,   keys: ["market", "fruit"] },
-  { id: "zoo",      name: "City Zoo",    type: "zoo",      x: 80, z: 80,   keys: ["zoo", "animal"] },
-  { id: "farm",     name: "Green Farm",  type: "farm",     x: -80, z: 80,   keys: ["farm", "vegetable"] },
   { id: "stadium",  name: "Stadium",     type: "stadium",  x: 0, z: -110,  keys: ["stadium", "sport", "football"] },
   { id: "power",    name: "Power Plant", type: "power",    x: 75, z: -120,  keys: ["power", "electric"] },
   { id: "park",     name: "Misty Park",  type: "park",     x: 125, z: 82,   keys: ["park", "ghost", "misty"] },
@@ -1635,5 +1639,20 @@ const VOCAB = {
     { w: "paw",           pic: "🐾", pos: "noun", kind: "thing",  at: "care", say: "It's a paw.",               ex: "The cat has a soft paw." },
     { w: "zoo map",       pic: "🗺️", pos: "noun", kind: "thing",  at: "care", say: "It's a zoo map.",           ex: "Look at the zoo map to find the lions." },
     { w: "binoculars",    pic: "🔭", pos: "noun", kind: "tool",   at: "care", say: "They're binoculars.",       ex: "Use binoculars to see the birds." }
+  ],
+  /* ---- 01/12 đợt 4: CÔNG XƯỞNG CƠ KHÍ (parts/interiors/workshop.js) ---- */
+  workshop: [
+  ],
+  /* ---- (ngăn cách: mỗi nơi 1 khối, agent chỉ sửa khối của mình) ----
+     ......
+     ...... */
+  /* ---- 01/12 đợt 4: WORLD FOOD EXPO (parts/interiors/foodexpo.js) ---- */
+  foodexpo: [
+  ],
+  /* ---- (ngăn cách) ----
+     ......
+     ...... */
+  /* ---- 01/12 đợt 4: HEART & MIND CENTER – tính cách & cảm xúc (parts/interiors/mindcenter.js) ---- */
+  mindcenter: [
   ]
 };

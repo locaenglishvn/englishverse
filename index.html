@@ -320,6 +320,7 @@ button{font:inherit;cursor:pointer}
 <script src="parts/interiors/aquarium.js"></script>
 <script src="parts/exteriors/naturecenter.js"></script>
 <script src="parts/interiors/nature.js"></script>
+<script src="parts/exteriors/enclosure.js"></script>
 <script src="parts/exteriors/greengarden.js"></script>
 <script src="parts/interiors/greengarden.js"></script>
 <script src="parts/exteriors/zoo.js"></script>
@@ -332,6 +333,12 @@ button{font:inherit;cursor:pointer}
 <script src="parts/interiors/electronics.js"></script>
 <script src="parts/interiors/observatory.js"></script>
 <script src="parts/interiors/codebreak.js"></script>
+<script src="parts/exteriors/workshop.js"></script>
+<script src="parts/interiors/workshop.js"></script>
+<script src="parts/exteriors/foodexpo.js"></script>
+<script src="parts/interiors/foodexpo.js"></script>
+<script src="parts/exteriors/mindcenter.js"></script>
+<script src="parts/interiors/mindcenter.js"></script>
 <script>
 /* ===== 2. DỰNG CẢNH 3D ===== */
 const scene = new THREE.Scene();
@@ -3407,7 +3414,6 @@ function drawCity(x) {   // vẽ thành phố trong hệ tọa độ thế giớ
   ZONES.forEach(Z => { if (Z.id === "arena") return; x.fillStyle = Z.color; x.fillRect(Z.x0, Z.z0, Z.x1 - Z.x0, Z.z1 - Z.z0); });   // màu nền từng khu
   x.fillStyle = "#e9e2d0"; ROADS.forEach(r => x.fillRect(r.x - r.w / 2, r.z - r.d / 2, r.w, r.d));
   x.fillStyle = "#74c0fc"; x.beginPath(); x.arc(0, 24, 2.7, 0, 7); x.fill(); x.fillStyle = "#1864ab"; x.beginPath(); x.arc(0, 50, 2.5, 0, 7); x.fill();   // đài phun nước, tượng đài
-  x.fillStyle = "#868e96"; x.fillRect(-150, 93, 300, 2);   // đường ray
   x.fillStyle = "#2b8a3e"; x.fillRect(MAZE_GX - 0.5, MAZE_GZ - 7, 1, 14);   // cổng mê cung
   SPOTS.forEach(S => { x.fillStyle = { zoo: "#b2f2bb", farm: "#d9b38c", stadium: "#51cf66", airfield: "#868e96", power: "#ced4da", market: "#ffd8a8", busstop: "#74c0fc", park: "#9aa5b1" }[S.type] || "#ced4da";
     if (S.type === "lake") { x.fillStyle = "#4dabf7"; x.beginPath(); x.arc(S.x, S.z, 18, 0, 7); x.fill(); return; }
