@@ -52,6 +52,7 @@ const LAB_KIT = function (q, api) {
   L.pointer = h => { ptr = h; };
   L.rr = (x, X, Y, w, h, r) => { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); };
   L.emoji = (x, e, X, Y, s) => { x.font = (s || 32) + "px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',system-ui"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(e, X, Y); };
+  L.expose = o => { window.LAB_HOOK = o; };   // cho script kiểm thử gọi thẳng các thao tác (không dùng trong game)
   L.finish = () => { if (!alive) return; alive = false; L.btns([]); L.say(q.say, q.sayVi);
     $("qStep").innerHTML = "✨ <b>" + L.esc(q.say) + "</b>"; L.fb(words.length ? "New words: " + words.map(o => o.w).join(" · ") : "");
     api.done(q, q.say); };
