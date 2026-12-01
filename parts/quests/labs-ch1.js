@@ -9,6 +9,9 @@
   const bar = (L, x, X, Y, w, h, v, c) => { x.fillStyle = "rgba(0,0,0,.35)"; L.rr(x, X, Y, w, h, h / 2); x.fill(); if (v > 0.001) { x.fillStyle = c || "#51cf66"; L.rr(x, X, Y, Math.max(h, w * Math.min(1, v)), h, h / 2); x.fill(); } };
   const circ = (x, X, Y, r, c) => { x.fillStyle = c; x.beginPath(); x.arc(X, Y, r, 0, 7); x.fill(); };
   const sparkle = (x, t, X, Y, n) => { for (let i = 0; i < (n || 8); i++) { const a = i / (n || 8) * 6.28 + t, r = 20 + 14 * Math.sin(t * 3 + i); T(x, "✨", X + Math.cos(a) * r * 2, Y + Math.sin(a) * r, 18); } };
+  function loopR(L, fn) {   // như L.loop nhưng dt theo thời gian thật (tối đa 0,4 s) → máy yếu vẫn chạy đúng thời lượng
+    let last = null; L.loop((t) => { const d = last === null ? 0.016 : Math.min(0.4, t - last); last = t; fn(t, d); });
+  }
   function drag(L, items, onDrop, onTap) {   // kéo thả: items = [{x, y, r, locked}], onDrop(item, X, Y), onTap(X, Y) khi chạm ra ngoài vật
     let cur = null;
     L.pointer({ down(X, Y) { const it = items().filter(i => !i.locked && !i.hidden).reverse().find(i => Math.hypot(X - i.x, Y - i.y) < (i.r || 36)); if (it) { cur = it; it.ox = X - it.x; it.oy = Y - it.y; it.drag = true; } else if (onTap) onTap(X, Y); },
@@ -27,7 +30,7 @@
     const spots = Array.from({ length: 34 }, (_, i) => ({ x: 250 + rn(i) * 140, y: 70 + rn(i + 50) * 190, r: 7 + rn(i + 9) * 8, a: 1 }));
     let ph = 0, glueT = 0, pos = [320, 200], clean = 0, t0 = 0;
     const bone = () => { const g = x.createLinearGradient(0, 120, 0, 240); g.addColorStop(0, "#fff4d6"); g.addColorStop(1, "#d9c18c"); x.fillStyle = g; L.rr(x, 60, 160, 400, 40, 18); x.fill(); L.rr(x, 420, 118, 180, 124, 34); x.fill(); x.strokeStyle = "#b39a63"; x.lineWidth = 3; L.rr(x, 420, 118, 180, 124, 34); x.stroke(); };
-    L.loop((t, dt) => {
+    loopR(L, (t, dt) => {
       if (ph < 4) {
         grad(x, "#5b3a22", "#3b2414"); x.fillStyle = "rgba(255,255,255,.06)"; for (let i = 0; i < 14; i++) x.fillRect(0, 20 + i * 26, W, 2); bone();
         holes.forEach(h => { if (h.open) { circ(x, h.x, h.y, 11, "#3a2a14"); circ(x, h.x - 2, h.y - 2, 6, "#1e1408"); } else if (ph === 0) { circ(x, h.x, h.y, 9 + 3 * Math.sin(t * 5), "rgba(255,212,59,.85)"); T(x, "tap", h.x, h.y - 24, 11, "#ffe9a8"); }
@@ -58,7 +61,7 @@
     const germs = Array.from({ length: 46 }, (_, i) => ({ x: 40 + rn(i) * 560, y: 70 + rn(i + 7) * 200, v: rn(i + 3) * 6.28, out: false }));
     let ph = 0, win = 0, rubs = 0, rubD = 0, sheet = 0, show = 0, level = 1, bub = [], pos = [320, 200];
     const bedAt = i => [150 + i * 190, 270];
-    L.loop((t, dt) => {
+    loopR(L, (t, dt) => {
       if (ph < 3) {
         grad(x, "#2b3340", "#46505f"); x.fillStyle = "#3a3224"; x.fillRect(0, 290, W, 70);
         x.fillStyle = "#1c2430"; L.rr(x, 30, 40, 110, 130, 6); x.fill(); const gw = x.createLinearGradient(0, 50, 0, 160); gw.addColorStop(0, win > 0 ? "#bfe6ff" : "#4a5a70"); gw.addColorStop(1, win > 0 ? "#eaf7ff" : "#37465a"); x.fillStyle = gw; x.fillRect(38, 48, 94, 114);
@@ -97,7 +100,7 @@
     const dirt = Array.from({ length: 16 }, (_, i) => ({ x: 270 + rn(i) * 100, y: 140 + rn(i + 4) * 90, a: 1 }));
     let ph = 0, wet = 0, pos = [320, 190], washed = 0, dried = 0, bandage = { x: 320, y: 305, r: 60, locked: true }, gauze = { x: 110, y: 200, r: 40, placed: false }, stuck = false;
     const tapeRect = () => [bandage.x - 130, bandage.y - 22, 260, 44];
-    L.loop((t, dt) => {
+    loopR(L, (t, dt) => {
       grad(x, "#e8f4f8", "#c9e2ea"); x.fillStyle = "#f1c7a0"; L.rr(x, 200, 90, 240, 170, 50); x.fill(); for (let k = 0; k < 4; k++) { L.rr(x, 214 + k * 56, 20 + (k === 1 || k === 2 ? -14 : 0), 44, 100, 20); x.fill(); } L.rr(x, 440, 150, 80, 36, 16); x.fill(); x.fillStyle = "#e4b48a"; for (let k = 0; k < 3; k++) x.fillRect(240, 160 + k * 26, 150, 2);
       x.strokeStyle = "#c92a2a"; x.lineWidth = 5; x.lineCap = "round"; if (!stuck) { x.beginPath(); x.moveTo(290, 180); x.quadraticCurveTo(320, 168, 350, 182); x.stroke(); circ(x, 320, 178, 3, "#e03131"); }
       dirt.forEach(d => { if (d.a > 0.02) { x.globalAlpha = d.a; circ(x, d.x, d.y, 6, "#6b4a2a"); x.globalAlpha = 1; } });
@@ -128,7 +131,7 @@
     const TOP = 70, BOT = 285; let ph = 0, air = 1, pump = 0, drop = null, tmax = 0, trails = [];
     const body = (X, Y, kind) => { if (kind === "apple") { circ(x, X, Y, 14, "#e03131"); circ(x, X - 4, Y - 4, 4, "rgba(255,255,255,.5)"); x.fillStyle = "#37b24d"; x.fillRect(X - 1, Y - 20, 3, 8); } else { x.save(); x.translate(X, Y); x.rotate(Math.sin(performance.now() / 300) * 0.4 * (drop ? 1 : 0.2)); x.fillStyle = "#a5d8ff"; x.beginPath(); x.ellipse(0, 0, 6, 22, 0.4, 0, 7); x.fill(); x.strokeStyle = "#4dabf7"; x.lineWidth = 2; x.beginPath(); x.moveTo(-4, 16); x.lineTo(5, -18); x.stroke(); x.restore(); } };
     function fall(t, kind) { const g = 270, vt = air > 0.5 ? (kind === "apple" ? 330 : 38) : (air > 0.05 ? (kind === "apple" ? 400 : 120) : 9999); let y = TOP + 15, v = 0, tt = 0; const k = Math.min(t, 6); const dtq = 0.01; while (tt < k) { v = Math.min(vt, v + g * dtq); y += v * dtq; tt += dtq; if (y > BOT - 14) return BOT - 14; } return y; }
-    L.loop((t, dt) => {
+    loopR(L, (t, dt) => {
       grad(x, "#dff1ff", "#b3d9ee"); x.fillStyle = "#6b8e5a"; x.fillRect(0, 300, W, 60); x.fillStyle = "rgba(255,255,255,.6)"; L.rr(x, 235, 40, 100, 270, 22); x.fill(); x.strokeStyle = "#7fa8c0"; x.lineWidth = 4; L.rr(x, 235, 40, 100, 270, 22); x.stroke(); x.fillStyle = "#8d6e63"; x.fillRect(225, 292, 120, 16); x.fillRect(225, 36, 120, 10);
       for (let i = 0; i < 40; i++) { if (rn(i) < air) { x.fillStyle = "rgba(120,160,200,.35)"; x.beginPath(); x.arc(245 + rn(i + 9) * 80 + Math.sin(t + i) * 4, 55 + rn(i + 3) * 235 + Math.cos(t * 0.8 + i) * 4, 2, 0, 7); x.fill(); } }
       L.emoji(x, "🌍", 285, 335, 36); x.fillStyle = "#1c7ed6"; x.fillRect(400, 80, 18, 210); x.fillStyle = "#ced4da"; L.rr(x, 396, 70, 26, 16, 5); x.fill(); x.fillStyle = "#e9ecef"; L.rr(x, 380, 290, 58, 22, 6); x.fill(); T(x, "air " + Math.round(air * 100) + "%", 409, 301, 12, "#495057"); x.fillStyle = "#e03131"; x.fillRect(400, 290 - 210 * air, 18, 210 * air); T(x, "PUMP", 409, 58, 12, "#1864ab");
@@ -186,7 +189,7 @@
     const types = L.shuffle(WORD.split("").map((c, i) => ({ c, x: 0, y: 0, r: 32, home: [0, 0], placed: false }))); types.forEach((o, i) => { o.x = o.home[0] = 190 + i * 70; o.y = o.home[1] = 300; });
     let ph = 0, ink = 0, roller = { x: 120, y: 90 }, press = 0, paper = 0, copies = 0;
     const letter = (c, X, Y, mirror, col, bg) => { x.save(); x.translate(X, Y); if (mirror) x.scale(-1, 1); x.fillStyle = bg || "#9aa4ad"; x.fillRect(-28, -28, 56, 56); x.strokeStyle = "#6b747c"; x.lineWidth = 2; x.strokeRect(-28, -28, 56, 56); x.fillStyle = col || "#2b2f33"; x.font = "bold 44px Georgia, serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(c, 0, 3); x.restore(); };
-    L.loop((t, dt) => {
+    loopR(L, (t, dt) => {
       grad(x, "#d9c8a0", "#b99d6a"); x.fillStyle = "#6b4a2a"; x.fillRect(0, 240, W, 120); x.fillStyle = "#7b5a38"; x.fillRect(0, 240, W, 8);
       if (ph < 4) { x.fillStyle = "#4a3320"; L.rr(x, 160, 112, 300, 76, 8); x.fill(); slots.forEach(s => { x.strokeStyle = "rgba(255,233,168,.6)"; x.lineWidth = 2; x.setLineDash([5, 4]); x.strokeRect(s.x - 30, s.y - 30, 60, 60); x.setLineDash([]); if (s.filled) letter(s.c, s.x, s.y, true, ink > 0.6 ? "#111" : "#2b2f33", ink > 0 ? "#2b2f33" : "#9aa4ad"); });
         if (ph === 0) types.forEach(o => { if (!o.placed) letter(o.c, o.x, o.y, true); });
@@ -208,7 +211,7 @@
     const { x } = L.stage({ title: "Design wings that can glide" });
     let ph = 0, mx = 120, mat = null, g = null, tt = 0, tried = {};
     const MATS = { stone: ["🧱 Stone", 6, 0], wood: ["🪵 Wood", 3.2, 0.1], light: ["🪶 Feathers + paper", 0.5, 1] };
-    L.loop((t, dt) => {
+    loopR(L, (t, dt) => {
       if (ph <= 1) { grad(x, "#f4e6c4", "#e2c98d"); x.fillStyle = "rgba(58,42,16,.25)"; for (let i = 0; i < 7; i++) x.fillRect(40, 60 + i * 38, 560, 1);
         const lines = ["I want to fly", "like a bird."];
         lines.forEach((s2, i) => { x.save(); x.translate(560, 120 + i * 80); x.scale(-1, 1); x.fillStyle = "#4a2f10"; x.font = "italic 40px Georgia, serif"; x.textAlign = "left"; x.textBaseline = "middle"; x.fillText(s2, 0, 0); x.restore(); });   // chữ gương của Leonardo
@@ -243,7 +246,7 @@
     let ph = 0, tight = 0, rx = 540, talk = null, heard = 0, sag = 1;
     const LX = 110, Y0 = 190;
     function stringY(px, t) { const u = (px - LX) / (rx - LX); return Y0 + sag * 70 * Math.sin(Math.PI * u) * (1 - tight) ; }
-    L.loop((t, dt) => {
+    loopR(L, (t, dt) => {
       grad(x, "#cfeaf7", "#eaf6fb"); x.fillStyle = "#7fb069"; x.fillRect(0, 290, W, 70); x.fillStyle = "rgba(255,255,255,.7)"; x.beginPath(); x.ellipse(120, 60, 50, 18, 0, 0, 7); x.ellipse(480, 80, 60, 20, 0, 0, 7); x.fill();
       sag = 1 - tight; const can = (X, c, face) => { x.fillStyle = c; L.rr(x, X - 28, 160, 56, 70, 8); x.fill(); x.fillStyle = "rgba(255,255,255,.35)"; x.fillRect(X - 22, 166, 8, 58); x.strokeStyle = "#555"; x.lineWidth = 2; x.strokeRect(X - 28, 160, 56, 70); T(x, face, X, 250, 26); };
       rx = 540 - (ph >= 2 ? 0 : 0); x.strokeStyle = "#7a5a2a"; x.lineWidth = 3; x.beginPath(); for (let px = LX; px <= rx; px += 6) { let y = stringY(px, t); if (talk !== null) { const dist = (px - LX); const front = talk * 260; const amp = tight > 0.9 ? 12 : 12 * Math.exp(-dist / 40); const env = Math.exp(-Math.pow((dist - front) / 60, 2)); y += Math.sin(dist * 0.35 - t * 40) * amp * (tight > 0.9 ? 1 : env * Math.exp(-dist / 30)) * (tight > 0.9 ? env : 1); } px === LX ? x.moveTo(px, y) : x.lineTo(px, y); } x.stroke();
@@ -264,7 +267,7 @@
     const { x } = L.stage({ title: "The dark box" });
     let ph = 0, hole = 40, plate = { x: 110, y: 310, r: 36 }, placed = false, hrs = 0, adv = false;
     const tree = (X, Y, s, flip) => { x.save(); x.translate(X, Y); if (flip) x.scale(-1, -1); x.fillStyle = "#6d4c41"; x.fillRect(-6 * s, 0, 12 * s, 40 * s); x.fillStyle = "#2f9e44"; x.beginPath(); x.arc(0, -14 * s, 24 * s, 0, 7); x.arc(-16 * s, 0, 17 * s, 0, 7); x.arc(16 * s, 0, 17 * s, 0, 7); x.fill(); x.fillStyle = "#c92a2a"; circ(x, -8 * s, -8 * s, 3 * s, "#e03131"); x.restore(); };
-    L.loop((t, dt) => {
+    loopR(L, (t, dt) => {
       grad(x, "#9fd6f2", "#dff2fa", 0, 260); x.fillStyle = "#7fb069"; x.fillRect(0, 250, W, 110); L.emoji(x, "☀️", 60, 60, 44); tree(110, 180, 1.5, false);
       x.fillStyle = "#2a2a2a"; x.fillRect(250, 80, 360, 230); x.fillStyle = "#16181b"; x.fillRect(262, 92, 336, 206); x.fillStyle = "#3a3a3a"; const hh = Math.max(3, hole); x.fillStyle = "#9fd6f2"; x.fillRect(246, 190 - hh / 2, 8, hh); x.fillStyle = "#2a2a2a"; x.fillRect(246, 80, 8, 110 - hh / 2); x.fillRect(246, 190 + hh / 2, 8, 120 - hh / 2);
       const sharp = hole < 12, cx0 = 535, img = (blur) => { x.save(); x.beginPath(); x.rect(500, 100, 90, 190); x.clip(); x.globalAlpha = blur ? 0.18 : 0.95; if (blur) { for (let k = 0; k < 7; k++) tree(cx0 + Math.cos(k) * hole * 0.35, 190 + Math.sin(k) * hole * 0.35, 0.7, true); } else tree(cx0, 190, 0.7, true); x.restore(); };
@@ -276,7 +279,8 @@
     });
     L.step(1, 4, "Light goes through a tiny hole in the box. Guess the picture!", "Ánh sáng đi qua lỗ nhỏ vào hộp. Đoán hình ảnh nhé!"); L.word("light", "💡", "ánh sáng"); L.word("tiny hole", "🕳️", "lỗ nhỏ");
     L.predict("How will the tree look inside the box?", "Cái cây trong hộp trông thế nào?", [["Upside down.", true, "Look at the back wall!"], ["The same.", false, "Look at the back wall 🙂"]], () => { ph = 1; L.step(2, 4, "Make the hole tiny to get a sharp picture. Drag.", "Làm lỗ thật nhỏ để ảnh rõ nét. Kéo ngón tay."); L.word("upside down", "🙃", "lộn ngược"); L.word("sharp", "🎯", "rõ nét");
-      scrub(L, (X, Y, d, dx, dy) => { hole = Math.max(3, Math.min(50, hole + dy * 0.5)); if (hole < 12 && ph === 1) { ph = 2; L.fb("✅ Sharp and upside down!"); setTimeout(plateStep, 1500); } }); L.btns([["⬆️ Bigger hole", () => { hole = Math.min(50, hole + 14); }, "alt"], ["⬇️ Smaller hole", () => { hole = Math.max(3, hole - 14); }, "ok"]]); });
+      const chk = () => { if (hole < 12 && ph === 1) { ph = 2; L.fb("✅ Sharp and upside down!"); setTimeout(plateStep, 1500); } };
+      scrub(L, (X, Y, d, dx, dy) => { hole = Math.max(3, Math.min(50, hole + dy * 0.5)); chk(); }); L.btns([["⬆️ Bigger hole", () => { hole = Math.min(50, hole + 14); chk(); }, "alt"], ["⬇️ Smaller hole", () => { hole = Math.max(3, hole - 14); chk(); }, "ok"]]); });
     function plateStep() { L.btns([]); L.step(3, 4, "Drag the metal plate to the back of the box.", "Kéo tấm kim loại vào đáy hộp."); L.word("plate", "🔲", "tấm kim loại");
       drag(L, () => [plate], (p) => { if (Math.abs(p.x - 545) < 60 && Math.abs(p.y - 195) < 80) { placed = true; p.hidden = true; ph = 3; wait(); } else { p.x = 110; p.y = 310; L.fb("Put it at the back, in the yellow box 🙂"); } }); }
     function wait() { L.step(4, 4, "Wait for the sun. Tap to wait 8 hours.", "Chờ nắng. Bấm để chờ 8 giờ."); L.word("hours", "🕗", "giờ"); L.btns([["⏩ Wait 8 hours", (b) => { b.disabled = true; adv = true; }, "ok"]]); }
@@ -289,7 +293,7 @@
     const objs = [{ k: "hand", e: "🖐️", x: 90, y: 300, r: 38, home: [90, 300] }, { k: "book", e: "📖", x: 230, y: 304, r: 38, home: [230, 304] }, { k: "coin", e: "🪙", x: 370, y: 304, r: 34, home: [370, 304] }, { k: "key", e: "🔑", x: 510, y: 304, r: 36, home: [510, 304] }];
     const tried = new Set(); let ph = 0, cur = null;
     const inBeam = o => o.x > 150 && o.x < 400 && o.y > 80 && o.y < 260;
-    L.loop((t, dt) => {
+    loopR(L, (t, dt) => {
       grad(x, "#06080d", "#10141c"); x.fillStyle = "#1a1f2a"; x.fillRect(0, 280, W, 80);
       x.fillStyle = "#3a3f4a"; L.rr(x, 30, 130, 80, 70, 10); x.fill(); x.fillStyle = "#8b93a1"; L.rr(x, 98, 150, 32, 30, 6); x.fill(); circ(x, 70, 165, 14 + 2 * Math.sin(t * 12), "#74f0a7"); T(x, "tube", 70, 112, 12, "#9aa4b2");
       const bg = x.createLinearGradient(130, 0, 450, 0); bg.addColorStop(0, "rgba(116,240,167,.35)"); bg.addColorStop(1, "rgba(116,240,167,.12)"); x.fillStyle = bg; x.beginPath(); x.moveTo(130, 160); x.lineTo(450, 70); x.lineTo(450, 270); x.lineTo(130, 170); x.fill();
@@ -314,7 +318,7 @@
   LABS.leeuwenhoek = function (L) {
     const { x } = L.stage({ title: "Make a lens and look at water" });
     let ph = 0, heat = 0, holding = false, bead = 0, focus = 0.1, target = 0.65, found = 0, wg = []; const sw = Array.from({ length: 9 }, (_, i) => ({ x: 280 + rn(i) * 140, y: 100 + rn(i + 5) * 160, a: rn(i + 3) * 6.28, got: false, s: 0.4 + rn(i + 8) * 0.6 }));
-    L.loop((t, dt) => {
+    loopR(L, (t, dt) => {
       if (ph === 0 || ph === 1) { grad(x, "#2a1c14", "#4a3020"); x.fillStyle = "#6b4a2a"; x.fillRect(0, 280, W, 80); const fx = 300, fy = 260, fl = 40 + 8 * Math.sin(t * 14); x.fillStyle = "#555"; x.fillRect(fx - 24, 262, 48, 20); const g2 = x.createRadialGradient(fx, fy, 4, fx, fy - 20, fl + 20); g2.addColorStop(0, "#fff7a0"); g2.addColorStop(0.5, "#ff9f1c"); g2.addColorStop(1, "rgba(255,80,0,0)"); x.fillStyle = g2; x.beginPath(); x.ellipse(fx, fy - 20, 22, fl, 0, 0, 7); x.fill();
         const gx = rodX, gy = rodY; x.strokeStyle = heat > 0.5 ? "#ffb347" : "#bfe9f5"; x.lineWidth = 12; x.lineCap = "round"; x.beginPath(); x.moveTo(gx - 160, gy - 8); x.lineTo(gx, gy); x.stroke(); if (heat > 0.5) { circ(x, gx + 3, gy, 7 + bead * 8, "#ffcf7a"); } if (bead >= 1) { circ(x, gx + 3, gy, 15, "rgba(200,240,255,.9)"); circ(x, gx - 2, gy - 4, 4, "#fff"); sparkle(x, t, gx, gy - 20, 4); }
         T(x, "heat " + Math.round(heat * 100) + "%", 90, 30, 14); bar(L, x, 150, 18, 200, 14, heat, "#ff922b"); T(x, "⚠️ Ask an adult for fire!", 480, 28, 13, "#ffd43b");
@@ -343,7 +347,7 @@
     const germsB = Array.from({ length: 60 }, (_, i) => ({ x: 468 + rn(i) * 56, y: 120 + rn(i + 3) * 120, show: i }));
     const bottle = (X, label, milk, sour, germN) => { x.fillStyle = "rgba(200,230,245,.5)"; L.rr(x, X - 38, 110, 76, 150, 14); x.fill(); x.fillRect(X - 14, 76, 28, 40); x.strokeStyle = "rgba(255,255,255,.8)"; x.lineWidth = 3; L.rr(x, X - 38, 110, 76, 150, 14); x.stroke(); x.fillStyle = sour ? "#e0d089" : "#fffdf6"; L.rr(x, X - 34, 150, 68, 106, 10); x.fill(); x.fillStyle = "#c92a2a"; x.fillRect(X - 17, 70, 34, 10); T(x, label, X, 285, 18, "#fff");
       for (let i = 0; i < germN; i++) { const g = germsB[i]; x.fillStyle = "rgba(60,140,40,.9)"; x.beginPath(); x.arc(X - 28 + (g.x - 468) * 1.05, 154 + (g.y - 120) * 0.88, 3, 0, 7); x.fill(); } };
-    L.loop((t, dt) => {
+    loopR(L, (t, dt) => {
       grad(x, "#d6e4ee", "#b0c8d8"); x.fillStyle = "#6b7a86"; x.fillRect(0, 300, W, 60);
       if (ph <= 3) { bottle(150, "A", 1, false, 0); bottle(500, "B", 1, false, 0); x.fillStyle = "#e9ecef"; L.rr(x, 220, 295, 180, 14, 7); x.fill();
         if (ph >= 2) { const f = flame; x.fillStyle = "#4a4a4a"; L.rr(x, 90, 266, 120, 18, 6); x.fill(); const g2 = x.createRadialGradient(150, 262, 3, 150, 250 - f * 36, 20 + f * 30); g2.addColorStop(0, "#fff7a0"); g2.addColorStop(0.5, "#ff9f1c"); g2.addColorStop(1, "rgba(255,80,0,0)"); if (f > 0.02) { x.fillStyle = g2; x.beginPath(); x.ellipse(150, 252 - f * 14, 14 + f * 20, 14 + f * 44, 0, 0, 7); x.fill(); }
