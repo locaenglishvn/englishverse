@@ -244,7 +244,10 @@ const CITY = [
     color: 0x9a4a37, roof: 0x4c5560, awning: 0xc9a227, floor: 0x6e5a46, wall: 0x9a4a37, goods: [], keeper: null, sells: [] },
   // 01/12: GREEN GARDEN – cổng vườn gỗ dây leo cạnh Green Farm, phía đông, quay ra đường vành đai x = -47 (SPOT farm giữ nguyên); vào là khu vườn lớn 80 × 80 m học trái cây, rau củ, hoa, bộ phận cây, dụng cụ
   { id: "greengarden", name: "Green Garden", type: "garden", x: -55, z: 80, w: 16, d: 6, door: "east", exterior: "gardengate", layout: "greengardenhall", size: { w: 80, d: 80, h: 20 },
-    color: 0xd3f9d8, roof: 0x2f9e44, awning: 0x51cf66, floor: 0x8ec97a, wall: 0xd3f9d8, goods: [], keeper: null, sells: [] }
+    color: 0xd3f9d8, roof: 0x2f9e44, awning: 0x51cf66, floor: 0x8ec97a, wall: 0xd3f9d8, goods: [], keeper: null, sells: [] },
+  // 01/12: CITY ZOO lớn – cổng sở thú cạnh SPOT zoo (giữ nguyên), phía tây, quay ra đường vành đai x = 47; vào là công viên thú 90 × 90 m (thú cử động)
+  { id: "bigzoo", name: "City Zoo Park", type: "big zoo", x: 55, z: 80, w: 16, d: 6, door: "west", exterior: "zoogate", layout: "zoohall", size: { w: 90, d: 90, h: 20 },
+    color: 0xfff3bf, roof: 0xe8590c, awning: 0xfab005, floor: 0x8ec97a, wall: 0xfff3bf, goods: [], keeper: null, sells: [] }
 ];
 
 /* ĐỊA ĐIỂM NGOÀI TRỜI (không có nhà, đi thẳng vào): x, z = tâm khu; keys = từ khóa khi hỏi "Where is …?" */
@@ -1469,5 +1472,60 @@ const VOCAB = {
     { w: "bucket",        pic: "🪣", pos: "noun", kind: "tool",   at: "tools", say: "It's a bucket.",            ex: "Fill the bucket with water." },
     { w: "basket",        pic: "🧺", pos: "noun", kind: "tool",   at: "tools", say: "It's a basket.",            ex: "Pick the fruit and put it in the basket." },
     { w: "beehive",       pic: "🐝", pos: "noun", kind: "thing",  at: "tools", say: "It's a beehive.",           ex: "Bees live in the beehive." }
+  ],
+  // CITY ZOO (01/12): 46 món, khớp chỗ bày trong parts/interiors/zoo.js (anchors khớp theo từ)
+  bigzoo: [
+    // khu thảo nguyên (safari)
+    { w: "lion",          pic: "🦁", pos: "noun", kind: "animal", at: "safari", say: "It's a lion.",              ex: "The lion is the king of the zoo." },
+    { w: "elephant",      pic: "🐘", pos: "noun", kind: "animal", at: "safari", say: "It's an elephant.",         ex: "The elephant is very big and strong." },
+    { w: "giraffe",       pic: "🦒", pos: "noun", kind: "animal", at: "safari", say: "It's a giraffe.",           ex: "A giraffe is very tall." },
+    { w: "zebra",         pic: "🦓", pos: "noun", kind: "animal", at: "safari", say: "It's a zebra.",             ex: "The zebra has black and white stripes." },
+    { w: "rhino",         pic: "🦏", pos: "noun", kind: "animal", at: "safari", say: "It's a rhino.",             ex: "A rhino has a big, strong horn." },
+    { w: "hippo",         pic: "🦛", pos: "noun", kind: "animal", at: "safari", say: "It's a hippo.",             ex: "The hippo likes to swim in the water." },
+    { w: "tusk",            pic: "🐘", pos: "noun", kind: "thing",  at: "safari", say: "It's a tusk.",            ex: "The elephant has two long white tusks." },
+    { w: "mane",          pic: "🦁", pos: "noun", kind: "thing",  at: "safari", say: "It's a mane.",              ex: "The lion has a big, golden mane." },
+    { w: "horn",          pic: "🦏", pos: "noun", kind: "thing",  at: "safari", say: "It's a horn.",              ex: "The rhino has a horn on its nose." },
+    // khu rừng nhiệt đới (jungle)
+    { w: "monkey",        pic: "🐒", pos: "noun", kind: "animal", at: "jungle", say: "It's a monkey.",            ex: "The monkey eats a banana." },
+    { w: "tiger",         pic: "🐅", pos: "noun", kind: "animal", at: "jungle", say: "It's a tiger.",             ex: "The tiger is big and orange." },
+    { w: "panda",         pic: "🐼", pos: "noun", kind: "animal", at: "jungle", say: "It's a panda.",             ex: "The panda eats bamboo all day." },
+    { w: "parrot",        pic: "🦜", pos: "noun", kind: "animal", at: "jungle", say: "It's a parrot.",            ex: "The parrot can say hello!" },
+    { w: "snake",         pic: "🐍", pos: "noun", kind: "animal", at: "jungle", say: "It's a snake.",             ex: "The snake moves without legs." },
+    { w: "chameleon",     pic: "🦎", pos: "noun", kind: "animal", at: "jungle", say: "It's a chameleon.",         ex: "A chameleon can change its color." },
+    { w: "stripe",        pic: "🦓", pos: "noun", kind: "thing",  at: "jungle", say: "It's a stripe.",            ex: "The tiger has black stripes." },
+    { w: "tongue",        pic: "👅", pos: "noun", kind: "thing",  at: "jungle", say: "It's a tongue.",            ex: "The chameleon has a long tongue." },
+    // khu vùng cực (polar)
+    { w: "penguin",       pic: "🐧", pos: "noun", kind: "animal", at: "polar", say: "It's a penguin.",           ex: "The penguin walks on the ice." },
+    { w: "polar bear",    pic: "🐻‍❄️", pos: "noun", kind: "animal", at: "polar", say: "It's a polar bear.",        ex: "A polar bear lives in the cold." },
+    { w: "seal",          pic: "🦭", pos: "noun", kind: "animal", at: "polar", say: "It's a seal.",              ex: "The seal swims and plays." },
+    { w: "flipper",       pic: "🐧", pos: "noun", kind: "thing",  at: "polar", say: "It's a flipper.",           ex: "The penguin swims with its flippers." },
+    { w: "iceberg",       pic: "🧊", pos: "noun", kind: "thing",  at: "polar", say: "It's an iceberg.",          ex: "An iceberg floats in the cold sea." },
+    // khu nông trại (farm)
+    { w: "chicken",       pic: "🐔", pos: "noun", kind: "animal", at: "farm", say: "It's a chicken.",           ex: "The chicken lays eggs." },
+    { w: "duck",          pic: "🦆", pos: "noun", kind: "animal", at: "farm", say: "It's a duck.",              ex: "The duck swims in the pond." },
+    { w: "cow",           pic: "🐄", pos: "noun", kind: "animal", at: "farm", say: "It's a cow.",               ex: "The cow gives us milk." },
+    { w: "sheep",         pic: "🐑", pos: "noun", kind: "animal", at: "farm", say: "It's a sheep.",             ex: "The sheep is white and fluffy." },
+    { w: "goat",          pic: "🐐", pos: "noun", kind: "animal", at: "farm", say: "It's a goat.",              ex: "The goat likes to climb." },
+    { w: "rabbit",        pic: "🐇", pos: "noun", kind: "animal", at: "farm", say: "It's a rabbit.",            ex: "The rabbit hops and eats carrots." },
+    { w: "hay",           pic: "🌾", pos: "noun", kind: "thing",  at: "farm", say: "It's hay.",                 ex: "The cow eats hay." },
+    { w: "barn",          pic: "🛖", pos: "noun", kind: "thing",  at: "farm", say: "It's a barn.",              ex: "The animals sleep in the barn." },
+    // khu chim (birds)
+    { w: "peacock",       pic: "🦚", pos: "noun", kind: "animal", at: "birds", say: "It's a peacock.",           ex: "The peacock has a beautiful tail." },
+    { w: "flamingo",      pic: "🦩", pos: "noun", kind: "animal", at: "birds", say: "It's a flamingo.",          ex: "A flamingo is pink and stands on one leg." },
+    { w: "eagle",         pic: "🦅", pos: "noun", kind: "animal", at: "birds", say: "It's an eagle.",            ex: "An eagle can fly very high." },
+    { w: "owl",           pic: "🦉", pos: "noun", kind: "animal", at: "birds", say: "It's an owl.",              ex: "The owl sleeps in the day." },
+    { w: "feather",       pic: "🪶", pos: "noun", kind: "thing",  at: "birds", say: "It's a feather.",           ex: "A feather is light and soft." },
+    { w: "beak",          pic: "🐦", pos: "noun", kind: "thing",  at: "birds", say: "It's a beak.",              ex: "The bird opens its beak." },
+    { w: "wing",          pic: "🪽", pos: "noun", kind: "thing",  at: "birds", say: "It's a wing.",              ex: "The bird flaps its wing." },
+    { w: "perch",         pic: "🪵", pos: "noun", kind: "thing",  at: "birds", say: "It's a perch.",             ex: "The owl sits on the perch." },
+    // góc chăm sóc & lối vào (care)
+    { w: "cage",          pic: "🔒", pos: "noun", kind: "thing",  at: "care", say: "It's a cage.",              ex: "The little bird is in the cage." },
+    { w: "keeper",        pic: "🧑‍🌾", pos: "noun", kind: "thing",  at: "care", say: "It's a keeper.",            ex: "The keeper feeds the animals." },
+    { w: "feed",          pic: "🥕", pos: "noun", kind: "thing",  at: "care", say: "It's feed.",                ex: "It is time to feed the rabbits." },
+    { w: "tail",          pic: "🦊", pos: "noun", kind: "thing",  at: "care", say: "It's a tail.",              ex: "The fox has a long tail." },
+    { w: "fur",           pic: "🐻", pos: "noun", kind: "thing",  at: "care", say: "It's fur.",                 ex: "The bear has thick, soft fur." },
+    { w: "paw",           pic: "🐾", pos: "noun", kind: "thing",  at: "care", say: "It's a paw.",               ex: "The cat has a soft paw." },
+    { w: "zoo map",       pic: "🗺️", pos: "noun", kind: "thing",  at: "care", say: "It's a zoo map.",           ex: "Look at the zoo map to find the lions." },
+    { w: "binoculars",    pic: "🔭", pos: "noun", kind: "tool",   at: "care", say: "They're binoculars.",       ex: "Use binoculars to see the birds." }
   ]
 };
