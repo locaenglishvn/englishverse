@@ -119,9 +119,9 @@ const LOOK25 = (function () {
     Object.assign(sh.uniforms, { l25On: U.on, l25G: t.g, l25D: t.d, l25M: t.m, l25GA: t.ga, l25DA: t.da, l25G2: t.g2, l25D2: t.d2, l25G2A: t.g2a, l25D2A: t.d2a, l25L: t.lf, l25S: t.s3, l25SA: t.s3a });
     sh.vertexShader = "varying vec3 vW25;\n#ifdef RIB\nattribute float ea; varying float vEA;\n#endif\n" + sh.vertexShader.replace("#include <project_vertex>", "#include <project_vertex>\n  vW25 = (modelMatrix * vec4(transformed, 1.0)).xyz;\n#ifdef RIB\n  vEA = ea;\n#endif");
     sh.fragmentShader = "uniform float l25On; uniform sampler2D l25G, l25D, l25M, l25G2, l25D2, l25L, l25S; uniform vec3 l25GA, l25DA, l25G2A, l25D2A, l25SA; varying vec3 vW25;\n#ifdef RIB\nvarying float vEA;\n#endif\n" +
-      "float l25Sec(vec2 p, float a0, float a1) { float a = degrees(atan(p.x, -p.y)), m = max(abs(p.x), abs(p.y)); return smoothstep(a0, a0 + 3.0, a) * (1.0 - smoothstep(a1 - 3.0, a1, a)) * smoothstep(149.0, 156.0, m) * (1.0 - smoothstep(236.0, 241.0, m)); }\n" +
-      "float l25MaskNE(vec2 p) { float a = degrees(atan(p.x, -p.y)), m = max(abs(p.x), abs(p.y)); return smoothstep(30.0, 33.0, a) * (1.0 - smoothstep(57.0, 60.0, a)) * smoothstep(149.0, 156.0, m) * (1.0 - smoothstep(236.0, 241.0, m)); }\n" +
-      "float l25Mask(vec2 p) { float r = p.x / max(p.y, 1.0); return smoothstep(149.0, 157.0, p.y) * smoothstep(-1.0, -0.94, r) * (1.0 - smoothstep(0.52, 0.577, r)) * (1.0 - smoothstep(236.0, 241.0, max(abs(p.x), abs(p.y)))); }\n" +
+      "float l25Sec(vec2 p, float a0, float a1) { float a = degrees(atan(p.x, -p.y)), m = max(abs(p.x), abs(p.y)); return smoothstep(a0, a0 + 3.0, a) * (1.0 - smoothstep(a1 - 3.0, a1, a)) * smoothstep(149.0, 156.0, m) * (1.0 - smoothstep(326.0, 331.0, m)); }\n" +
+      "float l25MaskNE(vec2 p) { float a = degrees(atan(p.x, -p.y)), m = max(abs(p.x), abs(p.y)); return smoothstep(30.0, 33.0, a) * (1.0 - smoothstep(57.0, 60.0, a)) * smoothstep(149.0, 156.0, m) * (1.0 - smoothstep(326.0, 331.0, m)); }\n" +
+      "float l25Mask(vec2 p) { float r = p.x / max(p.y, 1.0); return smoothstep(149.0, 157.0, p.y) * smoothstep(-1.0, -0.94, r) * (1.0 - smoothstep(0.52, 0.577, r)) * (1.0 - smoothstep(326.0, 331.0, max(abs(p.x), abs(p.y)))); }\n" +
       sh.fragmentShader.replace("#include <map_fragment>", "#include <map_fragment>\n  vec3 c25 = diffuseColor.rgb;")
         .replace("#include <color_fragment>", `#include <color_fragment>
   #ifdef RIB
@@ -238,7 +238,7 @@ const LOOK25 = (function () {
     try {
       if (room || maze || creating) return false;
       if (typeof RIFTS !== "undefined" && RIFTS.blocked(player.position.x, player.position.z) !== undefined) return false;
-      const s = WILDS.sectorAt(player.position.x, player.position.z); if (s && s.ring === 1) { dir = s.dir; return true; } return false;   // vòng 1 cả 5 vùng (26/11)
+      const s = WILDS.sectorAt(player.position.x, player.position.z); if (s) { dir = s.dir; return true; } return false;   // vòng 1 (26/11) + vòng 2 (01/12) cả 5 vùng
     } catch (e) { return false; }
   }
   function ui() {

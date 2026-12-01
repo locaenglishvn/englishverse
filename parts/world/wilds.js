@@ -347,10 +347,10 @@ const WILDS = (function () {
     put("box", 0xb55234, x, 0, z, w, h * 0.5, d, 0, 0, 0, 0.1); put("box", 0xc9663f, x, h * 0.5, z, w * 0.82, h * 0.3, d * 0.82, 0, 0, 0, 0.1); put("box", 0xdc7b4b, x, h * 0.8, z, w * 0.6, h * 0.2, d * 0.6, 0, 0, 0, 0.1);
     if (sol) solid(x, z, w / 2, d / 2);
   }
-  const ring1 = (x, z) => { if (typeof NATURE === "undefined" || !NATURE.sprite) return null; const s = sectorAt(x, z); return s && s.ring === 1 ? s.dir : null; };   // bản 2.5D: vòng 1 mọi vùng dùng cây / đá vẽ tay
+  const ring1 = (x, z) => { if (typeof NATURE === "undefined" || !NATURE.sprite) return null; const s = sectorAt(x, z); return s ? s.dir : null; };   // bản 2.5D: vòng 1 + vòng 2 (01/12) mọi vùng dùng cây / đá vẽ tay
   const RTINT = { N: [1.42, 1.44, 1.5], E: [1.1, 0.84, 0.7], SE: [1.06, 1.0, 0.88] };   // nhuộm đá vẽ tay theo vùng (tuyết: xám xanh · sa mạc: đỏ · biển: màu cát)
-  const neHere = (x, z) => { if (typeof NATURE === "undefined" || !NATURE.sprite) return false; const s = sectorAt(x, z); return !!(s && s.dir === "NE" && s.ring === 1); };   // Maple Highlands: thử nền + cây vẽ tay TẢI VỀ (26/11)
-  const kkHere = (x, z) => { if (typeof NATURE === "undefined" || !NATURE.sprite) return false; const s = sectorAt(x, z); return !!(s && s.dir === "S" && s.ring === 1); };   // Blossom Valley (bản 2.5D): cây / đá / bụi vẽ tay dạng ảnh (nature.js)
+  const neHere = (x, z) => { if (typeof NATURE === "undefined" || !NATURE.sprite) return false; const s = sectorAt(x, z); return !!(s && s.dir === "NE"); };   // Maple Highlands + Maple Falls (vòng 2, 01/12): thử nền + cây vẽ tay TẢI VỀ (26/11)
+  const kkHere = (x, z) => { if (typeof NATURE === "undefined" || !NATURE.sprite) return false; const s = sectorAt(x, z); return !!(s && s.dir === "S"); };   // Blossom Valley + Bamboo Hills (vòng 2, 01/12) (bản 2.5D): cây / đá / bụi vẽ tay dạng ảnh (nature.js)
   function rock(x, z, r, col, cap, sol) {
     const d1 = ring1(x, z);
     if (d1) { NATURE.sprite("rock", x, z, r * 0.62, cap ? [1.6, 1.63, 1.68] : RTINT[d1]); if (sol && r >= 1.1) solid(x, z, r * 0.7, r * 0.5); return; }   // đá vẽ tay (ảnh)
@@ -438,6 +438,10 @@ const WILDS = (function () {
 
   /* --- đồ trang trí riêng vòng 2 --- */
   function peak(x, z, r, h) {   // núi tuyết cao (vật cản)
+    if (ring1(x, z)) {   // bản 2.5D (01/12): cụm đá lớn phủ tuyết vẽ tay + thông tuyết quanh chân
+      NATURE.sprite("rock", x, z, r * 0.42, [1.62, 1.65, 1.72]); NATURE.sprite("rock", x - r * 0.55, z + r * 0.25, r * 0.28, [1.5, 1.54, 1.62]); NATURE.sprite("rock", x + r * 0.5, z + r * 0.3, r * 0.3, [1.42, 1.46, 1.55]);
+      for (let i = 0; i < 4; i++) { const a = rnd() * 6.28; NATURE.sprite("fir", x + Math.cos(a) * r * 0.95, z + Math.abs(Math.sin(a)) * r * 0.9, 0.8 + rnd() * 0.3); }
+      solid(x, z, r * 0.7, r * 0.6); return; }
     put("cone6", 0x7f8da0, x, -1, z, r, h, r, rnd() * 6, 0, 0, 0.1); put("cone6", 0xffffff, x, h * 0.45, z, r * 0.55, h * 0.58, r * 0.55, 0, 0, 0, 0.03);
     put("ico", 0x8b98aa, x + r * 0.55, 0, z + r * 0.2, r * 0.5, r * 0.4, r * 0.5, rnd() * 6); put("ico", 0x8b98aa, x - r * 0.5, 0, z - r * 0.3, r * 0.45, r * 0.35, r * 0.45, rnd() * 6);
     solid(x, z, r * 0.78, r * 0.78);
@@ -453,12 +457,15 @@ const WILDS = (function () {
     reserve(cx, cz, 13);
   }
   function hill(x, z, r) {   // gò hoa thấp: đi xuyên qua được (chủ dự án 23/11: đồi to chắn đường → bỏ vật cản, ép dẹt), rải hoa trên mặt gò
+    if (kkHere(x, z)) { for (let i = 0; i < 9; i++) { const a = rnd() * 6.28, d = Math.sqrt(rnd()) * r * 0.85; NATURE.ground(x + Math.cos(a) * d, z + Math.sin(a) * d, "flower"); }   // bản 2.5D (01/12): đồi hoa = thảm hoa vẽ tay
+      if (rnd() < 0.6) NATURE.sprite("bush", x + (rnd() - 0.5) * r, z + (rnd() - 0.5) * r, 0.8 + rnd() * 0.4); reserve(x, z, r + 1); return; }
     put("sph", 0x6fc24f, x, -0.05, z, r, 0.3, r, rnd() * 3, 0, 0, 0.05);
     for (let i = 0; i < 14; i++) { const a = rnd() * 6.28, d = Math.sqrt(rnd()) * r * 0.9, h = 0.3 * Math.sqrt(Math.max(0, 1 - (d / r) * (d / r)));
       put("ico", [0xff7eb6, 0xffd43b, 0xffffff, 0xb197fc][(rnd() * 4) | 0], x + Math.cos(a) * d, h + 0.05, z + Math.sin(a) * d, 0.2, 0.16, 0.2); }
     reserve(x, z, r + 1);
   }
   function bambooTall(x, z, sol) {   // khóm tre cao
+    if (kkHere(x, z)) { for (let i = 0; i < 3; i++) NATURE.sprite("slim", x + (rnd() - 0.5) * 2.2, z + (rnd() - 0.5) * 1.6, 1.15 + rnd() * 0.35); if (sol) solid(x, z, 1.1, 1.1); return; }   // bản 2.5D (01/12): khóm cây mảnh vẽ tay
     for (let i = 0; i < 7; i++) { const dx = (rnd() - 0.5) * 2.0, dz = (rnd() - 0.5) * 2.0, h = 8 + rnd() * 5;
       put("cyl5", i % 2 ? 0x7bc558 : 0x5da843, x + dx, 0, z + dz, 0.12, h, 0.12, 0, 0, 0, 0.1);
       for (let k = 1; k < 4; k++) put("cyl5", 0x3f7f32, x + dx, h * k / 4, z + dz, 0.15, 0.1, 0.15, 0, 0, 0, 0.05);   // mấu tre
@@ -644,7 +651,7 @@ const WILDS = (function () {
       } else if (rnd() < 0.5) {
         const sx = x + (rnd() - 0.5) * 3, sz = z + (rnd() - 0.5) * 3; if (!clear(sx, sz, 0.8, true)) continue;
         if (d === "N") { const k = rnd(); if (k < 0.35) mound(sx, sz, 0.7 + rnd() * 0.9); else if (k < 0.55) iceSpire(sx, sz); else rock(sx, sz, 0.6 + rnd() * 0.6, 0x8f9aa8, true, false); }
-        else if (d === "NE") { if (rnd() < 0.6) put("sph", [0xd9481f, 0xf08a24, 0xe9b82f][(rnd() * 3) | 0], sx, 0.02, sz, 1 + rnd() * 0.8, 0.18, 0.9 + rnd() * 0.6, rnd() * 3, 0, 0, 0.06); else rock(sx, sz, 0.6 + rnd() * 0.5, 0x8d7355, false, false); }
+        else if (d === "NE") { if (neHere(sx, sz)) { if (rnd() < 0.35) rock(sx, sz, 0.6 + rnd() * 0.5, 0x8d7355, false, false); } else if (rnd() < 0.6) put("sph", [0xd9481f, 0xf08a24, 0xe9b82f][(rnd() * 3) | 0], sx, 0.02, sz, 1 + rnd() * 0.8, 0.18, 0.9 + rnd() * 0.6, rnd() * 3, 0, 0, 0.06); else rock(sx, sz, 0.6 + rnd() * 0.5, 0x8d7355, false, false); }   // bản 2.5D: lá rụng đã vẽ trên nền
         else if (d === "E") { if (rnd() < 0.25) put("ico", 0x9a8a55, sx, 0.2, sz, 0.45, 0.35, 0.45); else rock(sx, sz, 0.6 + rnd() * 0.7, 0xc07a52, false, false); }
         else if (d === "SE") { if (rnd() < 0.5) rock(sx, sz, 0.5 + rnd() * 0.5, 0xc9c1ab, false, false); else coral(sx, sz); }
         else { if (rnd() < 0.8) flowers(sx, sz); else rock(sx, sz, 0.5 + rnd() * 0.4, 0x9aa5a0, false, false); }

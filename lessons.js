@@ -249,6 +249,308 @@ const LESSONS = [
         { t: "Beautiful small looks it.", ok: false, fb: "Say “It looks beautiful.”" } ] }
   ]
 },
+/* ===== GREEN GARDEN (khu vườn lớn học trái cây – rau củ – hoa – bộ phận cây, 01/12 – 80 × 80 m; x, z tính từ giữa vườn) ===== */
+{
+  name: "Uncle Xuan – Fruit Grower", color: 0xe8590c, place: "greengarden", x: -19.5, z: -8.5,
+  steps: [
+    { say: "Hello! Welcome to my orchard. Which fruit do you like?",
+      card: { w: "I like mangoes.", pic: "🥭", ex: "I like mangoes. They are sweet." },
+      choices: [
+        { t: "I like mangoes.", ok: true, fb: "Yummy choice! +10" },
+        { t: "Like I mango.", ok: false, fb: "Say “I like mangoes.”" },
+        { t: "I am a mango tree.", ok: false, fb: "Haha, you are not a tree!" } ] },
+    { say: "Good! Mangoes are yellow. What color are the apples?",
+      q: { w: "What color…?", pic: "🎨", ex: "What color are the apples?" },
+      card: { w: "Apples are red.", pic: "🍎", ex: "Apples are red and round." },
+      choices: [
+        { t: "Apples are red.", ok: true, fb: "Right! Red apples. +10" },
+        { t: "Apples are blue music.", ok: false, fb: "Haha! Think of a red fruit." },
+        { t: "Red are apples they.", ok: false, fb: "Say “Apples are red.”" } ] },
+    { say: "The oranges are ready. Can you pick some for me?",
+      q: { w: "Can you…?", pic: "🙋", ex: "Can you pick some oranges?" },
+      card: { w: "Sure, I can.", pic: "🧺", ex: "Sure, I can pick some oranges." },
+      choices: [
+        { t: "Sure, I can pick some oranges.", ok: true, fb: "Thank you! Here is a basket. +10" },
+        { t: "Yes, I picks orange.", ok: false, fb: "Try “I can pick some oranges.”" },
+        { t: "No, I am sleeping in the tree.", ok: false, fb: "Haha! Please help me pick them." } ] }
+  ]
+},
+{
+  name: "Aunt Mai – Vegetable Farmer", color: 0x2f9e44, place: "greengarden", x: 18.75, z: -8.5,
+  steps: [
+    { say: "Good morning! My garden has many vegetables. What do you see?",
+      card: { w: "I see carrots and tomatoes.", pic: "🥕", ex: "I see carrots and tomatoes." },
+      choices: [
+        { t: "I see carrots and tomatoes.", ok: true, fb: "Good eyes! +10" },
+        { t: "I see carrot is tomato.", ok: false, fb: "Say “I see carrots and tomatoes.”" },
+        { t: "I see a flying pizza.", ok: false, fb: "Haha! Look at the beds." } ] },
+    { say: "Carrots grow under the ground. Where do tomatoes grow?",
+      q: { w: "Where do … grow?", pic: "❓", ex: "Where do tomatoes grow?" },
+      card: { w: "They grow on the plant.", pic: "🍅", ex: "Tomatoes grow on the plant." },
+      choices: [
+        { t: "They grow on the plant.", ok: true, fb: "Correct! Red and round. +10" },
+        { t: "They grow in the sea.", ok: false, fb: "Haha! Not in the sea." },
+        { t: "Grow they plant on.", ok: false, fb: "Say “They grow on the plant.”" } ] },
+    { say: "I make a salad for lunch. What do you want in your salad?",
+      q: { w: "What do you want…?", pic: "🥗", ex: "What do you want in your salad?" },
+      card: { w: "I want lettuce and cucumber.", pic: "🥒", ex: "I want lettuce and cucumber." },
+      choices: [
+        { t: "I want lettuce and cucumber.", ok: true, fb: "Fresh and healthy! +10" },
+        { t: "I want lettuce cucumber want.", ok: false, fb: "Say “I want lettuce and cucumber.”" },
+        { t: "I want a shoe in my salad.", ok: false, fb: "Haha! Not a shoe, please!" } ] }
+  ]
+},
+{
+  name: "Ms. Violet – Flower Seller", color: 0xf06595, place: "greengarden", x: -23.5, z: 28,
+  steps: [
+    { say: "Hello! These flowers are beautiful. What is your favorite flower?",
+      card: { w: "My favorite flower is the rose.", pic: "🌹", ex: "My favorite flower is the rose." },
+      choices: [
+        { t: "My favorite flower is the rose.", ok: true, fb: "Lovely! Roses smell sweet. +10" },
+        { t: "My favorite is rose flower the.", ok: false, fb: "Say “My favorite flower is the rose.”" },
+        { t: "My favorite flower is a car.", ok: false, fb: "Haha! A car is not a flower." } ] },
+    { say: "Be careful! This rose has sharp thorns. Is it OK to touch them?",
+      q: { w: "Is it OK to…?", pic: "❓", ex: "Is it OK to touch the thorns?" },
+      card: { w: "No, it isn’t.", pic: "🚫", ex: "No, it isn’t. It is sharp." },
+      choices: [
+        { t: "No, it isn’t. It is sharp.", ok: true, fb: "Right! Be careful. +10" },
+        { t: "Yes, it is soft like a cat.", ok: false, fb: "Careful! Thorns are sharp." },
+        { t: "No it not sharp is.", ok: false, fb: "Say “No, it isn’t. It is sharp.”" } ] },
+    { say: "Do you want some flowers for your mom?",
+      q: { w: "Would you like…?", pic: "💐", ex: "Would you like some flowers?" },
+      card: { w: "I’d like some tulips.", pic: "🌷", ex: "I’d like some tulips, please." },
+      choices: [
+        { t: "I’d like some tulips, please.", ok: true, fb: "What a nice gift! +10" },
+        { t: "I like buy tulips some.", ok: false, fb: "Say “I’d like some tulips, please.”" },
+        { t: "I’d like some rocks, please.", ok: false, fb: "Haha! Flowers, please!" } ] }
+  ]
+},
+{
+  name: "Dr. Fern – Botanist", color: 0x0b7285, place: "greengarden", x: 3.6, z: -24, minLv: 5,
+  steps: [
+    { say: "Welcome to the Plant Lab! Plants make their own food. What do plants need?",
+      card: { w: "Plants need sunlight and water.", pic: "☀️", ex: "Plants need sunlight and water." },
+      choices: [
+        { t: "Plants need sunlight and water.", ok: true, fb: "Exactly! Sun and water. +10" },
+        { t: "Plants need pizza and candy.", ok: false, fb: "Haha! Plants don’t eat pizza." },
+        { t: "Need plants sunlight water.", ok: false, fb: "Say “Plants need sunlight and water.”" } ] },
+    { say: "Good! Now look at this plant. What does the root do?",
+      q: { w: "What does … do?", pic: "❓", ex: "What does the root do?" },
+      card: { w: "The root takes water.", pic: "💧", ex: "The root takes water from the soil." },
+      choices: [
+        { t: "It takes water from the soil.", ok: true, fb: "Well done! +10" },
+        { t: "It sings a song.", ok: false, fb: "Haha! Think about water." },
+        { t: "Water soil from takes it.", ok: false, fb: "Say “It takes water from the soil.”" } ] },
+    { say: "Excellent! And the leaves? What do leaves do?",
+      q: { w: "What do … do?", pic: "❓", ex: "What do leaves do?" },
+      card: { w: "Leaves make food.", pic: "🍃", ex: "Leaves use sunlight to make food." },
+      choices: [
+        { t: "They use sunlight to make food.", ok: true, fb: "You think like a scientist! +10" },
+        { t: "They make shoes for plants.", ok: false, fb: "Haha! Not shoes. Think of food." },
+        { t: "Use sunlight food make they.", ok: false, fb: "Say “They use sunlight to make food.”" } ] }
+  ]
+},
+{
+  name: "Zack – Strawberry Picker", color: 0xe03131, place: "greengarden", x: -28.5, z: 0.5,
+  steps: [
+    { say: "Hi! I am picking strawberries. Do you want to help me?",
+      q: { w: "Do you want to…?", pic: "🙋", ex: "Do you want to help me?" },
+      card: { w: "Yes, I do.", pic: "🍓", ex: "Yes, I do. I want to help." },
+      choices: [
+        { t: "Yes, I do. I want to help.", ok: true, fb: "Thanks! Let’s pick together. +10" },
+        { t: "Yes, I am strawberry.", ok: false, fb: "Haha! Say “Yes, I do.”" },
+        { t: "No, I want do help.", ok: false, fb: "Try “Yes, I want to help.”" } ] },
+    { say: "Put the red strawberries in the basket. What about the green ones?",
+      card: { w: "Leave the green ones.", pic: "🟢", ex: "Leave the green ones. They aren’t ready." },
+      choices: [
+        { t: "Leave the green ones. They aren’t ready.", ok: true, fb: "Smart! Wait for red. +10" },
+        { t: "Eat the green ones with a shoe.", ok: false, fb: "Haha! Wait until they are red." },
+        { t: "Green ones leave the.", ok: false, fb: "Say “Leave the green ones.”" } ] },
+    { say: "We have ten strawberries. You eat two. How many are left?",
+      q: { w: "How many…?", pic: "🔢", ex: "How many strawberries are left?" },
+      card: { w: "Eight are left.", pic: "8️⃣", ex: "Eight strawberries are left." },
+      choices: [
+        { t: "Eight are left.", ok: true, fb: "Correct! Ten minus two. +10" },
+        { t: "Twelve are left.", ok: false, fb: "Count again: ten minus two." },
+        { t: "Eight left are.", ok: false, fb: "Say “Eight are left.”" } ] }
+  ]
+},
+{
+  name: "Hugo – Beekeeper", color: 0xf59f00, place: "greengarden", x: 30, z: 27.5, minLv: 5,
+  steps: [
+    { say: "Shh! The bees are working. They fly to flowers. What do bees make?",
+      card: { w: "Bees make honey.", pic: "🍯", ex: "Bees make honey." },
+      choices: [
+        { t: "Bees make honey.", ok: true, fb: "Sweet answer! +10" },
+        { t: "Bees make milk tea.", ok: false, fb: "Haha! Think of something golden and sweet." },
+        { t: "Honey make bees.", ok: false, fb: "Say “Bees make honey.”" } ] },
+    { say: "Bees visit many flowers. Why do flowers need bees?",
+      q: { w: "Why do … need …?", pic: "❓", ex: "Why do flowers need bees?" },
+      card: { w: "Bees carry pollen.", pic: "🌼", ex: "Bees carry pollen to other flowers." },
+      choices: [
+        { t: "Because bees carry pollen.", ok: true, fb: "Great! Bees help flowers make seeds. +10" },
+        { t: "Because bees want pizza.", ok: false, fb: "Haha! Think about pollen." },
+        { t: "Because pollen carry bees.", ok: false, fb: "Say “Because bees carry pollen.”" } ] },
+    { say: "I wear a hat and gloves near the hive. Why do I wear them?",
+      q: { w: "Why do you…?", pic: "🧤", ex: "Why do you wear gloves?" },
+      card: { w: "To stay safe.", pic: "🧤", ex: "You wear gloves to stay safe." },
+      choices: [
+        { t: "To stay safe.", ok: true, fb: "Yes! Safety first. +10" },
+        { t: "To look like a robot.", ok: false, fb: "Haha! It is for safety." },
+        { t: "Safe to stay wear.", ok: false, fb: "Say “To stay safe.”" } ] }
+  ]
+},
+/* ===== CITY ZOO PARK (công viên sở thú lớn, 01/12 – 90 × 90 m; x, z tính từ giữa sở thú) ===== */
+{
+  name: "Uncle Giang – Elephant Keeper", color: 0x5c940d, place: "bigzoo", x: -13.4, z: -27.5,
+  steps: [
+    { say: "Hello! This is Mimi, our big elephant. What can you see?",
+      card: { w: "I see a big elephant.", pic: "🐘", ex: "I see a big elephant with a long trunk." },
+      choices: [
+        { t: "I see a big elephant.", ok: true, fb: "Right! Mimi says hello. +10" },
+        { t: "I see big a elephant.", ok: false, fb: "Say “I see a big elephant.”" },
+        { t: "I see a purple airplane.", ok: false, fb: "Haha! Look at the grey animal." } ] },
+    { say: "Mimi is hungry. What does an elephant eat?",
+      q: { w: "What does … eat?", pic: "❓", ex: "What does an elephant eat?" },
+      card: { w: "It eats grass and fruit.", pic: "🍌", ex: "It eats grass and fruit." },
+      choices: [
+        { t: "It eats grass and fruit.", ok: true, fb: "Yes! Elephants love bananas, too. +10" },
+        { t: "It eats pizza and ice cream.", ok: false, fb: "Haha! Not pizza. Think of plants." },
+        { t: "Eats it grass fruit and.", ok: false, fb: "Say “It eats grass and fruit.”" } ] },
+    { say: "Look! She drinks water with her trunk. What can she do with it?",
+      q: { w: "What can … do?", pic: "❓", ex: "What can an elephant do with its trunk?" },
+      card: { w: "She can pick things up.", pic: "🥜", ex: "She can pick things up with her trunk." },
+      choices: [
+        { t: "She can pick things up.", ok: true, fb: "Great! A trunk is like a hand. +10" },
+        { t: "She can drive a car.", ok: false, fb: "Haha! Not a car. Think of a hand." },
+        { t: "Can she up pick things.", ok: false, fb: "Say “She can pick things up.”" } ] }
+  ]
+},
+{
+  name: "Dr. Willow – Zoo Vet", color: 0x0ca678, place: "bigzoo", x: 35, z: 41, minLv: 5,
+  steps: [
+    { say: "Hello! I am the zoo vet. Today a little monkey is sick. How does it feel?",
+      card: { w: "It has a fever.", pic: "🌡️", ex: "The monkey has a fever and feels hot." },
+      choices: [
+        { t: "It has a fever.", ok: true, fb: "Yes, it feels hot. Let’s help it. +10" },
+        { t: "It have a fever.", ok: false, fb: "Say “It has a fever.” (it → has)" },
+        { t: "It is a fever.", ok: false, fb: "Try “It has a fever.”" } ] },
+    { say: "I check the monkey every morning. What do I check first?",
+      q: { w: "What do I check…?", pic: "🩺", ex: "What do I check first?" },
+      card: { w: "You check its heart.", pic: "💓", ex: "You check its heart and its tail." },
+      choices: [
+        { t: "You check its heart.", ok: true, fb: "Correct! Listen to the heartbeat. +10" },
+        { t: "You check its shoes.", ok: false, fb: "Haha! Monkeys don’t wear shoes." },
+        { t: "Heart you its check.", ok: false, fb: "Say “You check its heart.”" } ] },
+    { say: "The monkey must rest and drink water. What should it do?",
+      q: { w: "What should … do?", pic: "❓", ex: "What should the monkey do?" },
+      card: { w: "It should rest.", pic: "😴", ex: "It should rest and drink water." },
+      choices: [
+        { t: "It should rest and drink water.", ok: true, fb: "Good advice, Doctor! +10" },
+        { t: "It should run a marathon.", ok: false, fb: "Haha! A sick monkey needs rest." },
+        { t: "Rest should it water.", ok: false, fb: "Say “It should rest and drink water.”" } ] }
+  ]
+},
+{
+  name: "Ranger Dax – Safari Guide", color: 0xd9480f, place: "bigzoo", x: -5.5, z: 7.2,
+  steps: [
+    { say: "Welcome, explorer! I am a safari guide. Which animal is the tallest?",
+      card: { w: "The giraffe is the tallest.", pic: "🦒", ex: "The giraffe is the tallest animal." },
+      choices: [
+        { t: "The giraffe is the tallest.", ok: true, fb: "Right! Up, up, up! +10" },
+        { t: "The giraffe is most tall.", ok: false, fb: "Say “the tallest.”" },
+        { t: "The mouse is the tallest.", ok: false, fb: "Haha! The mouse is tiny." } ] },
+    { say: "Look at the zebra! How is it different from a horse?",
+      q: { w: "How is it different?", pic: "❓", ex: "How is a zebra different from a horse?" },
+      card: { w: "It has stripes.", pic: "🦓", ex: "A zebra has black and white stripes." },
+      choices: [
+        { t: "A zebra has stripes.", ok: true, fb: "Exactly! No two zebras are the same. +10" },
+        { t: "A zebra have stripe.", ok: false, fb: "Say “A zebra has stripes.”" },
+        { t: "A zebra has wheels.", ok: false, fb: "Haha! Zebras don’t have wheels." } ] },
+    { say: "Our jeep tour starts soon. Which animal do you want to see first?",
+      q: { w: "Which … do you want…?", pic: "🚙", ex: "Which animal do you want to see?" },
+      card: { w: "I want to see the lions.", pic: "🦁", ex: "I want to see the lions first." },
+      choices: [
+        { t: "I want to see the lions.", ok: true, fb: "Brave choice! Hold on tight. +10" },
+        { t: "I want see the lions.", ok: false, fb: "Say “I want to see the lions.”" },
+        { t: "I want to see my bed.", ok: false, fb: "Haha! We are on safari!" } ] }
+  ]
+},
+{
+  name: "Ms. Coco – Penguin Feeder", color: 0x1971c2, place: "bigzoo", x: 7.2, z: -12.2,
+  steps: [
+    { say: "Brrr! It is cold here. It is time to feed the penguins. What do they eat?",
+      card: { w: "They eat fish.", pic: "🐟", ex: "Penguins eat small fish." },
+      choices: [
+        { t: "They eat fish.", ok: true, fb: "Yes! Fresh fish for lunch. +10" },
+        { t: "They eats fish.", ok: false, fb: "Say “They eat fish.” (they + eat)" },
+        { t: "They eat chocolate.", ok: false, fb: "Haha! Penguins like fish." } ] },
+    { say: "Penguins can’t fly. But they are great at something. What?",
+      q: { w: "Can penguins…?", pic: "❓", ex: "Can penguins fly? Can they swim?" },
+      card: { w: "They can swim.", pic: "🏊", ex: "They can’t fly, but they can swim." },
+      choices: [
+        { t: "They can’t fly, but they can swim.", ok: true, fb: "Great! Fast swimmers. +10" },
+        { t: "They can fly, but can’t swim.", ok: false, fb: "Careful! It’s the other way." },
+        { t: "They can swims fly not.", ok: false, fb: "Say “They can swim.”" } ] },
+    { say: "Be gentle with them. Please give the fish to the little one. Who is it?",
+      q: { w: "Who is it?", pic: "🐧", ex: "Who is the little one?" },
+      card: { w: "He is the baby.", pic: "🍼", ex: "He is the baby penguin." },
+      choices: [
+        { t: "He is the baby penguin.", ok: true, fb: "Awww! So cute. +10" },
+        { t: "He baby is penguin.", ok: false, fb: "Say “He is the baby penguin.”" },
+        { t: "He is a big truck.", ok: false, fb: "Haha! Look at the small penguin." } ] }
+  ]
+},
+{
+  name: "Bobby – Little Visitor", color: 0xe8590c, place: "bigzoo", x: -4.2, z: 15,
+  steps: [
+    { say: "Hi! I am Bobby. I am at the zoo with my mom. What animal do you like?",
+      card: { w: "I like pandas.", pic: "🐼", ex: "I like pandas. They are cute." },
+      choices: [
+        { t: "I like pandas.", ok: true, fb: "Me too! They are so fluffy. +10" },
+        { t: "I likes pandas.", ok: false, fb: "Say “I like pandas.”" },
+        { t: "I like pandas are.", ok: false, fb: "Try “I like pandas.”" } ] },
+    { say: "Look at my map! Where is the monkey house?",
+      q: { w: "Where is…?", pic: "🗺️", ex: "Where is the monkey house?" },
+      card: { w: "It is next to the tigers.", pic: "📍", ex: "It is next to the tigers." },
+      choices: [
+        { t: "It is next to the tigers.", ok: true, fb: "Found it! Thank you. +10" },
+        { t: "It next the tigers is.", ok: false, fb: "Say “It is next to the tigers.”" },
+        { t: "It is under the moon.", ok: false, fb: "Haha! Look at the map again." } ] },
+    { say: "I am tired. Let’s have a picnic! What do you have in your bag?",
+      q: { w: "What do you have…?", pic: "🧺", ex: "What do you have in your bag?" },
+      card: { w: "I have a sandwich.", pic: "🥪", ex: "I have a sandwich and some juice." },
+      choices: [
+        { t: "I have a sandwich and some juice.", ok: true, fb: "Yummy! Let’s share. +10" },
+        { t: "I has sandwich and juice.", ok: false, fb: "Say “I have a sandwich.”" },
+        { t: "I have a sleeping lion.", ok: false, fb: "Haha! Not a lion in a bag!" } ] }
+  ]
+},
+{
+  name: "Wanda – Wildlife Photographer", color: 0x364fc7, place: "bigzoo", x: 8, z: 18.5, minLv: 5,
+  steps: [
+    { say: "Shh! I am taking a photo of the flamingos. Why are they pink?",
+      card: { w: "They are pink because of their food.", pic: "🦩", ex: "They are pink because of their food." },
+      choices: [
+        { t: "They are pink because of their food.", ok: true, fb: "Wow, you are right! Shrimp makes them pink. +10" },
+        { t: "They are pink because they paint.", ok: false, fb: "Haha! Think about what they eat." },
+        { t: "Because food their pink are.", ok: false, fb: "Say “They are pink because of their food.”" } ] },
+    { say: "Good light is important. When is the best time for photos?",
+      q: { w: "When is the best time…?", pic: "📸", ex: "When is the best time for photos?" },
+      card: { w: "In the early morning.", pic: "🌅", ex: "I take photos in the early morning." },
+      choices: [
+        { t: "In the early morning.", ok: true, fb: "Yes! Soft, golden light. +10" },
+        { t: "At the middle of night.", ok: false, fb: "Hmm, too dark! Try the morning." },
+        { t: "Morning early in the.", ok: false, fb: "Say “In the early morning.”" } ] },
+    { say: "I waited for two hours. The eagle opened its wings. What did I do?",
+      q: { w: "What did you do?", pic: "❓", ex: "What did you do when the eagle opened its wings?" },
+      card: { w: "You took a photo.", pic: "🦅", ex: "You took a photo of the eagle." },
+      choices: [
+        { t: "You took a photo.", ok: true, fb: "Click! A perfect picture. +10" },
+        { t: "You taked a photo.", ok: false, fb: "Say “took” (take → took)." },
+        { t: "You sing to the eagle.", ok: false, fb: "Haha! Shh, the eagle is shy." } ] }
+  ]
+},
 /* ===== CODEBREAK ROOM (Phòng máy Codebreak, tầng trên Grand Archive, 01/12 – 26 × 30 m) ===== */
 {
   name: "Ms. Kira – Codebreaker", color: 0x2f9e44, place: "codebreak", x: 5.2, z: 5.4,
@@ -3504,6 +3806,294 @@ const LESSONS = [
         { t: "Interesting! I want to build a plane.", ok: true , fb: "Great dream! +10" },
         { t: "Interesting! I want build a plane.", ok: false, fb: "Sau “want” cần “to”: “want to build”." },
         { t: "Interesting! I want to eat a plane.", ok: false, fb: "Haha! Máy bay không ăn được. Thử “I want to build a plane.”" } ] }
+  ]
+},
+{
+  name: "Rex – Reef Diver", color: 0x4063fd, place: "aquarium", x: -16, z: 21.4,
+  steps: [
+    { say: "Hello! I'm a diver. I feed the fish every day.",
+      card: { w: "feed", pic: "🍤", ex: "I feed the fish at ten o'clock." },
+      choices: [
+        { t: "Wow! Can I help you feed them?", ok: true, fb: "Nice and polite! +10" },
+        { t: "Wow! Can I help you feeding them?", ok: false, fb: "Sau “help you” dùng “feed”, không thêm -ing." },
+        { t: "Wow! I am a fish, too.", ok: false, fb: "Haha! Bạn không phải cá đâu. Thử “Can I help you feed them?”" } ] },
+    { say: "Look! The small fish eat first. The big fish wait.",
+      card: { w: "wait", pic: "⏳", ex: "Please wait for me." },
+      q: { w: "What do … eat?", pic: "🍽️", ex: "What do turtles eat?" },
+      choices: [
+        { t: "What do the big fish eat?", ok: true, fb: "Good question! +10" },
+        { t: "What the big fish eat?", ok: false, fb: "Thiếu “do”: “What do the big fish eat?”" },
+        { t: "I eat the big fish.", ok: false, fb: "Haha! Đừng ăn cá nhé. Hỏi “What do the big fish eat?”" } ] },
+    { say: "They eat small shrimp and fish food. I swim and drop it.",
+      card: { w: "drop", pic: "⬇️", ex: "Drop the food slowly." },
+      choices: [
+        { t: "That sounds fun! I like swimming.", ok: true, fb: "Me too! +10" },
+        { t: "That sounds fun! I like swim.", ok: false, fb: "Sau “like” dùng “swimming” (động từ + -ing)." },
+        { t: "That sounds fun! I like swims.", ok: false, fb: "Sau “I like” dùng “swimming”." } ] }
+  ]
+},
+{
+  name: "Nia – Marine Biologist", color: 0x1492a7, place: "aquarium", x: -8.4, z: 20.4, minLv: 5,
+  steps: [
+    { say: "I study sea animals. This reef is a home for many fish.",
+      card: { w: "study", pic: "📚", ex: "I study English every day." },
+      q: { w: "Why is … important?", pic: "❓", ex: "Why is water important?" },
+      choices: [
+        { t: "Really? Why is the reef important?", ok: true, fb: "Great question! +10" },
+        { t: "Really? Why the reef is important?", ok: false, fb: "Đưa “is” lên trước: “Why is the reef important?”" },
+        { t: "Really? Why important is the reef?", ok: false, fb: "Thứ tự từ: “Why is the reef important?”" } ] },
+    { say: "Fish hide in the coral. They find food and stay safe there.",
+      card: { w: "safe", pic: "🛟", ex: "The fish are safe in the coral." },
+      choices: [
+        { t: "I see. The coral is their home.", ok: true, fb: "Exactly! +10" },
+        { t: "I see. The coral are their home.", ok: false, fb: "“The coral” là số ít nên dùng “is”." },
+        { t: "I see. The coral is their house of eat.", ok: false, fb: "Nói đơn giản: “The coral is their home.”" } ] },
+    { say: "Warm water and trash can hurt the coral. We must take care of it.",
+      card: { w: "take care of", pic: "🤲", ex: "I take care of my little dog." },
+      choices: [
+        { t: "I will take care of the ocean.", ok: true, fb: "Lovely promise! +10" },
+        { t: "I will taking care of the ocean.", ok: false, fb: "Sau “will” dùng động từ nguyên mẫu: “take”." },
+        { t: "I will take care the ocean.", ok: false, fb: "Thiếu “of”: “take care of”." } ] }
+  ]
+},
+{
+  name: "Quynh – Tunnel Guide", color: 0x10b981, place: "aquarium", x: 5.6, z: 0.4,
+  steps: [
+    { say: "Welcome to the glass tunnel! Please walk slowly and look up.",
+      card: { w: "look up", pic: "👀", ex: "Look up! There is a bird." },
+      choices: [
+        { t: "Thank you! I can see a big shark.", ok: true, fb: "Yes, it's right above you! +10" },
+        { t: "Thank you! I can saw a big shark.", ok: false, fb: "Sau “can” dùng “see”, không dùng “saw”." },
+        { t: "Thank you! I can see a big sharks.", ok: false, fb: "“a big shark” – dùng “a” thì danh từ số ít." } ] },
+    { say: "That big shark swims over our heads. It looks scary, but it is calm.",
+      card: { w: "calm", pic: "😌", ex: "The sea is calm today." },
+      q: { w: "Is it …?", pic: "🤔", ex: "Is it a fish?" },
+      choices: [
+        { t: "Is the shark dangerous?", ok: true, fb: "Good question! +10" },
+        { t: "The shark is dangerous?", ok: false, fb: "Câu hỏi: đưa “Is” lên trước: “Is the shark dangerous?”" },
+        { t: "Are the shark dangerous?", ok: false, fb: "“The shark” là số ít nên dùng “Is”." } ] },
+    { say: "The jellyfish glows in the dark. Many deep sea animals make light.",
+      card: { w: "glow", pic: "✨", ex: "The star glows at night." },
+      choices: [
+        { t: "Wow! It glows blue.", ok: true, fb: "So pretty! +10" },
+        { t: "Wow! It glow blue.", ok: false, fb: "“It” là số ít nên “glows”." },
+        { t: "Wow! It glowing blue.", ok: false, fb: "Thiếu “is”: “It is glowing” hoặc “It glows”." } ] }
+  ]
+},
+{
+  name: "Sandy – Turtle Keeper", color: 0xe67e22, place: "aquarium", x: -4.2, z: 8, minLv: 5,
+  steps: [
+    { say: "This turtle ate a plastic bag. It thought the bag was a jellyfish.",
+      card: { w: "plastic", pic: "🛍️", ex: "Plastic bags are bad for the sea." },
+      choices: [
+        { t: "Oh no! Is the turtle OK now?", ok: true, fb: "Kind question! +10" },
+        { t: "Oh no! The turtle is OK now?", ok: false, fb: "Câu hỏi: đưa “Is” lên trước: “Is the turtle OK now?”" },
+        { t: "Oh no! Are turtle OK now?", ok: false, fb: "Dùng “Is the turtle OK now?”" } ] },
+    { say: "Yes, it is better now. We helped it and it can swim again.",
+      card: { w: "better", pic: "📈", ex: "I feel better today." },
+      q: { w: "How can we …?", pic: "🙋", ex: "How can we help animals?" },
+      choices: [
+        { t: "How can we help the ocean?", ok: true, fb: "Great idea! +10" },
+        { t: "How we can help the ocean?", ok: false, fb: "Thứ tự từ: “How can we help the ocean?”" },
+        { t: "How can we helping the ocean?", ok: false, fb: "Sau “can” dùng “help”." } ] },
+    { say: "Use a bottle, not a bag. Pick up trash on the beach, too.",
+      card: { w: "pick up", pic: "🧤", ex: "Please pick up the trash." },
+      choices: [
+        { t: "I will pick up the trash.", ok: true, fb: "Thank you! +10" },
+        { t: "I will picks up the trash.", ok: false, fb: "Sau “will” dùng động từ nguyên mẫu: “pick up”." },
+        { t: "I will pick up trash the.", ok: false, fb: "Thứ tự từ: “pick up the trash”." } ] }
+  ]
+},
+{
+  name: "Poppy – Young Visitor", color: 0xfc776c, place: "aquarium", x: 6.4, z: 15.2,
+  steps: [
+    { say: "Hi! I'm Poppy. Look! I found a crab. It walks sideways!",
+      card: { w: "sideways", pic: "↔️", ex: "The crab walks sideways." },
+      choices: [
+        { t: "Wow! It is so funny.", ok: true, fb: "It is! +10" },
+        { t: "Wow! It so funny.", ok: false, fb: "Thiếu “is”: “It is so funny.”" },
+        { t: "Wow! It are so funny.", ok: false, fb: "“It” đi với “is”." } ] },
+    { say: "I like the penguins best. They look like little waiters!",
+      card: { w: "waiter", pic: "🤵", ex: "The waiter brings the food." },
+      q: { w: "Which … do you like?", pic: "👉", ex: "Which animal do you like?" },
+      choices: [
+        { t: "Which animal do you like best?", ok: true, fb: "Nice question! +10" },
+        { t: "Which animal you like best?", ok: false, fb: "Thiếu “do”: “Which animal do you like best?”" },
+        { t: "Which animal do you likes best?", ok: false, fb: "Sau “do you” dùng “like”, không thêm s." } ] },
+    { say: "My favourite is the seahorse. The dad seahorse carries the babies!",
+      card: { w: "carry", pic: "🎒", ex: "I carry my bag to school." },
+      choices: [
+        { t: "Really? That is amazing!", ok: true, fb: "It is amazing! +10" },
+        { t: "Really? That is amazed!", ok: false, fb: "Nói về sự việc: “amazing”." },
+        { t: "Really? That amazing!", ok: false, fb: "Thiếu “is”: “That is amazing!”" } ] }
+  ]
+},
+{
+  name: "Stella – Touch Pool Staff", color: 0xca5e83, place: "aquarium", x: -21.8, z: -27.2,
+  steps: [
+    { say: "Welcome to the touch pool! Use two fingers and be gentle.",
+      card: { w: "gentle", pic: "🤏", ex: "Be gentle with the baby." },
+      choices: [
+        { t: "OK. Can I touch the starfish?", ok: true, fb: "Polite question! +10" },
+        { t: "OK. I can touch the starfish?", ok: false, fb: "Hỏi lịch sự: “Can I touch the starfish?”" },
+        { t: "OK. Can I touching the starfish?", ok: false, fb: "Sau “Can I” dùng “touch”." } ] },
+    { say: "Yes, you can. But wash your hands first, and don't pick it up.",
+      card: { w: "wash", pic: "🧼", ex: "Wash your hands before lunch." },
+      q: { w: "Can I …?", pic: "🙋", ex: "Can I try?" },
+      choices: [
+        { t: "OK. I will wash my hands.", ok: true, fb: "Good habit! +10" },
+        { t: "OK. I will washing my hands.", ok: false, fb: "Sau “will” dùng “wash”." },
+        { t: "OK. I will wash me hands.", ok: false, fb: "Dùng “my” (của tôi): “my hands”." } ] },
+    { say: "Now feel the starfish. It has tiny feet under its arms.",
+      card: { w: "feel", pic: "🖐️", ex: "Feel the soft sand." },
+      choices: [
+        { t: "Wow! It feels rough.", ok: true, fb: "Yes, a bit rough! +10" },
+        { t: "Wow! It feel rough.", ok: false, fb: "“It” là số ít nên “feels”." },
+        { t: "Wow! It feels roughly.", ok: false, fb: "Sau “feels” dùng tính từ “rough”." } ] }
+  ]
+},
+{
+  name: "Nora – Weather Forecaster", color: 0x3b82f6, place: "nature", x: -17, z: -5.2,
+  steps: [
+    { say: "Good morning! I tell people about the weather. Today will be sunny.",
+      card: { w: "sunny", pic: "☀️", ex: "It is sunny and warm." },
+      choices: [
+        { t: "Great! Can I go to the park?", ok: true, fb: "Fun idea! +10" },
+        { t: "Great! Can I going to the park?", ok: false, fb: "Sau “Can I” dùng “go”." },
+        { t: "Great! I can to go to the park?", ok: false, fb: "Hỏi lịch sự: “Can I go to the park?”" } ] },
+    { say: "I read the degrees on this board. It shows how hot or cold the air is.",
+      card: { w: "degree", pic: "🌡️", ex: "It is thirty degrees today." },
+      q: { w: "What's the weather like …?", pic: "🌤️", ex: "What's the weather like today?" },
+      choices: [
+        { t: "What is the weather like tomorrow?", ok: true, fb: "Good question! +10" },
+        { t: "What the weather like tomorrow?", ok: false, fb: "Thiếu “is”: “What is the weather like?”" },
+        { t: "How the weather tomorrow?", ok: false, fb: "Hỏi thời tiết: “What is the weather like?”" } ] },
+    { say: "Tomorrow it will rain in the afternoon. Please take an umbrella!",
+      card: { w: "afternoon", pic: "🌇", ex: "I play games in the afternoon." },
+      choices: [
+        { t: "Thank you. I will take an umbrella.", ok: true, fb: "Good plan! +10" },
+        { t: "Thank you. I will taking an umbrella.", ok: false, fb: "Sau “will” dùng “take”." },
+        { t: "Thank you. I will take a umbrella.", ok: false, fb: "Trước nguyên âm dùng “an”: “an umbrella”." } ] }
+  ]
+},
+{
+  name: "Rowan – Geographer", color: 0xcc6600, place: "nature", x: 20.5, z: 15.8, minLv: 5,
+  steps: [
+    { say: "A geographer studies the Earth. We look at mountains, rivers and deserts.",
+      card: { w: "geographer", pic: "🧑‍🏫", ex: "A geographer reads many maps." },
+      choices: [
+        { t: "That sounds interesting! Where is the biggest desert?", ok: true, fb: "Great question! +10" },
+        { t: "That sounds interesting! Where the biggest desert is?", ok: false, fb: "Câu hỏi: “Where is the biggest desert?”" },
+        { t: "That sounds interesting! Where are the biggest desert?", ok: false, fb: "“desert” là số ít nên dùng “is”." } ] },
+    { say: "There are seven continents. Asia is the biggest one, and Viet Nam is in Asia.",
+      card: { w: "biggest", pic: "📏", ex: "Asia is the biggest continent." },
+      q: { w: "Which … is the …?", pic: "❓", ex: "Which animal is the biggest?" },
+      choices: [
+        { t: "Which continent is the smallest?", ok: true, fb: "Oceania! +10" },
+        { t: "Which continent the smallest is?", ok: false, fb: "Thứ tự từ: “Which continent is the smallest?”" },
+        { t: "Which continent is the small?", ok: false, fb: "So sánh nhất: “the smallest”." } ] },
+    { say: "A compass shows north, south, east and west. The needle points north.",
+      card: { w: "point", pic: "👉", ex: "The arrow points to the left." },
+      choices: [
+        { t: "Cool! Which way is east?", ok: true, fb: "That way! +10" },
+        { t: "Cool! Which way east is?", ok: false, fb: "Thứ tự từ: “Which way is east?”" },
+        { t: "Cool! Where way is east?", ok: false, fb: "Hỏi hướng đi: “Which way is east?”" } ] }
+  ]
+},
+{
+  name: "Ranger Pete – Forest Ranger", color: 0x2ca02c, place: "nature", x: 3.8, z: 3.6,
+  steps: [
+    { say: "I look after this forest. Trees give us clean air and homes for animals.",
+      card: { w: "forest", pic: "🌲", ex: "Many animals live in the forest." },
+      choices: [
+        { t: "Wow! Trees help us a lot.", ok: true, fb: "They do! +10" },
+        { t: "Wow! Trees helps us a lot.", ok: false, fb: "“Trees” là số nhiều nên dùng “help”." },
+        { t: "Wow! Trees help we a lot.", ok: false, fb: "Sau động từ dùng “us”." } ] },
+    { say: "Please don't pick the flowers. Don't leave rubbish in the forest, too.",
+      card: { w: "leave", pic: "🚮", ex: "Don't leave your bag here." },
+      q: { w: "Can I …?", pic: "🙋", ex: "Can I take a photo?" },
+      choices: [
+        { t: "OK. Can I take a photo?", ok: true, fb: "Yes, you can! +10" },
+        { t: "OK. I can take a photo?", ok: false, fb: "Hỏi lịch sự: “Can I take a photo?”" },
+        { t: "OK. Can I taking a photo?", ok: false, fb: "Sau “Can I” dùng “take”." } ] },
+    { say: "Every tree starts as a seed. We plant new trees every year.",
+      card: { w: "seed", pic: "🌰", ex: "A small seed grows into a big tree." },
+      choices: [
+        { t: "Can I plant a tree, too?", ok: true, fb: "Of course! +10" },
+        { t: "Can I plants a tree, too?", ok: false, fb: "Sau “Can I” dùng “plant”." },
+        { t: "Can I plant a tree to?", ok: false, fb: "“too” (cũng) viết có hai chữ o." } ] }
+  ]
+},
+{
+  name: "Sue – Recycling Guide", color: 0x109fba, place: "nature", x: -6, z: -26.5,
+  steps: [
+    { say: "Welcome! We sort our rubbish here. Plastic goes in the yellow bin.",
+      card: { w: "sort", pic: "🗂️", ex: "Sort the toys by colour." },
+      choices: [
+        { t: "Where does paper go?", ok: true, fb: "In the blue bin! +10" },
+        { t: "Where paper goes?", ok: false, fb: "Thiếu “does”: “Where does paper go?”" },
+        { t: "Where does paper goes?", ok: false, fb: "Sau “does” dùng “go”." } ] },
+    { say: "Paper goes in the blue bin. Glass goes in the green bin.",
+      card: { w: "throw away", pic: "🗑️", ex: "Don't throw away old books." },
+      q: { w: "What goes in …?", pic: "❓", ex: "What goes in the red bin?" },
+      choices: [
+        { t: "What goes in the gray bin?", ok: true, fb: "Metal cans! +10" },
+        { t: "What go in the gray bin?", ok: false, fb: "“What goes …” – dùng “goes” (số ít)." },
+        { t: "What goes the gray bin?", ok: false, fb: "Thiếu “in”: “What goes in the gray bin?”" } ] },
+    { say: "Metal cans go in the gray bin. Food waste can become compost.",
+      card: { w: "reuse", pic: "♻️", ex: "We reuse old jars." },
+      choices: [
+        { t: "Great! I will recycle at home.", ok: true, fb: "Lovely! +10" },
+        { t: "Great! I will recycling at home.", ok: false, fb: "Sau “will” dùng “recycle”." },
+        { t: "Great! I will recycle in home.", ok: false, fb: "Ở nhà: “at home”." } ] }
+  ]
+},
+{
+  name: "Nam – Little Gardener", color: 0x81d41a, place: "nature", x: -23, z: -8.6,
+  steps: [
+    { say: "Hi! I'm Nam. I'm planting a small tree. Do you want to help me?",
+      card: { w: "plant", pic: "🌳", ex: "We plant a tree today." },
+      choices: [
+        { t: "Yes, I do. What can I do?", ok: true, fb: "Thank you! +10" },
+        { t: "Yes, I want. What can I do?", ok: false, fb: "Trả lời “Yes, I do.”" },
+        { t: "Yes, I do. What I can do?", ok: false, fb: "Thứ tự từ: “What can I do?”" } ] },
+    { say: "First, dig a small hole. Then put the seedling in the soil.",
+      card: { w: "dig", pic: "⛏️", ex: "Dig a hole for the seed." },
+      q: { w: "How do you …?", pic: "🤔", ex: "How do you plant a seed?" },
+      choices: [
+        { t: "How do you water it?", ok: true, fb: "With a little water! +10" },
+        { t: "How you water it?", ok: false, fb: "Thiếu “do”: “How do you water it?”" },
+        { t: "How do you watering it?", ok: false, fb: "Sau “do you” dùng “water”." } ] },
+    { say: "Water it every day. In one month, it will grow big.",
+      card: { w: "grow", pic: "📈", ex: "Plants grow in the sun." },
+      choices: [
+        { t: "I will water it every day.", ok: true, fb: "Great helper! +10" },
+        { t: "I will waters it every day.", ok: false, fb: "Sau “will” dùng “water”." },
+        { t: "I will water it every days.", ok: false, fb: "“every day” – “day” ở số ít." } ] }
+  ]
+},
+{
+  name: "Piper – Climate Scientist", color: 0xb75355, place: "nature", x: 21.5, z: -5.5, minLv: 5,
+  steps: [
+    { say: "I study the weather over many years. We call that the climate.",
+      card: { w: "climate", pic: "🌐", ex: "The climate here is warm and wet." },
+      choices: [
+        { t: "What is the climate like in Viet Nam?", ok: true, fb: "Good question! +10" },
+        { t: "What the climate like in Viet Nam?", ok: false, fb: "Thiếu “is”: “What is the climate like …?”" },
+        { t: "How is the climate Viet Nam?", ok: false, fb: "Dùng “What is the climate like in Viet Nam?”" } ] },
+    { say: "Viet Nam is warm and wet. It has a rainy season and a dry season.",
+      card: { w: "season", pic: "🗓️", ex: "My favourite season is spring." },
+      q: { w: "What's your favourite …?", pic: "⭐", ex: "What's your favourite season?" },
+      choices: [
+        { t: "I like the dry season best.", ok: true, fb: "Nice answer! +10" },
+        { t: "I like dry season best.", ok: false, fb: "Dùng “the dry season”." },
+        { t: "I likes the dry season best.", ok: false, fb: "“I” đi với “like”." } ] },
+    { say: "The Earth is getting warmer, but we can help. Small things matter: save energy and plant trees.",
+      card: { w: "save energy", pic: "🔋", ex: "Turn off the light to save energy." },
+      choices: [
+        { t: "I will turn off the light.", ok: true, fb: "Every little helps! +10" },
+        { t: "I will turning off the light.", ok: false, fb: "Sau “will” dùng “turn off”." },
+        { t: "I will turn off light the.", ok: false, fb: "Thứ tự từ: “turn off the light”." } ] }
   ]
 }
 ];

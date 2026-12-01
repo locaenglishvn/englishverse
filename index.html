@@ -44,7 +44,8 @@ button{font:inherit;cursor:pointer}
 #mic{display:none;margin-top:10px;background:#1c7ed6;color:#fff;border:0;border-radius:999px;padding:14px 22px;font-weight:700;font-size:16px;touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 #mic.rec{background:#c92a2a;transform:scale(1.06)}
 #heard{margin-top:8px;font-size:14px;opacity:.85}
-#askBtn{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;background:var(--panel);color:var(--ink);border:0;border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+#askBtn{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:64px;width:44px;height:44px;padding:0;line-height:44px;text-align:center;background:var(--panel);color:var(--ink);border:0;border-radius:50%;font-weight:800;font-size:22px;box-shadow:0 2px 8px rgba(0,0,0,.2)}   /* ô tròn nhỏ "?" (chủ dự án 01/12); ⚙️ Settings đứng bên phải nó ở góc */
+#setBtn{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;width:44px;height:44px;padding:0;border:0;border-radius:50%;font-size:22px;line-height:44px;text-align:center;z-index:5}
 #askp{position:fixed;top:calc(140px + env(safe-area-inset-top,0px));left:10px;right:10px;max-width:560px;margin:0 auto;display:none;background:var(--panel);color:var(--ink);border-radius:18px;padding:14px;box-shadow:0 6px 24px rgba(0,0,0,.3)}
 #askp .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 #askp .q{border:2px solid rgba(128,128,128,.35);background:transparent;color:var(--ink);border-radius:999px;padding:8px 12px;font-size:15px}
@@ -126,8 +127,8 @@ button{font:inherit;cursor:pointer}
 #dlg,.over .box,#album .box,#askp,#guide,#namep .box,#chatp,.panel{border:2px solid transparent;border-radius:0;background:linear-gradient(180deg,#2a3560,#1b2340 40%,#141a2e) padding-box,linear-gradient(150deg,#ffe28a,#c9842a 22%,#3a4677 45%,#3a4677 62%,#c9842a 85%,#ffe28a) border-box;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
 #guide{border-radius:0}
 #askp,#guide{z-index:6}
-#bagBtn,#askBtn,#zoomBtn,#albumBtn,#online,#mazeLeave{background:linear-gradient(180deg,#3a4677,#1b2340);color:var(--ev-fg,#eef1fb);box-shadow:inset 0 0 0 2px var(--ev-gold,#ffc94a),0 3px 0 #7a5212,0 5px 10px rgba(0,0,0,.35);font-family:var(--ev-font,system-ui)}
-#bagBtn:active,#askBtn:active,#zoomBtn:active,#albumBtn:active{transform:translateY(2px)}
+#bagBtn,#askBtn,#setBtn,#zoomBtn,#albumBtn,#online,#mazeLeave{background:linear-gradient(180deg,#3a4677,#1b2340);color:var(--ev-fg,#eef1fb);box-shadow:inset 0 0 0 2px var(--ev-gold,#ffc94a),0 3px 0 #7a5212,0 5px 10px rgba(0,0,0,.35);font-family:var(--ev-font,system-ui)}
+#bagBtn:active,#askBtn:active,#setBtn:active,#zoomBtn:active,#albumBtn:active{transform:translateY(2px)}
 .opt,#askp .q,#chatList button,.q2{border:2px solid var(--ev-line,#3a4677);border-radius:6px;background:rgba(255,255,255,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 2px 0 rgba(0,0,0,.35)}
 .opt.ok{border-color:var(--ok)}.opt.bad{border-color:var(--bad)}
 #who{color:var(--ev-gold,#ffc94a)}
@@ -168,7 +169,7 @@ button{font:inherit;cursor:pointer}
 </div></div>
 <div id="toast"></div>
 <div id="online">⚪ connecting…</div>
-<canvas id="mini" width="240" height="240"></canvas>
+<canvas id="mini" width="240" height="240" data-tap="1"></canvas>
 <button id="zoomBtn">🔭 Wide</button>
 <div id="zoneTag"></div>
 <div id="metrop" class="panel"></div>
@@ -231,7 +232,7 @@ button{font:inherit;cursor:pointer}
 </div></div>
 <div id="stick"><div id="knob"></div></div>
 <button id="talk">💬 Talk</button>
-<button id="askBtn">🧭 Ask</button>
+<button id="askBtn" title="Ask / Hỏi đường">?</button>
 <div id="askp">
   <div style="font-weight:700">Bạn muốn tìm ai / chỗ nào? Hãy hỏi bằng tiếng Anh!</div>
   <div class="row"><button id="askMic">🎤 Hold: “Where is …?”</button><button class="q" id="askHint">💡 Gợi ý</button><button class="q" id="askClose">✕</button></div>
@@ -278,6 +279,8 @@ button{font:inherit;cursor:pointer}
 <script src="parts/social/team.js"></script>
 <script src="parts/social/radio.js"></script>
 <script src="parts/ui/progress.js"></script>
+<script src="parts/ui/settings.js"></script>
+<script src="parts/ui/tester.js"></script>
 <script src="parts/ui/music.js"></script>
 <script src="parts/exteriors/furniturebig.js"></script>
 <script src="parts/exteriors/electronics.js"></script>
@@ -313,6 +316,14 @@ button{font:inherit;cursor:pointer}
 <script src="parts/quests/quest.js"></script>
 <script src="parts/ui/kbook.js"></script>
 <script src="parts/interiors/homegallery.js"></script>
+<script src="parts/exteriors/aquarium.js"></script>
+<script src="parts/interiors/aquarium.js"></script>
+<script src="parts/exteriors/naturecenter.js"></script>
+<script src="parts/interiors/nature.js"></script>
+<script src="parts/exteriors/greengarden.js"></script>
+<script src="parts/interiors/greengarden.js"></script>
+<script src="parts/exteriors/zoo.js"></script>
+<script src="parts/interiors/zoo.js"></script>
 <script src="parts/interiors/clothes.js"></script>
 <script src="parts/interiors/barber.js"></script>
 <script src="parts/interiors/furniture.js"></script>
@@ -834,6 +845,12 @@ stick.addEventListener("pointermove", e => { if (dragging) moveKnob(e); });
 function endDrag() { dragging = false; input.x = 0; input.z = 0; knob.style.transform = ""; }
 stick.addEventListener("pointerup", endDrag);
 stick.addEventListener("pointercancel", endDrag);
+/* VỪA ĐI VỪA BẤM (chủ dự án 01/12): đang giữ cần điều khiển, chạm ngón thứ 2 vào nút → điện thoại thường KHÔNG sinh sự kiện "click" (cử chỉ nhiều ngón).
+   Ta tự bấm nút khi ngón thứ 2 nhấc lên đúng trên nút đó; nhân vật vẫn đi tiếp theo hướng đang giữ (bảng mở ra không chặn cần điều khiển). */
+const multiTap = { el: null, done: null, at: 0 }, tapEl = t => t && t.closest && t.closest("button, .ev-btn, [data-tap]");
+document.addEventListener("pointerdown", e => { multiTap.el = dragging && e.pointerType === "touch" && !stick.contains(e.target) ? tapEl(e.target) : null; }, true);
+document.addEventListener("pointerup", e => { const b = multiTap.el; multiTap.el = null; if (!b || tapEl(e.target) !== b || b.disabled) return; multiTap.done = b; multiTap.at = performance.now(); b.click(); }, true);
+document.addEventListener("click", e => { if (e.isTrusted && multiTap.done && performance.now() - multiTap.at < 700 && tapEl(e.target) === multiTap.done) { e.stopPropagation(); e.preventDefault(); multiTap.done = null; } }, true);   // nếu trình duyệt vẫn tự bấm: bỏ lần trùng
 
 /* Chặn trình duyệt tự phóng to trang (chụm 2 ngón, chạm 2 lần trên iPhone) – trước đây làm các nút bị đẩy ra ngoài màn hình */
 ["gesturestart", "gesturechange", "gestureend"].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive: false }));
@@ -3688,6 +3705,7 @@ function bakeWorld() {
 if (typeof buildWilds === "function") buildWilds();   // vùng hoang dã (parts/world/wilds.js)
 if (typeof buildQuestSpots === "function") buildQuestSpots();   // điểm nhiệm vụ ngoài trời: mỏ, trại bò + giếng, nhạc công (parts/world/questspots.js)
 if (typeof initCombat === "function") initCombat();   // chiến đấu thời gian thực (parts/combat/engine.js)
+if (typeof TESTER_INIT === "function") TESTER_INIT();   // nhân vật thử "Go go": mở khoá toàn bộ (parts/ui/tester.js)
 shade(scene); bakeWorld(); renderHud();
 loop();
 addEventListener("resize", () => {

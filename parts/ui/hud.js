@@ -126,9 +126,10 @@ function evPortrait(model) {   // model = mô hình đang hiện của người 
     const box = new THREE.Box3().setFromObject(c), H = box.max.y - box.min.y, p = new THREE.Vector3();
     if (head) head.getWorldPosition(p); else p.set(0, box.max.y - H * 0.15, 0);
     const top = box.max.y, cy = (p.y + top) / 2 - H * 0.005, span2 = (top - p.y) * 1.2;
-    evPR.cam.position.set(0, cy + span2 * 0.05, span2 / (2 * Math.tan(12 * Math.PI / 180)) + 0.2); evPR.cam.lookAt(0, cy, 0);
+    const hx = head ? p.x : (box.min.x + box.max.x) / 2, hz = head ? p.z : 0;   // nhắm thẳng vào đầu (tư thế lúc chụp làm đầu lệch khỏi trục → ảnh lệch)
+    evPR.cam.position.set(hx, cy + span2 * 0.05, hz + span2 / (2 * Math.tan(12 * Math.PI / 180)) + 0.2); evPR.cam.lookAt(hx, cy, hz);
     evPR.r.render(evPR.s, evPR.cam); evPR.s.remove(c);
     span.innerHTML = '<img src="' + evPR.r.domElement.toDataURL("image/png") + '" alt="" style="width:100%;height:100%;object-fit:cover;display:block">';
-    span.style.cssText = "display:block;width:100%;height:100%;overflow:hidden;border-radius:inherit";
+    span.style.cssText = "display:block;width:calc(100% - 6px);height:calc(100% - 6px);overflow:hidden;border-radius:inherit";   // giữ viền vàng đều 2 bên, ảnh nằm giữa lục giác
   } catch (e) {}
 }
