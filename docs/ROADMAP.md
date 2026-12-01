@@ -320,6 +320,12 @@ Verse City chia **9 khu như bàn cờ 3 × 3** (dữ liệu `ZONES`, `METRO`, `
 
 ## 6. Việc tiếp theo (theo thứ tự đề xuất) – cập nhật 30/11 khi bàn giao sang phiên mới
 
+### 🔁 PHIÊN 01/12 – ĐỢT 2: THÍ NGHIỆM RIÊNG 36 DANH NHÂN · TỐI ƯU BÓNG ĐỔ · SỔ TRI THỨC · GÓC TRƯNG BÀY TRONG NHÀ
+- **Thí nghiệm riêng** (chủ dự án yêu cầu làm kỹ, đúng bản chất kiến thức, tiếng Anh): khung `parts/quests/labs.js` (bộ công cụ L + NGUYÊN TẮC chất lượng: ĐOÁN → LÀM → THẤY → HIỂU, từ khoá L.word, kết thúc đúng câu q.say) · `labs-ch1.js` (chương 1 + Leeuwenhoek, Pasteur – Sonnet A) · `labs-ch3.js` (chương 3 + Fleming, Mendel, Lãn Ông, Tôn Thất Tùng – Sonnet B) · `labs-ch4.js` (chương 4 + Curie, Mendeleev – CTO). Lương Thế Vinh giữ thí nghiệm thuyền cũ. Chưa có LABS[id] thì dùng kiểu chung order/sort. QA: `node tools/qa/labs.js` (mở + chụp từng thí nghiệm); cả 36 đã được bot chơi trọn tới nhịp 4 trong game thật. Hoạt cảnh có thời lượng phải tính theo thời gian thật (L.loop kẹp dt ≤ 0,05 s).
+- **Tối ưu không giảm hình:** "khối bóng" (`shadowProxy` trong bakeStatic, index.html): vật tĩnh đổ bóng gộp thành 1 khối vô hình / ô (chỉ vẽ bóng). Ngoài trời 238 → 211 lần vẽ, Tech Valley 127 → 85, trong nhà −5–10%; so ảnh trước/sau giống hệt. Còn lại chủ yếu là nhân vật NPC (~60) – chưa đụng vì muốn giảm phải bớt hình.
+- **📘 Sổ Tri Thức** (`parts/ui/kbook.js`, nút 📘 cạnh 🎵): mỗi danh nhân 1 trang (ngày khôi phục, ẢNH THÍ NGHIỆM tự chụp lúc xong thí nghiệm, câu đã học, câu kiến thức, từ mới, quà, bài đọc 🔊/🇻🇳), trang khoá cho người chưa làm, "📸 Save picture" ảnh dọc 9:16 tải về máy (không gửi đi). Ảnh + từ lưu RIÊNG localStorage "ev_kbook" (không đổi save, không lên server). Chưa làm: ghi âm giọng (dữ liệu giọng trẻ em – cần chủ dự án quyết).
+- **🏠 Góc trưng bày trong Nhà Của Tôi** (`parts/interiors/homegallery.js`, Sonnet A): nhà to hơn (34 × 26 m), 36 bục theo chương, tượng bán thân vàng + khung Trang Ghi Chép cho danh nhân đã xong, tủ kính quà g_* (món ★ lấp lánh), bục sách mở Sổ Tri Thức. Chưa làm: bạn bè vào thăm nhà (cần online).
+
 ### 🔁 BÀN GIAO PHIÊN 01/12 (nhánh `claude/sharp-cerf-r2t5m7`) – ĐỌC PHẦN NÀY TRƯỚC
 **Cách làm phiên này:** Opus (CTO) + 2 Sonnet song song (mỗi Sonnet 1 nơi, worktree riêng), CTO ghép + QA. Toàn bộ `node tools/qa/run.js` ✅ và `node tools/qa/quests.js` ✅ (36/36 nhiệm vụ + chạy thật ltv, pasteur, armstrong tới bước "Tell the Collector").
 
