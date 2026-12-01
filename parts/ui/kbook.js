@@ -103,8 +103,8 @@ const KBOOK = (function () {
       if (typeof flash === "function") flash("📸 Saved! / Đã lưu ảnh vào máy", 1800); };
     if (m.img) { const im = new Image(); im.onload = () => { const w = W - 260, h = w * im.height / im.width; x.fillStyle = "#fff"; x.fillRect(120, 690, w + 20, h + 20); x.drawImage(im, 130, 700, w, h); finish(); }; im.onerror = finish; im.src = m.img; } else finish();
   }
-  addEventListener("load", () => setTimeout(() => {   // nút 📘 bên phải nút ⚙️
-    const ref = document.getElementById("setBtn") || document.getElementById("bagBtn"); if (!ref) return;
+  addEventListener("load", () => setTimeout(() => {   // nút 📘 bên phải nút 🌟 Skills
+    const ref = document.getElementById("skBtn") || document.getElementById("bagBtn"); if (!ref) return;
     const b = document.createElement("button"), cs = getComputedStyle(ref), r = ref.getBoundingClientRect(); b.id = "kbBtn"; b.textContent = "📘"; b.title = "Knowledge Book";
     ["background", "border", "borderRadius", "boxShadow", "color", "fontSize", "padding", "width", "height"].forEach(k => b.style[k] = cs[k]);
     b.style.position = "fixed"; b.style.zIndex = cs.zIndex || 5; b.style.top = cs.top; b.style.left = (r.right + 10) + "px"; b.style.minWidth = r.width + "px"; b.style.height = r.height + "px";

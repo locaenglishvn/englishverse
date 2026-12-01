@@ -1,6 +1,6 @@
 /* EnglishVerse – ⚙️ SETTINGS (chủ dự án chốt 01/12): MỌI cài đặt (âm thanh, …) gom vào 1 nút ⚙️, không để nút lẻ cạnh nút 🌟 Skills.
    Thêm cài đặt mới: SETTINGS.add({ id, icon, label, vi, get: () => bool, set: v => … }) – hiện thành 1 dòng bật/tắt trong bảng.
-   Nút ⚙️ đứng ngay bên phải nút 🌟 Skills (cùng kiểu); nút 📘 Sổ Tri Thức đứng sau nút ⚙️. */
+   Nút ⚙️ ở góc trên bên phải, cạnh nút "?" (Ask); nút 📘 Sổ Tri Thức đứng ngay sau nút 🌟 Skills. */
 const SETTINGS = (function () {
   const list = []; let ui = false;
   const css = `#setOver{position:fixed;inset:0;z-index:38;display:none;align-items:center;justify-content:center;background:rgba(5,8,20,.6);padding:12px}
@@ -18,12 +18,9 @@ const SETTINGS = (function () {
     L.querySelectorAll(".tg").forEach(b => b.onclick = () => { const s = list.find(x => x.id === b.dataset.id); s.set(!s.get()); refresh(); }); }
   function open() { init(); refresh(); document.getElementById("setOver").style.display = "flex"; }
   function close() { const o = document.getElementById("setOver"); if (o) o.style.display = "none"; }
-  addEventListener("load", () => setTimeout(() => {   // nút ⚙️ bên phải nút 🌟 Skills, cùng kiểu dáng
-    const ref = document.getElementById("skBtn") || document.getElementById("bagBtn"); if (!ref) return;
-    const b = document.createElement("button"), cs = getComputedStyle(ref), r = ref.getBoundingClientRect(); b.id = "setBtn"; b.textContent = "⚙️"; b.title = "Settings";
-    ["background", "border", "borderRadius", "boxShadow", "color", "fontSize", "padding", "width", "height"].forEach(k => b.style[k] = cs[k]);
-    b.style.position = "fixed"; b.style.zIndex = cs.zIndex || 5; b.style.top = cs.top; b.style.left = (r.right + 10) + "px"; b.style.minWidth = r.width + "px"; b.style.height = r.height + "px";
+  addEventListener("load", () => {   // nút ⚙️ ở góc trên bên phải, ngay bên phải nút "?" (Ask) – kiểu dáng trong index.html (#setBtn)
+    const b = document.createElement("button"); b.id = "setBtn"; b.textContent = "⚙️"; b.title = "Settings";
     b.onclick = e => { e.stopPropagation(); open(); }; document.body.appendChild(b);
-  }, 1500));
+  });
   return { add: s => { list.push(s); refresh(); }, refresh, open, close };
 })();
