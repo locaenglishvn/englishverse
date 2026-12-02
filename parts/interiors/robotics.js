@@ -278,11 +278,11 @@ const ROBO_HALL = (function () {
       k.y(0.07, 0.04, GRN, -0.22, 0.25, 0.19, 10).rotation.x = PI / 2; k.y(0.07, 0.04, RED, 0.0, 0.25, 0.19, 10).rotation.x = PI / 2; k.y(0.07, 0.04, YEL, 0.22, 0.25, 0.19, 10).rotation.x = PI / 2;
       [-1, 1].forEach(s => { k.b(0.05, 0.8, 0.05, CH, s * 0.62, 0.55, 0.35); k.s(0.05, 0.05, 0.05, glow(s > 0 ? RED : GRN), s * 0.62, 0.98, 0.35, 6); }); k.tube(-0.62, 0.7, 0.62, 0.7, glow(0xff6b6b), 0.01, 0.35);
     },
-    "scoreboard": k => {
+    "points display": k => {
       [-1, 1].forEach(s => k.b(0.07, 1.0, 0.07, DG, s * 0.55, 0.5, -0.1)); k.b(1.5, 0.08, 0.3, DG, 0, 0.04, -0.1); k.b(1.5, 0.78, 0.1, DK, 0, 1.15, -0.1);
       const p = textPlate("10 : 08", 1.36, 0.6, "#0b1020", "#ffd43b"); p.position.set(0, 1.12, -0.04); k.t.add(p); k.b(1.5, 0.07, 0.11, glow(CY), 0, 1.58, -0.1); k.b(0.3, 0.1, 0.02, glow(GRN), -0.5, 0.82, -0.04); k.b(0.3, 0.1, 0.02, glow(RED), 0.5, 0.82, -0.04);
     },
-    "trophy": k => {
+    "robot cup": k => {
       k.b(0.7, 0.12, 0.7, 0x7f5539, 0, 0.06, 0); k.y(0.3, 0.1, GOLD, 0, 0.17, 0, 16); k.y(0.09, 0.45, GOLD, 0, 0.45, 0, 12); k.y(0.24, 0.55, GOLD, 0, 1.0, 0, 20, 1.55);
       [-1, 1].forEach(s => { const h = k.o(0.17, 0.035, GOLD, s * 0.38, 1.05, 0, 14, PI); h.rotation.z = s > 0 ? -PI / 2 : PI / 2; }); k.s(0.12, 0.12, 0.12, glow(0xfff3bf), 0, 1.4, 0, 8); k.b(0.3, 0.16, 0.02, 0xc9a227, 0, 0.2, 0.31);
     }
@@ -394,7 +394,7 @@ const ROBO_HALL = (function () {
       const fl = k.b(0.5, 0.3, 0.02, glow(0xff6b6b), gx + 0.3, 2.9, gz); anc("arena", "checkpoint", gx, 3.3, gz, gx - 2.0, gz); }
     // vạch đích + cổng đích
     { const fx = 3.5, fz = 9.2; [-1, 1].forEach(s => { k.b(0.14, 2.5, 0.14, CH, fx, 1.25, fz + s * 1.3); sol(fx, fz + s * 1.3, 0.15, 0.15); }); k.b(0.14, 0.14, 2.74, CH, fx, 2.5, fz); const bn = textPlate("FINISH", 1.7, 0.4, "#212529", "#ffffff"); bn.position.set(fx + 0.1, 2.5, fz); bn.rotation.y = PI / 2; k.t.add(bn); const bn2 = textPlate("FINISH", 1.7, 0.4, "#212529", "#ffffff"); bn2.position.set(fx - 0.1, 2.5, fz); bn2.rotation.y = -PI / 2; k.t.add(bn2);
-      anc("arena", "finish line", fx, 3.0, fz, fx, fz + 2.6); }
+      anc("arena", "finish gate", fx, 3.0, fz, fx, fz + 2.6); }
     // đường kẻ (anchor) + bục cúp
     anc("arena", "line track", -7.2, 1.5, 8.2, -9.0, 8.0);
     // ---- BỤC TRƯNG BÀY ----
@@ -413,7 +413,7 @@ const ROBO_HALL = (function () {
     grid("robots", robotsN, -21, -21, 5, 6.5, 4); grid("parts", by("parts"), 6, -21, 5, 6.5, 4);
     { const names = by("coding"); names.forEach((nm, i) => podium("coding", nm, -22 + (i % 3) * 4, -1 + Math.floor(i / 3) * 5, 0)); }
     { const names = by("build"); names.forEach((nm, i) => { const row = Math.floor(i / 3), c = i % 3; podium("build", nm, (row === 3 ? 18 : 14) + c * 4, -1 + row * 5, 0); }); }
-    { const aN = { "remote control": [-9.5, 14.5], joystick: [-6.5, 14.5], "lap timer": [6.5, 14.5], scoreboard: [9.5, 14.5], trophy: [8.9, -2.6] }; Object.keys(aN).forEach(nm => podium("arena", nm, aN[nm][0], aN[nm][1], 0)); }
+    { const aN = { "remote control": [-9.5, 14.5], joystick: [-6.5, 14.5], "lap timer": [6.5, 14.5], "points display": [9.5, 14.5], "robot cup": [8.9, -2.6] }; Object.keys(aN).forEach(nm => podium("arena", nm, aN[nm][0], aN[nm][1], 0)); }
     // drone thật (bay): thay cho mô hình đứng yên
     if (di >= 0) { const x = -21 + (di % 4) * 5, z = -21 + Math.floor(di / 4) * 6.5; const dg = new THREE.Group(); dg.position.set(x, 2.2, z); dyn.add(dg); const kd = K(dg); kd.b(0.5, 0.16, 0.5, WHT, 0, 0, 0); kd.s(0.26, 0.12, 0.26, DB, 0, 0.1, 0, 10); kd.s(0.12, 0.12, 0.12, DK, 0, -0.14, 0.12, 8); kd.s(0.05, 0.05, 0.04, glow(LED), 0, -0.14, 0.23, 6);
       [0.8, -0.8].forEach(a => { const arm = kd.b(1.5, 0.07, 0.1, DK, 0, 0, 0); arm.rotation.y = a; }); [[0.55, 0.55], [-0.55, 0.55], [0.55, -0.55], [-0.55, -0.55]].forEach(([dx, dz], i) => { kd.y(0.1, 0.12, DG, dx, 0.04, dz, 10); const rt = new THREE.Group(); rt.position.set(dx, 0.14, dz); dg.add(rt); const kr = K(rt); kr.b(0.6, 0.02, 0.07, i % 2 ? LED : WHT, 0, 0, 0); kr.b(0.07, 0.02, 0.6, i % 2 ? LED : WHT, 0, 0.001, 0); FL(rt); V.spin.push({ o: rt, v: 28 }); });

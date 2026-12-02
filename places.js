@@ -2026,11 +2026,11 @@ const VOCAB = {
     { w: "sumo ring", pic: "⭕", pos: "noun", kind: "thing", at: "arena", say: "It's a sumo ring.", ex: "Two robots push each other in the sumo ring." },
     { w: "obstacle", pic: "🚧", pos: "noun", kind: "thing", at: "arena", say: "It's an obstacle.", ex: "The robot goes around the obstacle." },
     { w: "ramp", pic: "📈", pos: "noun", kind: "thing", at: "arena", say: "It's a ramp.", ex: "The robot goes up the ramp." },
-    { w: "finish line", pic: "🏁", pos: "noun", kind: "thing", at: "arena", say: "It's a finish line.", ex: "My robot crosses the finish line first." },
+    { w: "finish gate", pic: "🏁", pos: "noun", kind: "thing", at: "arena", say: "It's a finish gate.", ex: "My robot goes through the finish gate first." },
     { w: "checkpoint", pic: "🚩", pos: "noun", kind: "thing", at: "arena", say: "It's a checkpoint.", ex: "The robot stops at every checkpoint." },
     { w: "lap timer", pic: "⏱️", pos: "noun", kind: "tool", at: "arena", say: "It's a lap timer.", ex: "The lap timer shows the robot's time." },
-    { w: "scoreboard", pic: "🔢", pos: "noun", kind: "thing", at: "arena", say: "It's a scoreboard.", ex: "Look at the scoreboard. We have ten points." },
-    { w: "trophy", pic: "🏆", pos: "noun", kind: "thing", at: "arena", say: "It's a trophy.", ex: "The winner gets a gold trophy." },
+    { w: "points display", pic: "🔢", pos: "noun", kind: "thing", at: "arena", say: "It's a points display.", ex: "Look at the points display. We have ten points." },
+    { w: "robot cup", pic: "🏆", pos: "noun", kind: "thing", at: "arena", say: "It's a robot cup.", ex: "The best robot wins the robot cup." },
   ],
   /* ---- (ngăn cách) ----
      ......
