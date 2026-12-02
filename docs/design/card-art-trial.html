@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hình thẻ từ vựng – làm thử</title>
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--ink:#222;--mut:#6b6b6b}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1d22;--card:#2a2c33;--ink:#eee;--mut:#a8a8a8}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif;padding:16px}
+h1{font-size:20px;margin:0 0 4px}p{margin:4px 0 12px;color:var(--mut)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}.tabs button{border:0;border-radius:20px;padding:8px 14px;font-weight:700;background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0002}
+.tabs button.on{background:#e8590c;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.c{background:var(--card);border-radius:16px;padding:10px;text-align:center;box-shadow:0 1px 4px #0002}
+.c svg{width:100%;height:auto;display:block;background:#fff;border-radius:12px}
+.w{font-weight:800;margin-top:6px}.vi{color:var(--mut);font-size:13px}.old{font-size:13px;color:var(--mut)}
+/* 3 phong cách – cùng 1 bản vẽ */
+.sticker svg *{stroke:#2b2b2b;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.sticker svg .nos,.flat svg .nos,.line svg .nos{stroke:none}
+.flat svg *{stroke:none}.flat svg .ln{stroke:#555;stroke-width:3;stroke-linecap:round}.flat svg .sh{display:block}
+.line svg *{stroke:#333;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}.line svg *:not(.acc):not(.arr):not(.bg){fill:#fff}
+svg .sh{display:none;fill:#0000001a;stroke:none}
+svg .arr{fill:#e03131;stroke:#e03131!important;stroke-width:3}
+svg .t{stroke:none!important;font:700 11px system-ui;fill:#222!important}
+</style></head><body>
+<h1>🎴 Hình thẻ từ vựng – làm thử 30 từ (Fix-It Workshop)</h1>
+<p>Mỗi hình: 1 vật ở giữa, nền trắng. Bộ phận của xe = vẽ cả xe màu xám + bộ phận tô màu + <b style="color:#e03131">mũi tên đỏ</b>. Bấm để đổi phong cách.</p>
+<div class="tabs"><button data-s="sticker" class="on">① Sticker – viền đậm</button><button data-s="flat">② Phẳng – không viền</button><button data-s="line">③ Nét vẽ + 1 màu nhấn</button></div>
+<div id="g" class="grid sticker"></div>
+<script>
+// ---- bút vẽ (khung 100 × 100) ----
+const C=(x,y,r,f,k)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" class="${k||''}"/>`,
+R=(x,y,w,h,f,rx,k)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx||0}" fill="${f}" class="${k||''}"/>`,
+P=(d,f,k)=>`<path d="${d}" fill="${f}" class="${k||''}"/>`,
+L=(a,b,c,d,k)=>`<path d="M${a} ${b}L${c} ${d}" fill="none" class="${k||'ln'}"/>`,
+E=(x,y,rx,ry,f,k)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" class="${k||''}"/>`,
+T=(x,y,s,sz)=>`<text x="${x}" y="${y}" text-anchor="middle" class="t" style="font-size:${sz||11}px">${s}</text>`,
+SH=(y,w)=>E(50,y||90,w||34,4,'#000','sh'),
+ARR=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1),h=7;return `<path d="M${x1} ${y1}L${x2-Math.cos(a)*4} ${y2-Math.sin(a)*4}" class="arr" fill="none"/><path d="M${x2} ${y2}L${x2-h*Math.cos(a-.5)} ${y2-h*Math.sin(a-.5)}L${x2-h*Math.cos(a+.5)} ${y2-h*Math.sin(a+.5)}Z" class="arr"/>`},
+WHEEL=(x,y,r)=>C(x,y,r,'#3b3b3b')+C(x,y,r*.45,'#c9ccd1'),
+G='#c9ccd1',GD='#a9adb3';
+// xe hơi xám nhìn ngang (mui quay trái), o = phần tô màu
+const CAR=(o={})=>SH(84,40)+P('M10 66 L12 52 Q14 46 22 45 L32 44 L42 32 Q45 29 52 29 L70 29 Q76 29 80 34 L88 45 Q92 46 92 52 L92 66 Z',G)+
+ P('M36 44 L45 33 L57 33 L57 44Z',o.ws?'#74c0fc':'#e7f5ff',o.ws?'acc':'')+P('M61 33 L70 33 Q74 33 77 37 L82 44 L61 44Z','#e7f5ff')+
+ (o.hl?P('M86 49 L92 49 L92 56 L86 56Z','#ffd43b','acc')+L(94,48,99,45,'arr')+L(94,53,99,53,'arr'):R(86,50,5,5,'#fff3bf'))+
+ (o.bp?R(6,60,10,7,'#fd7e14',2,'acc')+R(86,60,10,7,'#fd7e14',2,'acc'):'')+
+ (o.mr?P('M38 44 L32 40 L30 46 Z','#fd7e14','acc'):'')+
+ (o.ex?R(2,63,14,4,'#868e96',2,'acc')+C(0,58,3,'#dee2e6','nos')+C(-4,53,4,'#dee2e6','nos'):'')+
+ (o.ft?R(18,47,7,6,'#fab005',1,'acc'):'')+
+ WHEEL(28,66,10)+WHEEL(74,66,10);
+const W=[
+ ['submarine','tàu ngầm','🌊',()=>R(0,0,100,100,'#d0ebff',0,'bg nos')+P('M14 58 Q14 42 34 42 L72 42 Q90 42 90 56 Q90 70 72 70 L34 70 Q14 70 14 58Z','#ffd43b')+R(46,30,14,13,'#fab005',3)+L(56,30,56,18)+L(56,18,64,18)+C(38,56,5,'#74c0fc')+C(54,56,5,'#74c0fc')+C(70,56,5,'#74c0fc')+P('M90 56 L98 48 L98 64Z','#fab005')+C(8,40,2.5,'#fff','nos')+C(6,32,3.5,'#fff','nos')],
+ ['bulldozer','xe ủi','🚧',()=>SH(88,44)+R(14,62,58,20,'#495057',10)+C(24,72,6,'#868e96')+C(43,72,6,'#868e96')+C(62,72,6,'#868e96')+R(20,40,46,22,'#fab005',3)+R(28,24,24,18,'#fab005',3)+R(32,28,16,10,'#e7f5ff')+P('M66 46 L78 50 L80 80 L90 84 L92 50 L80 44Z','#868e96')],
+ ['tire','lốp xe','⭕',()=>SH(90,30)+C(50,50,38,'#343a40')+C(50,50,20,'#ced4da')+C(50,50,6,'#868e96')+Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return L(50+Math.cos(a)*30,50+Math.sin(a)*30,50+Math.cos(a)*37,50+Math.sin(a)*37)}).join('')],
+ ['engine','động cơ','🏎️',()=>SH(88,38)+R(16,40,62,42,'#868e96',4)+R(22,22,12,20,'#adb5bd',2)+R(38,22,12,20,'#adb5bd',2)+R(54,22,12,20,'#adb5bd',2)+C(84,60,10,'#495057')+C(84,60,4,'#ced4da')+R(26,52,40,6,'#495057',3)+R(26,64,40,6,'#495057',3)],
+ ['brake','phanh (thắng)','🛑',()=>SH(90,32)+C(46,52,36,'#343a40')+C(46,52,26,'#ced4da')+C(46,52,7,'#868e96')+[0,1,2,3,4].map(i=>{const a=i*1.257;return C(46+Math.cos(a)*15,52+Math.sin(a)*15,2.5,'#868e96')}).join('')+P('M56 22 Q80 26 80 50 L70 50 Q70 32 54 31Z','#e03131','acc')+ARR(96,12,78,30)],
+ ['steering wheel','vô lăng','🕹️',()=>SH(90,30)+C(50,50,36,'#343a40')+C(50,50,28,'#fff')+C(50,50,10,'#495057')+R(20,46,20,8,'#343a40',3)+R(60,46,20,8,'#343a40',3)+R(46,58,8,20,'#343a40',3)],
+ ['seat belt','dây an toàn','💺',()=>SH(90,30)+P('M30 20 Q30 12 40 12 L56 12 Q66 12 66 22 L64 58 L34 58Z','#5c7cfa')+P('M26 58 L72 58 Q78 58 78 66 L76 78 L24 78 L22 66 Q22 58 26 58Z','#4263eb')+P('M60 14 L66 18 L36 70 L30 66Z','#fab005','acc')+R(28,64,12,8,'#adb5bd',2)],
+ ['headlight','đèn pha','🔦',()=>CAR({hl:1})+ARR(70,8,88,44)],
+ ['side mirror','gương chiếu hậu','🪞',()=>CAR({mr:1})+ARR(14,16,32,38)],
+ ['pedal','bàn đạp','🦶',()=>SH(88,30)+C(40,56,14,'#868e96')+C(40,56,5,'#343a40')+R(38,54,34,5,'#495057',2)+R(60,44,30,12,'#fd7e14',3,'acc')+L(64,50,86,50)+ARR(80,14,76,40)],
+ ['chain','xích (sên)','⛓️',()=>SH(84,38)+C(26,50,16,'#adb5bd')+C(74,50,9,'#adb5bd')+C(26,50,5,'#495057')+C(74,50,3,'#495057')+P('M26 32 L74 39 A11 11 0 0 1 74 61 L26 68 A18 18 0 0 1 26 32Z','none','acc')+Array.from({length:16},(_,i)=>{const x=26+i*3.1;return C(x,33.5+i*.43,1.8,'#495057','nos')+C(x,66.5-i*.43,1.8,'#495057','nos')}).join('')],
+ ['exhaust pipe','ống xả','💨',()=>CAR({ex:1})+ARR(14,92,8,72)],
+ ['bumper','cản xe','🚙',()=>CAR({bp:1})+ARR(50,94,88,72)],
+ ['handlebar','ghi đông (tay lái xe đạp)','🚲',()=>SH(90,30)+L(50,30,40,86)+P('M18 30 Q20 22 30 24 L50 30 L70 24 Q80 22 82 30','none','acc')+R(10,26,14,8,'#343a40',3)+R(76,26,14,8,'#343a40',3)+C(36,86,10,'#343a40')+ARR(50,6,62,24)],
+ ['windshield','kính chắn gió','🪟',()=>CAR({ws:1})+ARR(28,10,46,36)],
+ ['license plate','biển số xe','🔢',()=>SH(80,40)+R(10,34,80,34,'#fff',5)+R(14,38,72,26,'#fff',3)+T(50,56,'51A-123.45',10.5)+C(18,51,1.5,'#868e96')+C(82,51,1.5,'#868e96')],
+ ['fuel tank','bình xăng','⛽',()=>CAR({ft:1})+R(-4,30,8,16,'#40c057',2,'nos')+P('M4 36 Q14 34 18 48','none','ln')+ARR(10,10,20,44)],
+ ['wrench','cờ lê','🔧',()=>SH(88,30)+P('M24 14 A14 14 0 1 0 38 34 L74 74 A6 6 0 0 0 82 66 L46 30 A14 14 0 0 0 30 12 L34 24 L28 28 L22 22Z','#adb5bd')],
+ ['drill','máy khoan','🛠️',()=>SH(90,32)+P('M20 30 L64 30 Q70 30 70 38 L70 46 Q70 50 64 50 L46 50 L42 80 Q41 84 36 84 L28 84 Q24 84 25 80 L30 50 L20 50Z','#fd7e14')+R(28,70,20,14,'#343a40',3)+R(70,36,8,8,'#495057')+P('M78 38 L96 40 L78 42Z','#adb5bd')+R(46,52,6,10,'#343a40',2)],
+ ['nail','cái đinh','📌',()=>SH(88,14)+R(30,14,40,8,'#868e96',3)+P('M46 22 L54 22 L54 72 L50 86 L46 72Z','#adb5bd')],
+ ['bolt','bu lông','🔩',()=>SH(90,14)+P('M34 14 L66 14 L72 24 L66 34 L34 34 L28 24Z','#868e96')+R(42,34,16,50,'#adb5bd')+[40,48,56,64,72].map(y=>L(42,y,58,y+4)).join('')],
+ ['nut','đai ốc (con tán)','⚙️',()=>SH(84,30)+P('M30 18 L70 18 L88 50 L70 82 L30 82 L12 50Z','#adb5bd')+C(50,50,14,'#fff')],
+ ['sandpaper','giấy nhám','📄',()=>SH(86,36)+R(16,26,68,52,'#e8c07d',3)+Array.from({length:40},(_,i)=>C(22+(i*13%60),32+(i*7%42),1.2,'#a47a3a','nos')).join('')+R(56,58,34,18,'#8d5a2b',3)],
+ ['paint roller','con lăn sơn','🖌️',()=>SH(90,30)+R(14,18,56,22,'#4dabf7',8)+P('M70 29 L82 29 L82 54 L52 54 L52 66','none','ln')+R(46,64,12,26,'#e8590c',4)+R(8,42,70,8,'#4dabf7',4,'acc nos')],
+ ['workbench','bàn thợ','🪵',()=>SH(90,44)+R(8,40,84,10,'#b08968',2)+R(12,50,8,36,'#7f5539')+R(80,50,8,36,'#7f5539')+R(14,70,72,5,'#7f5539')+R(20,30,18,10,'#868e96',2)+R(26,24,6,6,'#495057')+P('M56 38 L76 30 L78 34 L58 40Z','#adb5bd')+R(48,34,12,6,'#e03131',2)],
+ ['car jack','con đội (kích xe)','⬆️',()=>SH(90,32)+R(22,80,56,8,'#495057',2)+P('M30 80 L50 58 L70 80','none','acc')+P('M30 36 L50 58 L70 36','none','acc')+R(40,30,20,6,'#fab005',2)+L(70,58,94,58)+C(50,58,4,'#e03131','acc')+P('M20 30 L80 30 L84 16 L16 16Z',G)+ARR(92,26,72,40)],
+ ['air pump','bơm hơi','🌬️',()=>SH(90,26)+R(36,80,28,6,'#343a40',2)+R(44,30,12,50,'#e03131',3)+R(30,22,40,8,'#343a40',3)+R(48,14,4,10,'#868e96')+C(64,62,8,'#fff')+L(64,62,68,58)+P('M44 70 Q20 70 20 50 Q20 34 12 30','none','ln')],
+ ['forklift','xe nâng','📦',()=>SH(88,42)+R(16,46,40,26,'#fab005',3)+R(22,26,26,22,'#fff3bf',2)+P('M22 26 L48 26','none','ln')+R(60,20,5,56,'#495057')+R(64,62,24,5,'#495057')+R(66,40,22,22,'#d9a066',2)+L(66,51,88,51)+C(26,76,9,'#343a40')+C(50,76,9,'#343a40')],
+ ['conveyor belt','băng chuyền','🏭',()=>SH(90,44)+R(8,52,84,12,'#495057',6)+[16,30,44,58,72,86].map(x=>C(x,58,4,'#adb5bd')).join('')+R(14,64,6,22,'#868e96')+R(80,64,6,22,'#868e96')+R(18,32,20,20,'#d9a066',2)+R(52,36,16,16,'#d9a066',2)+ARR(70,24,90,24)],
+ ['car lift','cầu nâng xe','⏫',()=>R(8,22,8,66,'#fab005',1)+R(84,22,8,66,'#fab005',1)+R(14,52,72,5,'#495057')+`<g transform="translate(5 -26) scale(.9)">`+CAR().replace(/<ellipse[^>]*class="sh"\/>/,'')+`</g>`+R(4,86,92,6,'#868e96')+ARR(50,98,50,62)],
+ ['generator','máy phát điện','⚡',()=>SH(88,40)+R(14,36,72,42,'#2f9e44',4)+R(10,30,80,8,'#343a40',3)+R(22,46,30,20,'#495057',3)+P('M66 44 L58 58 L66 58 L60 72 L76 54 L68 54 L74 44Z','#ffd43b','acc')+C(26,82,6,'#343a40')+C(74,82,6,'#343a40')],
+];
+const g=document.getElementById('g');
+g.innerHTML=W.map(([w,vi,old,f])=>`<div class="c"><svg viewBox="-6 0 106 100">${f()}</svg><div class="w">${w}</div><div class="vi">${vi}</div><div class="old">icon cũ: ${old}</div></div>`).join('');
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));g.className='grid '+b.dataset.s;});
+</script></body></html>
