@@ -57,7 +57,22 @@ const ITEMS = {
   d_shelf:   { name: "Bookshelf",     icon: "📚", price: 70, decor: "shelf_B_large_decorated",  desc: "A big shelf full of books." },
   d_table:   { name: "Table",         icon: "🪑", price: 40, decor: "table_medium",             desc: "A wooden table." },
   d_cabinet: { name: "Cabinet",       icon: "🗄️", price: 45, decor: "cabinet_medium_decorated", desc: "A cabinet with nice things on top." },
-  d_rug:     { name: "Round rug",     icon: "🟠", price: 20, decor: "rug_oval_A",               desc: "A round rug for the floor." }
+  d_rug:     { name: "Round rug",     icon: "🟠", price: 20, decor: "rug_oval_A",               desc: "A round rug for the floor." },
+  // 🛍️ Tiệm nhỏ Market District (02/12 đợt 5): Bookshop / Toy Store / Gift Shop – đồ sưu tầm, cất túi, không ăn được
+  bk_story:   { name: "Story book",     icon: "📖", price: 12, desc: "A short story with big pictures. (Bookshop)" },
+  bk_pencils: { name: "Color pencils",  icon: "🖍️", price: 8,  desc: "Twelve color pencils in a tin. (Bookshop)" },
+  bk_diary:   { name: "Little diary",   icon: "📔", price: 15, desc: "A small diary with a lock. (Bookshop)" },
+  bk_marker:  { name: "Bookmark",       icon: "🔖", price: 5,  desc: "A paper bookmark with a star. (Bookshop)" },
+  ty_yoyo:    { name: "Yo-yo",          icon: "🪀", price: 8,  desc: "Up and down, up and down! (Toy Store)" },
+  ty_puzzle:  { name: "Jigsaw puzzle",  icon: "🧩", price: 20, desc: "A fifty-piece puzzle of a farm. (Toy Store)" },
+  ty_rabbit:  { name: "Stuffed rabbit", icon: "🐰", price: 25, desc: "A soft rabbit with long ears. (Toy Store)" },
+  ty_bubble:  { name: "Bubble wand",    icon: "🫧", price: 5,  desc: "Blow big shiny bubbles. (Toy Store)" },
+  ty_marbles: { name: "Marbles",        icon: "🔮", price: 6,  desc: "A bag of ten glass marbles. (Toy Store)" },
+  gf_card:    { name: "Greeting card",  icon: "💌", price: 5,  desc: "A card for a special day. (Gift Shop)" },
+  gf_ribbon:  { name: "Red ribbon",     icon: "🎀", price: 5,  desc: "A long red ribbon for a present. (Gift Shop)" },
+  gf_crane:   { name: "Paper crane",    icon: "🕊️", price: 10, desc: "A folded crane for good luck. (Gift Shop)" },
+  gf_box:     { name: "Gift box",       icon: "🎁", price: 12, desc: "A small box with a bow. (Gift Shop)" },
+  gf_bouquet: { name: "Flower bouquet", icon: "💐", price: 18, desc: "Fresh flowers for a teacher or a friend. (Gift Shop)" }
 };
 
 /* TRANG PHỤC (mặc vào nhân vật, bán ở Clothes Shop)
@@ -257,11 +272,14 @@ const CITY = [
     color: 0xe7f5ff, roof: 0x364fc7, awning: 0x15aabf, floor: 0xdee2e6, wall: 0xf8f9fa, goods: [], keeper: null, sells: [] },
   // 02/12 (đợt 5): 3 TIỆM NHỎ Market District (ô đất cũ): hiệu sách, cửa hàng đồ chơi, tiệm quà lưu niệm
   { id: "bookshop", name: "Bookshop", type: "bookshop", x: 145, z: -10, w: 9, d: 10, door: "south", exterior: "bookshop", layout: "bookshophall", size: { w: 22, d: 28, h: 6 },
-    color: 0xfff4e6, roof: 0x7f5539, awning: 0x2f9e44, floor: 0xb08968, wall: 0xfff9f0, goods: [], keeper: null, sells: [] },
+    color: 0xfff4e6, roof: 0x7f5539, awning: 0x2f9e44, floor: 0xb08968, wall: 0xfff9f0, goods: [], keeper: { name: "Wendy – Bookseller", color: 0x2f9e44, greet: "Welcome to the Bookshop! Stories, pens and paper are all here.", hint: "How much is this story book?" },
+    sells: ["bk_story", "bk_pencils", "bk_diary", "bk_marker"] },
   { id: "toystore", name: "Toy Store", type: "toy store", x: 145, z: 11, w: 9, d: 10, door: "north", exterior: "toystore", layout: "toystorehall", size: { w: 22, d: 28, h: 6 },
-    color: 0xfff0f6, roof: 0xe64980, awning: 0xfab005, floor: 0xf1f3f5, wall: 0xfff9db, goods: [], keeper: null, sells: [] },
+    color: 0xfff0f6, roof: 0xe64980, awning: 0xfab005, floor: 0xf1f3f5, wall: 0xfff9db, goods: [], keeper: { name: "Toby – Toy Seller", color: 0xe64980, greet: "Hello! Welcome to the Toy Store. Do you want to play?", hint: "How much is the yo-yo?" },
+    sells: ["ty_yoyo", "ty_puzzle", "ty_rabbit", "ty_bubble", "ty_marbles"] },
   { id: "giftshop", name: "Gift Shop", type: "gift shop", x: 120, z: -10, w: 10, d: 10, door: "south", exterior: "giftshop", layout: "giftshophall", size: { w: 22, d: 28, h: 6 },
-    color: 0xf3f0ff, roof: 0x7048e8, awning: 0xf783ac, floor: 0xe9d8b4, wall: 0xfff4e6, goods: [], keeper: null, sells: [] },
+    color: 0xf3f0ff, roof: 0x7048e8, awning: 0xf783ac, floor: 0xe9d8b4, wall: 0xfff4e6, goods: [], keeper: { name: "Gina – Gift Wrapper", color: 0x7048e8, greet: "Hi! Welcome to the Gift Shop. I can wrap a present for you.", hint: "Can you wrap this gift, please?" },
+    sells: ["gf_card", "gf_ribbon", "gf_crane", "gf_box", "gf_bouquet"] },
   // 01/12 (đợt 4): góc đường sau Bảo tàng, đối diện hông Green Garden (khu Maple Town, phía nam): 2 toà lớn quay mặt về phía nam (Green Garden – chỗ Green Farm cũ)
   { id: "mindcenter", name: "Heart & Mind Center", type: "personality and emotion center", x: -61, z: 43, w: 21, d: 28, door: "south", exterior: "mindcenter", layout: "mindhall", size: { w: 66, d: 66, h: 14 },
     color: 0xf3d9fa, roof: 0x9c36b5, awning: 0xf783ac, floor: 0xf8f0fc, wall: 0xfff0f6, goods: [], keeper: null, sells: [] },
@@ -1889,17 +1907,111 @@ const VOCAB = {
      ...... */
   /* ---- 02/12 đợt 5: BOOKSHOP (parts/interiors/bookshop.js) ---- */
   bookshop: [
+    // shelf – kệ sách tường trái
+    { w: "fairy tale", pic: "🧚", pos: "noun", kind: "book", at: "shelf", say: "It's a fairy tale.", ex: "I read a fairy tale every night." },
+    { w: "comic", pic: "💥", pos: "noun", kind: "book", at: "shelf", say: "It's a comic.", ex: "This comic is funny and colorful." },
+    { w: "poetry book", pic: "🪶", pos: "noun", kind: "book", at: "shelf", say: "It's a poetry book.", ex: "Mom reads a poem from the poetry book." },
+    { w: "coloring book", pic: "🖍️", pos: "noun", kind: "book", at: "shelf", say: "It's a coloring book.", ex: "Open the coloring book and draw." },
+    { w: "activity book", pic: "🧩", pos: "noun", kind: "book", at: "shelf", say: "It's an activity book.", ex: "The activity book has games and puzzles." },
+    { w: "paperback", pic: "📘", pos: "noun", kind: "book", at: "shelf", say: "It's a paperback.", ex: "A paperback is light and cheap." },
+    { w: "hardcover", pic: "📕", pos: "noun", kind: "book", at: "shelf", say: "It's a hardcover.", ex: "The hardcover book is thick and strong." },
+    // reading – góc đọc truyện
+    { w: "reading lamp", pic: "💡", pos: "noun", kind: "thing", at: "reading", say: "It's a reading lamp.", ex: "Turn on the reading lamp, please." },
+    { w: "reading glasses", pic: "👓", pos: "noun", kind: "thing", at: "reading", say: "It's a reading glasses.", ex: "Grandpa needs his reading glasses." },
+    { w: "sticker book", pic: "⭐", pos: "noun", kind: "book", at: "reading", say: "It's a sticker book.", ex: "I put a star in my sticker book." },
+    { w: "bestseller", pic: "🏆", pos: "noun", kind: "book", at: "reading", say: "It's a bestseller.", ex: "This bestseller is on the red table." },
+    // counter – quầy thu ngân
+    { w: "stamp card", pic: "🔖", pos: "noun", kind: "thing", at: "counter", say: "It's a stamp card.", ex: "Get a stamp on your stamp card." },
+    { w: "loyalty card", pic: "💳", pos: "noun", kind: "thing", at: "counter", say: "It's a loyalty card.", ex: "Show your loyalty card to the cashier." },
+    { w: "bookmark holder", pic: "📑", pos: "noun", kind: "thing", at: "counter", say: "It's a bookmark holder.", ex: "Take a bookmark from the bookmark holder." },
+    // stationery – kệ văn phòng phẩm
+    { w: "highlighter", pic: "🖊️", pos: "noun", kind: "tool", at: "stationery", say: "It's a highlighter.", ex: "Use a highlighter for the key words." },
+    { w: "sticky notes", pic: "🗒️", pos: "noun", kind: "tool", at: "stationery", say: "It's a sticky notes.", ex: "Write it on sticky notes." },
+    { w: "glue stick", pic: "🧴", pos: "noun", kind: "tool", at: "stationery", say: "It's a glue stick.", ex: "A glue stick is clean and easy." },
+    { w: "sharpener", pic: "✏️", pos: "noun", kind: "tool", at: "stationery", say: "It's a sharpener.", ex: "My pencil is dull. I need a sharpener." },
+    { w: "notepad", pic: "📝", pos: "noun", kind: "tool", at: "stationery", say: "It's a notepad.", ex: "I write a shopping list on the notepad." },
+    { w: "gel pen", pic: "🖋️", pos: "noun", kind: "tool", at: "stationery", say: "It's a gel pen.", ex: "My gel pen has purple ink." },
+    { w: "binder", pic: "📒", pos: "noun", kind: "tool", at: "stationery", say: "It's a binder.", ex: "Put your papers in the binder." },
+    { w: "planner", pic: "🗓️", pos: "noun", kind: "tool", at: "stationery", say: "It's a planner.", ex: "My planner shows my homework." },
+    // art – đồ vẽ & viết
+    { w: "crayons", pic: "🖍️", pos: "noun", kind: "tool", at: "art", say: "It's a crayons.", ex: "The crayons come in twelve colors." },
+    { w: "watercolors", pic: "🎨", pos: "noun", kind: "tool", at: "art", say: "It's a watercolors.", ex: "Paint a rainbow with watercolors." },
+    { w: "fountain pen", pic: "✒️", pos: "noun", kind: "tool", at: "art", say: "It's a fountain pen.", ex: "The fountain pen writes with blue ink." },
+    { w: "diary", pic: "📔", pos: "noun", kind: "book", at: "art", say: "It's a diary.", ex: "I keep a diary under my pillow." }
   ],
   /* ---- (ngăn cách) ----
      ......
      ...... */
   /* ---- 02/12 đợt 5: TOY STORE (parts/interiors/toystore.js) ---- */
   toystore: [
+    // shelf – kệ đồ chơi
+    { w: "jigsaw puzzle", pic: "🧩", pos: "noun", kind: "toy", at: "shelf", say: "It's a jigsaw puzzle.", ex: "The jigsaw puzzle has a hundred pieces." },
+    { w: "yo-yo", pic: "🪀", pos: "noun", kind: "toy", at: "shelf", say: "It's a yo-yo.", ex: "The yo-yo goes up and down." },
+    { w: "spinning top", pic: "🌀", pos: "noun", kind: "toy", at: "shelf", say: "It's a spinning top.", ex: "Spin the spinning top on the floor." },
+    { w: "marbles", pic: "🔮", pos: "noun", kind: "toy", at: "shelf", say: "It's a marbles.", ex: "I have ten blue marbles." },
+    { w: "rubber duck", pic: "🦆", pos: "noun", kind: "toy", at: "shelf", say: "It's a rubber duck.", ex: "A rubber duck floats in the bath." },
+    { w: "music box", pic: "🎶", pos: "noun", kind: "toy", at: "shelf", say: "It's a music box.", ex: "The music box plays a soft song." },
+    { w: "xylophone", pic: "🎼", pos: "noun", kind: "toy", at: "shelf", say: "It's a xylophone.", ex: "Hit the xylophone with two sticks." },
+    // plush – khu thú bông
+    { w: "stuffed rabbit", pic: "🐰", pos: "noun", kind: "toy", at: "plush", say: "It's a stuffed rabbit.", ex: "The stuffed rabbit has long soft ears." },
+    { w: "stuffed cat", pic: "🐱", pos: "noun", kind: "toy", at: "plush", say: "It's a stuffed cat.", ex: "I sleep with my stuffed cat." },
+    { w: "stuffed elephant", pic: "🐘", pos: "noun", kind: "toy", at: "plush", say: "It's a stuffed elephant.", ex: "The stuffed elephant is as big as a pillow." },
+    { w: "stuffed giraffe", pic: "🦒", pos: "noun", kind: "toy", at: "plush", say: "It's a stuffed giraffe.", ex: "The stuffed giraffe has a long neck." },
+    { w: "stuffed panda", pic: "🐼", pos: "noun", kind: "toy", at: "plush", say: "It's a stuffed panda.", ex: "The stuffed panda is black and white." },
+    // blocks – khu xếp hình
+    { w: "play dough", pic: "🟣", pos: "noun", kind: "toy", at: "blocks", say: "It's a play dough.", ex: "We make animals with play dough." },
+    { w: "dominoes", pic: "🎲", pos: "noun", kind: "toy", at: "blocks", say: "It's a dominoes.", ex: "Line up the dominoes and push one." },
+    { w: "toy castle", pic: "🏰", pos: "noun", kind: "toy", at: "blocks", say: "It's a toy castle.", ex: "The toy castle has two tall towers." },
+    { w: "dollhouse", pic: "🏠", pos: "noun", kind: "toy", at: "blocks", say: "It's a dollhouse.", ex: "The dollhouse has tiny chairs and beds." },
+    { w: "magic cube", pic: "🧊", pos: "noun", kind: "toy", at: "blocks", say: "It's a magic cube.", ex: "Turn the magic cube to match the colors." },
+    // active – đồ chơi vận động
+    { w: "hula hoop", pic: "⭕", pos: "noun", kind: "toy", at: "active", say: "It's a hula hoop.", ex: "I spin the hula hoop around my waist." },
+    { w: "bouncy ball", pic: "🏀", pos: "noun", kind: "toy", at: "active", say: "It's a bouncy ball.", ex: "The bouncy ball goes very high." },
+    { w: "frisbee", pic: "🥏", pos: "noun", kind: "toy", at: "active", say: "It's a frisbee.", ex: "Throw the frisbee to your friend." },
+    { w: "bubble wand", pic: "🫧", pos: "noun", kind: "toy", at: "active", say: "It's a bubble wand.", ex: "Blow through the bubble wand." },
+    { w: "water gun", pic: "🔫", pos: "noun", kind: "toy", at: "active", say: "It's a water gun.", ex: "A water gun is fun on a hot day." },
+    // train – khu tàu hoả & xe
+    { w: "toy bus", pic: "🚌", pos: "noun", kind: "toy", at: "train", say: "It's a toy bus.", ex: "The toy bus is yellow and long." },
+    { w: "toy helicopter", pic: "🚁", pos: "noun", kind: "toy", at: "train", say: "It's a toy helicopter.", ex: "The toy helicopter has a red propeller." },
+    { w: "toy fire truck", pic: "🚒", pos: "noun", kind: "toy", at: "train", say: "It's a toy fire truck.", ex: "The toy fire truck has a tall ladder." },
+    { w: "toy rocket", pic: "🚀", pos: "noun", kind: "toy", at: "train", say: "It's a toy rocket.", ex: "The toy rocket flies to the moon." }
   ],
   /* ---- (ngăn cách) ----
      ......
      ...... */
   /* ---- 02/12 đợt 5: GIFT SHOP (parts/interiors/giftshop.js) ---- */
   giftshop: [
+    // wrap – quầy giấy gói
+    { w: "wrapping paper", pic: "🎁", pos: "noun", kind: "thing", at: "wrap", say: "It's a wrapping paper.", ex: "Wrap the present in wrapping paper." },
+    { w: "ribbon", pic: "🎀", pos: "noun", kind: "thing", at: "wrap", say: "It's a ribbon.", ex: "Tie a red ribbon around the box." },
+    { w: "gift box", pic: "📦", pos: "noun", kind: "thing", at: "wrap", say: "It's a gift box.", ex: "Put the watch in a small gift box." },
+    { w: "gift bag", pic: "🛍️", pos: "noun", kind: "thing", at: "wrap", say: "It's a gift bag.", ex: "The gift bag has two handles." },
+    { w: "bow", pic: "🎀", pos: "noun", kind: "thing", at: "wrap", say: "It's a bow.", ex: "Put a big bow on top." },
+    { w: "tissue paper", pic: "📄", pos: "noun", kind: "thing", at: "wrap", say: "It's a tissue paper.", ex: "Put pink tissue paper inside the bag." },
+    { w: "gift tag", pic: "🏷️", pos: "noun", kind: "thing", at: "wrap", say: "It's a gift tag.", ex: "Write your name on the gift tag." },
+    // cards – kệ thiệp
+    { w: "greeting card", pic: "💌", pos: "noun", kind: "thing", at: "cards", say: "It's a greeting card.", ex: "I made a greeting card for Mom." },
+    { w: "gift card", pic: "💳", pos: "noun", kind: "thing", at: "cards", say: "It's a gift card.", ex: "A gift card is a good present." },
+    { w: "thank-you card", pic: "🙏", pos: "noun", kind: "thing", at: "cards", say: "It's a thank-you card.", ex: "Send a thank-you card to your teacher." },
+    { w: "sticker", pic: "🌟", pos: "noun", kind: "thing", at: "cards", say: "It's a sticker.", ex: "Put a sticker on the card." },
+    // party – góc tiệc
+    { w: "party hat", pic: "🥳", pos: "noun", kind: "thing", at: "party", say: "It's a party hat.", ex: "Wear a party hat at the party." },
+    { w: "balloon", pic: "🎈", pos: "noun", kind: "thing", at: "party", say: "It's a balloon.", ex: "The balloon is red and round." },
+    { w: "streamer", pic: "🎊", pos: "noun", kind: "thing", at: "party", say: "It's a streamer.", ex: "Hang a streamer on the wall." },
+    { w: "confetti", pic: "🎉", pos: "noun", kind: "thing", at: "party", say: "It's a confetti.", ex: "Throw confetti in the air!" },
+    // souvenir – đồ lưu niệm Việt Nam
+    { w: "bamboo flute", pic: "🎵", pos: "noun", kind: "thing", at: "souvenir", say: "It's a bamboo flute.", ex: "The bamboo flute makes a sweet sound." },
+    { w: "lacquer box", pic: "🧧", pos: "noun", kind: "thing", at: "souvenir", say: "It's a lacquer box.", ex: "The lacquer box is red and shiny." },
+    { w: "water puppet", pic: "🎎", pos: "noun", kind: "thing", at: "souvenir", say: "It's a water puppet.", ex: "The water puppet dances on the pond." },
+    { w: "paper crane", pic: "🕊️", pos: "noun", kind: "thing", at: "souvenir", say: "It's a paper crane.", ex: "Fold a paper crane for good luck." },
+    { w: "pottery bowl", pic: "🍲", pos: "noun", kind: "thing", at: "souvenir", say: "It's a pottery bowl.", ex: "The pottery bowl is handmade." },
+    // jewelry – quầy trang sức
+    { w: "bracelet", pic: "📿", pos: "noun", kind: "thing", at: "jewelry", say: "It's a bracelet.", ex: "She wears a silver bracelet." },
+    { w: "necklace", pic: "💎", pos: "noun", kind: "thing", at: "jewelry", say: "It's a necklace.", ex: "The necklace has a small heart." },
+    { w: "jewelry box", pic: "💍", pos: "noun", kind: "thing", at: "jewelry", say: "It's a jewelry box.", ex: "Keep your rings in a jewelry box." },
+    // basket – quầy quà tặng
+    { w: "gift basket", pic: "🧺", pos: "noun", kind: "thing", at: "basket", say: "It's a gift basket.", ex: "The gift basket has fruit and tea." },
+    { w: "bouquet", pic: "💐", pos: "noun", kind: "thing", at: "basket", say: "It's a bouquet.", ex: "I bought a bouquet for my teacher." },
+    { w: "perfume", pic: "🧴", pos: "noun", kind: "thing", at: "basket", say: "It's a perfume.", ex: "The perfume smells like flowers." }
   ]
 };

@@ -4732,14 +4732,230 @@ const LESSONS = [
 
 
 /* ===== 02/12 đợt 5: NPC BOOKSHOP (place: "bookshop") – thêm ngay dưới dòng này ===== */
+{
+  name: "Penny – Book Lover", color: 0xf08c00, place: "bookshop", x: -7.4, z: -2.5,
+  steps: [
+    { say: "Hi! I come here every Saturday. What kind of book do you like?",
+      card: { w: "favorite book", pic: "📚", ex: "My favorite book is about a dragon." },
+      choices: [
+        { t: "My favorite book is about a dragon.", ok: true,  fb: "Great answer! +10" },
+        { t: "I like book dragon.",                 ok: false, fb: "Say “My favorite book is about a dragon.”" },
+        { t: "Books are my favorite eat.",          ok: false, fb: "Hmm, we read books, we don’t eat them!" } ] },
+    { say: "Nice! This fairy tale is very good. Do you want to read it?",
+      card: { w: "recommend", pic: "👍", ex: "Can you recommend a book for me?" },
+      q: { w: "fairy tale", pic: "🧚", ex: "I read a fairy tale before bed." },
+      choices: [
+        { t: "Can you recommend a book for me?", ok: true,  fb: "Polite and clear! +10" },
+        { t: "You recommend book me.",           ok: false, fb: "Word order: “Can you recommend a book for me?”" },
+        { t: "I am a fairy tale.",               ok: false, fb: "Ha! You READ a fairy tale." } ] },
+    { say: "Try this one. It’s funny, and the pictures are big. You can read it in two days.",
+      card: { w: "in two days", pic: "📆", ex: "I can finish it in two days." },
+      choices: [
+        { t: "Thank you! I will read it tonight.", ok: true,  fb: "Lovely! +10" },
+        { t: "Thank you! I read it yesterday night.", ok: false, fb: "It’s a new book. Use “I will read it tonight.”" },
+        { t: "Thanks book you.",                    ok: false, fb: "Try “Thank you! I will read it.”" } ] }
+  ]
+},
+{
+  name: "Leo – Stationery Clerk", color: 0x1c7ed6, place: "bookshop", x: 7.4, z: -2.5,
+  steps: [
+    { say: "Welcome! Pens, paper and paint are on this side. Can I help you?",
+      card: { w: "How much is…?", pic: "💰", ex: "How much is this notepad?" },
+      choices: [
+        { t: "How much is this notepad?", ok: true,  fb: "Perfect shopping English! +10" },
+        { t: "How many is this notepad?", ok: false, fb: "For price we say “How much”." },
+        { t: "What is cost notepad?",     ok: false, fb: "Say “How much is this notepad?”" } ] },
+    { say: "It’s ten coins. The gel pens are only five coins each.",
+      card: { w: "I’ll take it.", pic: "🛒", ex: "I’ll take two gel pens, please." },
+      q: { w: "gel pen", pic: "🖋️", ex: "I’ll take two gel pens, please." },
+      choices: [
+        { t: "I’ll take two gel pens, please.", ok: true,  fb: "Clear order! +10" },
+        { t: "I take two gel pens.",             ok: false, fb: "Add “I’ll” and “please” to be polite." },
+        { t: "Two gel pens is me.",              ok: false, fb: "Say “I’ll take two gel pens, please.”" } ] },
+    { say: "Two gel pens, ten coins. Do you need a bag?",
+      card: { w: "No, thanks.", pic: "🙅", ex: "No, thanks. I have a bag." },
+      choices: [
+        { t: "No, thanks. I have a bag.", ok: true,  fb: "Natural! +10" },
+        { t: "No thanks bag I have.",     ok: false, fb: "Word order: “No, thanks. I have a bag.”" },
+        { t: "Yes, I am a bag.",          ok: false, fb: "Ha! You HAVE a bag." } ] }
+  ]
+},
+{
+  name: "Prof. Hale – Storyteller", color: 0x7048e8, place: "bookshop", x: -7, z: 11.6, minLv: 5,
+  steps: [
+    { say: "Shh… the reading corner is for quiet readers. Which story are you reading?",
+      card: { w: "I’m reading…", pic: "📖", ex: "I’m reading a book about a brave girl." },
+      choices: [
+        { t: "I’m reading a book about a brave girl.", ok: true,  fb: "Present continuous! +10" },
+        { t: "I read a book now about brave girl.",     ok: false, fb: "Use “I’m reading…” for something happening now." },
+        { t: "I’m reader a book.",                      ok: false, fb: "The verb is “reading”: “I’m reading a book.”" } ] },
+    { say: "Wonderful! Who is your favorite character, and why?",
+      card: { w: "character", pic: "🦸", ex: "My favorite character is brave because she helps people." },
+      q: { w: "because", pic: "💡", ex: "I like her because she is kind." },
+      choices: [
+        { t: "I like her because she is kind.", ok: true,  fb: "Good reason! +10" },
+        { t: "I like her because kind.",         ok: false, fb: "You need a verb: “because she is kind.”" },
+        { t: "I like her, so she is kind because.", ok: false, fb: "Put “because” before the reason." } ] },
+    { say: "A good reader always says thank you to the author. Would you like a bookmark?",
+      card: { w: "Would you like…?", pic: "🔖", ex: "Yes, please. I’d like a blue bookmark." },
+      choices: [
+        { t: "Yes, please. I’d like a blue bookmark.", ok: true,  fb: "Polite! +10" },
+        { t: "Yes, I want blue bookmark give.",         ok: false, fb: "Try “I’d like a blue bookmark, please.”" },
+        { t: "No, the bookmark is yes.",                ok: false, fb: "Answer her question: “Yes, please.” or “No, thanks.”" } ] }
+  ]
+},
 /* ===== hết NPC BOOKSHOP ===== */
 
 
 /* ===== 02/12 đợt 5: NPC TOY STORE (place: "toystore") – thêm ngay dưới dòng này ===== */
+{
+  name: "Bella – Toy Shopper", color: 0xf06595, place: "toystore", x: -7.2, z: 3.5,
+  steps: [
+    { say: "Hi! I’m looking for a present for my little brother. He is five. What do you think?",
+      card: { w: "How old…?", pic: "🎂", ex: "How old is your brother?" },
+      choices: [
+        { t: "How old is your brother?", ok: true,  fb: "Good question! +10" },
+        { t: "How year is your brother?", ok: false, fb: "For age we say “How old”." },
+        { t: "Your brother is how many?", ok: false, fb: "Try “How old is your brother?”" } ] },
+    { say: "He is five. He loves animals. Maybe a stuffed rabbit?",
+      card: { w: "Good idea", pic: "💡", ex: "That’s a good idea. It’s soft and safe." },
+      q: { w: "soft", pic: "🧸", ex: "The stuffed rabbit is very soft." },
+      choices: [
+        { t: "That’s a good idea. It’s soft and safe.", ok: true,  fb: "Great! Safe toys matter! +10" },
+        { t: "That is idea good, soft safe.",             ok: false, fb: "Say “That’s a good idea.”" },
+        { t: "No, rabbit is eat vegetable.",              ok: false, fb: "It’s a TOY rabbit. Answer her idea." } ] },
+    { say: "Thanks for your help! Small toys can be dangerous for small children, right?",
+      card: { w: "safe", pic: "🛡️", ex: "Choose toys with no small parts." },
+      choices: [
+        { t: "Yes. Choose toys with no small parts.", ok: true,  fb: "Smart and safe! +10" },
+        { t: "Yes. Small toys is delicious.",          ok: false, fb: "Never put toys in your mouth!" },
+        { t: "No. Children can eat all toys.",         ok: false, fb: "Careful! Small parts are dangerous." } ] }
+  ]
+},
+{
+  name: "Max – Little Builder", color: 0x4dabf7, place: "toystore", x: 7.2, z: -3.5,
+  steps: [
+    { say: "Look! I am building a tall tower with blocks. Do you want to play?",
+      card: { w: "Let’s play!", pic: "🧱", ex: "Yes! Let’s build a bridge together." },
+      choices: [
+        { t: "Yes! Let’s build a bridge together.", ok: true,  fb: "Teamwork! +10" },
+        { t: "Yes! We build bridge you.",            ok: false, fb: "Say “Let’s build a bridge together.”" },
+        { t: "No, the tower is a bridge.",           ok: false, fb: "He asked: Do you want to play?" } ] },
+    { say: "OK! Can you pass me the red block?",
+      card: { w: "Here you are.", pic: "🔴", ex: "Here you are. Is it OK?" },
+      q: { w: "red block", pic: "🟥", ex: "Pass me the red block, please." },
+      choices: [
+        { t: "Here you are. Is it OK?", ok: true,  fb: "Friendly! +10" },
+        { t: "Here is you.",             ok: false, fb: "When you give something say “Here you are.”" },
+        { t: "I am the red block.",      ok: false, fb: "You are not a block! Give him the block." } ] },
+    { say: "Wow, it’s very tall! It’s taller than me. Let’s take turns now.",
+      card: { w: "It’s my turn.", pic: "🔁", ex: "OK. Now it’s my turn." },
+      choices: [
+        { t: "OK. Now it’s my turn.", ok: true,  fb: "Sharing is caring! +10" },
+        { t: "OK. Now is turn I.",     ok: false, fb: "Say “It’s my turn.”" },
+        { t: "No. Always my turn.",    ok: false, fb: "Take turns. Say “OK. Now it’s my turn.”" } ] }
+  ]
+},
+{
+  name: "Grandpa Tuan – Toy Maker", color: 0x2f9e44, place: "toystore", x: 7, z: 8.5, minLv: 5,
+  steps: [
+    { say: "Ah, a new visitor! I made all the wooden toys on that shelf. Do you like them?",
+      card: { w: "handmade", pic: "🪵", ex: "Wow! Did you make them by hand?" },
+      choices: [
+        { t: "Wow! Did you make them by hand?", ok: true,  fb: "Curious! +10" },
+        { t: "Wow! You made hand?",              ok: false, fb: "Say “Did you make them by hand?”" },
+        { t: "I do not like, I am wood.",        ok: false, fb: "Be kind to the toy maker!" } ] },
+    { say: "Yes, it takes me two days to make one train. Which toy is your favorite?",
+      card: { w: "My favorite is…", pic: "🚂", ex: "My favorite toy is the red train because it moves." },
+      q: { w: "because", pic: "💡", ex: "I like it because it moves." },
+      choices: [
+        { t: "My favorite toy is the red train because it moves.", ok: true,  fb: "Good reason! +10" },
+        { t: "Favorite toy me train red.",                          ok: false, fb: "Say “My favorite toy is the red train.”" },
+        { t: "My favorite is moves because.",                       ok: false, fb: "“Because” comes before the reason." } ] },
+    { say: "You have a good eye! Remember: a good toy is safe, strong and fun. Have a nice day!",
+      card: { w: "safe, strong and fun", pic: "✅", ex: "A good toy is safe, strong and fun." },
+      choices: [
+        { t: "Thank you, Grandpa. I will remember that!", ok: true,  fb: "Respectful! +10" },
+        { t: "Thank you, Grandpa. I forget that.",         ok: false, fb: "He wants you to REMEMBER." },
+        { t: "Grandpa thank remember you.",                ok: false, fb: "Say “Thank you. I will remember that!”" } ] }
+  ]
+},
 /* ===== hết NPC TOY STORE ===== */
 
 
 /* ===== 02/12 đợt 5: NPC GIFT SHOP (place: "giftshop") – thêm ngay dưới dòng này ===== */
+{
+  name: "Lily – Birthday Planner", color: 0xe64980, place: "giftshop", x: -7, z: -3,
+  steps: [
+    { say: "Hi! My best friend’s birthday is tomorrow. I need a present. What do you think?",
+      card: { w: "birthday present", pic: "🎂", ex: "What does your friend like?" },
+      choices: [
+        { t: "What does your friend like?", ok: true,  fb: "Good question! +10" },
+        { t: "What your friend like does?", ok: false, fb: "Word order: “What does your friend like?”" },
+        { t: "Tomorrow is my present.",     ok: false, fb: "She needs help choosing a gift." } ] },
+    { say: "She likes flowers and pink things. Maybe a bouquet and a card?",
+      card: { w: "How about…?", pic: "💐", ex: "How about a bouquet and a greeting card?" },
+      q: { w: "bouquet", pic: "💐", ex: "I bought a bouquet for her." },
+      choices: [
+        { t: "How about a bouquet and a greeting card?", ok: true,  fb: "Lovely idea! +10" },
+        { t: "How about bouquet card is pink?",           ok: false, fb: "Say “How about a bouquet and a greeting card?”" },
+        { t: "She likes pink so she is a flower.",        ok: false, fb: "Ha! She LIKES flowers." } ] },
+    { say: "Perfect! I will write “Happy birthday!” inside. Thank you for your help!",
+      card: { w: "Happy birthday!", pic: "🎉", ex: "I hope she likes it. Happy birthday to her!" },
+      choices: [
+        { t: "I hope she likes it. Have fun at the party!", ok: true,  fb: "Kind words! +10" },
+        { t: "I hope she like it, party have fun.",          ok: false, fb: "Say “I hope she likes it.”" },
+        { t: "I hope the party is tomorrow.",                ok: false, fb: "Wish her a nice party instead." } ] }
+  ]
+},
+{
+  name: "Tom – Wrapping Helper", color: 0xf08c00, place: "giftshop", x: 7, z: -3,
+  steps: [
+    { say: "Hello! This is the wrapping table. Do you want me to wrap your present?",
+      card: { w: "wrap", pic: "🎁", ex: "Yes, please. Can you wrap this gift?" },
+      choices: [
+        { t: "Yes, please. Can you wrap this gift?", ok: true,  fb: "Polite and clear! +10" },
+        { t: "Yes, you wrap gift is me.",              ok: false, fb: "Say “Can you wrap this gift?”" },
+        { t: "No, I want to wrap you.",                ok: false, fb: "Wrap the GIFT, not Tom!" } ] },
+    { say: "Sure! What color paper do you want? We have red, blue and gold.",
+      card: { w: "What color…?", pic: "🎨", ex: "I’d like gold paper and a red ribbon." },
+      q: { w: "gold", pic: "🥇", ex: "The paper is gold and shiny." },
+      choices: [
+        { t: "I’d like gold paper and a red ribbon.", ok: true,  fb: "Great choice! +10" },
+        { t: "I like gold paper ribbon red.",           ok: false, fb: "Say “I’d like gold paper and a red ribbon.”" },
+        { t: "Color is me gold.",                       ok: false, fb: "Tell him the paper color." } ] },
+    { say: "All done! It looks beautiful. That’s eight coins for the paper and the ribbon.",
+      card: { w: "How much…?", pic: "💰", ex: "Here are eight coins. Thank you!" },
+      choices: [
+        { t: "Here are eight coins. Thank you!", ok: true,  fb: "Perfect! +10" },
+        { t: "Here is eight coins you.",          ok: false, fb: "Say “Here are eight coins.”" },
+        { t: "Eight coins is gift.",              ok: false, fb: "Pay him and say thanks." } ] }
+  ]
+},
+{
+  name: "Mrs. Lan – Souvenir Maker", color: 0xc92a2a, place: "giftshop", x: 7.5, z: 8.5, minLv: 5,
+  steps: [
+    { say: "Xin chào! Welcome! These crafts are from Viet Nam. My friend from Canada wants a souvenir. Which one is good?",
+      card: { w: "souvenir for a friend", pic: "🇻🇳", ex: "I want a souvenir for my friend from Canada." },
+      choices: [
+        { t: "I want a souvenir for my friend from Canada.", ok: true,  fb: "Clear! +10" },
+        { t: "I want souvenir friend is Canada.",             ok: false, fb: "Say “a souvenir for my friend from Canada.”" },
+        { t: "My friend is a souvenir.",                      ok: false, fb: "Ha! The souvenir is the gift." } ] },
+    { say: "Then take this lacquer box or a water puppet. A water puppet is a very old Vietnamese art.",
+      card: { w: "traditional", pic: "🎎", ex: "I’ll take the water puppet. It’s traditional." },
+      q: { w: "water puppet", pic: "🎎", ex: "The water puppet dances on the pond." },
+      choices: [
+        { t: "I’ll take the water puppet. It’s traditional.", ok: true,  fb: "Culture and English! +10" },
+        { t: "I take the water puppet is old.",                 ok: false, fb: "Say “It’s traditional.” or “It’s old.”" },
+        { t: "The pond takes me, puppet.",                      ok: false, fb: "Choose a gift: “I’ll take the water puppet.”" } ] },
+    { say: "Very nice. Shall I put it in a gift bag with a thank-you card?",
+      card: { w: "Shall I…?", pic: "🛍️", ex: "Yes, please. That would be great." },
+      choices: [
+        { t: "Yes, please. That would be great.", ok: true,  fb: "Polite! +10" },
+        { t: "Yes, shall you be great.",           ok: false, fb: "Say “That would be great.”" },
+        { t: "No, the bag is a card.",             ok: false, fb: "Answer her offer: “Yes, please.”" } ] }
+  ]
+},
 /* ===== hết NPC GIFT SHOP ===== */
 
 ];
