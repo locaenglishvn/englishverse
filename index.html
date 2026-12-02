@@ -282,6 +282,7 @@ button{font:inherit;cursor:pointer}
 <script src="parts/ui/settings.js"></script>
 <script src="parts/ui/tester.js"></script>
 <script src="parts/ui/skymap.js"></script>
+<script src="parts/ui/icons.js"></script>
 <script src="parts/ui/music.js"></script>
 <script src="parts/exteriors/furniturebig.js"></script>
 <script src="parts/exteriors/electronics.js"></script>
@@ -1088,7 +1089,7 @@ function gainCard(card, type) {   // trả về true nếu nhận được thẻ
     return false;
   }
   owned.push(id); saveCards(); updateCardCount();
-  $("toast").innerHTML = '<div style="font-size:13px;font-weight:700;color:#e67700">NEW ' + CARD_TYPES[type].name.toUpperCase().replace(/S$/, "") + ' CARD! ' + CARD_TYPES[type].icon + '</div><div style="font-size:56px">' + card.pic + '</div><div style="font-size:20px;font-weight:700">' + card.w + "</div>";
+  $("toast").innerHTML = '<div style="font-size:13px;font-weight:700;color:#e67700">NEW ' + CARD_TYPES[type].name.toUpperCase().replace(/S$/, "") + ' CARD! ' + CARD_TYPES[type].icon + '</div><div style="font-size:56px">' + (type === "v" && typeof PIC !== "undefined" ? PIC.html(card.w, card.pic) : card.pic) + '</div><div style="font-size:20px;font-weight:700">' + card.w + "</div>";
   $("toast").classList.add("show");
   clearTimeout(toastTimer); toastTimer = setTimeout(() => $("toast").classList.remove("show"), 1800);
   return true;
@@ -1109,7 +1110,7 @@ function drawAlbum() {
     const has = hasCard(c.id), d = document.createElement("button");
     d.className = "card" + (has ? "" : " no");
     d.innerHTML = has
-      ? '<div class="pic">' + c.pic + '</div><div class="w">' + c.w + (c.pos ? ' <span style="font-size:11px;opacity:.7">(' + c.pos + ")</span>" : "") + '</div><div class="ex">' + c.ex + '</div><div style="color:#f59f00;margin-top:4px">' + "★".repeat(stars(c.id)) + "☆".repeat(3 - stars(c.id)) + "</div>"
+      ? '<div class="pic">' + (c.type === "v" && typeof PIC !== "undefined" ? PIC.html(c.w, c.pic) : c.pic) + '</div><div class="w">' + c.w + (c.pos ? ' <span style="font-size:11px;opacity:.7">(' + c.pos + ")</span>" : "") + '</div><div class="ex">' + c.ex + '</div><div style="color:#f59f00;margin-top:4px">' + "★".repeat(stars(c.id)) + "☆".repeat(3 - stars(c.id)) + "</div>"
       : '<div class="pic">❔</div><div class="w">???</div><div class="ex">' + (c.type === "v" ? "Find it in " + c.from : "Talk to " + c.from) + "</div>";
     d.onclick = () => speak(has ? c.w + ". " + c.ex : c.type === "v" ? "Where is " + c.from + "?" : "Where is " + c.from + "?");
     $("cards").appendChild(d);
@@ -2840,9 +2841,10 @@ function furnish(P, g, cx, cz, W, D) {   // nội thất theo loại cửa hàng
   if (L === "home") furnishHome(P, g, cx, cz, W, D, fur);
 }
 const VTEX = {};
-function vocabSprite(pic, badge, size) {   // hình món đồ (dưới) + dấu ❓/✅ nhỏ phía trên, cùng 1 ảnh
-  const k = pic + badge; if (!VTEX[k]) { const c = document.createElement("canvas"); c.width = 96; c.height = 144; const x = c.getContext("2d"); x.textAlign = "center"; x.textBaseline = "middle";
-    x.font = "72px system-ui, 'Apple Color Emoji', 'Segoe UI Emoji'"; x.fillText(pic, 48, 102); x.font = "36px system-ui, 'Apple Color Emoji', 'Segoe UI Emoji'"; x.fillText(badge, 48, 24); VTEX[k] = new THREE.CanvasTexture(c); }
+function vocabSprite(pic, badge, size, w) {   // hình món đồ (dưới) + dấu ❓/✅ nhỏ phía trên, cùng 1 ảnh · w: từ – có ảnh thật / icon vẽ riêng thì dùng (parts/ui/icons.js → PIC)
+  const k = pic + badge + (w || ""); if (!VTEX[k]) { const c = document.createElement("canvas"); c.width = 96; c.height = 144; const x = c.getContext("2d"); x.textAlign = "center"; x.textBaseline = "middle";
+    const draw = I => { x.clearRect(0, 54, 96, 90); x.drawImage(I, 6, 58, 84, 84); if (VTEX[k]) VTEX[k].needsUpdate = true; }, I = typeof PIC !== "undefined" && w ? PIC.img(w, () => draw(PIC.img(w))) : null;
+    x.font = "72px system-ui, 'Apple Color Emoji', 'Segoe UI Emoji'"; if (I) draw(I); else if (!(typeof PIC !== "undefined" && w && PIC.src(w))) x.fillText(pic, 48, 102); x.font = "36px system-ui, 'Apple Color Emoji', 'Segoe UI Emoji'"; x.fillText(badge, 48, 24); VTEX[k] = new THREE.CanvasTexture(c); }
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: VTEX[k] })); s.scale.set(size, size * 1.5, 1); s.center.set(0.5, 42 / 144); return s;
 }
 function refreshVocab(P) {   // bày MỌI món từ vựng đúng khu của nó; ❓ = chưa học, ✅ = đã có thẻ
@@ -2853,7 +2855,7 @@ function refreshVocab(P) {   // bày MỌI món từ vựng đúng khu của nó
   VOCAB[P.id].forEach(v => {
     const k = used[v.at] = (used[v.at] || 0), S = (P.anchors[v.at] || [])[k]; used[v.at]++;
     if (!S) return;   // hết chỗ trong khu này
-    const sz = v.at === "ceiling" ? 0.7 : 0.45, sp = vocabSprite(v.pic, hasCard("v:" + v.w) ? "✅" : "❓", sz); sp.position.set(S[0], S[1], S[2]); sp.userData.vocab = v; vg.add(sp);   // món đồ + dấu ❓/✅ chung 1 hình (1 lần vẽ)
+    const sz = v.at === "ceiling" ? 0.7 : 0.45, sp = vocabSprite(v.pic, hasCard("v:" + v.w) ? "✅" : "❓", sz, v.w); sp.position.set(S[0], S[1], S[2]); sp.userData.vocab = v; vg.add(sp);   // món đồ + dấu ❓/✅ chung 1 hình (1 lần vẽ)
     P.room.spots.push({ x: S[3], z: S[4], label: "❓ " + (hasCard("v:" + v.w) ? v.w : "What's this?"), fn: () => openVocab(v) });
   });
 }
@@ -2871,7 +2873,7 @@ function askLine(v) { return playerLevel() >= 20 && v.kind ? "What is this " + v
 function openVocab(v) {   // hỏi "What is this?" → NPC trả lời → nhận thẻ từ vựng
   vocabCur = v; talking = true; $("actBtn").style.display = "none";
   const has = hasCard("v:" + v.w);
-  $("vocabPic").textContent = v.pic;
+  $("vocabPic").innerHTML = typeof PIC !== "undefined" ? PIC.html(v.w, v.pic) : v.pic;   // ảnh thật / icon vẽ riêng nếu có
   $("vocabWord").innerHTML = has ? "<b>" + v.w + "</b> <span style='font-size:12px;opacity:.7'>(" + v.pos + ")</span>" : "❓ ❓ ❓";
   $("vocabEx").textContent = has ? v.ex : "";
   $("vocabHint").innerHTML = has ? "🎤 Say it to practise: “" + v.say + "” (+⭐)" : "🎤 Giữ nút và hỏi: <b>“" + askLine(v) + "”</b>";

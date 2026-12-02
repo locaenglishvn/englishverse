@@ -113,5 +113,22 @@ const ICONS = (function () {
   return out;
 })();
 /* Emoji Unicode đúng hơn (đổi thẳng, không cần vẽ) */
-const ICON_SWAP = { 'skull': '💀', 'oyster': '🦪', 'scooter': '🛵' };
-if (typeof module !== 'undefined') module.exports = { ICONS, ICON_SWAP };
+const ICON_SWAP = {};   // 02/12: skull 💀, oyster 🦪, scooter 🛵 đã đổi thẳng trong places.js
+/* ẢNH THẬT ĐÃ XOÁ NỀN (assets/cards/photos/<từ>.webp, 256 px, nguồn + giấy phép: assets/cards/photos/CREDITS.json) – ưu tiên hơn icon vẽ */
+const PHOTOS = { "eel": 1, "manta ray": 1, "parrotfish": 1, "sea urchin": 1, "seahorse": 1, "stingray": 1 };
+/* PIC: chỗ DUY NHẤT quyết định hình của 1 từ: ảnh thật → icon vẽ → emoji trong places.js. Dùng ở sổ thẻ, bảng hỏi từ, đồ trưng bày 3D, câu hỏi khi đánh quái. */
+const PIC = (function () {
+  const cache = {}, imgs = {};
+  function src(w) {
+    if (!w) return null; if (w in cache) return cache[w];
+    return cache[w] = PHOTOS[w] ? "assets/cards/photos/" + w.replace(/ /g, "-") + ".webp" : ICONS[w] ? "data:image/svg+xml;charset=utf-8," + encodeURIComponent(ICONS[w]) : null;
+  }
+  function html(w, pic) { const s = src(w); return s ? '<img src="' + s + '" alt="" style="width:1.15em;height:1.15em;object-fit:contain;vertical-align:middle">' : (pic || ""); }
+  function img(w, onload) {   // ảnh đã tải (để vẽ lên canvas); chưa tải xong thì gọi onload khi xong
+    const s = src(w); if (!s) return null; let I = imgs[w];
+    if (!I) { I = imgs[w] = new Image(); I._cb = []; I.onload = () => { I._ok = true; I._cb.forEach(f => f()); I._cb = []; }; I.src = s; }
+    if (I._ok) return I; if (onload) I._cb.push(onload); return null;
+  }
+  return { src, html, img };
+})();
+if (typeof module !== 'undefined') module.exports = { ICONS, ICON_SWAP, PHOTOS };
