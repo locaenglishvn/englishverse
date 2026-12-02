@@ -918,8 +918,14 @@ try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } catch (e) {}
   try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; u.lang = "en-US"; speechSynthesis.speak(u); } catch (e) {}
   ["pointerdown", "touchend", "keydown"].forEach(t => removeEventListener(t, unlock, true)); };
   ["pointerdown", "touchend", "keydown"].forEach(t => addEventListener(t, unlock, true)); })();
-function speak(t) {
-  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = VOICE ? VOICE.lang : "en-US"; if (VOICE) u.voice = VOICE; u.rate = 0.95; speechSynthesis.speak(u); } catch (e) {}
+let SPEAK_U = null;   // giữ câu đang đọc (Chrome hay "dọn" mất câu chưa đọc xong → câm)
+function speak(t) {   // 02/12: đang đọc dở mà huỷ rồi đọc ngay thì Safari / Chrome Android hay nuốt mất câu mới → huỷ, chờ 1 nhịp rồi mới đọc
+  try {
+    const busy = speechSynthesis.speaking || speechSynthesis.pending; speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t); u.lang = VOICE ? VOICE.lang : "en-US"; if (VOICE) u.voice = VOICE; u.rate = 0.95; SPEAK_U = u;
+    const go = () => { try { if (SPEAK_U !== u) return; speechSynthesis.resume(); speechSynthesis.speak(u); } catch (e) {} };
+    if (busy) setTimeout(go, 120); else go();
+  } catch (e) {}
 }
 function showStep() {
   const s = NPC.steps[step];
@@ -1019,7 +1025,7 @@ function holdMic(btn, live, done) {   // nút "giữ để nói" dùng chung: gi
 const MIC_DENIED = e => e === "not-allowed" || e === "service-not-allowed";
 holdMic($("mic"), t => $("heard").textContent = "🎙️ " + t, (alts, conf, err) => {   // hội thoại với NPC
   if (MIC_DENIED(err)) { $("heard").textContent = "Chưa được cấp quyền micro. Hãy cho phép micro, hoặc chọn đáp án bằng tay."; return; }
-  if (!alts.length) { $("heard").textContent = "Không nghe thấy – giữ nút và nói to hơn nhé!"; return; }
+  if (!alts.length) { $("heard").textContent = err === "network" ? "Micro cần mạng internet – kiểm tra mạng rồi thử lại nhé!" : err === "audio-capture" || err === "aborted" ? "Micro đang bận – chờ 1 giây rồi giữ nút nói lại nhé!" : "Không nghe thấy – giữ nút, đợi nút đỏ rồi mới nói, nói xong mới thả tay nhé!"; return; }
   let best = null, bs = 0;
   NPC.steps[step].choices.forEach(c => alts.forEach(h => { const m = match(c.t, h); if (m > bs) { bs = m; best = c; } }));
   $("heard").textContent = "Heard: “" + alts[0] + "”";
