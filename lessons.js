@@ -1171,7 +1171,7 @@ const LESSONS = [
   ]
 },
 {
-  name: "Coach Kai – Coach", color: 0xe03131, x: 0, z: -94,
+  name: "Coach Kai – Coach", color: 0xe03131, x: 7, z: -83.6,   // 02/12 đợt 5: đứng trước cửa Mega Stadium
   steps: [
     { say: "Hey! Before we play, we need to warm up. Are you ready?",
       card: { w: "warm up", pic: "🤸", ex: "Let’s warm up before we play." },
@@ -4721,5 +4721,25 @@ const LESSONS = [
   ]
 },
 /* ===== hết NPC Heart & Mind ===== */
+
+
+/* ===== 02/12 đợt 5: NPC MEGA STADIUM (place: "stadium") – thêm ngay dưới dòng này ===== */
+/* ===== hết NPC MEGA STADIUM ===== */
+
+
+/* ===== 02/12 đợt 5: NPC ROBOTICS LAB (place: "robotics") – thêm ngay dưới dòng này ===== */
+/* ===== hết NPC ROBOTICS LAB ===== */
+
+
+/* ===== 02/12 đợt 5: NPC BOOKSHOP (place: "bookshop") – thêm ngay dưới dòng này ===== */
+/* ===== hết NPC BOOKSHOP ===== */
+
+
+/* ===== 02/12 đợt 5: NPC TOY STORE (place: "toystore") – thêm ngay dưới dòng này ===== */
+/* ===== hết NPC TOY STORE ===== */
+
+
+/* ===== 02/12 đợt 5: NPC GIFT SHOP (place: "giftshop") – thêm ngay dưới dòng này ===== */
+/* ===== hết NPC GIFT SHOP ===== */
 
 ];

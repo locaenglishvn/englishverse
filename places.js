@@ -249,6 +249,19 @@ const CITY = [
   // 01/12: Earth & Nature Center (ô đất cũ "Orchard"): thời tiết, địa lý, môi trường, bốn mùa + vòng tuần hoàn nước
   { id: "nature", name: "Earth & Nature Center", type: "nature center", x: -125, z: 80, w: 20, d: 18, door: "north", exterior: "naturecenter", layout: "naturehall", size: { w: 50, d: 60, h: 14 },
     color: 0x6bbf59, roof: 0x4f9d3a, awning: 0x94d36b, floor: 0xcfe6c4, wall: 0xe9f5e1, goods: [], keeper: null, sells: [] },
+  // 02/12 (đợt 5): MEGA STADIUM – cả ô khu thể thao (bỏ SPOT Stadium + ô Sports Center, Swimming Pool): sân bóng, đường chạy, hồ bơi, sân bóng rổ/cầu lông, dụng cụ, luật chơi
+  { id: "stadium", name: "Verse Mega Stadium", type: "stadium", x: 0, z: -114, w: 80, d: 56, door: "north", exterior: "megastadium", layout: "stadiumhall", keys: ["stadium", "sport", "football", "swim", "pool"], size: { w: 100, d: 96, h: 24 },
+    color: 0xf1f3f5, roof: 0x1c7ed6, awning: 0x40c057, floor: 0x5c940d, wall: 0xdee2e6, goods: [], keeper: null, sells: [] },
+  // 02/12 (đợt 5): ROBOTICS LAB (ô đất cũ, Tech Valley): robot, lập trình, cảm biến, mạch điện
+  { id: "robotics", name: "Robotics Lab", type: "robotics lab", x: -72, z: -82, w: 30, d: 22, door: "north", exterior: "robotics", layout: "roboticshall", size: { w: 50, d: 50, h: 12 },
+    color: 0xe7f5ff, roof: 0x364fc7, awning: 0x15aabf, floor: 0xdee2e6, wall: 0xf8f9fa, goods: [], keeper: null, sells: [] },
+  // 02/12 (đợt 5): 3 TIỆM NHỎ Market District (ô đất cũ): hiệu sách, cửa hàng đồ chơi, tiệm quà lưu niệm
+  { id: "bookshop", name: "Bookshop", type: "bookshop", x: 145, z: -10, w: 9, d: 10, door: "south", exterior: "bookshop", layout: "bookshophall", size: { w: 22, d: 28, h: 6 },
+    color: 0xfff4e6, roof: 0x7f5539, awning: 0x2f9e44, floor: 0xb08968, wall: 0xfff9f0, goods: [], keeper: null, sells: [] },
+  { id: "toystore", name: "Toy Store", type: "toy store", x: 145, z: 11, w: 9, d: 10, door: "north", exterior: "toystore", layout: "toystorehall", size: { w: 22, d: 28, h: 6 },
+    color: 0xfff0f6, roof: 0xe64980, awning: 0xfab005, floor: 0xf1f3f5, wall: 0xfff9db, goods: [], keeper: null, sells: [] },
+  { id: "giftshop", name: "Gift Shop", type: "gift shop", x: 120, z: -10, w: 10, d: 10, door: "south", exterior: "giftshop", layout: "giftshophall", size: { w: 22, d: 28, h: 6 },
+    color: 0xf3f0ff, roof: 0x7048e8, awning: 0xf783ac, floor: 0xe9d8b4, wall: 0xfff4e6, goods: [], keeper: null, sells: [] },
   // 01/12 (đợt 4): góc đường sau Bảo tàng, đối diện hông Green Garden (khu Maple Town, phía nam): 2 toà lớn quay mặt về phía nam (Green Garden – chỗ Green Farm cũ)
   { id: "mindcenter", name: "Heart & Mind Center", type: "personality and emotion center", x: -61, z: 43, w: 21, d: 28, door: "south", exterior: "mindcenter", layout: "mindhall", size: { w: 66, d: 66, h: 14 },
     color: 0xf3d9fa, roof: 0x9c36b5, awning: 0xf783ac, floor: 0xf8f0fc, wall: 0xfff0f6, goods: [], keeper: null, sells: [] },
@@ -266,7 +279,6 @@ const CITY = [
 const SPOTS = [
   { id: "busstop",  name: "Bus Stop",    type: "busstop",  x: 104, z: -97, keys: ["bus"] },   // 30/11: dời theo nhà ga lên khu công nghiệp
   { id: "market",   name: "Wet Market",  type: "market",   x: 120, z: 6,   keys: ["market", "fruit"] },
-  { id: "stadium",  name: "Stadium",     type: "stadium",  x: 0, z: -110,  keys: ["stadium", "sport", "football"] },
   { id: "power",    name: "Power Plant", type: "power",    x: 75, z: -120,  keys: ["power", "electric"] },
   { id: "park",     name: "Misty Park",  type: "park",     x: 125, z: 82,   keys: ["park", "ghost", "misty"] },
   { id: "airfield", name: "Airfield",    type: "airfield", x: 125, z: -125,  keys: ["airfield", "airport", "plane"] }
@@ -305,17 +317,11 @@ const METRO = [
 
 /* Ô ĐẤT CHỜ XÂY: hiện hàng rào + bảng "Coming soon". big = công trình công cộng lớn (có cần cẩu). door = mặt tiền quay hướng nào */
 const LOTS = [
-  { name: "Sports Center",    x: 30,   z: -93,  w: 16, d: 14, door: "west",  big: true },
-  { name: "Swimming Pool",    x: 32,   z: -126, w: 14, d: 12, door: "west",  big: true },
-  { name: "Robotics Lab",     x: -75,  z: -87,  w: 12, d: 12, door: "north" },
   { name: "House",            x: -140, z: -14,  w: 10, d: 10, door: "south" },
   { name: "House",            x: -110, z: -14,  w: 10, d: 10, door: "south" },
   { name: "House",            x: -140, z: 14,   w: 10, d: 10, door: "north" },
   { name: "House",            x: -125, z: 14,   w: 10, d: 10, door: "north" },
   { name: "Clinic",           x: -110, z: 14,   w: 10, d: 10, door: "north" },
-  { name: "Gift Shop",        x: 120,  z: -10,  w: 10, d: 10, door: "south" },   // chỗ cũ của Home & Cozy
-  { name: "Bookshop",         x: 145,  z: -10,  w: 9,  d: 10, door: "south" },
-  { name: "Toy Store",        x: 145,  z: 11,   w: 9,  d: 10, door: "north" },
   { name: "Rice Field",       x: -125, z: 125,  w: 20, d: 18, door: "north" },
   // Đảo đấu trường: các trạm trò chơi đồng đội sẽ làm (mê cung The Maze đã có)
   { name: "Quiz Tower",       x: -240, z: -52, w: 16, d: 14, door: "east",  big: true },
@@ -1865,5 +1871,35 @@ const VOCAB = {
     { w: "smile",      pic: "😄", pos: "verb",   kind: "action", at: "friends", say: "It means your mouth goes up when you are happy.", ex: "I smile at my new classmate." },
     { w: "compliment", pic: "💬", pos: "noun",   kind: "action", at: "friends", say: "It's a kind thing you say about someone.",        ex: "She gave me a nice compliment about my drawing." },
     { w: "forgive",    pic: "🕊️", pos: "verb",   kind: "action", at: "friends", say: "It means you are not angry with someone any more.", ex: "I forgive my friend because she said sorry." }
+  ],
+  /* ---- (ngăn cách) ----
+     ......
+     ...... */
+  /* ---- 02/12 đợt 5: MEGA STADIUM (parts/interiors/stadium.js) ---- */
+  stadium: [
+  ],
+  /* ---- (ngăn cách) ----
+     ......
+     ...... */
+  /* ---- 02/12 đợt 5: ROBOTICS LAB (parts/interiors/robotics.js) ---- */
+  robotics: [
+  ],
+  /* ---- (ngăn cách) ----
+     ......
+     ...... */
+  /* ---- 02/12 đợt 5: BOOKSHOP (parts/interiors/bookshop.js) ---- */
+  bookshop: [
+  ],
+  /* ---- (ngăn cách) ----
+     ......
+     ...... */
+  /* ---- 02/12 đợt 5: TOY STORE (parts/interiors/toystore.js) ---- */
+  toystore: [
+  ],
+  /* ---- (ngăn cách) ----
+     ......
+     ...... */
+  /* ---- 02/12 đợt 5: GIFT SHOP (parts/interiors/giftshop.js) ---- */
+  giftshop: [
   ]
 };
