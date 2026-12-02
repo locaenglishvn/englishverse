@@ -6,13 +6,6 @@
   "artist": "(c) Erin McKittrick, some rights reserved (CC BY)",
   "page": "https://www.inaturalist.org/photos/65472908"
  },
- "papaya_o0.webp": {
-  "word": "papaya",
-  "source": "iNaturalist",
-  "license": "cc-by",
-  "artist": "(c) Brandon Corder, some rights reserved (CC BY)",
-  "page": "https://www.inaturalist.org/photos/378420236"
- },
  "eel_o2.webp": {
   "word": "eel",
   "source": "iNaturalist",
@@ -34,13 +27,6 @@
   "artist": "(c) Dan Schofield, some rights reserved (CC BY)",
   "page": "https://www.inaturalist.org/photos/44292617"
  },
- "lychee_o0.webp": {
-  "word": "lychee",
-  "source": "iNaturalist",
-  "license": "cc-by",
-  "artist": "(c) CYL, some rights reserved (CC BY)",
-  "page": "https://www.inaturalist.org/photos/383807358"
- },
  "sea_urchin_i0.webp": {
   "word": "sea urchin",
   "source": "iNaturalist",
@@ -54,13 +40,6 @@
   "license": "cc-by",
   "artist": "(c) R Vasconcellos, some rights reserved (CC BY), uploaded by R Vasconcellos",
   "page": "https://www.inaturalist.org/photos/318877970"
- },
- "lychee_i1.webp": {
-  "word": "lychee",
-  "source": "iNaturalist",
-  "license": "cc-by-sa",
-  "artist": "(c) Jônatas Cunha, some rights reserved (CC BY-SA)",
-  "page": "https://www.inaturalist.org/photos/1298222"
  },
  "orchid_i0.webp": {
   "word": "orchid",
@@ -98,13 +77,6 @@
   "artist": "(c) Niki Hubbard, some rights reserved (CC BY)",
   "page": "https://www.inaturalist.org/photos/91216589"
  },
- "lychee_o3.webp": {
-  "word": "lychee",
-  "source": "iNaturalist",
-  "license": "cc-by-sa",
-  "artist": "(c) Len Worthington, some rights reserved (CC BY-SA)",
-  "page": "https://www.inaturalist.org/photos/53350512"
- },
  "eel_o0.webp": {
   "word": "eel",
   "source": "iNaturalist",
@@ -119,12 +91,12 @@
   "artist": "(c) Christopher Mark, some rights reserved (CC BY), uploaded by Christopher Mark",
   "page": "https://www.inaturalist.org/photos/16110488"
  },
- "dragon_fruit_i3.webp": {
-  "word": "dragon fruit",
+ "sunfish_o3.webp": {
+  "word": "sunfish",
   "source": "iNaturalist",
   "license": "cc0",
-  "artist": "no rights reserved, uploaded by 葉子",
-  "page": "https://www.inaturalist.org/photos/51196800"
+  "artist": "no rights reserved",
+  "page": "https://www.inaturalist.org/photos/208619404"
  },
  "manta_ray_o0.webp": {
   "word": "manta ray",
@@ -139,27 +111,6 @@
   "license": "cc-by",
   "artist": "(c) Bill Levine, some rights reserved (CC BY)",
   "page": "https://www.inaturalist.org/photos/229709918"
- },
- "dragon_fruit_i0.webp": {
-  "word": "dragon fruit",
-  "source": "iNaturalist",
-  "license": "cc0",
-  "artist": "no rights reserved, uploaded by 葉子",
-  "page": "https://www.inaturalist.org/photos/51196862"
- },
- "sunfish_i2.webp": {
-  "word": "sunfish",
-  "source": "iNaturalist",
-  "license": "cc-by",
-  "artist": "(c) Sandy Wolkenberg, some rights reserved (CC BY), uploaded by Sandy Wolkenberg",
-  "page": "https://www.inaturalist.org/photos/174197060"
- },
- "lychee_i0.webp": {
-  "word": "lychee",
-  "source": "iNaturalist",
-  "license": "cc-by-sa",
-  "artist": "(c) Colin Meurk, some rights reserved (CC BY-SA), uploaded by Colin Meurk",
-  "page": "https://www.inaturalist.org/photos/2920576"
  },
  "seahorse_o3.webp": {
   "word": "seahorse",
@@ -182,13 +133,7 @@
   "artist": "(c) Ingvild Riska, some rights reserved (CC BY)",
   "page": "https://www.inaturalist.org/photos/451585266"
  },
- "sunfish_i1.webp": {
-  "word": "sunfish",
-  "source": "iNaturalist",
-  "license": "cc-by-sa",
-  "artist": "(c) Douglas Goldman, some rights reserved (CC BY-SA), uploaded by Douglas Goldman",
-  "page": "https://www.inaturalist.org/photos/613354176"
- },
+ "credits.json": null,
  "orchid_i1.webp": {
   "word": "orchid",
   "source": "iNaturalist",
@@ -196,26 +141,26 @@
   "artist": "(c) Nielbert Raner, some rights reserved (CC BY), uploaded by Nielbert Raner",
   "page": "https://www.inaturalist.org/photos/385082339"
  },
+ "sunfish_o2.webp": {
+  "word": "sunfish",
+  "source": "iNaturalist",
+  "license": "cc-by",
+  "artist": "(c) Joshua Liverman, some rights reserved (CC BY)",
+  "page": "https://www.inaturalist.org/photos/11224709"
+ },
+ "sunfish_o0.webp": {
+  "word": "sunfish",
+  "source": "iNaturalist",
+  "license": "cc0",
+  "artist": "no rights reserved",
+  "page": "https://www.inaturalist.org/photos/17875581"
+ },
  "stingray_i1.webp": {
   "word": "stingray",
   "source": "iNaturalist",
   "license": "cc-by-sa",
   "artist": "(c) Ewout Knoester, some rights reserved (CC BY-SA), uploaded by Ewout Knoester",
   "page": "https://www.inaturalist.org/photos/356050613"
- },
- "lychee_o1.webp": {
-  "word": "lychee",
-  "source": "iNaturalist",
-  "license": "cc-by",
-  "artist": "(c) Roland Godon, some rights reserved (CC BY)",
-  "page": "https://www.inaturalist.org/photos/246095152"
- },
- "dragon_fruit_i2.webp": {
-  "word": "dragon fruit",
-  "source": "iNaturalist",
-  "license": "cc0",
-  "artist": "no rights reserved, uploaded by 葉子",
-  "page": "https://www.inaturalist.org/photos/51196767"
  },
  "sea_urchin_o0.webp": {
   "word": "sea urchin",
@@ -245,27 +190,6 @@
   "artist": "(c) Pauline Walsh Jacobson, some rights reserved (CC BY)",
   "page": "https://www.inaturalist.org/photos/173630576"
  },
- "sunfish_i0.webp": {
-  "word": "sunfish",
-  "source": "iNaturalist",
-  "license": "cc-by-sa",
-  "artist": "(c) Douglas Goldman, some rights reserved (CC BY-SA), uploaded by Douglas Goldman",
-  "page": "https://www.inaturalist.org/photos/650048998"
- },
- "papaya_o2.webp": {
-  "word": "papaya",
-  "source": "iNaturalist",
-  "license": "cc-by",
-  "artist": "(c) Don Loarie, some rights reserved (CC BY)",
-  "page": "https://www.inaturalist.org/photos/59733565"
- },
- "papaya_o1.webp": {
-  "word": "papaya",
-  "source": "iNaturalist",
-  "license": "cc-by",
-  "artist": "(c) Stevie Steele, some rights reserved (CC BY)",
-  "page": "https://www.inaturalist.org/photos/448157332"
- },
  "eel_o3.webp": {
   "word": "eel",
   "source": "iNaturalist",
@@ -279,6 +203,13 @@
   "license": "cc-by-sa",
   "artist": "(c) Ewout Knoester, some rights reserved (CC BY-SA), uploaded by Ewout Knoester",
   "page": "https://www.inaturalist.org/photos/127651196"
+ },
+ "sunfish_o1.webp": {
+  "word": "sunfish",
+  "source": "iNaturalist",
+  "license": "cc-by",
+  "artist": "(c) tunicatedreamz, some rights reserved (CC BY)",
+  "page": "https://www.inaturalist.org/photos/512747606"
  },
  "parrotfish_i0.webp": {
   "word": "parrotfish",
@@ -301,32 +232,11 @@
   "artist": "(c) Michael Bommerer, some rights reserved (CC BY)",
   "page": "https://www.inaturalist.org/photos/442259262"
  },
- "dragon_fruit_i1.webp": {
-  "word": "dragon fruit",
-  "source": "iNaturalist",
-  "license": "cc0",
-  "artist": "no rights reserved, uploaded by 葉子",
-  "page": "https://www.inaturalist.org/photos/51196840"
- },
  "manta_ray_o2.webp": {
   "word": "manta ray",
   "source": "iNaturalist",
   "license": "cc-by",
   "artist": "(c) Geoff Shuetrim, some rights reserved (CC BY)",
   "page": "https://www.inaturalist.org/photos/83902835"
- },
- "papaya_o3.webp": {
-  "word": "papaya",
-  "source": "iNaturalist",
-  "license": "cc-by",
-  "artist": "(c) zebedeugalinha, some rights reserved (CC BY)",
-  "page": "https://www.inaturalist.org/photos/750758835"
- },
- "lychee_o2.webp": {
-  "word": "lychee",
-  "source": "iNaturalist",
-  "license": "cc-by",
-  "artist": "(c) Frédérique, some rights reserved (CC BY)",
-  "page": "https://www.inaturalist.org/photos/397216316"
  }
 }
