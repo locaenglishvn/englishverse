@@ -4724,6 +4724,269 @@ const LESSONS = [
 
 
 /* ===== 02/12 đợt 5: NPC MEGA STADIUM (place: "stadium") – thêm ngay dưới dòng này ===== */
+{
+  name: "Marco – Referee", color: 0x212529, place: "stadium", x: 3.8, z: 16.0,
+  steps: [
+    { say: "Hello! I am the referee. Are you ready to play?",
+      card: { w: "I’m ready.", pic: "👍", ex: "I’m ready to play the game." },
+      choices: [
+        { t: "Yes, I’m ready!", ok: true, fb: "Let’s play! +10" },
+        { t: "Yes, I ready.", ok: false, fb: "Cần “am”: “I’m ready.”" },
+        { t: "No, I am a ball.", ok: false, fb: "Haha! Say “Yes, I’m ready!”" } ] },
+    { say: "Remember the rules. Can you carry the ball in your hands in football?",
+      q: { w: "Can you …?", pic: "❓", ex: "Can you carry the ball in your hands?" },
+      card: { w: "No, I can’t.", pic: "🚫", ex: "No, I can’t. Only the goalkeeper can." },
+      choices: [
+        { t: "No, I can’t.", ok: true, fb: "Right! Only the goalkeeper can. +10" },
+        { t: "Yes, I can carry.", ok: false, fb: "In football, players use their feet, not their hands." },
+        { t: "No, I am not.", ok: false, fb: "Hỏi “Can you…?” thì trả lời “No, I can’t.”" } ] },
+    { say: "Good game, everyone! Now shake hands.",
+      card: { w: "Good game!", pic: "🤝", ex: "Good game! Thank you." },
+      choices: [
+        { t: "Good game! Thank you.", ok: true, fb: "Fair play! +10" },
+        { t: "I win. You lose.", ok: false, fb: "That isn’t kind. Say “Good game!”" },
+        { t: "Game good you.", ok: false, fb: "Thứ tự: “Good game!”" } ] }
+  ]
+},
+{
+  name: "Lina – Swimming Coach", color: 0x1c7ed6, place: "stadium", x: -24.0, z: 1.2,
+  steps: [
+    { say: "Hi! Welcome to the pool. Can you swim?",
+      card: { w: "Can you swim?", pic: "🏊", ex: "Can you swim? Yes, I can." },
+      choices: [
+        { t: "Yes, I can swim.", ok: true, fb: "Great! +10" },
+        { t: "Yes, I can swimming.", ok: false, fb: "Sau “can” dùng động từ nguyên mẫu: “I can swim.”" },
+        { t: "Yes, I swim can.", ok: false, fb: "Thứ tự: “I can swim.”" } ] },
+    { say: "Safety first! Do not run near the pool. It is slippery.",
+      card: { w: "Don’t run!", pic: "🚫", ex: "Don’t run near the pool." },
+      choices: [
+        { t: "OK, I will walk slowly.", ok: true, fb: "Good and safe! +10" },
+        { t: "No, I will run fast.", ok: false, fb: "That is not safe. Walk slowly." },
+        { t: "OK, I will walks slowly.", ok: false, fb: "Sau “will” dùng “walk”: “I will walk slowly.”" } ] },
+    { say: "How often do you swim?",
+      q: { w: "How often …?", pic: "❓", ex: "How often do you swim?" },
+      card: { w: "twice a week", pic: "📅", ex: "I swim twice a week." },
+      choices: [
+        { t: "I swim twice a week.", ok: true, fb: "Nice habit! +10" },
+        { t: "I swims twice a week.", ok: false, fb: "Chủ ngữ “I” thì “swim”, không có “s”." },
+        { t: "Twice a week swim I.", ok: false, fb: "Thứ tự: “I swim twice a week.”" } ] }
+  ]
+},
+{
+  name: "Gabe – Goalkeeper", color: 0x2f9e44, place: "stadium", x: 14.0, z: -23.0,
+  steps: [
+    { say: "Hi! I’m the goalkeeper. What do I do?",
+      q: { w: "What do I do?", pic: "❓", ex: "What do I do? You stop the ball." },
+      card: { w: "You stop the ball.", pic: "🧤", ex: "The goalkeeper stops the ball." },
+      choices: [
+        { t: "You stop the ball.", ok: true, fb: "Yes! Safe hands! +10" },
+        { t: "You stops the ball.", ok: false, fb: "Với “you” dùng “stop”, không có “s”." },
+        { t: "You stop the goal.", ok: false, fb: "You stop the ball, not the goal." } ] },
+    { say: "Now you try. Can you shoot the ball into the goal?",
+      card: { w: "Can you shoot?", pic: "⚽", ex: "Yes, I can shoot with my left foot." },
+      choices: [
+        { t: "Yes, I can shoot!", ok: true, fb: "Go for it! +10" },
+        { t: "Yes, I shoot can.", ok: false, fb: "Thứ tự: “I can shoot.”" },
+        { t: "No, I am shoot.", ok: false, fb: "Say “Yes, I can shoot!”" } ] },
+    { say: "Great shot! Let’s play again tomorrow.",
+      card: { w: "See you tomorrow.", pic: "👋", ex: "See you tomorrow at the stadium." },
+      choices: [
+        { t: "See you tomorrow!", ok: true, fb: "Bye! +10" },
+        { t: "See you yesterday.", ok: false, fb: "Yesterday = hôm qua. Tomorrow = ngày mai." },
+        { t: "Tomorrow see you.", ok: false, fb: "Thứ tự: “See you tomorrow.”" } ] }
+  ]
+},
+{
+  name: "Jordan – Basketball Player", color: 0xf76707, place: "stadium", x: 28.0, z: 10.5,
+  steps: [
+    { say: "Hey! What sport do you like?",
+      q: { w: "What sport …?", pic: "❓", ex: "What sport do you like?" },
+      card: { w: "I like basketball.", pic: "🏀", ex: "I like basketball. It is fun." },
+      choices: [
+        { t: "I like basketball.", ok: true, fb: "Me too! +10" },
+        { t: "I likes basketball.", ok: false, fb: "Chủ ngữ “I” thì “like”, không có “s”." },
+        { t: "Basketball like I.", ok: false, fb: "Thứ tự: “I like basketball.”" } ] },
+    { say: "I play every day. When do you play?",
+      card: { w: "on Sundays", pic: "📅", ex: "I play basketball on Sundays." },
+      choices: [
+        { t: "I play on Sundays.", ok: true, fb: "Cool! +10" },
+        { t: "I plays on Sundays.", ok: false, fb: "Chủ ngữ “I” thì “play”." },
+        { t: "I play in Sundays.", ok: false, fb: "Dùng “on” với thứ trong tuần: “on Sundays”." } ] },
+    { say: "Let’s shoot some hoops! Can you pass me the ball?",
+      card: { w: "Pass me the ball.", pic: "🏀", ex: "Pass me the ball, please." },
+      choices: [
+        { t: "Sure! Here you are.", ok: true, fb: "Nice pass! +10" },
+        { t: "Sure! Here you is.", ok: false, fb: "Dùng “Here you are.”" },
+        { t: "No pass ball.", ok: false, fb: "Be kind: “Sure! Here you are.”" } ] }
+  ]
+},
+{
+  name: "Sam – Commentator", color: 0x7048e8, place: "stadium", x: 36.5, z: -3.2, minLv: 5,
+  steps: [
+    { say: "Welcome, everyone! The game is exciting. Who is winning now?",
+      q: { w: "Who is winning?", pic: "❓", ex: "Who is winning? The blue team is." },
+      card: { w: "The blue team is winning.", pic: "📣", ex: "The blue team is winning now." },
+      choices: [
+        { t: "The blue team is winning.", ok: true, fb: "Right! +10" },
+        { t: "The blue team winning.", ok: false, fb: "Thiếu “is”: “The blue team is winning.”" },
+        { t: "The blue team win is.", ok: false, fb: "Thứ tự: “is winning”." } ] },
+    { say: "What is the score?",
+      card: { w: "The score is two to one.", pic: "📟", ex: "The score is two to one." },
+      choices: [
+        { t: "The score is two to one.", ok: true, fb: "Correct! +10" },
+        { t: "The score are two to one.", ok: false, fb: "“Score” là số ít: “The score is…”" },
+        { t: "Score the is two.", ok: false, fb: "Thứ tự: “The score is two to one.”" } ] },
+    { say: "What a goal! How do you feel?",
+      q: { w: "How do you feel?", pic: "❓", ex: "How do you feel? I feel happy." },
+      card: { w: "I’m so excited!", pic: "🤩", ex: "I’m so excited about this game!" },
+      choices: [
+        { t: "I’m so excited!", ok: true, fb: "Me too! +10" },
+        { t: "I’m so excite!", ok: false, fb: "Cảm xúc dùng “excited”." },
+        { t: "I excited so.", ok: false, fb: "Thứ tự: “I’m so excited!”" } ] }
+  ]
+},
+{
+  name: "Fiona – Fan", color: 0xe03131, place: "stadium", x: -33.0, z: -30.0,
+  steps: [
+    { say: "Go team, go! Which team do you like?",
+      q: { w: "Which team …?", pic: "❓", ex: "Which team do you like?" },
+      card: { w: "I like the blue team.", pic: "💙", ex: "I like the blue team." },
+      choices: [
+        { t: "I like the blue team.", ok: true, fb: "Go blue! +10" },
+        { t: "I likes the blue team.", ok: false, fb: "Chủ ngữ “I” thì “like”." },
+        { t: "I like blue the team.", ok: false, fb: "Thứ tự: “the blue team”." } ] },
+    { say: "Cheer with me! What do we shout?",
+      card: { w: "Come on, team!", pic: "📣", ex: "Come on, team! You can do it!" },
+      choices: [
+        { t: "Come on, team!", ok: true, fb: "Louder! +10" },
+        { t: "Go to bed, team!", ok: false, fb: "Haha! We cheer: “Come on, team!”" },
+        { t: "Come on, teams is!", ok: false, fb: "Say “Come on, team!”" } ] },
+    { say: "Shouting is hard work! Do you want some water?",
+      card: { w: "I’m thirsty.", pic: "💧", ex: "Yes, please. I’m thirsty." },
+      choices: [
+        { t: "Yes, please. I’m thirsty.", ok: true, fb: "Here you are! +10" },
+        { t: "Yes, please. I thirsty.", ok: false, fb: "Cần “am”: “I’m thirsty.”" },
+        { t: "No, please. I am water.", ok: false, fb: "Say “Yes, please. I’m thirsty.”" } ] }
+  ]
+},
+{
+  name: "Mia – Sprinter", color: 0xfab005, place: "stadium", x: -7.0, z: -11.0,
+  steps: [
+    { say: "Hi! I run the 100 metres. Can you run fast?",
+      card: { w: "I can run fast.", pic: "🏃", ex: "I can run very fast." },
+      choices: [
+        { t: "Yes, I can run fast.", ok: true, fb: "Awesome! +10" },
+        { t: "Yes, I can running fast.", ok: false, fb: "Sau “can” dùng “run”." },
+        { t: "Yes, I run can fast.", ok: false, fb: "Thứ tự: “I can run fast.”" } ] },
+    { say: "Before we run, we must stretch. What do we stretch?",
+      card: { w: "stretch", pic: "🧘", ex: "We stretch our legs before we run." },
+      choices: [
+        { t: "We stretch our legs.", ok: true, fb: "Good! No pain, no gain. +10" },
+        { t: "We eat our legs.", ok: false, fb: "Haha! We stretch our legs." },
+        { t: "We stretchs our legs.", ok: false, fb: "Chủ ngữ “we” thì “stretch”." } ] },
+    { say: "Race you to the finish line! Who is faster, you or me?",
+      card: { w: "faster than", pic: "💨", ex: "You are faster than me." },
+      choices: [
+        { t: "You are faster than me.", ok: true, fb: "Hehe, thank you! +10" },
+        { t: "You are fast than me.", ok: false, fb: "So sánh hơn: “faster than”." },
+        { t: "You faster are me.", ok: false, fb: "Thứ tự: “You are faster than me.”" } ] }
+  ]
+},
+{
+  name: "Tom – Gym Trainer", color: 0x343a40, place: "stadium", x: -26.5, z: 34.8,
+  steps: [
+    { say: "Welcome to the gym! Do you exercise every day?",
+      card: { w: "I exercise every day.", pic: "💪", ex: "I exercise every day to stay healthy." },
+      choices: [
+        { t: "I exercise every day.", ok: true, fb: "Great! +10" },
+        { t: "I exercises every day.", ok: false, fb: "Chủ ngữ “I” thì “exercise”." },
+        { t: "I am exercise every day.", ok: false, fb: "Không cần “am”: “I exercise.”" } ] },
+    { say: "How many push-ups can you do?",
+      q: { w: "How many …?", pic: "❓", ex: "How many push-ups can you do?" },
+      card: { w: "I can do ten.", pic: "🔟", ex: "I can do ten push-ups." },
+      choices: [
+        { t: "I can do ten push-ups.", ok: true, fb: "Strong! +10" },
+        { t: "I can does ten push-ups.", ok: false, fb: "Sau “can” dùng “do”." },
+        { t: "I can do push-ups ten.", ok: false, fb: "Số đứng trước: “ten push-ups”." } ] },
+    { say: "Good! Now drink water and rest. It’s good for your body.",
+      card: { w: "Drink water.", pic: "💧", ex: "Drink water after exercise." },
+      choices: [
+        { t: "OK, I will drink water.", ok: true, fb: "Healthy! +10" },
+        { t: "OK, I will drinks water.", ok: false, fb: "Sau “will” dùng “drink”." },
+        { t: "OK, I will eat water.", ok: false, fb: "We drink water!" } ] }
+  ]
+},
+{
+  name: "Yuki – Judo Teacher", color: 0xf8f9fa, place: "stadium", x: 39.2, z: 13.8, minLv: 5,
+  steps: [
+    { say: "Hello! In judo, we bow first to say thank you. Do you bow to your teacher?",
+      card: { w: "bow", pic: "🙇", ex: "We bow to our teacher." },
+      choices: [
+        { t: "Yes, I bow to my teacher.", ok: true, fb: "Respect! +10" },
+        { t: "Yes, I bows to my teacher.", ok: false, fb: "Chủ ngữ “I” thì “bow”." },
+        { t: "Yes, I bow at my teacher.", ok: false, fb: "Dùng “to”: “bow to my teacher”." } ] },
+    { say: "Are you strong?",
+      card: { w: "not very strong", pic: "💪", ex: "I’m not very strong yet." },
+      choices: [
+        { t: "No, I’m not very strong yet.", ok: true, fb: "You will be! +10" },
+        { t: "No, I not strong.", ok: false, fb: "Phủ định với “be”: “I’m not strong.”" },
+        { t: "Yes, I am a table.", ok: false, fb: "Haha! Say “No, I’m not very strong yet.”" } ] },
+    { say: "Practise every day, and you will get better.",
+      card: { w: "practice makes perfect", pic: "🥋", ex: "Practice makes perfect." },
+      choices: [
+        { t: "I will practise every day.", ok: true, fb: "Well done! +10" },
+        { t: "I will practises every day.", ok: false, fb: "Sau “will” dùng “practise”." },
+        { t: "I practise will every day.", ok: false, fb: "Thứ tự: “I will practise.”" } ] }
+  ]
+},
+{
+  name: "Leo – Lifeguard", color: 0xe8590c, place: "stadium", x: -38.5, z: 17.4,
+  steps: [
+    { say: "Stop! Is it safe to swim alone?",
+      card: { w: "It isn’t safe.", pic: "⚠️", ex: "No, it isn’t safe to swim alone." },
+      choices: [
+        { t: "No, it isn’t safe.", ok: true, fb: "Always swim with a friend. +10" },
+        { t: "Yes, it’s safe alone.", ok: false, fb: "Never swim alone!" },
+        { t: "No, it isn’t safes.", ok: false, fb: "Dùng tính từ “safe”, không thêm “s”." } ] },
+    { say: "If a friend needs help in the water, what do you shout?",
+      card: { w: "Help!", pic: "🆘", ex: "Help! My friend needs help!" },
+      choices: [
+        { t: "I shout “Help!”", ok: true, fb: "And tell me fast! +10" },
+        { t: "I shout “Hello!”", ok: false, fb: "“Hello” is not for danger. Shout “Help!”" },
+        { t: "I shouts “Help!”", ok: false, fb: "Chủ ngữ “I” thì “shout”." } ] },
+    { say: "Good! One more rule. What do you do before you swim?",
+      q: { w: "What do you do …?", pic: "❓", ex: "What do you do before you swim?" },
+      card: { w: "Take a shower.", pic: "🚿", ex: "I take a shower before I swim." },
+      choices: [
+        { t: "I take a shower first.", ok: true, fb: "Clean and safe! +10" },
+        { t: "I takes a shower first.", ok: false, fb: "Chủ ngữ “I” thì “take”." },
+        { t: "I take a dinner first.", ok: false, fb: "Haha! Before we swim, we take a shower." } ] }
+  ]
+},
+{
+  name: "Ava – Archery Coach", color: 0x2b8a3e, place: "stadium", x: 28.5, z: 39.5,
+  steps: [
+    { say: "Hello! Look at the target. What colour is the middle?",
+      q: { w: "What colour …?", pic: "❓", ex: "What colour is the middle?" },
+      card: { w: "It’s gold.", pic: "🟡", ex: "The middle is gold." },
+      choices: [
+        { t: "It’s gold.", ok: true, fb: "Yes! Aim for the gold. +10" },
+        { t: "It gold.", ok: false, fb: "Thiếu “is”: “It’s gold.”" },
+        { t: "They are gold.", ok: false, fb: "“The middle” là số ít: “It’s gold.”" } ] },
+    { say: "Archery is not easy. Is it easy or difficult for you?",
+      card: { w: "difficult, but fun", pic: "😅", ex: "It’s difficult, but fun!" },
+      choices: [
+        { t: "It’s difficult, but fun!", ok: true, fb: "Keep trying! +10" },
+        { t: "It difficult, but fun.", ok: false, fb: "Thiếu “is”: “It’s difficult.”" },
+        { t: "It’s difficult, but funs.", ok: false, fb: "“Fun” không thêm “s”." } ] },
+    { say: "Nice shot! You hit the target! How many points do you get?",
+      card: { w: "ten points", pic: "🎯", ex: "I get ten points!" },
+      choices: [
+        { t: "I get ten points!", ok: true, fb: "Bullseye! +10" },
+        { t: "I gets ten points!", ok: false, fb: "Chủ ngữ “I” thì “get”." },
+        { t: "I get ten point.", ok: false, fb: "Số nhiều: “ten points”." } ] }
+  ]
+},
 /* ===== hết NPC MEGA STADIUM ===== */
 
 
