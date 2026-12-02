@@ -4809,7 +4809,7 @@ const LESSONS = [
 
 /* ===== 02/12 đợt 5: NPC TOY STORE (place: "toystore") – thêm ngay dưới dòng này ===== */
 {
-  name: "Bella – Toy Shopper", color: 0xf06595, place: "toystore", x: -7.2, z: 3.5,
+  name: "Bella – Toy Shopper", color: 0xf06595, place: "toystore", x: -2.6, z: 5.5,
   steps: [
     { say: "Hi! I’m looking for a present for my little brother. He is five. What do you think?",
       card: { w: "How old…?", pic: "🎂", ex: "How old is your brother?" },
@@ -4833,7 +4833,7 @@ const LESSONS = [
   ]
 },
 {
-  name: "Max – Little Builder", color: 0x4dabf7, place: "toystore", x: 7.2, z: -3.5,
+  name: "Max – Little Builder", color: 0x4dabf7, place: "toystore", x: 2.8, z: -0.5,
   steps: [
     { say: "Look! I am building a tall tower with blocks. Do you want to play?",
       card: { w: "Let’s play!", pic: "🧱", ex: "Yes! Let’s build a bridge together." },
@@ -4857,7 +4857,7 @@ const LESSONS = [
   ]
 },
 {
-  name: "Grandpa Tuan – Toy Maker", color: 0x2f9e44, place: "toystore", x: 7, z: 8.5, minLv: 5,
+  name: "Grandpa Tuan – Toy Maker", color: 0x2f9e44, place: "toystore", x: 6.5, z: 11.5, minLv: 5,
   steps: [
     { say: "Ah, a new visitor! I made all the wooden toys on that shelf. Do you like them?",
       card: { w: "handmade", pic: "🪵", ex: "Wow! Did you make them by hand?" },
@@ -4885,7 +4885,7 @@ const LESSONS = [
 
 /* ===== 02/12 đợt 5: NPC GIFT SHOP (place: "giftshop") – thêm ngay dưới dòng này ===== */
 {
-  name: "Lily – Birthday Planner", color: 0xe64980, place: "giftshop", x: -7, z: -3,
+  name: "Lily – Birthday Planner", color: 0xe64980, place: "giftshop", x: -7.2, z: -3,
   steps: [
     { say: "Hi! My best friend’s birthday is tomorrow. I need a present. What do you think?",
       card: { w: "birthday present", pic: "🎂", ex: "What does your friend like?" },
@@ -4909,7 +4909,7 @@ const LESSONS = [
   ]
 },
 {
-  name: "Tom – Wrapping Helper", color: 0xf08c00, place: "giftshop", x: 7, z: -3,
+  name: "Tom – Wrapping Helper", color: 0xf08c00, place: "giftshop", x: 6.8, z: -3,
   steps: [
     { say: "Hello! This is the wrapping table. Do you want me to wrap your present?",
       card: { w: "wrap", pic: "🎁", ex: "Yes, please. Can you wrap this gift?" },
@@ -4933,7 +4933,7 @@ const LESSONS = [
   ]
 },
 {
-  name: "Mrs. Lan – Souvenir Maker", color: 0xc92a2a, place: "giftshop", x: 7.5, z: 8.5, minLv: 5,
+  name: "Mrs. Lan – Souvenir Maker", color: 0xc92a2a, place: "giftshop", x: 6.5, z: 8, minLv: 5,
   steps: [
     { say: "Xin chào! Welcome! These crafts are from Viet Nam. My friend from Canada wants a souvenir. Which one is good?",
       card: { w: "souvenir for a friend", pic: "🇻🇳", ex: "I want a souvenir for my friend from Canada." },
