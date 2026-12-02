@@ -4728,6 +4728,177 @@ const LESSONS = [
 
 
 /* ===== 02/12 đợt 5: NPC ROBOTICS LAB (place: "robotics") – thêm ngay dưới dòng này ===== */
+{
+  name: "Dr. Mira – Robot Engineer", color: 0x364fc7, place: "robotics", x: -8.5, z: 20.5,
+  steps: [
+    { say: "Welcome to the Robotics Lab! Look at our robots. What can this robot do?",
+      q: { w: "What can it do?", pic: "❓", ex: "What can your robot do?" },
+      card: { w: "It can walk and talk.", pic: "🤖", ex: "My robot can walk and talk." },
+      choices: [
+        { t: "It can walk and talk.", ok: true, fb: "Yes! Robots can do many things. +10" },
+        { t: "It can to walk and talk.", ok: false, fb: "Sau “can” dùng động từ nguyên mẫu, không có “to”: “It can walk.”" },
+        { t: "It cans walk and talk.", ok: false, fb: "“Can” không thêm -s: “It can walk.”" } ] },
+    { say: "Our robot dog is very friendly. Can it jump?",
+      card: { w: "Yes, it can jump.", pic: "🐕", ex: "Yes, it can jump and run." },
+      choices: [
+        { t: "Yes, it can jump.", ok: true, fb: "Right! It jumps very high. +10" },
+        { t: "Yes, it jumps can.", ok: false, fb: "Thứ tự: “Yes, it can jump.”" },
+        { t: "Yes, it is can.", ok: false, fb: "Không dùng “is” với “can”: “Yes, it can.”" } ] },
+    { say: "Robots are helpers. How do they help people?",
+      card: { w: "Robots help people.", pic: "🤝", ex: "Robots help people at home and at work." },
+      choices: [
+        { t: "Robots help people.", ok: true, fb: "Great! They clean, carry and teach. +10" },
+        { t: "Robots helps people.", ok: false, fb: "“Robots” là số nhiều nên dùng “help”, không thêm -s." },
+        { t: "Robots help to people.", ok: false, fb: "Sau “help” không cần “to”: “help people”." } ] }
+  ]
+},
+{
+  name: "Ms. Pixel – Coding Teacher", color: 0x7048e8, place: "robotics", x: -16, z: 6.5,
+  steps: [
+    { say: "Hello! In coding, we give the robot a command. How do you make it go ahead?",
+      q: { w: "What is a command?", pic: "❓", ex: "What is a command? It tells the robot what to do." },
+      card: { w: "Move forward!", pic: "⬆️", ex: "Move forward three steps!" },
+      choices: [
+        { t: "Move forward!", ok: true, fb: "Perfect! A command starts with a verb. +10" },
+        { t: "Forward move!", ok: false, fb: "Lệnh bắt đầu bằng động từ: “Move forward!”" },
+        { t: "Moving forward!", ok: false, fb: "Dùng động từ nguyên mẫu: “Move forward!”" } ] },
+    { say: "Good! Now the robot is at the wall. What command do you give?",
+      card: { w: "Turn left!", pic: "↰", ex: "Turn left at the wall." },
+      choices: [
+        { t: "Turn left!", ok: true, fb: "Yes! Now it can go on. +10" },
+        { t: "Turn to left!", ok: false, fb: "Nói “Turn left!”, không có “to”." },
+        { t: "Left turn!", ok: false, fb: "Động từ đứng trước: “Turn left!”" } ] },
+    { say: "Oh no! Our program has a bug. The robot does not stop. What do we do?",
+      q: { w: "What do we do?", pic: "❓", ex: "What do we do with a bug?" },
+      card: { w: "Let's fix the bug.", pic: "🐞", ex: "Let's fix the bug in the program." },
+      choices: [
+        { t: "Let's fix the bug.", ok: true, fb: "Good team! The robot stops now. +10" },
+        { t: "Let's fixing the bug.", ok: false, fb: "Sau “Let's” dùng động từ nguyên mẫu: “Let's fix”." },
+        { t: "Let's to fix the bug.", ok: false, fb: "Sau “Let's” không có “to”." } ] }
+  ]
+},
+{
+  name: "Ken – Young Racer", color: 0x12b886, place: "robotics", x: 8, z: 19.5,
+  steps: [
+    { say: "Hi! I race my robot on the line track. Do you like robots?",
+      q: { w: "Do you like …?", pic: "❓", ex: "Do you like robots?" },
+      card: { w: "I like robots.", pic: "🤖", ex: "I like robots very much." },
+      choices: [
+        { t: "I like robots.", ok: true, fb: "Me too! Robots are cool. +10" },
+        { t: "I likes robots.", ok: false, fb: "Với “I” dùng “like”, không thêm -s." },
+        { t: "I am like robots.", ok: false, fb: "Không dùng “am” trước “like”: “I like robots.”" } ] },
+    { say: "My robot won the race! Who is faster, my robot or yours?",
+      card: { w: "Your robot is faster.", pic: "🏎️", ex: "Your robot is faster than mine." },
+      choices: [
+        { t: "Your robot is faster.", ok: true, fb: "Thanks! But mine will win next time. +10" },
+        { t: "Your robot is more fast.", ok: false, fb: "Từ ngắn thêm -er: “faster”, không dùng “more fast”." },
+        { t: "Your robot fast more.", ok: false, fb: "Thứ tự: “Your robot is faster.”" } ] },
+    { say: "Let's race again. Are you ready?",
+      card: { w: "Ready, steady, go!", pic: "🏁", ex: "Ready, steady, go!" },
+      choices: [
+        { t: "Ready, steady, go!", ok: true, fb: "Go go go! +10" },
+        { t: "Go, steady, ready!", ok: false, fb: "Thứ tự đúng: “Ready, steady, go!”" },
+        { t: "Ready go steady!", ok: false, fb: "Thứ tự đúng: “Ready, steady, go!”" } ] }
+  ]
+},
+{
+  name: "Mr. Volt – Sensor Technician", color: 0xf76707, place: "robotics", x: 21.5, z: -4.5,
+  steps: [
+    { say: "A sensor helps a robot see or feel. What does a light sensor do?",
+      q: { w: "What does it do?", pic: "❓", ex: "What does a sensor do?" },
+      card: { w: "It sees the light.", pic: "🔆", ex: "It sees the light." },
+      choices: [
+        { t: "It sees the light.", ok: true, fb: "Right! It knows day and night. +10" },
+        { t: "It see the light.", ok: false, fb: "Chủ ngữ “It” thì động từ thêm -s: “sees”." },
+        { t: "It seeing the light.", ok: false, fb: "Dùng “sees”: “It sees the light.”" } ] },
+    { say: "A motion sensor sees movement. When do the lights turn on?",
+      card: { w: "They turn on when I walk in.", pic: "📡", ex: "They turn on when I walk in." },
+      choices: [
+        { t: "They turn on when I walk in.", ok: true, fb: "Smart! The sensor sees you. +10" },
+        { t: "They turn on when I walking in.", ok: false, fb: "Sau “when I” dùng “walk”: “when I walk in”." },
+        { t: "They turns on when I walk in.", ok: false, fb: "“They” dùng “turn”, không thêm -s." } ] },
+    { say: "Be careful! The battery is hot. What should we do?",
+      card: { w: "We should wear gloves.", pic: "🧤", ex: "We should wear gloves and glasses." },
+      choices: [
+        { t: "We should wear gloves.", ok: true, fb: "Safety first! +10" },
+        { t: "We should wearing gloves.", ok: false, fb: "Sau “should” dùng động từ nguyên mẫu: “wear”." },
+        { t: "We should to wear gloves.", ok: false, fb: "Sau “should” không có “to”." } ] }
+  ]
+},
+{
+  name: "Coach Bao – Arena Referee", color: 0xc92a2a, place: "robotics", x: -11.6, z: -3,
+  steps: [
+    { say: "Welcome to the arena! What is the rule for the sumo ring?",
+      card: { w: "Stay in the ring.", pic: "⭕", ex: "Stay in the ring. Do not fall out." },
+      choices: [
+        { t: "Stay in the ring.", ok: true, fb: "Yes! The robot outside the ring loses. +10" },
+        { t: "Stays in the ring.", ok: false, fb: "Câu lệnh dùng động từ nguyên mẫu: “Stay”." },
+        { t: "Staying in ring.", ok: false, fb: "Nói “Stay in the ring.”" } ] },
+    { say: "Your robot hit the obstacle. What does it do now?",
+      q: { w: "What does it do?", pic: "❓", ex: "What does your robot do?" },
+      card: { w: "It stops and turns.", pic: "🚧", ex: "It stops and turns around the obstacle." },
+      choices: [
+        { t: "It stops and turns.", ok: true, fb: "Good robot! It goes around. +10" },
+        { t: "It stop and turn.", ok: false, fb: "Chủ ngữ “It”: “stops” và “turns”." },
+        { t: "It stops and turning.", ok: false, fb: "Hai động từ cùng dạng: “stops and turns”." } ] },
+    { say: "Safety first! Before the race, where do you stand?",
+      q: { w: "Where do you stand?", pic: "❓", ex: "Where do you stand?" },
+      card: { w: "I stand behind the line.", pic: "🧍", ex: "I stand behind the line." },
+      choices: [
+        { t: "I stand behind the line.", ok: true, fb: "Correct! Keep your hands away. +10" },
+        { t: "I stand behind of the line.", ok: false, fb: "Nói “behind the line”, không có “of”." },
+        { t: "I standing behind the line.", ok: false, fb: "Với “I” dùng “stand”." } ] }
+  ]
+},
+{
+  name: "Zed – Drone Pilot", color: 0x1864ab, place: "robotics", x: -6.5, z: -5, minLv: 5,
+  steps: [
+    { say: "My drone has a camera. It flew over the mountain yesterday. What did it see?",
+      q: { w: "What did it see?", pic: "❓", ex: "What did the drone see?" },
+      card: { w: "It saw a big lake.", pic: "🚁", ex: "The drone saw a big lake." },
+      choices: [
+        { t: "It saw a big lake.", ok: true, fb: "Wow! A big blue lake. +10" },
+        { t: "It seed a big lake.", ok: false, fb: "“See” là động từ bất quy tắc: quá khứ là “saw”." },
+        { t: "It sees a big lake yesterday.", ok: false, fb: "“Yesterday” là quá khứ: dùng “saw”." } ] },
+    { say: "If it is windy, the drone will not fly. What will you do?",
+      card: { w: "If it is windy, I will wait.", pic: "💨", ex: "If it is windy, I will wait for a calm day." },
+      choices: [
+        { t: "If it is windy, I will wait.", ok: true, fb: "Safe pilot! +10" },
+        { t: "If it will be windy, I wait.", ok: false, fb: "Mệnh đề “if” dùng hiện tại: “If it is windy”." },
+        { t: "If it is windy, I waiting.", ok: false, fb: "Sau “will” dùng động từ nguyên mẫu: “will wait”." } ] },
+    { say: "How high can the drone fly?",
+      card: { w: "It can fly 100 meters high.", pic: "📏", ex: "It can fly 100 meters high." },
+      choices: [
+        { t: "It can fly 100 meters high.", ok: true, fb: "Yes! Very high. +10" },
+        { t: "It can flies 100 meters high.", ok: false, fb: "Sau “can” dùng động từ nguyên mẫu: “fly”." },
+        { t: "It can to fly 100 meters high.", ok: false, fb: "Sau “can” không có “to”." } ] }
+  ]
+},
+{
+  name: "Dr. Iris – AI Researcher", color: 0x862e9c, place: "robotics", x: 0, z: -20.5, minLv: 5,
+  steps: [
+    { say: "AI means artificial intelligence. A chatbot is an example. Would you like to talk to it?",
+      q: { w: "Would you like to …?", pic: "❓", ex: "Would you like to talk to the chatbot?" },
+      card: { w: "I would like to talk to it.", pic: "💬", ex: "I would like to talk to the chatbot." },
+      choices: [
+        { t: "I would like to talk to it.", ok: true, fb: "Nice! Say hello to it. +10" },
+        { t: "I would like talk to it.", ok: false, fb: "“Would like” + to + động từ: “would like to talk”." },
+        { t: "I like would to talk to it.", ok: false, fb: "Thứ tự: “I would like to talk to it.”" } ] },
+    { say: "The voice assistant learned to understand children. What did it learn?",
+      q: { w: "What did it learn?", pic: "❓", ex: "What did the assistant learn?" },
+      card: { w: "It learned to understand you.", pic: "🗣️", ex: "It learned to understand you." },
+      choices: [
+        { t: "It learned to understand you.", ok: true, fb: "Yes! It listens to many voices. +10" },
+        { t: "It learn to understand you.", ok: false, fb: "Quá khứ của “learn” là “learned”." },
+        { t: "It learned understand you.", ok: false, fb: "Sau “learned” cần “to”: “learned to understand”." } ] },
+    { say: "AI can help us, but people must decide. Why do we check the answer?",
+      card: { w: "Because AI can make mistakes.", pic: "✅", ex: "Because AI can make mistakes." },
+      choices: [
+        { t: "Because AI can make mistakes.", ok: true, fb: "Wise thinking! Always check. +10" },
+        { t: "Because AI can makes mistakes.", ok: false, fb: "Sau “can” dùng động từ nguyên mẫu: “make”." },
+        { t: "Because AI make mistake can.", ok: false, fb: "Thứ tự: “AI can make mistakes.”" } ] }
+  ]
+},
 /* ===== hết NPC ROBOTICS LAB ===== */
 
 
