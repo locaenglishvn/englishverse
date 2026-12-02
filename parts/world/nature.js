@@ -180,7 +180,7 @@ const NATURE = (function () {
   function updateVis() {
     try {
       const inside = (typeof room !== "undefined" && room) || (typeof maze !== "undefined" && maze), p = player.position, wide = typeof camWide !== "undefined" && camWide;
-      managed.forEach(it => { const far = it.layer === "g" ? (wide ? 70 : 50) : (wide ? 180 : 100); it.o.visible = !inside && Math.hypot(it.x - p.x, it.z - p.z) - it.r < far; });
+      managed.forEach(it => { const far = typeof SKY_ALL !== "undefined" && SKY_ALL ? 1e9 : it.layer === "g" ? (wide ? 70 : 50) : (wide ? 180 : 100); /* 🛰️ bản đồ trên trời: hiện hết */ it.o.visible = !inside && Math.hypot(it.x - p.x, it.z - p.z) - it.r < far; });
     } catch (e) {}
   }
   let started = false;

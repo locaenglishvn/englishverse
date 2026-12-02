@@ -57,3 +57,4 @@ Khôi phục: `git revert <mã merge lỗi>` (gỡ 1 đợt) hoặc đưa `main`
 | 2026-12-01 | `72553ea` | Mốc trước khi gộp phiên 01/12 (Science Lab, Xưởng Phát Minh, Vườn Khoa Học, Đài Thiên Văn + Mặt Trăng, Codebreak, nhiệm vụ về đúng nơi, câu kiến thức, cổng chương 80%, xáo đáp án NPC) | ✅ |
 | 2026-12-01 | `85a6f55` | Mốc trước đợt 2 phiên 01/12 (thí nghiệm riêng 36 danh nhân, khối bóng, Sổ Tri Thức, góc trưng bày trong nhà) | ✅ |
 | 2026-12-01 | `5ed8127` | Mốc trước đợt 3 phiên 01/12 (giao diện, Go go, 2.5D vòng 2, Green Garden, Zoo, Aquarium, Nature Center) | ✅ |
+| 2026-12-02 | `5224656` | Mốc trước khi gộp đợt 4 phiên 01/12 (Công xưởng cơ khí, World Food Expo, Heart & Mind Center, rào cây Green Garden / Zoo, bản đồ từ trên trời, Go go ×10) | ✅ |

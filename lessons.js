@@ -1010,7 +1010,7 @@ const LESSONS = [
   ]
 },
 {
-  name: "Hank – Mechanic", color: 0x495057, place: "workshop", x: 0, z: -3.6,
+  name: "Hank – Mechanic", color: 0x495057, place: "workshop", x: -9.0, z: 12.0,
   steps: [
     { say: "Hi there! What’s the problem?",
       card: { w: "flat tire", pic: "🚲", ex: "My bike has a flat tire." },
@@ -1125,7 +1125,7 @@ const LESSONS = [
   ]
 },
 {
-  name: "Zoe – Zookeeper", color: 0x5c940d, x: 80, z: 68,
+  name: "Zoe – Zookeeper", color: 0x5c940d, x: 51.5, z: 70.4,   // 01/12 đợt 4: bỏ City Zoo cũ → đứng cạnh cổng City Zoo Park
   steps: [
     { say: "Welcome to the zoo! Which animal do you want to see?",
       card: { w: "elephant", pic: "🐘", ex: "I want to see the elephants." },
@@ -1148,7 +1148,7 @@ const LESSONS = [
   ]
 },
 {
-  name: "Farmer Joe – Farmer", color: 0x8d5a2b, x: -80, z: 68,
+  name: "Farmer Joe – Farmer", color: 0x8d5a2b, x: -51.5, z: 70.4,   // 01/12 đợt 4: bỏ Green Farm cũ → đứng cạnh cổng Green Garden
   steps: [
     { say: "Good morning! Can you help me water the vegetables?",
       card: { w: "water the plants", pic: "🪴", ex: "I water the plants every morning." },
@@ -4095,5 +4095,631 @@ const LESSONS = [
         { t: "I will turning off the light.", ok: false, fb: "Sau “will” dùng “turn off”." },
         { t: "I will turn off light the.", ok: false, fb: "Thứ tự từ: “turn off the light”." } ] }
   ]
-}
+},
+/* ===== 01/12 đợt 4: NPC CÔNG XƯỞNG CƠ KHÍ (place: "workshop") – thêm ngay dưới dòng này ===== */
+{
+  name: "Bruno – Bike Mechanic", color: 0x1971c2, place: "workshop", x: -24.4, z: 15.6,
+  steps: [
+    { say: "Hi! Your bike looks sad. What is wrong with it?",
+      card: { w: "The chain is loose.", pic: "🚲", ex: "The chain is loose, so the bike is slow." },
+      choices: [
+        { t: "The chain is loose.", ok: true, fb: "I can fix it. +10" },
+        { t: "The chain are loose.", ok: false, fb: "“Chain” là số ít: “The chain is loose.”" },
+        { t: "My bike is eating.", ok: false, fb: "Haha! Tell me what is wrong with the chain." } ] },
+    { say: "I need a tool to fix it. What do you use to tighten a bolt?",
+      q: { w: "What do you use to …?", pic: "❓", ex: "What do you use to tighten a bolt?" },
+      card: { w: "I use a wrench.", pic: "🔧", ex: "I use a wrench to tighten a bolt." },
+      choices: [
+        { t: "I use a wrench.", ok: true, fb: "Right! A wrench turns the bolt. +10" },
+        { t: "I use a banana.", ok: false, fb: "Haha! Think of a tool." },
+        { t: "Use I a wrench.", ok: false, fb: "Thứ tự: “I use a wrench.”" } ] },
+    { say: "All done! Put some oil on the chain every week.",
+      card: { w: "Thank you very much!", pic: "🙏", ex: "Thank you very much for your help." },
+      choices: [
+        { t: "Thank you very much!", ok: true, fb: "You are welcome! +10" },
+        { t: "Thanks you very much.", ok: false, fb: "Nói “Thank you” hoặc “Thanks”, không ghép “Thanks you”." },
+        { t: "Very thank!", ok: false, fb: "Say “Thank you very much!”" } ] }
+  ]
+},
+{
+  name: "Uncle Bay – Bus Driver", color: 0xe8590c, place: "workshop", x: 3.2, z: -22.4,
+  steps: [
+    { say: "Hello! I drive the number 7 bus. How do you go to school?",
+      q: { w: "How do you go to …?", pic: "❓", ex: "How do you go to school?" },
+      card: { w: "I go to school by bus.", pic: "🚌", ex: "I go to school by bus." },
+      choices: [
+        { t: "I go to school by bus.", ok: true, fb: "Nice! Buses are fun. +10" },
+        { t: "I go to school on bus the.", ok: false, fb: "Thứ tự: “by bus”." },
+        { t: "I am go to school by bus.", ok: false, fb: "Sau “I” dùng “go”, không dùng “am go”." } ] },
+    { say: "Some children walk or ride a bike. Do you ever take a train?",
+      card: { w: "I sometimes go by train.", pic: "🚆", ex: "I sometimes go to the city by train." },
+      choices: [
+        { t: "Yes, I sometimes go by train.", ok: true, fb: "Great! +10" },
+        { t: "Yes, I sometimes by go train.", ok: false, fb: "Thứ tự: “go by train”." },
+        { t: "Yes, I sometimes goes by train.", ok: false, fb: "Với “I” dùng “go”, không phải “goes”." } ] },
+    { say: "The bus is full today. Please be kind to the other people.",
+      card: { w: "Can I sit here, please?", pic: "💺", ex: "Excuse me, can I sit here, please?" },
+      choices: [
+        { t: "Can I sit here, please?", ok: true, fb: "Very polite! +10" },
+        { t: "I sit here can?", ok: false, fb: "Câu hỏi: “Can I sit here?”" },
+        { t: "Where sit I?", ok: false, fb: "Try “Can I sit here, please?”" } ] }
+  ]
+},
+{
+  name: "Tomas – Tool Keeper", color: 0x7f5539, place: "workshop", x: -30.0, z: 7.8,
+  steps: [
+    { say: "Welcome to the tool wall! What do you need today?",
+      card: { w: "I need a screwdriver, please.", pic: "🪛", ex: "I need a screwdriver, please." },
+      choices: [
+        { t: "I need a screwdriver, please.", ok: true, fb: "Here you are. +10" },
+        { t: "I needs a screwdriver.", ok: false, fb: "Với “I” dùng “need”, không thêm s." },
+        { t: "Screwdriver need I.", ok: false, fb: "Thứ tự: “I need a screwdriver.”" } ] },
+    { say: "It has a yellow handle. What do you want to do with it?",
+      q: { w: "What do you want to do …?", pic: "❓", ex: "What do you want to do with it?" },
+      card: { w: "I want to fix my toy.", pic: "🧸", ex: "I want to fix my toy robot." },
+      choices: [
+        { t: "I want to fix my toy.", ok: true, fb: "A good plan! +10" },
+        { t: "I want fix my toy.", ok: false, fb: "Sau “want” cần “to”: “want to fix”." },
+        { t: "I want to fixing my toy.", ok: false, fb: "Sau “to” dùng động từ nguyên mẫu: “to fix”." } ] },
+    { say: "Be careful! Ask an adult before you use a power tool.",
+      card: { w: "Can you help me, please?", pic: "🤝", ex: "Can you help me, please?" },
+      choices: [
+        { t: "Can you help me, please?", ok: true, fb: "Safe and smart! +10" },
+        { t: "You can help me please?", ok: false, fb: "Câu hỏi: “Can you help me?”" },
+        { t: "Help me can you?", ok: false, fb: "Thứ tự: “Can you help me?”" } ] }
+  ]
+},
+{
+  name: "Wanda – Welder", color: 0xf03e3e, place: "workshop", x: -22.2, z: 24.0,
+  steps: [
+    { say: "Hi, I am a welder. I join metal with hot sparks. What do I wear on my face?",
+      q: { w: "What do I wear …?", pic: "❓", ex: "What do I wear on my face?" },
+      card: { w: "You wear a welding mask.", pic: "🥽", ex: "You wear a welding mask to protect your eyes." },
+      choices: [
+        { t: "You wear a welding mask.", ok: true, fb: "Yes! It protects your eyes. +10" },
+        { t: "You wear a swimming hat.", ok: false, fb: "Haha! Not for swimming. Think of sparks." },
+        { t: "You wearing a welding mask.", ok: false, fb: "Dùng “You wear …”, không dùng -ing." } ] },
+    { say: "Right! The machines are very loud. What do I put on my ears?",
+      card: { w: "You put on ear muffs.", pic: "🎧", ex: "You put on ear muffs near loud machines." },
+      choices: [
+        { t: "You put on ear muffs.", ok: true, fb: "Good job! +10" },
+        { t: "You put ear muffs on in.", ok: false, fb: "Nói “put on ear muffs”." },
+        { t: "You eat ear muffs.", ok: false, fb: "Haha! Not food. We wear them." } ] },
+    { say: "Safety first! Look, the metal is still hot. Can I touch it?",
+      card: { w: "You must not touch it.", pic: "🔥", ex: "You must not touch the hot metal." },
+      choices: [
+        { t: "No, you must not touch it.", ok: true, fb: "Correct! It can burn you. +10" },
+        { t: "Yes, you must touch it.", ok: false, fb: "Kim loại nóng sẽ làm bỏng tay!" },
+        { t: "No, you not must touch it.", ok: false, fb: "Dùng “must not”, không phải “not must”." } ] }
+  ]
+},
+{
+  name: "Maya – Helicopter Pilot", color: 0x1098ad, place: "workshop", x: -9.0, z: -9.5,
+  steps: [
+    { say: "Hello! I fly a helicopter. What can a helicopter do?",
+      q: { w: "What can … do?", pic: "❓", ex: "What can a helicopter do?" },
+      card: { w: "It can fly up and down.", pic: "🚁", ex: "A helicopter can fly up and down." },
+      choices: [
+        { t: "It can fly up and down.", ok: true, fb: "Yes! It can even stay in the air. +10" },
+        { t: "It can swims in the sea.", ok: false, fb: "Cá mới bơi; trực thăng thì bay." },
+        { t: "It can flying up and down.", ok: false, fb: "Sau “can” dùng động từ nguyên mẫu: “can fly”." } ] },
+    { say: "Today I will take a sick man to the hospital. Where will I fly?",
+      card: { w: "You will fly to the hospital.", pic: "🏥", ex: "You will fly to the hospital." },
+      choices: [
+        { t: "You will fly to the hospital.", ok: true, fb: "Right. Safe flight! +10" },
+        { t: "You will to fly to hospital.", ok: false, fb: "Sau “will” không có “to”: “will fly”." },
+        { t: "You will fly to the moon.", ok: false, fb: "Haha! Not that far." } ] },
+    { say: "It is windy today. What is the weather like?",
+      card: { w: "It's windy and cloudy.", pic: "☁️", ex: "It's windy and cloudy today." },
+      choices: [
+        { t: "It's windy and cloudy.", ok: true, fb: "Good! Hold on tight. +10" },
+        { t: "It windy and cloudy.", ok: false, fb: "Thiếu “is”: “It's windy”." },
+        { t: "It's wind and cloud.", ok: false, fb: "Dùng tính từ: windy, cloudy." } ] }
+  ]
+},
+{
+  name: "Captain Roy – Ship Captain", color: 0x1864ab, place: "workshop", x: 29.7, z: -27.4, minLv: 5,
+  steps: [
+    { say: "Ahoy! I am Captain Roy. Look at my big ship. What does a cargo ship carry?",
+      q: { w: "What does … carry?", pic: "❓", ex: "What does a ship carry?" },
+      card: { w: "It carries big boxes.", pic: "🚢", ex: "A cargo ship carries big boxes." },
+      choices: [
+        { t: "It carries big boxes.", ok: true, fb: "Yes! Boxes from far away. +10" },
+        { t: "It carry big boxes.", ok: false, fb: "Với “It” động từ thêm -s: “carries”." },
+        { t: "It carries big a box.", ok: false, fb: "Thứ tự: “a big box”." } ] },
+    { say: "Last week we sailed for five days. How did you travel on your last trip?",
+      q: { w: "How did you …?", pic: "❓", ex: "How did you travel on your last trip?" },
+      card: { w: "I travelled by train.", pic: "🚆", ex: "I travelled by train last summer." },
+      choices: [
+        { t: "I travelled by train.", ok: true, fb: "Nice trip! +10" },
+        { t: "I travel by train yesterday.", ok: false, fb: "Quá khứ: “travelled”." },
+        { t: "I did travelled by train.", ok: false, fb: "Sau “did” dùng nguyên mẫu; nói “I travelled”." } ] },
+    { say: "Look! A submarine is under the water. Would you like to go inside?",
+      card: { w: "Yes, I would like to go.", pic: "🌊", ex: "Yes, I would like to go inside the submarine." },
+      choices: [
+        { t: "Yes, I would like to go inside.", ok: true, fb: "Great! Hold your breath. +10" },
+        { t: "Yes, I would like go inside.", ok: false, fb: "Cần “to”: “would like to go”." },
+        { t: "Yes, I like would to go inside.", ok: false, fb: "Thứ tự: “would like to”." } ] }
+  ]
+},
+{
+  name: "Lina – Robot Technician", color: 0x7048e8, place: "workshop", x: 22.5, z: -2.8, minLv: 5,
+  steps: [
+    { say: "Hi! I program this robot arm. It works on the conveyor belt. What does it do?",
+      q: { w: "What does … do?", pic: "❓", ex: "What does the robot arm do?" },
+      card: { w: "It picks up the boxes.", pic: "🦾", ex: "The robot arm picks up the boxes." },
+      choices: [
+        { t: "It picks up the boxes.", ok: true, fb: "Yes! It never gets tired. +10" },
+        { t: "It pick up the boxes.", ok: false, fb: "Với “It” thêm -s: “picks up”." },
+        { t: "It picks the up boxes.", ok: false, fb: "Thứ tự: “picks up the boxes”." } ] },
+    { say: "The robot works all day. Who is faster at this job, a robot or a person?",
+      card: { w: "A robot is faster than me.", pic: "⚡", ex: "A robot is faster than a person at this job." },
+      choices: [
+        { t: "A robot is faster than me.", ok: true, fb: "True! Good comparison. +10" },
+        { t: "A robot is more fast than me.", ok: false, fb: "Nhanh hơn: fast → faster." },
+        { t: "A robot is fastest than me.", ok: false, fb: "So sánh hơn: “faster … than”." } ] },
+    { say: "But a person has ideas. Can a robot think like you?",
+      card: { w: "A robot can't think like me.", pic: "🧠", ex: "A robot can't think like a person." },
+      choices: [
+        { t: "No, a robot can't think like me.", ok: true, fb: "Right! You are creative. +10" },
+        { t: "No, a robot not can think.", ok: false, fb: "Dùng “can't”, không phải “not can”." },
+        { t: "Yes, a robot can thinking.", ok: false, fb: "Sau “can” dùng nguyên mẫu: “can think”." } ] }
+  ]
+},
+{
+  name: "Ms. Dung – Safety Officer", color: 0x2f9e44, place: "workshop", x: -6.2, z: 24.0,
+  steps: [
+    { say: "Good morning! Welcome to the workshop. We have safety rules here. Can we run in the workshop?",
+      card: { w: "No, we can't run here.", pic: "🚫", ex: "No, we can't run in the workshop." },
+      choices: [
+        { t: "No, we can't run here.", ok: true, fb: "Right! Walk, please. +10" },
+        { t: "Yes, we can running here.", ok: false, fb: "Chạy trong xưởng rất nguy hiểm!" },
+        { t: "No, we not run here.", ok: false, fb: "Dùng “can't” hoặc “don't”: “we don't run”." } ] },
+    { say: "Good! What should you do when you see a warning sign?",
+      q: { w: "What should you do …?", pic: "❓", ex: "What should you do when you see a warning sign?" },
+      card: { w: "I should read it.", pic: "⚠️", ex: "I should read the warning sign." },
+      choices: [
+        { t: "I should read it.", ok: true, fb: "Yes! Signs keep us safe. +10" },
+        { t: "I should to read it.", ok: false, fb: "Sau “should” không có “to”." },
+        { t: "I should eat it.", ok: false, fb: "Haha! Please read it." } ] },
+    { say: "Last one. The floor is wet. How do you walk?",
+      card: { w: "I walk slowly.", pic: "🐢", ex: "I walk slowly on a wet floor." },
+      choices: [
+        { t: "I walk slowly.", ok: true, fb: "Smart! You are safe. +10" },
+        { t: "I walk slow.", ok: false, fb: "Dùng trạng từ: “slowly”." },
+        { t: "I run fast.", ok: false, fb: "Sàn ướt thì dễ ngã!" } ] }
+  ]
+},
+/* ===== hết NPC công xưởng ===== */
+
+
+/* ===== 01/12 đợt 4: NPC WORLD FOOD EXPO (place: "foodexpo") – thêm ngay dưới dòng này ===== */
+{
+  name: "Chef Sakura – Japan Stand", color: 0xd7263d, place: "foodexpo", x: 37.4, z: -32.3,
+  steps: [
+    { say: "Welcome to the Japan stand! This is hot ramen. Would you like to try it?",
+      card: { w: "Can I try the ramen, please?", pic: "🍜", ex: "Can I try the ramen, please?" },
+      choices: [
+        { t: "Can I try the ramen, please?", ok: true, fb: "Sure! Careful, it's hot. +10" },
+        { t: "I try ramen can please.", ok: false, fb: "Say “Can I try the ramen, please?”" },
+        { t: "Give me the ramen now!", ok: false, fb: "Be polite. Say “Can I try …, please?”" } ] },
+    { say: "Look at this white triangle. It's rice with seaweed. What is it?",
+      q: { w: "What is it?", pic: "❓", ex: "What is this food?" },
+      card: { w: "It's an onigiri.", pic: "🍙", ex: "It's an onigiri. It's a rice ball." },
+      choices: [
+        { t: "It's an onigiri.", ok: true, fb: "Yes! An onigiri is a rice ball. +10" },
+        { t: "It an onigiri is.", ok: false, fb: "Say “It's an onigiri.”" },
+        { t: "It's an elephant.", ok: false, fb: "Haha! Look at the white rice ball." } ] },
+    { say: "In Japan, we eat noodles with chopsticks. What do you use?",
+      q: { w: "What do you use?", pic: "❓", ex: "What do you use to eat noodles?" },
+      card: { w: "I use chopsticks.", pic: "🥢", ex: "I use chopsticks to eat noodles." },
+      choices: [
+        { t: "I use chopsticks.", ok: true, fb: "Great! You eat like a Japanese chef. +10" },
+        { t: "I use chopsticks eat.", ok: false, fb: "Say “I use chopsticks.”" },
+        { t: "I use a bicycle.", ok: false, fb: "Haha! A bicycle is not for eating." } ] }
+  ]
+},
+{
+  name: "Chef Bao – Vietnam Stand", color: 0xd62828, place: "foodexpo", x: -1, z: -32.3,
+  steps: [
+    { say: "Hello! Welcome to Vietnam! This is bun cha. Where is it from?",
+      q: { w: "Where is it from?", pic: "❓", ex: "Where is bun cha from?" },
+      card: { w: "Bun cha is from Vietnam.", pic: "🍜", ex: "Bun cha is from Vietnam." },
+      choices: [
+        { t: "Bun cha is from Vietnam.", ok: true, fb: "Yes! Bun cha is from Hanoi. +10" },
+        { t: "Bun cha from Vietnam is.", ok: false, fb: "Say “Bun cha is from Vietnam.”" },
+        { t: "Bun cha is from the moon.", ok: false, fb: "Haha! It's from Vietnam." } ] },
+    { say: "Egg coffee is my favourite drink. Is it sweet or bitter?",
+      q: { w: "Is it … or …?", pic: "❓", ex: "Is it sweet or bitter?" },
+      card: { w: "It's sweet and creamy.", pic: "☕", ex: "It's sweet and creamy." },
+      choices: [
+        { t: "It's sweet and creamy.", ok: true, fb: "Right! Egg coffee is like a dessert. +10" },
+        { t: "It sweet creamy and.", ok: false, fb: "Say “It's sweet and creamy.”" },
+        { t: "It's a big blue car.", ok: false, fb: "Haha! Think about the taste." } ] },
+    { say: "Please take a fresh summer roll. It's for you!",
+      card: { w: "Thank you very much!", pic: "🌯", ex: "Thank you very much! It's delicious." },
+      choices: [
+        { t: "Thank you very much!", ok: true, fb: "You're welcome! Enjoy it. +10" },
+        { t: "You very thank much.", ok: false, fb: "Say “Thank you very much!”" },
+        { t: "No. Go away.", ok: false, fb: "Be kind. Say “Thank you.”" } ] }
+  ]
+},
+{
+  name: "Chef Priya – India Stand", color: 0xff9933, place: "foodexpo", x: -26.6, z: -32.3, minLv: 5,
+  steps: [
+    { say: "Namaste! It's a hot day. Which drink is cold and sweet?",
+      card: { w: "I'd like a mango lassi, please.", pic: "🥛", ex: "I'd like a mango lassi, please." },
+      choices: [
+        { t: "I'd like a mango lassi, please.", ok: true, fb: "Nice! A lassi is cold and sweet. +10" },
+        { t: "I like a mango lassi please would.", ok: false, fb: "Say “I'd like a mango lassi, please.”" },
+        { t: "I'd like a hot soup, please.", ok: false, fb: "Soup is hot. We want a cold drink." } ] },
+    { say: "This curry is very spicy. Can you eat spicy food?",
+      q: { w: "Can you …?", pic: "❓", ex: "Can you eat spicy food?" },
+      card: { w: "Yes, I can, but not too spicy.", pic: "🌶️", ex: "Yes, I can, but not too spicy." },
+      choices: [
+        { t: "Yes, I can, but not too spicy.", ok: true, fb: "Good! Drink some water if it's hot. +10" },
+        { t: "Yes, I can eat not too spicy.", ok: false, fb: "Say “Yes, I can, but not too spicy.”" },
+        { t: "No, I can fly.", ok: false, fb: "Haha! Answer about spicy food." } ] },
+    { say: "Naan is soft bread. What do we eat with naan?",
+      q: { w: "What do we …?", pic: "❓", ex: "What do we eat with naan?" },
+      card: { w: "We eat naan with curry.", pic: "🫓", ex: "We eat naan with curry." },
+      choices: [
+        { t: "We eat naan with curry.", ok: true, fb: "Yes! Naan and curry are best friends. +10" },
+        { t: "We eat with curry naan.", ok: false, fb: "Say “We eat naan with curry.”" },
+        { t: "We eat naan with a shoe.", ok: false, fb: "Haha! Not a shoe. Think of food." } ] }
+  ]
+},
+{
+  name: "Chef Giulia – Italy Stand", color: 0x2f9e44, place: "foodexpo", x: -34.3, z: -8.9,
+  steps: [
+    { say: "Welcome to Italy! We have pasta and lasagna. What would you like?",
+      card: { w: "I'd like pasta, please.", pic: "🍝", ex: "I'd like pasta, please." },
+      choices: [
+        { t: "I'd like pasta, please.", ok: true, fb: "Perfetto! Here you are. +10" },
+        { t: "I like pasta would please.", ok: false, fb: "Say “I'd like pasta, please.”" },
+        { t: "I'd like a bicycle, please.", ok: false, fb: "Haha! We have food here." } ] },
+    { say: "Great choice! Do you want cheese on your pasta?",
+      q: { w: "Do you want …?", pic: "❓", ex: "Do you want cheese?" },
+      card: { w: "Yes, please. A little cheese.", pic: "🧀", ex: "Yes, please. A little cheese." },
+      choices: [
+        { t: "Yes, please. A little cheese.", ok: true, fb: "Bene! A little cheese is nice. +10" },
+        { t: "Yes, please. Cheese a little.", ok: false, fb: "Say “A little cheese.”" },
+        { t: "Yes, I'm a cheese.", ok: false, fb: "Haha! You are not a cheese." } ] },
+    { say: "Gelato is Italian ice cream. What flavour do you like?",
+      q: { w: "What flavour do you like?", pic: "❓", ex: "What flavour do you like?" },
+      card: { w: "I like chocolate gelato.", pic: "🍨", ex: "I like chocolate gelato." },
+      choices: [
+        { t: "I like chocolate gelato.", ok: true, fb: "Yum! Chocolate is a good flavour. +10" },
+        { t: "I like gelato chocolate the.", ok: false, fb: "Say “I like chocolate gelato.”" },
+        { t: "I like blue chairs.", ok: false, fb: "Haha! Tell me an ice cream flavour." } ] }
+  ]
+},
+{
+  name: "Chef Lupe – Mexico Stand", color: 0x17a2b8, place: "foodexpo", x: 34.3, z: -11.6,
+  steps: [
+    { say: "Hola! Welcome to Mexico! This is a taco. What is in a taco?",
+      q: { w: "What is in …?", pic: "❓", ex: "What is in a taco?" },
+      card: { w: "A taco has meat and lettuce.", pic: "🌮", ex: "A taco has meat, tomato and lettuce." },
+      choices: [
+        { t: "A taco has meat and lettuce.", ok: true, fb: "Yes! And tomato, too. +10" },
+        { t: "A taco has meat lettuce and.", ok: false, fb: "Say “A taco has meat and lettuce.”" },
+        { t: "A taco has a green frog.", ok: false, fb: "Haha! No frogs in tacos." } ] },
+    { say: "Do you like guacamole? It is made from avocado.",
+      q: { w: "Do you like …?", pic: "❓", ex: "Do you like guacamole?" },
+      card: { w: "Yes, I do. It's delicious!", pic: "🥑", ex: "Yes, I do. It's delicious!" },
+      choices: [
+        { t: "Yes, I do. It's delicious!", ok: true, fb: "Great! Guacamole is good with nachos. +10" },
+        { t: "Yes, I does. It's delicious!", ok: false, fb: "Say “Yes, I do.”" },
+        { t: "Yes, I like do. It delicious.", ok: false, fb: "Say “Yes, I do. It's delicious!”" } ] },
+    { say: "You want more? Ask me politely!",
+      card: { w: "Can I have a burrito, please?", pic: "🌯", ex: "Can I have a burrito, please?" },
+      choices: [
+        { t: "Can I have a burrito, please?", ok: true, fb: "Of course! Here is your burrito. +10" },
+        { t: "I can have burrito please a?", ok: false, fb: "Say “Can I have a burrito, please?”" },
+        { t: "Give me a burrito, now!", ok: false, fb: "Be polite. Say “Can I have …, please?”" } ] }
+  ]
+},
+{
+  name: "Waiter Theo – Tableware Corner", color: 0x4dabf7, place: "foodexpo", x: -18, z: -7.3,
+  steps: [
+    { say: "Welcome to the tableware corner! You want some hot tea. What do you use?",
+      card: { w: "I use a teacup.", pic: "🍵", ex: "I use a teacup for hot tea." },
+      choices: [
+        { t: "I use a teacup.", ok: true, fb: "Yes! A small teacup is perfect. +10" },
+        { t: "I use teacup a.", ok: false, fb: "Say “I use a teacup.”" },
+        { t: "I use a pillow.", ok: false, fb: "Haha! A pillow is for sleeping." } ] },
+    { say: "The soup is hot! What do you use to eat soup?",
+      q: { w: "What do you use to …?", pic: "❓", ex: "What do you use to eat soup?" },
+      card: { w: "I use a spoon.", pic: "🥄", ex: "I use a spoon to eat soup." },
+      choices: [
+        { t: "I use a spoon.", ok: true, fb: "Right! A spoon is best for soup. +10" },
+        { t: "I use soup a spoon.", ok: false, fb: "Say “I use a spoon.”" },
+        { t: "I use a pencil.", ok: false, fb: "Haha! Not a pencil. Think of tableware." } ] },
+    { say: "Now we eat pasta. Do you use chopsticks or a fork?",
+      q: { w: "Do you use … or …?", pic: "❓", ex: "Do you use chopsticks or a fork?" },
+      card: { w: "I use a fork for pasta.", pic: "🍴", ex: "I use a fork for pasta." },
+      choices: [
+        { t: "I use a fork for pasta.", ok: true, fb: "Great! Chopsticks are good for noodles. +10" },
+        { t: "I use for pasta a fork.", ok: false, fb: "Say “I use a fork for pasta.”" },
+        { t: "I use a fork for the moon.", ok: false, fb: "Haha! The question is about pasta." } ] }
+  ]
+},
+{
+  name: "Trader Omar – Spice Market", color: 0xe8590c, place: "foodexpo", x: 18, z: -7.2,
+  steps: [
+    { say: "Smell this! It's cinnamon. How does it smell?",
+      q: { w: "How does it smell?", pic: "❓", ex: "How does cinnamon smell?" },
+      card: { w: "It smells sweet.", pic: "🍂", ex: "It smells sweet and warm." },
+      choices: [
+        { t: "It smells sweet.", ok: true, fb: "Yes! Cinnamon is sweet and warm. +10" },
+        { t: "It smell sweets.", ok: false, fb: "Say “It smells sweet.”" },
+        { t: "It smells like a car.", ok: false, fb: "Haha! Smell the spice again." } ] },
+    { say: "Black pepper is in this jar. What does pepper taste like?",
+      q: { w: "What does … taste like?", pic: "❓", ex: "What does pepper taste like?" },
+      card: { w: "It tastes hot and spicy.", pic: "🌶️", ex: "It tastes hot and spicy." },
+      choices: [
+        { t: "It tastes hot and spicy.", ok: true, fb: "Right! A little pepper is enough. +10" },
+        { t: "It taste hot spicy and.", ok: false, fb: "Say “It tastes hot and spicy.”" },
+        { t: "It tastes like ice cream.", ok: false, fb: "Haha! Ice cream is sweet. Pepper is hot." } ] },
+    { say: "Soy sauce is dark and salty. Do you want some?",
+      q: { w: "Do you want …?", pic: "❓", ex: "Do you want some soy sauce?" },
+      card: { w: "Just a little, please.", pic: "🍶", ex: "Just a little, please." },
+      choices: [
+        { t: "Just a little, please.", ok: true, fb: "Good! It is very salty. +10" },
+        { t: "Just little please a.", ok: false, fb: "Say “Just a little, please.”" },
+        { t: "Just a little, go away!", ok: false, fb: "Be polite. Say “Just a little, please.”" } ] }
+  ]
+},
+{
+  name: "Chef Wren – Cooking Class", color: 0xf59f00, place: "foodexpo", x: -18, z: 1.5, minLv: 5,
+  steps: [
+    { say: "Let's cook fried rice today! First, what do we need?",
+      q: { w: "What do we need?", pic: "❓", ex: "What do we need to cook fried rice?" },
+      card: { w: "We need a pan and rice.", pic: "🍳", ex: "We need a pan, rice and an egg." },
+      choices: [
+        { t: "We need a pan and rice.", ok: true, fb: "Yes! And an egg, too. +10" },
+        { t: "We need pan and a rice we.", ok: false, fb: "Say “We need a pan and rice.”" },
+        { t: "We need a pan and a rocket.", ok: false, fb: "Haha! A rocket is not for cooking." } ] },
+    { say: "Now we cut the carrots. Where do you cut them?",
+      q: { w: "Where do you …?", pic: "❓", ex: "Where do you cut the carrots?" },
+      card: { w: "I cut them on the cutting board.", pic: "🪵", ex: "I cut them on the cutting board." },
+      choices: [
+        { t: "I cut them on the cutting board.", ok: true, fb: "Good! Always use a cutting board. +10" },
+        { t: "I cut on them cutting board the.", ok: false, fb: "Say “I cut them on the cutting board.”" },
+        { t: "I cut them on the roof.", ok: false, fb: "Haha! Not on the roof!" } ] },
+    { say: "The pan is very hot! What do you wear?",
+      card: { w: "I wear an oven mitt.", pic: "🧤", ex: "I wear an oven mitt. The pan is hot!" },
+      choices: [
+        { t: "I wear an oven mitt.", ok: true, fb: "Safe cooking! Well done. +10" },
+        { t: "I wear oven a mitt.", ok: false, fb: "Say “I wear an oven mitt.”" },
+        { t: "I wear a swimming hat.", ok: false, fb: "Haha! A mitt keeps your hand safe." } ] }
+  ]
+},
+{
+  name: "Ms. Kim – Expo Guide", color: 0x7048e8, place: "foodexpo", x: 7.6, z: 31,
+  steps: [
+    { say: "Welcome to the World Food Expo! There are eleven countries here. Where are you from?",
+      q: { w: "Where are you from?", pic: "❓", ex: "Where are you from?" },
+      card: { w: "I'm from Vietnam.", pic: "🌏", ex: "I'm from Vietnam. I like noodles." },
+      choices: [
+        { t: "I'm from Vietnam.", ok: true, fb: "Nice! Vietnam has a stand here. +10" },
+        { t: "I from Vietnam am.", ok: false, fb: "Say “I'm from Vietnam.”" },
+        { t: "I'm from the sun.", ok: false, fb: "Haha! Tell me your country." } ] },
+    { say: "Look at the big globe. Which food is from Italy?",
+      q: { w: "Which … is from …?", pic: "❓", ex: "Which food is from Italy?" },
+      card: { w: "Pasta is from Italy.", pic: "🍝", ex: "Pasta is from Italy." },
+      choices: [
+        { t: "Pasta is from Italy.", ok: true, fb: "Yes! Italy's stand is on the left. +10" },
+        { t: "Pasta from is Italy.", ok: false, fb: "Say “Pasta is from Italy.”" },
+        { t: "Pasta is from Mars.", ok: false, fb: "Haha! Look at the globe again." } ] },
+    { say: "The Expo is big. Can I help you find a stand?",
+      card: { w: "Where is the Japan stand?", pic: "🗺️", ex: "Excuse me, where is the Japan stand?" },
+      choices: [
+        { t: "Where is the Japan stand?", ok: true, fb: "It's at the back, on the right. Have fun! +10" },
+        { t: "Where the Japan stand is?", ok: false, fb: "Say “Where is the Japan stand?”" },
+        { t: "Japan stand where you?", ok: false, fb: "Say “Where is the Japan stand?”" } ] }
+  ]
+},
+/* ===== hết NPC Food Expo ===== */
+
+
+/* ===== 01/12 đợt 4: NPC HEART & MIND CENTER (place: "mindcenter") – thêm ngay dưới dòng này ===== */
+{
+  name: "Ms. Hope – School Counselor", color: 0xae3ec9, place: "mindcenter", x: -12, z: 22.4,
+  steps: [
+    { say: "Hello! Welcome to the Heart & Mind Center. How do you feel today?",
+      card: { w: "I feel happy.", pic: "😊", ex: "I feel happy today." },
+      choices: [
+        { t: "I feel happy.", ok: true, fb: "Lovely! All feelings are OK. +10" },
+        { t: "I am feel happy.", ok: false, fb: "Say “I feel happy.” (no “am”)" },
+        { t: "I feel a banana.", ok: false, fb: "Haha! Name a feeling: happy, sad, calm…" } ] },
+    { say: "Thank you for telling me. Why do you feel happy?",
+      q: { w: "Why do you feel …?", pic: "❓", ex: "Why do you feel happy?" },
+      card: { w: "I feel happy because I see my friends.", pic: "👭", ex: "I feel happy because I see my friends." },
+      choices: [
+        { t: "I feel happy because I see my friends.", ok: true, fb: "Great reason! Friends are special. +10" },
+        { t: "I feel happy because see my friends.", ok: false, fb: "Say “because I see my friends.” (add I)" },
+        { t: "Because the cat drives a bus.", ok: false, fb: "Haha! Give a real reason." } ] },
+    { say: "Good! Some days we feel nervous. When do you feel nervous?",
+      q: { w: "When do you feel …?", pic: "❓", ex: "When do you feel nervous?" },
+      card: { w: "I feel nervous before a test.", pic: "😬", ex: "I feel nervous before a test, and that is OK." },
+      choices: [
+        { t: "I feel nervous before a test.", ok: true, fb: "Yes! It is normal to feel nervous. +10" },
+        { t: "I feeling nervous before a test.", ok: false, fb: "Say “I feel nervous.” (feel, not feeling)" },
+        { t: "I am nervous the test before.", ok: false, fb: "Say “before a test.”" } ] }
+  ]
+},
+{
+  name: "Tom – Boy After the Match", color: 0x1c7ed6, place: "mindcenter", x: -26, z: 22.4,
+  steps: [
+    { say: "Hi… My team lost the football match today. I feel sad.",
+      card: { w: "I am sorry you feel sad.", pic: "🤗", ex: "I am sorry you feel sad. I am here." },
+      choices: [
+        { t: "I am sorry you feel sad.", ok: true, fb: "That is kind. Tom smiles a little. +10" },
+        { t: "You are sad is bad.", ok: false, fb: "Say “I am sorry you feel sad.”" },
+        { t: "Ha ha, you lost!", ok: false, fb: "That is not kind. Try “I am sorry you feel sad.”" } ] },
+    { say: "Thanks. I tried my best, but we lost. What can I say to myself?",
+      q: { w: "What can I say to myself?", pic: "💭", ex: "What can I say to myself?" },
+      card: { w: "You did your best.", pic: "💪", ex: "You did your best. Next time will be better." },
+      choices: [
+        { t: "You did your best.", ok: true, fb: "Yes! Be kind to yourself. +10" },
+        { t: "You are the worst.", ok: false, fb: "Be kind to yourself. Say “You did your best.”" },
+        { t: "Did you best your.", ok: false, fb: "Say “You did your best.”" } ] },
+    { say: "I feel a little better. Will you play with me tomorrow?",
+      card: { w: "Yes, let's play together.", pic: "⚽", ex: "Yes, let's play together tomorrow." },
+      choices: [
+        { t: "Yes, let's play together.", ok: true, fb: "A good friend! Tom feels happy. +10" },
+        { t: "Yes, let's playing together.", ok: false, fb: "Say “let's play” (no -ing)" },
+        { t: "No, play alone is fine.", ok: false, fb: "Try to be a good friend: “Yes, let's play together.”" } ] }
+  ]
+},
+{
+  name: "Mia – Girl Before a Test", color: 0xf08c00, place: "mindcenter", x: -20, z: -1.2,
+  steps: [
+    { say: "Tomorrow I have a big test. I feel nervous. My hands are cold!",
+      card: { w: "Don't worry. Take a deep breath.", pic: "🌬️", ex: "Don't worry. Take a deep breath." },
+      choices: [
+        { t: "Don't worry. Take a deep breath.", ok: true, fb: "Good advice! Mia breathes slowly. +10" },
+        { t: "Don't worrying. Take deep breath.", ok: false, fb: "Say “Don't worry. Take a deep breath.”" },
+        { t: "Worry more! The test is scary.", ok: false, fb: "Be kind: help her feel calm." } ] },
+    { say: "My heart goes fast. What can I do?",
+      q: { w: "What can I do?", pic: "❓", ex: "What can I do to calm down?" },
+      card: { w: "You can count to ten.", pic: "🔟", ex: "You can count to ten slowly." },
+      choices: [
+        { t: "You can count to ten.", ok: true, fb: "One, two, three… Mia feels calmer. +10" },
+        { t: "You can to count ten.", ok: false, fb: "Say “You can count to ten.”" },
+        { t: "You can eat ten pizzas.", ok: false, fb: "Haha! Try something calm." } ] },
+    { say: "I studied a lot. I think I can do it!",
+      card: { w: "I believe in you.", pic: "⭐", ex: "I believe in you. Good luck!" },
+      choices: [
+        { t: "I believe in you.", ok: true, fb: "Mia smiles. Good luck, Mia! +10" },
+        { t: "I believing you.", ok: false, fb: "Say “I believe in you.”" },
+        { t: "I no believe you.", ok: false, fb: "Be kind: “I believe in you.”" } ] }
+  ]
+},
+{
+  name: "Coach Ben – Team Coach", color: 0x2f9e44, place: "mindcenter", x: 20.6, z: -1.2, minLv: 5,
+  steps: [
+    { say: "Look at Sam! He always helps his team. What is Sam like?",
+      card: { w: "He is helpful and kind.", pic: "🤗", ex: "He is helpful and kind." },
+      choices: [
+        { t: "He is helpful and kind.", ok: true, fb: "Right! Sam is a great teammate. +10" },
+        { t: "He helpful and kind.", ok: false, fb: "Say “He is helpful.” (add “is”)" },
+        { t: "He is rude and selfish.", ok: false, fb: "Not this time! Sam is good to people." } ] },
+    { say: "Anna practises every day. She never gives up. What is she like?",
+      q: { w: "What is she like?", pic: "❓", ex: "What is she like?" },
+      card: { w: "She is hard-working.", pic: "💪", ex: "She is hard-working and never gives up." },
+      choices: [
+        { t: "She is hard-working.", ok: true, fb: "Yes! Hard work makes us stronger. +10" },
+        { t: "She is lazy.", ok: false, fb: "Lazy is the opposite. Anna works hard!" },
+        { t: "She work hardly.", ok: false, fb: "Say “She is hard-working.”" } ] },
+    { say: "I want to praise Sam. What can I say to him?",
+      q: { w: "What can I say?", pic: "❓", ex: "What can I say to Sam?" },
+      card: { w: "Thank you for helping us.", pic: "🙏", ex: "Thank you for helping us, Sam." },
+      choices: [
+        { t: "Thank you for helping us.", ok: true, fb: "Great! Kind words make a team strong. +10" },
+        { t: "Thank you for help we.", ok: false, fb: "Say “Thank you for helping us.”" },
+        { t: "You are selfish, Sam.", ok: false, fb: "Praise good things: “Thank you for helping us.”" } ] }
+  ]
+},
+{
+  name: "Lan – Calm Corner Guide", color: 0x0c8599, place: "mindcenter", x: -3.8, z: -16.8,
+  steps: [
+    { say: "Welcome to the Calm Corner. When you feel angry, stop and breathe. Show me.",
+      card: { w: "I breathe in and out.", pic: "🌬️", ex: "I breathe in slowly and out slowly." },
+      choices: [
+        { t: "I breathe in and out.", ok: true, fb: "Good! Slow and quiet. +10" },
+        { t: "I shout in and out.", ok: false, fb: "Shouting does not help. Breathe slowly." },
+        { t: "I breathing in and out.", ok: false, fb: "Say “I breathe in and out.”" } ] },
+    { say: "Well done! What else helps you feel calm?",
+      q: { w: "What helps you feel calm?", pic: "❓", ex: "What helps you feel calm?" },
+      card: { w: "Music helps me feel calm.", pic: "🎧", ex: "Listening to music helps me feel calm." },
+      choices: [
+        { t: "Music helps me feel calm.", ok: true, fb: "Yes! Soft music is relaxing. +10" },
+        { t: "Music help me calm feel.", ok: false, fb: "Say “Music helps me feel calm.”" },
+        { t: "A big fight helps me feel calm.", ok: false, fb: "Fighting is not calm. Try music, a hug or a journal." } ] },
+    { say: "A journal is a good friend. What do you write in it?",
+      q: { w: "What do you write?", pic: "📔", ex: "What do you write in your journal?" },
+      card: { w: "I write about my day.", pic: "📔", ex: "I write about my day in my journal." },
+      choices: [
+        { t: "I write about my day.", ok: true, fb: "Lovely! Writing helps your heart. +10" },
+        { t: "I writing about my day.", ok: false, fb: "Say “I write about my day.”" },
+        { t: "I eat my journal.", ok: false, fb: "Haha! A journal is for writing." } ] }
+  ]
+},
+{
+  name: "Leo – Boy Who Broke a Toy", color: 0xe8590c, place: "mindcenter", x: -8.6, z: 12.4,
+  steps: [
+    { say: "Oh no! I broke my friend's toy car by accident. I feel bad. What should I say?",
+      card: { w: "I'm sorry. It was an accident.", pic: "💐", ex: "I'm sorry. It was an accident." },
+      choices: [
+        { t: "I'm sorry. It was an accident.", ok: true, fb: "Good! Saying sorry is brave. +10" },
+        { t: "Sorry I am it was accident.", ok: false, fb: "Say “I'm sorry. It was an accident.”" },
+        { t: "It's not my problem.", ok: false, fb: "That is not kind. Say sorry." } ] },
+    { say: "My friend is a little sad. How can I help him?",
+      q: { w: "How can I help?", pic: "❓", ex: "How can I help my friend?" },
+      card: { w: "I can fix it for you.", pic: "🔧", ex: "I can fix it for you. I'm sorry." },
+      choices: [
+        { t: "I can fix it for you.", ok: true, fb: "Nice idea! Leo feels better. +10" },
+        { t: "I can fixing it you.", ok: false, fb: "Say “I can fix it for you.”" },
+        { t: "I can break another toy.", ok: false, fb: "Haha! No more broken toys." } ] },
+    { say: "My friend says: “It's OK. I forgive you.” What do I say?",
+      card: { w: "Thank you for forgiving me.", pic: "🕊️", ex: "Thank you for forgiving me." },
+      choices: [
+        { t: "Thank you for forgiving me.", ok: true, fb: "Perfect! Friends are back together. +10" },
+        { t: "Thank you for forgive me.", ok: false, fb: "After “for”, say “forgiving me.”" },
+        { t: "Whatever.", ok: false, fb: "Be polite. Say thank you." } ] }
+  ]
+},
+{
+  name: "Dr. Sunny – Mood Meter Guide", color: 0xf59f00, place: "mindcenter", x: 7.4, z: 19.8, minLv: 5,
+  steps: [
+    { say: "This is the mood meter. Yellow means happy with lots of energy. How do you feel on your birthday?",
+      card: { w: "I feel excited and happy.", pic: "🤩", ex: "On my birthday I feel excited and happy." },
+      choices: [
+        { t: "I feel excited and happy.", ok: true, fb: "Yes! That is the yellow zone. +10" },
+        { t: "I feel exciting and happy.", ok: false, fb: "Use “excited” for a feeling, not “exciting”." },
+        { t: "I feel sad and lonely.", ok: false, fb: "Think of your birthday. It is a happy day!" } ] },
+    { say: "Green means calm and relaxed. Where do you feel calm at school?",
+      q: { w: "Where do you feel calm?", pic: "❓", ex: "Where do you feel calm at school?" },
+      card: { w: "I feel calm in the library.", pic: "📚", ex: "I feel calm in the library." },
+      choices: [
+        { t: "I feel calm in the library.", ok: true, fb: "Quiet books, calm heart. +10" },
+        { t: "I feel calm on the library.", ok: false, fb: "Say “in the library.”" },
+        { t: "I feel calm in a noisy storm.", ok: false, fb: "Think of a quiet place, like a library." } ] },
+    { say: "Blue means sad or tired. If a friend is in the blue, what can you do?",
+      q: { w: "What can you do?", pic: "❓", ex: "What can you do for a sad friend?" },
+      card: { w: "I can listen to my friend.", pic: "👂", ex: "I can listen to my friend and help." },
+      choices: [
+        { t: "I can listen to my friend.", ok: true, fb: "Wonderful! Listening is a gift. +10" },
+        { t: "I can listening my friend.", ok: false, fb: "Say “I can listen to my friend.”" },
+        { t: "I can laugh at my friend.", ok: false, fb: "That is not kind. Try listening." } ] }
+  ]
+},
+{
+  name: "Grace – Gratitude Club Leader", color: 0xd6336c, place: "mindcenter", x: 15.8, z: 9.6,
+  steps: [
+    { say: "In our club we say thank you every day. Your friend gives you a gift. What do you say?",
+      card: { w: "Thank you for the gift.", pic: "🎁", ex: "Thank you for the gift. I love it!" },
+      choices: [
+        { t: "Thank you for the gift.", ok: true, fb: "So polite! Grace claps. +10" },
+        { t: "Thank you to the gift.", ok: false, fb: "Say “Thank you for the gift.”" },
+        { t: "I do not like it.", ok: false, fb: "Be polite. Say “Thank you for the gift.”" } ] },
+    { say: "Feeling grateful makes us happy. What are you grateful for?",
+      q: { w: "What are you grateful for?", pic: "❓", ex: "What are you grateful for?" },
+      card: { w: "I am grateful for my family.", pic: "👪", ex: "I am grateful for my family and friends." },
+      choices: [
+        { t: "I am grateful for my family.", ok: true, fb: "Beautiful! Family is a treasure. +10" },
+        { t: "I grateful my family.", ok: false, fb: "Say “I am grateful for my family.”" },
+        { t: "I am grateful about my family.", ok: false, fb: "Say “grateful for”, not “about”." } ] },
+    { say: "A new classmate looks shy. How can you help him feel welcome?",
+      card: { w: "I smile and say hello.", pic: "😄", ex: "I smile and say hello to a new friend." },
+      choices: [
+        { t: "I smile and say hello.", ok: true, fb: "A kind start to a new friendship! +10" },
+        { t: "I smiling and say hello.", ok: false, fb: "Say “I smile and say hello.”" },
+        { t: "I look away and say nothing.", ok: false, fb: "Be friendly: smile and say hello!" } ] }
+  ]
+},
+/* ===== hết NPC Heart & Mind ===== */
+
 ];
