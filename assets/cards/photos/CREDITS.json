@@ -1,0 +1,44 @@
+{
+ "eel": {
+  "file": "assets/cards/photos/eel.webp",
+  "source": "iNaturalist",
+  "license": "cc-by",
+  "author": "(c) coenobita, some rights reserved (CC BY)",
+  "page": "https://www.inaturalist.org/photos/27649517"
+ },
+ "manta ray": {
+  "file": "assets/cards/photos/manta-ray.webp",
+  "source": "iNaturalist",
+  "license": "cc-by",
+  "author": "(c) Elias Levy, some rights reserved (CC BY)",
+  "page": "https://www.inaturalist.org/photos/87122115"
+ },
+ "parrotfish": {
+  "file": "assets/cards/photos/parrotfish.webp",
+  "source": "iNaturalist",
+  "license": "cc-by",
+  "author": "(c) Ken-ichi Ueda, some rights reserved (CC BY)",
+  "page": "https://www.inaturalist.org/photos/4676"
+ },
+ "sea urchin": {
+  "file": "assets/cards/photos/sea-urchin.webp",
+  "source": "iNaturalist",
+  "license": "cc-by",
+  "author": "(c) Erin McKittrick, some rights reserved (CC BY)",
+  "page": "https://www.inaturalist.org/photos/65472908"
+ },
+ "seahorse": {
+  "file": "assets/cards/photos/seahorse.webp",
+  "source": "iNaturalist",
+  "license": "cc-by",
+  "author": "(c) Pauline Walsh Jacobson, some rights reserved (CC BY)",
+  "page": "https://www.inaturalist.org/photos/244960636"
+ },
+ "stingray": {
+  "file": "assets/cards/photos/stingray.webp",
+  "source": "iNaturalist",
+  "license": "cc-by-sa",
+  "author": "(c) Ewout Knoester, some rights reserved (CC BY-SA), uploaded by Ewout Knoester",
+  "page": "https://www.inaturalist.org/photos/356050613"
+ }
+}

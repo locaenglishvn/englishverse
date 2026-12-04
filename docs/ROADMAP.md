@@ -320,6 +320,26 @@ Verse City chia **9 khu như bàn cờ 3 × 3** (dữ liệu `ZONES`, `METRO`, `
 
 ## 6. Việc tiếp theo (theo thứ tự đề xuất) – cập nhật 30/11 khi bàn giao sang phiên mới
 
+### 🔁 BÀN GIAO PHIÊN 02–04/12 → PHIÊN SAU (main đã gộp tới PR #112; nhánh `claude/happy-feynman-tfpnkh` CHƯA merge: đợt 5 + hình từ vựng) – ĐỌC PHẦN NÀY TRƯỚC
+**Việc đầu tiên phiên sau ("lấy ảnh Pixabay"):** chủ dự án đã đặt biến môi trường `PIXABAY_KEY` (môi trường englishverse; mạng đã mở pixabay.com, cdn.pixabay.com, api.pexels.com, images.pexels.com). Quy trình (tools/cards/):
+1. `pip install "rembg[cpu]" pillow` (lần đầu tải model ~180 MB từ GitHub).
+2. `python3 tools/cards/pixabay.py "lychee" "papaya" "dragon fruit" "pliers" "gold bar" "eraser" "sandpaper" "sunfish" …` → tools/cards/work/raw/ (thư mục work/ không commit).
+3. `python3 tools/cards/cut.py` → xoá nền, 256 px webp ở tools/cards/work/cut/.
+4. Ghép ảnh xem chọn (ảnh tờ liên hoàn), chọn ảnh rõ nhất (không người, không logo), chép vào `assets/cards/photos/<từ-gạch-nối>.webp`, thêm từ vào `PHOTOS` (parts/ui/icons.js) + `assets/cards/photos/CREDITS.json`.
+5. Làm trang so sánh emoji → icon vẽ → ảnh thật cho chủ dự án duyệt (mẫu: docs/design/photo-trial.html, dựng bằng docs/design/photo-trial.tpl.html).
+Sau đó: đợt ~250 từ hình chung chung (danh sách lọc trong mục đợt 5), cảnh nhỏ cho cảm xúc / tính cách. iNaturalist (tools/cards/inat.py) rất tốt cho động vật; Wikimedia bị giới hạn tốc độ (IP chung) – tránh.
+**Chờ chủ dự án:** chơi thử trên điện thoại (Mega Stadium, Robotics Lab, 3 tiệm, hình mới, giọng đọc / micro đã sửa) → nói "merge" để gộp nhánh.
+
+### 🔁 PHIÊN 02/12 – ĐỢT 5 (nhánh `claude/happy-feynman-tfpnkh`, chưa merge): HÌNH TỪ VỰNG MỚI · MEGA STADIUM · ROBOTICS LAB · 3 TIỆM
+- **Âm thanh (đã merge PR #112):** giọng đọc huỷ → chờ 120 ms → đọc (hết nuốt câu), micro báo rõ lý do không nghe được.
+- **Hình từ vựng** (chủ dự án: emoji cũ đẹp, chỉ sửa cái SAI; vật khó nhận ra thì dùng ẢNH THẬT xoá nền): lọc 1.253 từ → ~80 sai hẳn, ~250 chung chung/trùng. `parts/ui/icons.js`: 77 icon vẽ kiểu emoji (`ICONS`), `PHOTOS` (ảnh thật `assets/cards/photos/<từ>.webp`, 256 px, CC0/CC BY/CC BY-SA, CREDITS.json), `PIC.src/html/img` – dùng ở đồ trưng bày 3D (`vocabSprite`), bảng hỏi từ, sổ thẻ, thẻ mới, câu hỏi đánh quái (engine.js). Đổi emoji: skull 💀, oyster 🦪, scooter 🛵. Trang xem: docs/design/icon-fix.html, photo-trial.html, card-art-trial.html (chủ dự án chọn "sticker gốc" rồi đổi ý: giữ emoji + sửa cái sai).
+  - Nguồn ảnh (mạng đã mở): iNaturalist (động vật/cây – rất tốt cho sinh vật biển, KHÔNG tốt cho quả), Wikimedia (bị giới hạn ~1 lần/30 s vì IP chung – gần như không dùng được), NASA, Met Museum (chưa dùng), Fluent Emoji 3D (GitHub, chưa dùng). Pixabay/Pexels cần khoá miễn phí – chủ dự án chưa đăng ký. Công cụ xoá nền: rembg (isnet-general-use) chạy tại máy. Script mẫu ở scratchpad phiên 02/12 (fetch.py, inat.py, cut.py) – viết lại vào tools/ khi làm đợt lớn.
+  - Tiếp: đợt ~250 từ chung chung, cảnh nhỏ cho cảm xúc/tính cách, ảnh quả + đồ vật (cần nguồn tốt hơn Wikimedia).
+- **🏟️ Verse Mega Stadium** (Sonnet A; cả ô thể thao x 0, z −114, 80 × 56 – bỏ SPOT Stadium + ô Sports Center/Swimming Pool; nhánh đường dọc x 0 cắt ngắn): mái cánh buồm + 2 vòm thép; trong 100 × 96: sân bóng + đường chạy 6 làn + khán đài + bảng điểm, hồ bơi 5 làn, sân trong nhà (bóng rổ, bóng chuyền, cầu lông, bóng bàn, võ), điền kinh, gym, Gear Walk. 70 từ, 11 NPC. Lưu ý: CITY ghi door "north" nhưng file ngoại thất tự xoay π → mặt tiền quay ra đường z −80 (đúng). Coach Kai dời ra trước cửa.
+- **🤖 Robotics Lab** (Sonnet B; ô cũ Tech Valley x −72, z −82): đầu robot + cánh tay robot trên mái, màn code; trong 50 × 50: robots, parts, coding, build, TEST TRACK (robot dò vạch chạy, sumo). 55 từ, 7 NPC.
+- **📚🧸🎁 Bookshop / Toy Store / Gift Shop** (Sonnet C; ô cũ Market District): mỗi tiệm 26 từ, 3 NPC + người bán, 14 món bán mới (ITEMS bk_/ty_/gf_). Còn để "Coming soon": Rice Field, Clinic, các House (chủ dự án chưa muốn làm).
+- QA: run.js ✅ (ngoài trời 210), quests.js ✅. 3 từ trùng giữa Stadium/Robotics đã đổi (finish gate, points display, robot cup).
+
 ### 🔁 PHIÊN 01/12 – ĐỢT 4 (nhánh `claude/happy-feynman-tfpnkh`, chưa merge): 3 TOÀ LỚN · RÀO CÂY CẢ KHU · BẢN ĐỒ TỪ TRÊN TRỜI
 - **🔧 Fix-It Workshop → công xưởng cơ khí lớn** (Sonnet A; ô khu công nghiệp x 72, z −82, 38 × 26 m, cửa bắc; nội thất 72 × 64): 18 phương tiện mô hình 3D (tàu, tram, bus, xe tải, taxi, xe cảnh sát/cứu thương, máy kéo…; trực thăng, khinh khí cầu, máy bay treo trần; bến tàu: thuyền buồm, tàu hàng, tàu ngầm) + bộ phận xe, tường dụng cụ, máy (băng chuyền, cánh tay robot, xe nâng, cầu nâng), an toàn. 60 từ, 8 NPC mới + Hank (giữ lời, nhiệm vụ Niépce). Lưu ý: xe tải đỗ lấn lề đường phía bắc (chỉ hình).
 - **🍽️ World Food Expo** (Sonnet B; Maple Town x −86, z 43, mặt nam nhìn Green Garden; mái nắp chuông bạc khổng lồ; nội thất 80 × 76): 11 gian (India, Thailand, Vietnam, China, Korea, Japan, Turkey, Italy, France, Mexico, USA) + vòng Cutlery / Spice / Kitchen / Taste Lab quanh quả địa cầu xoay. 77 từ, 9 NPC. Nặng nhất: 418 lần vẽ (ngưỡng 450) – nếu máy yếu lag thì bớt lọ trên kệ.
