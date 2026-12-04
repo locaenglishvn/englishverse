@@ -320,6 +320,16 @@ Verse City chia **9 khu như bàn cờ 3 × 3** (dữ liệu `ZONES`, `METRO`, `
 
 ## 6. Việc tiếp theo (theo thứ tự đề xuất) – cập nhật 30/11 khi bàn giao sang phiên mới
 
+### 🔁 BÀN GIAO PHIÊN 02–04/12 → PHIÊN SAU (main đã gộp tới PR #112; nhánh `claude/happy-feynman-tfpnkh` CHƯA merge: đợt 5 + hình từ vựng) – ĐỌC PHẦN NÀY TRƯỚC
+**Việc đầu tiên phiên sau ("lấy ảnh Pixabay"):** chủ dự án đã đặt biến môi trường `PIXABAY_KEY` (môi trường englishverse; mạng đã mở pixabay.com, cdn.pixabay.com, api.pexels.com, images.pexels.com). Quy trình (tools/cards/):
+1. `pip install "rembg[cpu]" pillow` (lần đầu tải model ~180 MB từ GitHub).
+2. `python3 tools/cards/pixabay.py "lychee" "papaya" "dragon fruit" "pliers" "gold bar" "eraser" "sandpaper" "sunfish" …` → tools/cards/work/raw/ (thư mục work/ không commit).
+3. `python3 tools/cards/cut.py` → xoá nền, 256 px webp ở tools/cards/work/cut/.
+4. Ghép ảnh xem chọn (ảnh tờ liên hoàn), chọn ảnh rõ nhất (không người, không logo), chép vào `assets/cards/photos/<từ-gạch-nối>.webp`, thêm từ vào `PHOTOS` (parts/ui/icons.js) + `assets/cards/photos/CREDITS.json`.
+5. Làm trang so sánh emoji → icon vẽ → ảnh thật cho chủ dự án duyệt (mẫu: docs/design/photo-trial.html, dựng bằng docs/design/photo-trial.tpl.html).
+Sau đó: đợt ~250 từ hình chung chung (danh sách lọc trong mục đợt 5), cảnh nhỏ cho cảm xúc / tính cách. iNaturalist (tools/cards/inat.py) rất tốt cho động vật; Wikimedia bị giới hạn tốc độ (IP chung) – tránh.
+**Chờ chủ dự án:** chơi thử trên điện thoại (Mega Stadium, Robotics Lab, 3 tiệm, hình mới, giọng đọc / micro đã sửa) → nói "merge" để gộp nhánh.
+
 ### 🔁 PHIÊN 02/12 – ĐỢT 5 (nhánh `claude/happy-feynman-tfpnkh`, chưa merge): HÌNH TỪ VỰNG MỚI · MEGA STADIUM · ROBOTICS LAB · 3 TIỆM
 - **Âm thanh (đã merge PR #112):** giọng đọc huỷ → chờ 120 ms → đọc (hết nuốt câu), micro báo rõ lý do không nghe được.
 - **Hình từ vựng** (chủ dự án: emoji cũ đẹp, chỉ sửa cái SAI; vật khó nhận ra thì dùng ẢNH THẬT xoá nền): lọc 1.253 từ → ~80 sai hẳn, ~250 chung chung/trùng. `parts/ui/icons.js`: 77 icon vẽ kiểu emoji (`ICONS`), `PHOTOS` (ảnh thật `assets/cards/photos/<từ>.webp`, 256 px, CC0/CC BY/CC BY-SA, CREDITS.json), `PIC.src/html/img` – dùng ở đồ trưng bày 3D (`vocabSprite`), bảng hỏi từ, sổ thẻ, thẻ mới, câu hỏi đánh quái (engine.js). Đổi emoji: skull 💀, oyster 🦪, scooter 🛵. Trang xem: docs/design/icon-fix.html, photo-trial.html, card-art-trial.html (chủ dự án chọn "sticker gốc" rồi đổi ý: giữ emoji + sửa cái sai).
