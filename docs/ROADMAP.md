@@ -321,6 +321,7 @@ Verse City chia **9 khu như bàn cờ 3 × 3** (dữ liệu `ZONES`, `METRO`, `
 ## 6. Việc tiếp theo (theo thứ tự đề xuất) – cập nhật 30/11 khi bàn giao sang phiên mới
 
 ### 🔁 BÀN GIAO PHIÊN 02–04/12 → PHIÊN SAU (main đã gộp tới PR #112; nhánh `claude/happy-feynman-tfpnkh` CHƯA merge: đợt 5 + hình từ vựng) – ĐỌC PHẦN NÀY TRƯỚC
+**✅ 04/12 – đã lấy ảnh Pixabay đợt 1:** 38 từ tải về, chọn 15 ảnh sạch → `PHOTOS` có 21 từ (thêm blender, bolt, dragon fruit, drill, eraser, gold bar, hair dryer, lettuce, lychee, orchid, papaya, pliers, seagull, sunfish, toaster). Trang duyệt: docs/design/photo-pixabay.html. Pixabay KÉM cho: chain, nut, stamp (dính chân dung người thật), flipper, seed, spade, rake, rice cooker, car jack, air pump, license plate, skeleton, snow globe, sandpaper, ice lolly, yogurt, whistle (có chữ hãng), pram (kiểu cổ), tire (ra mâm xe), anglerfish / wheelbarrow (xoá nền còn vệt) → thử Pexels / từ khoá khác / giữ icon vẽ.
 **Việc đầu tiên phiên sau ("lấy ảnh Pixabay"):** chủ dự án đã đặt biến môi trường `PIXABAY_KEY` (môi trường englishverse; mạng đã mở pixabay.com, cdn.pixabay.com, api.pexels.com, images.pexels.com). Quy trình (tools/cards/):
 1. `pip install "rembg[cpu]" pillow` (lần đầu tải model ~180 MB từ GitHub).
 2. `python3 tools/cards/pixabay.py "lychee" "papaya" "dragon fruit" "pliers" "gold bar" "eraser" "sandpaper" "sunfish" …` → tools/cards/work/raw/ (thư mục work/ không commit).
