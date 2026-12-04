@@ -527,7 +527,7 @@ const TASK_COL = { repeat: "#3fa3ff", answer: "#3fd68c", build: "#ff8a2a", name:
 function showCard() {
   const c = CB.cast, k = c.task, nm = TASK_NAME[k.type].split(" · ")[0];
   $("cbCt").innerHTML = '<span class="ev-tag" style="--c:' + TASK_COL[k.type] + '">' + TASK_ICON[k.type] + " " + nm + "</span><small>" + c.S.name + (resoOn(k.type) ? " · 🎵 Resonance!" : "") + "</small>";
-  $("cbCq").textContent = k.show; viLine(k);
+  $("cbCq").textContent = k.show; if (k.picW && typeof PIC !== "undefined" && PIC.src(k.picW)) $("cbCq").innerHTML = PIC.html(k.picW) + " What is this?"; viLine(k);   // từ vựng có ảnh thật / icon vẽ riêng (parts/ui/icons.js)
   const tip = (save.level || 1) <= 2 ? "🎤 Hold " + c.S.icon + " and speak" : "";
   $("cbCh").textContent = tip + (k.hint ? (tip ? " · " : "") + k.hint : "");
   $("cbReroll").style.visibility = performance.now() > CB.rerollAt ? "visible" : "hidden";
@@ -639,7 +639,7 @@ function makeTask(type, band) {
   }
   if (type === "name") {
     const all = Object.values(VOCAB).flat(), mine = all.filter(v => hasCard("v:" + v.w)), v = mine.length && ((save.level || 1) <= NEWBIE_LV || Math.random() < 0.8) ? pickByStars(mine.map(v => ({ id: "v:" + v.w, v })), null).v : cbPick(all);   // người mới: chỉ đồ vật đã có thẻ if (!v) return null;
-    return { type, show: v.pic + "  What is this?", speak: "What is this?", keys: [v.w.toLowerCase()], target: v.say, card: hasCard("v:" + v.w) ? "v:" + v.w : null, hint: band >= 3 ? "Say: " + v.say.replace(v.w, "…") : "Name it." };
+    return { type, picW: v.w, show: v.pic + "  What is this?", speak: "What is this?", keys: [v.w.toLowerCase()], target: v.say, card: hasCard("v:" + v.w) ? "v:" + v.w : null, hint: band >= 3 ? "Say: " + v.say.replace(v.w, "…") : "Name it." };
   }
   return null;
 }

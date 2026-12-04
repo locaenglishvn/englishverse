@@ -57,7 +57,22 @@ const ITEMS = {
   d_shelf:   { name: "Bookshelf",     icon: "📚", price: 70, decor: "shelf_B_large_decorated",  desc: "A big shelf full of books." },
   d_table:   { name: "Table",         icon: "🪑", price: 40, decor: "table_medium",             desc: "A wooden table." },
   d_cabinet: { name: "Cabinet",       icon: "🗄️", price: 45, decor: "cabinet_medium_decorated", desc: "A cabinet with nice things on top." },
-  d_rug:     { name: "Round rug",     icon: "🟠", price: 20, decor: "rug_oval_A",               desc: "A round rug for the floor." }
+  d_rug:     { name: "Round rug",     icon: "🟠", price: 20, decor: "rug_oval_A",               desc: "A round rug for the floor." },
+  // 🛍️ Tiệm nhỏ Market District (02/12 đợt 5): Bookshop / Toy Store / Gift Shop – đồ sưu tầm, cất túi, không ăn được
+  bk_story:   { name: "Story book",     icon: "📖", price: 12, desc: "A short story with big pictures. (Bookshop)" },
+  bk_pencils: { name: "Color pencils",  icon: "🖍️", price: 8,  desc: "Twelve color pencils in a tin. (Bookshop)" },
+  bk_diary:   { name: "Little diary",   icon: "📔", price: 15, desc: "A small diary with a lock. (Bookshop)" },
+  bk_marker:  { name: "Bookmark",       icon: "🔖", price: 5,  desc: "A paper bookmark with a star. (Bookshop)" },
+  ty_yoyo:    { name: "Yo-yo",          icon: "🪀", price: 8,  desc: "Up and down, up and down! (Toy Store)" },
+  ty_puzzle:  { name: "Jigsaw puzzle",  icon: "🧩", price: 20, desc: "A fifty-piece puzzle of a farm. (Toy Store)" },
+  ty_rabbit:  { name: "Stuffed rabbit", icon: "🐰", price: 25, desc: "A soft rabbit with long ears. (Toy Store)" },
+  ty_bubble:  { name: "Bubble wand",    icon: "🫧", price: 5,  desc: "Blow big shiny bubbles. (Toy Store)" },
+  ty_marbles: { name: "Marbles",        icon: "🔮", price: 6,  desc: "A bag of ten glass marbles. (Toy Store)" },
+  gf_card:    { name: "Greeting card",  icon: "💌", price: 5,  desc: "A card for a special day. (Gift Shop)" },
+  gf_ribbon:  { name: "Red ribbon",     icon: "🎀", price: 5,  desc: "A long red ribbon for a present. (Gift Shop)" },
+  gf_crane:   { name: "Paper crane",    icon: "🕊️", price: 10, desc: "A folded crane for good luck. (Gift Shop)" },
+  gf_box:     { name: "Gift box",       icon: "🎁", price: 12, desc: "A small box with a bow. (Gift Shop)" },
+  gf_bouquet: { name: "Flower bouquet", icon: "💐", price: 18, desc: "Fresh flowers for a teacher or a friend. (Gift Shop)" }
 };
 
 /* TRANG PHỤC (mặc vào nhân vật, bán ở Clothes Shop)
@@ -249,6 +264,22 @@ const CITY = [
   // 01/12: Earth & Nature Center (ô đất cũ "Orchard"): thời tiết, địa lý, môi trường, bốn mùa + vòng tuần hoàn nước
   { id: "nature", name: "Earth & Nature Center", type: "nature center", x: -125, z: 80, w: 20, d: 18, door: "north", exterior: "naturecenter", layout: "naturehall", size: { w: 50, d: 60, h: 14 },
     color: 0x6bbf59, roof: 0x4f9d3a, awning: 0x94d36b, floor: 0xcfe6c4, wall: 0xe9f5e1, goods: [], keeper: null, sells: [] },
+  // 02/12 (đợt 5): MEGA STADIUM – cả ô khu thể thao (bỏ SPOT Stadium + ô Sports Center, Swimming Pool): sân bóng, đường chạy, hồ bơi, sân bóng rổ/cầu lông, dụng cụ, luật chơi
+  { id: "stadium", name: "Verse Mega Stadium", type: "stadium", x: 0, z: -114, w: 80, d: 56, door: "north", exterior: "megastadium", layout: "stadiumhall", keys: ["stadium", "sport", "football", "swim", "pool"], size: { w: 100, d: 96, h: 24 },
+    color: 0xf1f3f5, roof: 0x1c7ed6, awning: 0x40c057, floor: 0xc9d4e0, wall: 0xdee2e6, goods: [], keeper: null, sells: [] },
+  // 02/12 (đợt 5): ROBOTICS LAB (ô đất cũ, Tech Valley): robot, lập trình, cảm biến, mạch điện
+  { id: "robotics", name: "Robotics Lab", type: "robotics lab", x: -72, z: -82, w: 30, d: 22, door: "north", exterior: "robotics", layout: "roboticshall", size: { w: 50, d: 50, h: 12 },
+    color: 0xe7f5ff, roof: 0x364fc7, awning: 0x15aabf, floor: 0xdee2e6, wall: 0xf8f9fa, goods: [], keeper: null, sells: [] },
+  // 02/12 (đợt 5): 3 TIỆM NHỎ Market District (ô đất cũ): hiệu sách, cửa hàng đồ chơi, tiệm quà lưu niệm
+  { id: "bookshop", name: "Bookshop", type: "bookshop", x: 145, z: -10, w: 9, d: 10, door: "south", exterior: "bookshop", layout: "bookshophall", size: { w: 22, d: 28, h: 6 },
+    color: 0xfff4e6, roof: 0x7f5539, awning: 0x2f9e44, floor: 0xb08968, wall: 0xfff9f0, goods: [], keeper: { name: "Wendy – Bookseller", color: 0x2f9e44, greet: "Welcome to the Bookshop! Stories, pens and paper are all here.", hint: "How much is this story book?" },
+    sells: ["bk_story", "bk_pencils", "bk_diary", "bk_marker"] },
+  { id: "toystore", name: "Toy Store", type: "toy store", x: 145, z: 11, w: 9, d: 10, door: "north", exterior: "toystore", layout: "toystorehall", size: { w: 22, d: 28, h: 6 },
+    color: 0xfff0f6, roof: 0xe64980, awning: 0xfab005, floor: 0xf1f3f5, wall: 0xfff9db, goods: [], keeper: { name: "Toby – Toy Seller", color: 0xe64980, greet: "Hello! Welcome to the Toy Store. Do you want to play?", hint: "How much is the yo-yo?" },
+    sells: ["ty_yoyo", "ty_puzzle", "ty_rabbit", "ty_bubble", "ty_marbles"] },
+  { id: "giftshop", name: "Gift Shop", type: "gift shop", x: 120, z: -10, w: 10, d: 10, door: "south", exterior: "giftshop", layout: "giftshophall", size: { w: 22, d: 28, h: 6 },
+    color: 0xf3f0ff, roof: 0x7048e8, awning: 0xf783ac, floor: 0xe9d8b4, wall: 0xfff4e6, goods: [], keeper: { name: "Gina – Gift Wrapper", color: 0x7048e8, greet: "Hi! Welcome to the Gift Shop. I can wrap a present for you.", hint: "Can you wrap this gift, please?" },
+    sells: ["gf_card", "gf_ribbon", "gf_crane", "gf_box", "gf_bouquet"] },
   // 01/12 (đợt 4): góc đường sau Bảo tàng, đối diện hông Green Garden (khu Maple Town, phía nam): 2 toà lớn quay mặt về phía nam (Green Garden – chỗ Green Farm cũ)
   { id: "mindcenter", name: "Heart & Mind Center", type: "personality and emotion center", x: -61, z: 43, w: 21, d: 28, door: "south", exterior: "mindcenter", layout: "mindhall", size: { w: 66, d: 66, h: 14 },
     color: 0xf3d9fa, roof: 0x9c36b5, awning: 0xf783ac, floor: 0xf8f0fc, wall: 0xfff0f6, goods: [], keeper: null, sells: [] },
@@ -266,7 +297,6 @@ const CITY = [
 const SPOTS = [
   { id: "busstop",  name: "Bus Stop",    type: "busstop",  x: 104, z: -97, keys: ["bus"] },   // 30/11: dời theo nhà ga lên khu công nghiệp
   { id: "market",   name: "Wet Market",  type: "market",   x: 120, z: 6,   keys: ["market", "fruit"] },
-  { id: "stadium",  name: "Stadium",     type: "stadium",  x: 0, z: -110,  keys: ["stadium", "sport", "football"] },
   { id: "power",    name: "Power Plant", type: "power",    x: 75, z: -120,  keys: ["power", "electric"] },
   { id: "park",     name: "Misty Park",  type: "park",     x: 125, z: 82,   keys: ["park", "ghost", "misty"] },
   { id: "airfield", name: "Airfield",    type: "airfield", x: 125, z: -125,  keys: ["airfield", "airport", "plane"] }
@@ -305,17 +335,11 @@ const METRO = [
 
 /* Ô ĐẤT CHỜ XÂY: hiện hàng rào + bảng "Coming soon". big = công trình công cộng lớn (có cần cẩu). door = mặt tiền quay hướng nào */
 const LOTS = [
-  { name: "Sports Center",    x: 30,   z: -93,  w: 16, d: 14, door: "west",  big: true },
-  { name: "Swimming Pool",    x: 32,   z: -126, w: 14, d: 12, door: "west",  big: true },
-  { name: "Robotics Lab",     x: -75,  z: -87,  w: 12, d: 12, door: "north" },
   { name: "House",            x: -140, z: -14,  w: 10, d: 10, door: "south" },
   { name: "House",            x: -110, z: -14,  w: 10, d: 10, door: "south" },
   { name: "House",            x: -140, z: 14,   w: 10, d: 10, door: "north" },
   { name: "House",            x: -125, z: 14,   w: 10, d: 10, door: "north" },
   { name: "Clinic",           x: -110, z: 14,   w: 10, d: 10, door: "north" },
-  { name: "Gift Shop",        x: 120,  z: -10,  w: 10, d: 10, door: "south" },   // chỗ cũ của Home & Cozy
-  { name: "Bookshop",         x: 145,  z: -10,  w: 9,  d: 10, door: "south" },
-  { name: "Toy Store",        x: 145,  z: 11,   w: 9,  d: 10, door: "north" },
   { name: "Rice Field",       x: -125, z: 125,  w: 20, d: 18, door: "north" },
   // Đảo đấu trường: các trạm trò chơi đồng đội sẽ làm (mê cung The Maze đã có)
   { name: "Quiz Tower",       x: -240, z: -52, w: 16, d: 14, door: "east",  big: true },
@@ -747,7 +771,7 @@ const VOCAB = {
     { w: "skeleton", pic: "💀", pos: "noun", kind: "thing", at: "dino", say: "It's a skeleton.", ex: "This skeleton is very big." },
     { w: "T. rex", pic: "🦖", pos: "noun", kind: "thing", at: "dino", say: "It's a T. rex.", ex: "The T. rex had very big teeth." },
     { w: "long-necked dinosaur", pic: "🦕", pos: "noun", kind: "thing", at: "dino", say: "It's a long-necked dinosaur.", ex: "The long-necked dinosaur ate leaves." },
-    { w: "skull", pic: "🦴", pos: "noun", kind: "thing", at: "dino", say: "It's a skull.", ex: "This skull has three horns." },
+    { w: "skull", pic: "💀", pos: "noun", kind: "thing", at: "dino", say: "It's a skull.", ex: "This skull has three horns." },
     { w: "claw", pic: "🦅", pos: "noun", kind: "thing", at: "dino", say: "It's a claw.", ex: "The dinosaur had sharp claws." },
     { w: "tooth", pic: "🦷", pos: "noun", kind: "thing", at: "dino", say: "It's a tooth.", ex: "This tooth is as long as my hand." },
     { w: "fossil", pic: "🪨", pos: "noun", kind: "thing", at: "fossil", say: "It's a fossil.", ex: "Fossils are millions of years old." },
@@ -1451,7 +1475,7 @@ const VOCAB = {
     { w: "seal", pic: "🦭", pos: "noun", kind: "thing", at: "shore", say: "It's a seal.", ex: "The seal lies in the sun." },
     { w: "seagull", pic: "🕊️", pos: "noun", kind: "thing", at: "shore", say: "It's a seagull.", ex: "A seagull flies over the beach." },
     { w: "lobster", pic: "🦞", pos: "noun", kind: "thing", at: "shore", say: "It's a lobster.", ex: "The lobster has two big claws." },
-    { w: "oyster", pic: "🐚", pos: "noun", kind: "thing", at: "shore", say: "It's an oyster.", ex: "An oyster can make a pearl." },
+    { w: "oyster", pic: "🦪", pos: "noun", kind: "thing", at: "shore", say: "It's an oyster.", ex: "An oyster can make a pearl." },
     { w: "pearl", pic: "⚪", pos: "noun", kind: "thing", at: "shore", say: "It's a pearl.", ex: "The pearl is white and round." },
     // bể chạm + bảng khoa học (touch)
     { w: "gills", pic: "🫁", pos: "noun", kind: "thing", at: "touch", say: "They're gills.", ex: "Fish breathe with their gills." },
@@ -1651,7 +1675,7 @@ const VOCAB = {
     { w: "ambulance", pic: "🚑", pos: "noun", kind: "machine", at: "vehicles", say: "It's an ambulance.", ex: "The ambulance takes sick people to the hospital." },
     { w: "police car", pic: "🚓", pos: "noun", kind: "machine", at: "vehicles", say: "It's a police car.", ex: "The police car has a loud siren." },
     { w: "motorbike", pic: "🏍️", pos: "noun", kind: "machine", at: "vehicles", say: "It's a motorbike.", ex: "Many people in Viet Nam ride a motorbike." },
-    { w: "scooter", pic: "🛴", pos: "noun", kind: "machine", at: "vehicles", say: "It's a scooter.", ex: "He rides his scooter to the park." },
+    { w: "scooter", pic: "🛵", pos: "noun", kind: "machine", at: "vehicles", say: "It's a scooter.", ex: "He rides his scooter to the park." },
     { w: "train", pic: "🚆", pos: "noun", kind: "machine", at: "vehicles", say: "It's a train.", ex: "The train is very long." },
     { w: "tram", pic: "🚋", pos: "noun", kind: "machine", at: "vehicles", say: "It's a tram.", ex: "The tram runs along the street." },
     { w: "helicopter", pic: "🚁", pos: "noun", kind: "machine", at: "vehicles", say: "It's a helicopter.", ex: "A helicopter can fly over the city." },
@@ -1865,5 +1889,259 @@ const VOCAB = {
     { w: "smile",      pic: "😄", pos: "verb",   kind: "action", at: "friends", say: "It means your mouth goes up when you are happy.", ex: "I smile at my new classmate." },
     { w: "compliment", pic: "💬", pos: "noun",   kind: "action", at: "friends", say: "It's a kind thing you say about someone.",        ex: "She gave me a nice compliment about my drawing." },
     { w: "forgive",    pic: "🕊️", pos: "verb",   kind: "action", at: "friends", say: "It means you are not angry with someone any more.", ex: "I forgive my friend because she said sorry." }
+  ],
+  /* ---- (ngăn cách) ----
+     ......
+     ...... */
+  /* ---- 02/12 đợt 5: MEGA STADIUM (parts/interiors/stadium.js) ---- */
+  stadium: [
+    { w: "pitch", pic: "🏟️", pos: "noun", kind: "place", at: "field", say: "It's the green field where we play football.", ex: "The players run onto the pitch." },
+    { w: "goal", pic: "🥅", pos: "noun", kind: "equipment", at: "field", say: "It's a goal. The ball goes in here.", ex: "He kicks the ball into the goal." },
+    { w: "football", pic: "⚽", pos: "noun", kind: "equipment", at: "field", say: "It's a football.", ex: "I kick the football to my friend." },
+    { w: "corner flag", pic: "🚩", pos: "noun", kind: "equipment", at: "field", say: "It's a small flag in the corner of the pitch.", ex: "The ball goes out near the corner flag." },
+    { w: "track", pic: "🏃", pos: "noun", kind: "place", at: "field", say: "It's the road around the pitch. Runners use it.", ex: "She runs fast on the track." },
+    { w: "finish line", pic: "🏁", pos: "noun", kind: "place", at: "field", say: "It's the line at the end of a race.", ex: "He crosses the finish line first." },
+    { w: "starting block", pic: "⏱️", pos: "noun", kind: "equipment", at: "field", say: "Runners put their feet on it to start fast.", ex: "The runner is on the starting block." },
+    { w: "baton", pic: "📏", pos: "noun", kind: "equipment", at: "field", say: "It's a short stick. Runners pass it in a relay race.", ex: "She gives the baton to her friend." },
+    { w: "hurdle", pic: "🚧", pos: "noun", kind: "equipment", at: "field", say: "It's a low fence. Runners jump over it.", ex: "He jumps over the hurdle." },
+    { w: "grandstand", pic: "🏟️", pos: "noun", kind: "place", at: "stands", say: "It's a big place with many seats. Fans sit here.", ex: "The grandstand is full of fans." },
+    { w: "scoreboard", pic: "📟", pos: "noun", kind: "equipment", at: "stands", say: "It shows the score and the time.", ex: "Look at the scoreboard. It is two to one." },
+    { w: "floodlight", pic: "💡", pos: "noun", kind: "equipment", at: "stands", say: "It's a very strong light for night games.", ex: "The floodlights are on tonight." },
+    { w: "big screen", pic: "📺", pos: "noun", kind: "equipment", at: "stands", say: "It's a very large TV. You can see the game on it.", ex: "We watch the replay on the big screen." },
+    { w: "megaphone", pic: "📣", pos: "noun", kind: "equipment", at: "stands", say: "It makes your voice loud.", ex: "The fan shouts through a megaphone." },
+    { w: "tunnel", pic: "🕳️", pos: "noun", kind: "place", at: "stands", say: "It's the way the players walk onto the pitch.", ex: "The team walks out of the tunnel." },
+    { w: "commentary box", pic: "🎙️", pos: "noun", kind: "place", at: "stands", say: "It's a small room. A commentator talks about the game here.", ex: "He talks in the commentary box." },
+    { w: "substitute bench", pic: "🪑", pos: "noun", kind: "place", at: "stands", say: "Players sit here when they are not playing.", ex: "The new player sits on the substitute bench." },
+    { w: "pom-poms", pic: "🎉", pos: "noun", kind: "equipment", at: "stands", say: "They are soft balls on sticks. Cheerleaders shake them.", ex: "The cheerleaders shake their pom-poms." },
+    { w: "swimming pool", pic: "🏊", pos: "noun", kind: "place", at: "pool", say: "It's a big pool for swimming.", ex: "We swim in the swimming pool." },
+    { w: "lane", pic: "🔢", pos: "noun", kind: "place", at: "pool", say: "It's one path for one swimmer or runner.", ex: "I swim in lane four." },
+    { w: "diving board", pic: "🤸", pos: "noun", kind: "equipment", at: "pool", say: "You jump from it into the water.", ex: "She jumps off the diving board." },
+    { w: "goggles", pic: "🥽", pos: "noun", kind: "equipment", at: "pool", say: "You wear them to keep water out of your eyes.", ex: "I wear goggles in the pool." },
+    { w: "swim cap", pic: "🧢", pos: "noun", kind: "clothing", at: "pool", say: "You wear it on your head to swim.", ex: "She puts on a swim cap." },
+    { w: "lifeguard chair", pic: "⛑️", pos: "noun", kind: "equipment", at: "pool", say: "It's a high chair. The lifeguard watches the pool.", ex: "The lifeguard sits on the high chair." },
+    { w: "kickboard", pic: "🟦", pos: "noun", kind: "equipment", at: "pool", say: "It's a foam board. You hold it to learn to kick.", ex: "I hold the kickboard and kick my legs." },
+    { w: "life ring", pic: "⭕", pos: "noun", kind: "equipment", at: "pool", say: "It's a ring that floats. It can save a person.", ex: "He throws the life ring to the swimmer." },
+    { w: "flippers", pic: "🦶", pos: "noun", kind: "equipment", at: "pool", say: "You wear them on your feet to swim fast.", ex: "I wear flippers to swim fast." },
+    { w: "swimsuit", pic: "🩱", pos: "noun", kind: "clothing", at: "pool", say: "You wear it to go swimming.", ex: "She wears a pink swimsuit." },
+    { w: "basketball court", pic: "🏀", pos: "noun", kind: "place", at: "court", say: "It's the floor where people play basketball.", ex: "They play on the basketball court." },
+    { w: "hoop", pic: "🏀", pos: "noun", kind: "equipment", at: "court", say: "It's the ring you throw the ball into.", ex: "He shoots the ball into the hoop." },
+    { w: "volleyball", pic: "🏐", pos: "noun", kind: "sport", at: "court", say: "It's a game. Two teams hit a ball over a net.", ex: "We play volleyball after school." },
+    { w: "badminton racket", pic: "🏸", pos: "noun", kind: "equipment", at: "court", say: "You hit the shuttlecock with it.", ex: "I hold a badminton racket." },
+    { w: "shuttlecock", pic: "🏸", pos: "noun", kind: "equipment", at: "court", say: "It's a small thing with feathers. You hit it in badminton.", ex: "The shuttlecock flies over the net." },
+    { w: "table tennis", pic: "🏓", pos: "noun", kind: "sport", at: "court", say: "It's a small game on a table with a little ball.", ex: "My brother plays table tennis well." },
+    { w: "boxing", pic: "🥊", pos: "noun", kind: "sport", at: "court", say: "It's a sport. Two people fight with gloves in a ring.", ex: "Boxing is a hard sport." },
+    { w: "boxing gloves", pic: "🥊", pos: "noun", kind: "equipment", at: "court", say: "You wear them on your hands to box.", ex: "He puts on red boxing gloves." },
+    { w: "punching bag", pic: "🎒", pos: "noun", kind: "equipment", at: "court", say: "It's a heavy bag. You hit it to get strong.", ex: "She hits the punching bag." },
+    { w: "judo", pic: "🥋", pos: "noun", kind: "sport", at: "court", say: "It's a sport from Japan. People wear white clothes.", ex: "My sister learns judo on Saturday." },
+    { w: "trophy", pic: "🏆", pos: "noun", kind: "award", at: "gear", say: "It's a golden cup. The winner gets it.", ex: "Our team wins the trophy." },
+    { w: "medal", pic: "🏅", pos: "noun", kind: "award", at: "gear", say: "It's a small round prize. You wear it on your neck.", ex: "She gets a gold medal." },
+    { w: "jersey", pic: "👕", pos: "noun", kind: "clothing", at: "gear", say: "It's a sports shirt with a number.", ex: "He wears a red jersey." },
+    { w: "shin guard", pic: "🦵", pos: "noun", kind: "clothing", at: "gear", say: "It protects the front of your leg.", ex: "I put on my shin guards." },
+    { w: "football boots", pic: "👟", pos: "noun", kind: "clothing", at: "gear", say: "They are shoes for football.", ex: "My football boots are new." },
+    { w: "red card", pic: "🟥", pos: "noun", kind: "equipment", at: "gear", say: "The referee shows it. The player must leave.", ex: "The referee shows a red card." },
+    { w: "yellow card", pic: "🟨", pos: "noun", kind: "equipment", at: "gear", say: "The referee shows it as a warning.", ex: "He gets a yellow card." },
+    { w: "armband", pic: "💪", pos: "noun", kind: "clothing", at: "gear", say: "The team leader wears it on the arm.", ex: "The captain wears an armband." },
+    { w: "referee", pic: "🧑‍⚖️", pos: "noun", kind: "person", at: "gear", say: "The referee decides the rules in a game.", ex: "The referee blows the whistle." },
+    { w: "goalkeeper", pic: "🧤", pos: "noun", kind: "person", at: "gear", say: "This player stops the ball near the goal.", ex: "The goalkeeper catches the ball." },
+    { w: "starting gun", pic: "💥", pos: "noun", kind: "equipment", at: "gear", say: "It makes a loud sound. A race begins.", ex: "The starting gun goes bang!" },
+    { w: "cone", pic: "🔺", pos: "noun", kind: "equipment", at: "gear", say: "It's an orange marker for training.", ex: "We run around the cones." },
+    { w: "podium", pic: "🥇", pos: "noun", kind: "place", at: "gear", say: "It's a stand with three steps. Winners stand on it.", ex: "The winner stands on the podium." },
+    { w: "trampoline", pic: "🤸", pos: "noun", kind: "equipment", at: "gym", say: "You jump high on it.", ex: "The children jump on the trampoline." },
+    { w: "balance beam", pic: "🤸", pos: "noun", kind: "equipment", at: "gym", say: "It's a narrow wood bar. Gymnasts walk on it.", ex: "She walks along the balance beam." },
+    { w: "parallel bars", pic: "🤸", pos: "noun", kind: "equipment", at: "gym", say: "They are two bars. Gymnasts swing on them.", ex: "He swings on the parallel bars." },
+    { w: "pull-up bar", pic: "💪", pos: "noun", kind: "equipment", at: "gym", say: "You hang on it and pull your body up.", ex: "I do ten pull-ups on the bar." },
+    { w: "yoga mat", pic: "🧘", pos: "noun", kind: "equipment", at: "gym", say: "It's a soft mat for stretching.", ex: "She sits on a yoga mat." },
+    { w: "treadmill", pic: "🏃", pos: "noun", kind: "equipment", at: "gym", say: "You run on it, but you stay in the room.", ex: "My dad runs on the treadmill." },
+    { w: "exercise bike", pic: "🚴", pos: "noun", kind: "equipment", at: "gym", say: "It's a bike that does not move.", ex: "I ride the exercise bike." },
+    { w: "medicine ball", pic: "⚫", pos: "noun", kind: "equipment", at: "gym", say: "It's a heavy ball for strong arms.", ex: "We throw the medicine ball." },
+    { w: "kettlebell", pic: "🏋️", pos: "noun", kind: "equipment", at: "gym", say: "It's a heavy iron ball with a handle.", ex: "He lifts a small kettlebell." },
+    { w: "dumbbell", pic: "🏋️", pos: "noun", kind: "equipment", at: "gym", say: "It's a short bar with a weight on each end.", ex: "I lift a dumbbell with my arm." },
+    { w: "barbell", pic: "🏋️", pos: "noun", kind: "equipment", at: "gym", say: "It's a long bar with heavy weights.", ex: "He lifts the barbell over his head." },
+    { w: "climbing wall", pic: "🧗", pos: "noun", kind: "equipment", at: "gym", say: "It's a tall wall with colourful holds. You climb it.", ex: "I climb the wall to the top." },
+    { w: "javelin", pic: "🏹", pos: "noun", kind: "equipment", at: "athletics", say: "It's a long stick. Athletes throw it far.", ex: "She throws the javelin far." },
+    { w: "archery target", pic: "🎯", pos: "noun", kind: "equipment", at: "athletics", say: "It's a round board with circles. You shoot arrows at it.", ex: "The arrow hits the archery target." },
+    { w: "discus", pic: "🥏", pos: "noun", kind: "equipment", at: "athletics", say: "It's a flat, round plate. Athletes throw it.", ex: "He throws the discus." },
+    { w: "shot put", pic: "⚫", pos: "noun", kind: "equipment", at: "athletics", say: "It's a heavy metal ball. Athletes push it far.", ex: "The shot put is very heavy." },
+    { w: "sandpit", pic: "🏖️", pos: "noun", kind: "place", at: "athletics", say: "It's a box of sand. Athletes land in it.", ex: "She lands in the sandpit after the long jump." },
+    { w: "high jump", pic: "🤸", pos: "noun", kind: "sport", at: "athletics", say: "Athletes jump over a high bar.", ex: "He wins the high jump." },
+    { w: "stretcher", pic: "🚑", pos: "noun", kind: "equipment", at: "athletics", say: "It's a bed to carry a hurt person.", ex: "They carry him on a stretcher." }
+  ],
+  /* ---- (ngăn cách) ----
+     ......
+     ...... */
+  /* ---- 02/12 đợt 5: ROBOTICS LAB (parts/interiors/robotics.js) ---- */
+  robotics: [
+    /* robots – phòng trưng bày robot (tây-bắc) */
+    { w: "humanoid robot", pic: "🤖", pos: "noun", kind: "machine", at: "robots", say: "It's a humanoid robot.", ex: "The humanoid robot can walk and wave." },
+    { w: "robot dog", pic: "🐕", pos: "noun", kind: "machine", at: "robots", say: "It's a robot dog.", ex: "The robot dog can sit and run." },
+    { w: "drone", pic: "🚁", pos: "noun", kind: "machine", at: "robots", say: "It's a drone.", ex: "The drone flies over the park." },
+    { w: "mars rover", pic: "🛰️", pos: "noun", kind: "machine", at: "robots", say: "It's a Mars rover.", ex: "The Mars rover drives on red sand." },
+    { w: "robot vacuum", pic: "🧹", pos: "noun", kind: "machine", at: "robots", say: "It's a robot vacuum.", ex: "The robot vacuum cleans my room." },
+    { w: "delivery robot", pic: "📦", pos: "noun", kind: "machine", at: "robots", say: "It's a delivery robot.", ex: "The delivery robot brings a small box." },
+    { w: "robot spider", pic: "🕷️", pos: "noun", kind: "machine", at: "robots", say: "It's a robot spider.", ex: "The robot spider has eight legs." },
+    { w: "robot fish", pic: "🐟", pos: "noun", kind: "machine", at: "robots", say: "It's a robot fish.", ex: "The robot fish swims in the tank." },
+    { w: "robot snake", pic: "🐍", pos: "noun", kind: "machine", at: "robots", say: "It's a robot snake.", ex: "The robot snake can go into small holes." },
+    { w: "robot waiter", pic: "🍽️", pos: "noun", kind: "machine", at: "robots", say: "It's a robot waiter.", ex: "The robot waiter brings us juice." },
+    { w: "robot bird", pic: "🐦", pos: "noun", kind: "machine", at: "robots", say: "It's a robot bird.", ex: "The robot bird can sing and fly." },
+    /* parts – bộ phận robot (đông-bắc) */
+    { w: "servo motor", pic: "⚙️", pos: "noun", kind: "machine", at: "parts", say: "It's a servo motor.", ex: "A servo motor turns the robot's arm." },
+    { w: "motion sensor", pic: "📡", pos: "noun", kind: "machine", at: "parts", say: "It's a motion sensor.", ex: "The motion sensor turns on the light." },
+    { w: "light sensor", pic: "🔆", pos: "noun", kind: "machine", at: "parts", say: "It's a light sensor.", ex: "The light sensor sees day and night." },
+    { w: "touch sensor", pic: "👆", pos: "noun", kind: "machine", at: "parts", say: "It's a touch sensor.", ex: "Touch the sensor and the robot stops." },
+    { w: "circuit board", pic: "🟩", pos: "noun", kind: "machine", at: "parts", say: "It's a circuit board.", ex: "The circuit board is the robot's brain." },
+    { w: "microchip", pic: "🔲", pos: "noun", kind: "machine", at: "parts", say: "It's a microchip.", ex: "A microchip is very small." },
+    { w: "charging station", pic: "🔋", pos: "noun", kind: "machine", at: "parts", say: "It's a charging station.", ex: "The robot sleeps at the charging station." },
+    { w: "power cable", pic: "🔌", pos: "noun", kind: "machine", at: "parts", say: "It's a power cable.", ex: "Plug the power cable into the wall." },
+    { w: "light strip", pic: "☀️", pos: "noun", kind: "machine", at: "parts", say: "It's a light strip.", ex: "The light strip glows blue on the robot." },
+    { w: "voice sensor", pic: "🎤", pos: "noun", kind: "machine", at: "parts", say: "It's a voice sensor.", ex: "The robot hears you with a voice sensor." },
+    { w: "smart camera", pic: "📷", pos: "noun", kind: "machine", at: "parts", say: "It's a smart camera.", ex: "The smart camera is the robot's eye." },
+    /* coding – lập trình + AI cơ bản (tây) */
+    { w: "program", pic: "💻", pos: "noun", kind: "thing", at: "coding", say: "It's a program.", ex: "I wrote a program for my robot." },
+    { w: "code block", pic: "🧩", pos: "noun", kind: "thing", at: "coding", say: "It's a code block.", ex: "Drag a code block to the screen." },
+    { w: "loop", pic: "🔁", pos: "noun", kind: "thing", at: "coding", say: "It's a loop.", ex: "A loop does the same thing again and again." },
+    { w: "command", pic: "📢", pos: "noun", kind: "thing", at: "coding", say: "It's a command.", ex: "\"Turn left\" is a command." },
+    { w: "bug", pic: "🐞", pos: "noun", kind: "thing", at: "coding", say: "It's a bug.", ex: "There is a bug in my program." },
+    { w: "sequence", pic: "🔢", pos: "noun", kind: "thing", at: "coding", say: "It's a sequence.", ex: "Put the commands in the right sequence." },
+    { w: "algorithm", pic: "📝", pos: "noun", kind: "thing", at: "coding", say: "It's an algorithm.", ex: "An algorithm is a list of steps." },
+    { w: "chatbot", pic: "💬", pos: "noun", kind: "thing", at: "coding", say: "It's a chatbot.", ex: "The chatbot answers my questions." },
+    { w: "voice assistant", pic: "🗣️", pos: "noun", kind: "thing", at: "coding", say: "It's a voice assistant.", ex: "Ask the voice assistant about the weather." },
+    { w: "touch screen", pic: "📱", pos: "noun", kind: "thing", at: "coding", say: "It's a touch screen.", ex: "I control the robot with a touch screen." },
+    { w: "flowchart", pic: "🔀", pos: "noun", kind: "thing", at: "coding", say: "It's a flowchart.", ex: "The flowchart shows every step." },
+    /* build – lắp ráp (đông) */
+    { w: "robot kit", pic: "🧰", pos: "noun", kind: "tool", at: "build", say: "It's a robot kit.", ex: "We build a robot with this kit." },
+    { w: "multimeter", pic: "🔥", pos: "noun", kind: "tool", at: "build", say: "It's a multimeter.", ex: "A multimeter checks the power." },
+    { w: "tweezers", pic: "🥢", pos: "noun", kind: "tool", at: "build", say: "They are tweezers.", ex: "Use tweezers to hold a tiny part." },
+    { w: "glue gun", pic: "🔫", pos: "noun", kind: "tool", at: "build", say: "It's a glue gun.", ex: "The glue gun is hot. Be careful." },
+    { w: "robot claw", pic: "🦀", pos: "noun", kind: "tool", at: "build", say: "It's a robot claw.", ex: "The robot claw picks up a small ball." },
+    { w: "rubber band", pic: "🌀", pos: "noun", kind: "tool", at: "build", say: "It's a rubber band.", ex: "A rubber band can pull the little car." },
+    { w: "pulley", pic: "⛓️", pos: "noun", kind: "tool", at: "build", say: "It's a pulley.", ex: "A pulley lifts heavy things." },
+    { w: "lever", pic: "🕹️", pos: "noun", kind: "tool", at: "build", say: "It's a lever.", ex: "Push the lever down to lift the box." },
+    { w: "wiring diagram", pic: "📐", pos: "noun", kind: "thing", at: "build", say: "It's a wiring diagram.", ex: "The wiring diagram shows where each wire goes." },
+    { w: "3D printer", pic: "🖨️", pos: "noun", kind: "machine", at: "build", say: "It's a 3D printer.", ex: "The 3D printer makes robot hands." },
+    { w: "wire cutter", pic: "✂️", pos: "noun", kind: "tool", at: "build", say: "It's a wire cutter.", ex: "Use a wire cutter to cut the wire." },
+    /* arena – sân thử robot (giữa) */
+    { w: "remote control", pic: "🎮", pos: "noun", kind: "tool", at: "arena", say: "It's a remote control.", ex: "I drive the robot with a remote control." },
+    { w: "joystick", pic: "🕹️", pos: "noun", kind: "tool", at: "arena", say: "It's a joystick.", ex: "Move the joystick to the left." },
+    { w: "line track", pic: "➰", pos: "noun", kind: "thing", at: "arena", say: "It's a line track.", ex: "The robot follows the black line." },
+    { w: "sumo ring", pic: "⭕", pos: "noun", kind: "thing", at: "arena", say: "It's a sumo ring.", ex: "Two robots push each other in the sumo ring." },
+    { w: "obstacle", pic: "🚧", pos: "noun", kind: "thing", at: "arena", say: "It's an obstacle.", ex: "The robot goes around the obstacle." },
+    { w: "ramp", pic: "📈", pos: "noun", kind: "thing", at: "arena", say: "It's a ramp.", ex: "The robot goes up the ramp." },
+    { w: "finish gate", pic: "🏁", pos: "noun", kind: "thing", at: "arena", say: "It's a finish gate.", ex: "My robot goes through the finish gate first." },
+    { w: "checkpoint", pic: "🚩", pos: "noun", kind: "thing", at: "arena", say: "It's a checkpoint.", ex: "The robot stops at every checkpoint." },
+    { w: "lap timer", pic: "⏱️", pos: "noun", kind: "tool", at: "arena", say: "It's a lap timer.", ex: "The lap timer shows the robot's time." },
+    { w: "points display", pic: "🔢", pos: "noun", kind: "thing", at: "arena", say: "It's a points display.", ex: "Look at the points display. We have ten points." },
+    { w: "robot cup", pic: "🏆", pos: "noun", kind: "thing", at: "arena", say: "It's a robot cup.", ex: "The best robot wins the robot cup." },
+  ],
+  /* ---- (ngăn cách) ----
+     ......
+     ...... */
+  /* ---- 02/12 đợt 5: BOOKSHOP (parts/interiors/bookshop.js) ---- */
+  bookshop: [
+    // shelf – kệ sách tường trái
+    { w: "fairy tale", pic: "🧚", pos: "noun", kind: "book", at: "shelf", say: "It's a fairy tale.", ex: "I read a fairy tale every night." },
+    { w: "comic", pic: "💥", pos: "noun", kind: "book", at: "shelf", say: "It's a comic.", ex: "This comic is funny and colorful." },
+    { w: "poetry book", pic: "🪶", pos: "noun", kind: "book", at: "shelf", say: "It's a poetry book.", ex: "Mom reads a poem from the poetry book." },
+    { w: "coloring book", pic: "🖍️", pos: "noun", kind: "book", at: "shelf", say: "It's a coloring book.", ex: "Open the coloring book and draw." },
+    { w: "activity book", pic: "🧩", pos: "noun", kind: "book", at: "shelf", say: "It's an activity book.", ex: "The activity book has games and puzzles." },
+    { w: "paperback", pic: "📘", pos: "noun", kind: "book", at: "shelf", say: "It's a paperback.", ex: "A paperback is light and cheap." },
+    { w: "hardcover", pic: "📕", pos: "noun", kind: "book", at: "shelf", say: "It's a hardcover.", ex: "The hardcover book is thick and strong." },
+    // reading – góc đọc truyện
+    { w: "reading lamp", pic: "💡", pos: "noun", kind: "thing", at: "reading", say: "It's a reading lamp.", ex: "Turn on the reading lamp, please." },
+    { w: "reading glasses", pic: "👓", pos: "noun", kind: "thing", at: "reading", say: "It's a reading glasses.", ex: "Grandpa needs his reading glasses." },
+    { w: "sticker book", pic: "⭐", pos: "noun", kind: "book", at: "reading", say: "It's a sticker book.", ex: "I put a star in my sticker book." },
+    { w: "bestseller", pic: "🏆", pos: "noun", kind: "book", at: "reading", say: "It's a bestseller.", ex: "This bestseller is on the red table." },
+    // counter – quầy thu ngân
+    { w: "stamp card", pic: "🔖", pos: "noun", kind: "thing", at: "counter", say: "It's a stamp card.", ex: "Get a stamp on your stamp card." },
+    { w: "loyalty card", pic: "💳", pos: "noun", kind: "thing", at: "counter", say: "It's a loyalty card.", ex: "Show your loyalty card to the cashier." },
+    { w: "bookmark holder", pic: "📑", pos: "noun", kind: "thing", at: "counter", say: "It's a bookmark holder.", ex: "Take a bookmark from the bookmark holder." },
+    // stationery – kệ văn phòng phẩm
+    { w: "highlighter", pic: "🖊️", pos: "noun", kind: "tool", at: "stationery", say: "It's a highlighter.", ex: "Use a highlighter for the key words." },
+    { w: "sticky notes", pic: "🗒️", pos: "noun", kind: "tool", at: "stationery", say: "It's a sticky notes.", ex: "Write it on sticky notes." },
+    { w: "glue stick", pic: "🧴", pos: "noun", kind: "tool", at: "stationery", say: "It's a glue stick.", ex: "A glue stick is clean and easy." },
+    { w: "sharpener", pic: "✏️", pos: "noun", kind: "tool", at: "stationery", say: "It's a sharpener.", ex: "My pencil is dull. I need a sharpener." },
+    { w: "notepad", pic: "📝", pos: "noun", kind: "tool", at: "stationery", say: "It's a notepad.", ex: "I write a shopping list on the notepad." },
+    { w: "gel pen", pic: "🖋️", pos: "noun", kind: "tool", at: "stationery", say: "It's a gel pen.", ex: "My gel pen has purple ink." },
+    { w: "binder", pic: "📒", pos: "noun", kind: "tool", at: "stationery", say: "It's a binder.", ex: "Put your papers in the binder." },
+    { w: "planner", pic: "🗓️", pos: "noun", kind: "tool", at: "stationery", say: "It's a planner.", ex: "My planner shows my homework." },
+    // art – đồ vẽ & viết
+    { w: "crayons", pic: "🖍️", pos: "noun", kind: "tool", at: "art", say: "It's a crayons.", ex: "The crayons come in twelve colors." },
+    { w: "watercolors", pic: "🎨", pos: "noun", kind: "tool", at: "art", say: "It's a watercolors.", ex: "Paint a rainbow with watercolors." },
+    { w: "fountain pen", pic: "✒️", pos: "noun", kind: "tool", at: "art", say: "It's a fountain pen.", ex: "The fountain pen writes with blue ink." },
+    { w: "diary", pic: "📔", pos: "noun", kind: "book", at: "art", say: "It's a diary.", ex: "I keep a diary under my pillow." }
+  ],
+  /* ---- (ngăn cách) ----
+     ......
+     ...... */
+  /* ---- 02/12 đợt 5: TOY STORE (parts/interiors/toystore.js) ---- */
+  toystore: [
+    // shelf – kệ đồ chơi
+    { w: "jigsaw puzzle", pic: "🧩", pos: "noun", kind: "toy", at: "shelf", say: "It's a jigsaw puzzle.", ex: "The jigsaw puzzle has a hundred pieces." },
+    { w: "yo-yo", pic: "🪀", pos: "noun", kind: "toy", at: "shelf", say: "It's a yo-yo.", ex: "The yo-yo goes up and down." },
+    { w: "spinning top", pic: "🌀", pos: "noun", kind: "toy", at: "shelf", say: "It's a spinning top.", ex: "Spin the spinning top on the floor." },
+    { w: "marbles", pic: "🔮", pos: "noun", kind: "toy", at: "shelf", say: "It's a marbles.", ex: "I have ten blue marbles." },
+    { w: "rubber duck", pic: "🦆", pos: "noun", kind: "toy", at: "shelf", say: "It's a rubber duck.", ex: "A rubber duck floats in the bath." },
+    { w: "music box", pic: "🎶", pos: "noun", kind: "toy", at: "shelf", say: "It's a music box.", ex: "The music box plays a soft song." },
+    { w: "xylophone", pic: "🎼", pos: "noun", kind: "toy", at: "shelf", say: "It's a xylophone.", ex: "Hit the xylophone with two sticks." },
+    // plush – khu thú bông
+    { w: "stuffed rabbit", pic: "🐰", pos: "noun", kind: "toy", at: "plush", say: "It's a stuffed rabbit.", ex: "The stuffed rabbit has long soft ears." },
+    { w: "stuffed cat", pic: "🐱", pos: "noun", kind: "toy", at: "plush", say: "It's a stuffed cat.", ex: "I sleep with my stuffed cat." },
+    { w: "stuffed elephant", pic: "🐘", pos: "noun", kind: "toy", at: "plush", say: "It's a stuffed elephant.", ex: "The stuffed elephant is as big as a pillow." },
+    { w: "stuffed giraffe", pic: "🦒", pos: "noun", kind: "toy", at: "plush", say: "It's a stuffed giraffe.", ex: "The stuffed giraffe has a long neck." },
+    { w: "stuffed panda", pic: "🐼", pos: "noun", kind: "toy", at: "plush", say: "It's a stuffed panda.", ex: "The stuffed panda is black and white." },
+    // blocks – khu xếp hình
+    { w: "play dough", pic: "🟣", pos: "noun", kind: "toy", at: "blocks", say: "It's a play dough.", ex: "We make animals with play dough." },
+    { w: "dominoes", pic: "🎲", pos: "noun", kind: "toy", at: "blocks", say: "It's a dominoes.", ex: "Line up the dominoes and push one." },
+    { w: "toy castle", pic: "🏰", pos: "noun", kind: "toy", at: "blocks", say: "It's a toy castle.", ex: "The toy castle has two tall towers." },
+    { w: "dollhouse", pic: "🏠", pos: "noun", kind: "toy", at: "blocks", say: "It's a dollhouse.", ex: "The dollhouse has tiny chairs and beds." },
+    { w: "magic cube", pic: "🧊", pos: "noun", kind: "toy", at: "blocks", say: "It's a magic cube.", ex: "Turn the magic cube to match the colors." },
+    // active – đồ chơi vận động
+    { w: "hula hoop", pic: "⭕", pos: "noun", kind: "toy", at: "active", say: "It's a hula hoop.", ex: "I spin the hula hoop around my waist." },
+    { w: "bouncy ball", pic: "🏀", pos: "noun", kind: "toy", at: "active", say: "It's a bouncy ball.", ex: "The bouncy ball goes very high." },
+    { w: "frisbee", pic: "🥏", pos: "noun", kind: "toy", at: "active", say: "It's a frisbee.", ex: "Throw the frisbee to your friend." },
+    { w: "bubble wand", pic: "🫧", pos: "noun", kind: "toy", at: "active", say: "It's a bubble wand.", ex: "Blow through the bubble wand." },
+    { w: "water gun", pic: "🔫", pos: "noun", kind: "toy", at: "active", say: "It's a water gun.", ex: "A water gun is fun on a hot day." },
+    // train – khu tàu hoả & xe
+    { w: "toy bus", pic: "🚌", pos: "noun", kind: "toy", at: "train", say: "It's a toy bus.", ex: "The toy bus is yellow and long." },
+    { w: "toy helicopter", pic: "🚁", pos: "noun", kind: "toy", at: "train", say: "It's a toy helicopter.", ex: "The toy helicopter has a red propeller." },
+    { w: "toy fire truck", pic: "🚒", pos: "noun", kind: "toy", at: "train", say: "It's a toy fire truck.", ex: "The toy fire truck has a tall ladder." },
+    { w: "toy rocket", pic: "🚀", pos: "noun", kind: "toy", at: "train", say: "It's a toy rocket.", ex: "The toy rocket flies to the moon." }
+  ],
+  /* ---- (ngăn cách) ----
+     ......
+     ...... */
+  /* ---- 02/12 đợt 5: GIFT SHOP (parts/interiors/giftshop.js) ---- */
+  giftshop: [
+    // wrap – quầy giấy gói
+    { w: "wrapping paper", pic: "🎁", pos: "noun", kind: "thing", at: "wrap", say: "It's a wrapping paper.", ex: "Wrap the present in wrapping paper." },
+    { w: "ribbon", pic: "🎀", pos: "noun", kind: "thing", at: "wrap", say: "It's a ribbon.", ex: "Tie a red ribbon around the box." },
+    { w: "gift box", pic: "📦", pos: "noun", kind: "thing", at: "wrap", say: "It's a gift box.", ex: "Put the watch in a small gift box." },
+    { w: "gift bag", pic: "🛍️", pos: "noun", kind: "thing", at: "wrap", say: "It's a gift bag.", ex: "The gift bag has two handles." },
+    { w: "bow", pic: "🎀", pos: "noun", kind: "thing", at: "wrap", say: "It's a bow.", ex: "Put a big bow on top." },
+    { w: "tissue paper", pic: "📄", pos: "noun", kind: "thing", at: "wrap", say: "It's a tissue paper.", ex: "Put pink tissue paper inside the bag." },
+    { w: "gift tag", pic: "🏷️", pos: "noun", kind: "thing", at: "wrap", say: "It's a gift tag.", ex: "Write your name on the gift tag." },
+    // cards – kệ thiệp
+    { w: "greeting card", pic: "💌", pos: "noun", kind: "thing", at: "cards", say: "It's a greeting card.", ex: "I made a greeting card for Mom." },
+    { w: "gift card", pic: "💳", pos: "noun", kind: "thing", at: "cards", say: "It's a gift card.", ex: "A gift card is a good present." },
+    { w: "thank-you card", pic: "🙏", pos: "noun", kind: "thing", at: "cards", say: "It's a thank-you card.", ex: "Send a thank-you card to your teacher." },
+    { w: "sticker", pic: "🌟", pos: "noun", kind: "thing", at: "cards", say: "It's a sticker.", ex: "Put a sticker on the card." },
+    // party – góc tiệc
+    { w: "party hat", pic: "🥳", pos: "noun", kind: "thing", at: "party", say: "It's a party hat.", ex: "Wear a party hat at the party." },
+    { w: "balloon", pic: "🎈", pos: "noun", kind: "thing", at: "party", say: "It's a balloon.", ex: "The balloon is red and round." },
+    { w: "streamer", pic: "🎊", pos: "noun", kind: "thing", at: "party", say: "It's a streamer.", ex: "Hang a streamer on the wall." },
+    { w: "confetti", pic: "🎉", pos: "noun", kind: "thing", at: "party", say: "It's a confetti.", ex: "Throw confetti in the air!" },
+    // souvenir – đồ lưu niệm Việt Nam
+    { w: "bamboo flute", pic: "🎵", pos: "noun", kind: "thing", at: "souvenir", say: "It's a bamboo flute.", ex: "The bamboo flute makes a sweet sound." },
+    { w: "lacquer box", pic: "🧧", pos: "noun", kind: "thing", at: "souvenir", say: "It's a lacquer box.", ex: "The lacquer box is red and shiny." },
+    { w: "water puppet", pic: "🎎", pos: "noun", kind: "thing", at: "souvenir", say: "It's a water puppet.", ex: "The water puppet dances on the pond." },
+    { w: "paper crane", pic: "🕊️", pos: "noun", kind: "thing", at: "souvenir", say: "It's a paper crane.", ex: "Fold a paper crane for good luck." },
+    { w: "pottery bowl", pic: "🍲", pos: "noun", kind: "thing", at: "souvenir", say: "It's a pottery bowl.", ex: "The pottery bowl is handmade." },
+    // jewelry – quầy trang sức
+    { w: "bracelet", pic: "📿", pos: "noun", kind: "thing", at: "jewelry", say: "It's a bracelet.", ex: "She wears a silver bracelet." },
+    { w: "necklace", pic: "💎", pos: "noun", kind: "thing", at: "jewelry", say: "It's a necklace.", ex: "The necklace has a small heart." },
+    { w: "jewelry box", pic: "💍", pos: "noun", kind: "thing", at: "jewelry", say: "It's a jewelry box.", ex: "Keep your rings in a jewelry box." },
+    // basket – quầy quà tặng
+    { w: "gift basket", pic: "🧺", pos: "noun", kind: "thing", at: "basket", say: "It's a gift basket.", ex: "The gift basket has fruit and tea." },
+    { w: "bouquet", pic: "💐", pos: "noun", kind: "thing", at: "basket", say: "It's a bouquet.", ex: "I bought a bouquet for my teacher." },
+    { w: "perfume", pic: "🧴", pos: "noun", kind: "thing", at: "basket", say: "It's a perfume.", ex: "The perfume smells like flowers." }
   ]
 };

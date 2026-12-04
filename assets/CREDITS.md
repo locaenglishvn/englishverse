@@ -49,3 +49,7 @@ Cối xay gió, đống rơm, bí ngô, người tuyết: ảnh do dự án tạ
 ## Hiệu ứng chiêu dạng chuỗi ảnh (`assets/fx/fx.webp`) – CC0
 Gộp 8 hiệu ứng (lưới 8 × 8 ô 128 px) từ OpenGameArt, tác giả **Cethiel**, CC0: Weapon Slash Effect (bản Fire + Classic), Arcane Magic Effect, Water Magic Effect, Light Magic Effect.
 https://opengameart.org/content/weapon-slash-effect · /arcane-magic-effect · /water-magic-effect · /light-magic-effect
+
+## Ảnh thẻ từ vựng (assets/cards/photos/) – 02/12
+Ảnh thật đã xoá nền (chỉ dùng ảnh CC0 / CC BY / CC BY-SA). Tác giả + giấy phép + link gốc từng ảnh: `assets/cards/photos/CREDITS.json`.
+Nguồn: iNaturalist (cộng đồng quan sát thiên nhiên), Wikimedia Commons. Ảnh CC BY-SA sau khi xoá nền vẫn theo giấy phép CC BY-SA.

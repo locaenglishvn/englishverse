@@ -1,0 +1,28 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sửa icon sai nghĩa</title>
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--ink:#222;--mut:#6b6b6b}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1d22;--card:#2a2c33;--ink:#eee;--mut:#a8a8a8}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif;padding:16px}
+h1{font-size:20px;margin:0 0 4px}p{margin:4px 0 12px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.c{background:var(--card);border-radius:16px;padding:10px;text-align:center;box-shadow:0 1px 4px #0002}
+.pair{display:flex;align-items:center;justify-content:center;gap:6px}
+.old,.new{width:64px;height:64px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:46px}
+.old{opacity:.85;position:relative}.old:after{content:"✕";position:absolute;right:-2px;top:-6px;font-size:16px;color:#e03131;font-weight:900}
+.new img{width:64px;height:64px}.ar{color:var(--mut);font-size:18px}
+.w{font-weight:800;margin-top:6px}.pl{color:var(--mut);font-size:12px}
+.big{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 16px}.big img{width:96px;height:96px;background:#fff;border-radius:14px}
+</style></head><body>
+<h1>🎨 Sửa icon sai nghĩa – bản thử</h1>
+<p>Bên trái: emoji đang dùng (sai nghĩa). Bên phải: icon vẽ mới theo kiểu emoji (màu chuyển, ánh bóng, viền mảnh cùng màu). Emoji đúng giữ nguyên.</p>
+<div id="g" class="grid"></div>
+<script>window.module=undefined;</script>
+<script src="../../places.js"></script>
+<script src="../../parts/ui/icons.js"></script>
+<script>
+const where={};for(const p in VOCAB)VOCAB[p].forEach(v=>{(where[v.w]=where[v.w]||[]).push([p,v.pic])});
+const url=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
+const items=Object.keys(ICONS).map(w=>[w,(where[w]||[[ '?','?']])]).concat(Object.keys(ICON_SWAP).map(w=>[w,where[w]||[['?','?']],ICON_SWAP[w]]));
+document.getElementById('g').innerHTML=items.map(([w,ws,sw])=>`<div class="c"><div class="pair"><div class="old">${ws[0][1]}</div><span class="ar">→</span><div class="new">${sw?sw:`<img src="${url(ICONS[w])}">`}</div></div><div class="w">${w}</div><div class="pl">${ws.map(x=>x[0]).join(', ')}${sw?' · đổi emoji':''}</div></div>`).join('');
+</script></body></html>

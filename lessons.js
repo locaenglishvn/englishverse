@@ -1171,7 +1171,7 @@ const LESSONS = [
   ]
 },
 {
-  name: "Coach Kai – Coach", color: 0xe03131, x: 0, z: -94,
+  name: "Coach Kai – Coach", color: 0xe03131, x: 7, z: -83.6,   // 02/12 đợt 5: đứng trước cửa Mega Stadium
   steps: [
     { say: "Hey! Before we play, we need to warm up. Are you ready?",
       card: { w: "warm up", pic: "🤸", ex: "Let’s warm up before we play." },
@@ -4721,5 +4721,675 @@ const LESSONS = [
   ]
 },
 /* ===== hết NPC Heart & Mind ===== */
+
+
+/* ===== 02/12 đợt 5: NPC MEGA STADIUM (place: "stadium") – thêm ngay dưới dòng này ===== */
+{
+  name: "Marco – Referee", color: 0x212529, place: "stadium", x: 3.8, z: 16.0,
+  steps: [
+    { say: "Hello! I am the referee. Are you ready to play?",
+      card: { w: "I’m ready.", pic: "👍", ex: "I’m ready to play the game." },
+      choices: [
+        { t: "Yes, I’m ready!", ok: true, fb: "Let’s play! +10" },
+        { t: "Yes, I ready.", ok: false, fb: "Cần “am”: “I’m ready.”" },
+        { t: "No, I am a ball.", ok: false, fb: "Haha! Say “Yes, I’m ready!”" } ] },
+    { say: "Remember the rules. Can you carry the ball in your hands in football?",
+      q: { w: "Can you …?", pic: "❓", ex: "Can you carry the ball in your hands?" },
+      card: { w: "No, I can’t.", pic: "🚫", ex: "No, I can’t. Only the goalkeeper can." },
+      choices: [
+        { t: "No, I can’t.", ok: true, fb: "Right! Only the goalkeeper can. +10" },
+        { t: "Yes, I can carry.", ok: false, fb: "In football, players use their feet, not their hands." },
+        { t: "No, I am not.", ok: false, fb: "Hỏi “Can you…?” thì trả lời “No, I can’t.”" } ] },
+    { say: "Good game, everyone! Now shake hands.",
+      card: { w: "Good game!", pic: "🤝", ex: "Good game! Thank you." },
+      choices: [
+        { t: "Good game! Thank you.", ok: true, fb: "Fair play! +10" },
+        { t: "I win. You lose.", ok: false, fb: "That isn’t kind. Say “Good game!”" },
+        { t: "Game good you.", ok: false, fb: "Thứ tự: “Good game!”" } ] }
+  ]
+},
+{
+  name: "Lina – Swimming Coach", color: 0x1c7ed6, place: "stadium", x: -24.0, z: 1.2,
+  steps: [
+    { say: "Hi! Welcome to the pool. Can you swim?",
+      card: { w: "Can you swim?", pic: "🏊", ex: "Can you swim? Yes, I can." },
+      choices: [
+        { t: "Yes, I can swim.", ok: true, fb: "Great! +10" },
+        { t: "Yes, I can swimming.", ok: false, fb: "Sau “can” dùng động từ nguyên mẫu: “I can swim.”" },
+        { t: "Yes, I swim can.", ok: false, fb: "Thứ tự: “I can swim.”" } ] },
+    { say: "Safety first! Do not run near the pool. It is slippery.",
+      card: { w: "Don’t run!", pic: "🚫", ex: "Don’t run near the pool." },
+      choices: [
+        { t: "OK, I will walk slowly.", ok: true, fb: "Good and safe! +10" },
+        { t: "No, I will run fast.", ok: false, fb: "That is not safe. Walk slowly." },
+        { t: "OK, I will walks slowly.", ok: false, fb: "Sau “will” dùng “walk”: “I will walk slowly.”" } ] },
+    { say: "How often do you swim?",
+      q: { w: "How often …?", pic: "❓", ex: "How often do you swim?" },
+      card: { w: "twice a week", pic: "📅", ex: "I swim twice a week." },
+      choices: [
+        { t: "I swim twice a week.", ok: true, fb: "Nice habit! +10" },
+        { t: "I swims twice a week.", ok: false, fb: "Chủ ngữ “I” thì “swim”, không có “s”." },
+        { t: "Twice a week swim I.", ok: false, fb: "Thứ tự: “I swim twice a week.”" } ] }
+  ]
+},
+{
+  name: "Gabe – Goalkeeper", color: 0x2f9e44, place: "stadium", x: 14.0, z: -23.0,
+  steps: [
+    { say: "Hi! I’m the goalkeeper. What do I do?",
+      q: { w: "What do I do?", pic: "❓", ex: "What do I do? You stop the ball." },
+      card: { w: "You stop the ball.", pic: "🧤", ex: "The goalkeeper stops the ball." },
+      choices: [
+        { t: "You stop the ball.", ok: true, fb: "Yes! Safe hands! +10" },
+        { t: "You stops the ball.", ok: false, fb: "Với “you” dùng “stop”, không có “s”." },
+        { t: "You stop the goal.", ok: false, fb: "You stop the ball, not the goal." } ] },
+    { say: "Now you try. Can you shoot the ball into the goal?",
+      card: { w: "Can you shoot?", pic: "⚽", ex: "Yes, I can shoot with my left foot." },
+      choices: [
+        { t: "Yes, I can shoot!", ok: true, fb: "Go for it! +10" },
+        { t: "Yes, I shoot can.", ok: false, fb: "Thứ tự: “I can shoot.”" },
+        { t: "No, I am shoot.", ok: false, fb: "Say “Yes, I can shoot!”" } ] },
+    { say: "Great shot! Let’s play again tomorrow.",
+      card: { w: "See you tomorrow.", pic: "👋", ex: "See you tomorrow at the stadium." },
+      choices: [
+        { t: "See you tomorrow!", ok: true, fb: "Bye! +10" },
+        { t: "See you yesterday.", ok: false, fb: "Yesterday = hôm qua. Tomorrow = ngày mai." },
+        { t: "Tomorrow see you.", ok: false, fb: "Thứ tự: “See you tomorrow.”" } ] }
+  ]
+},
+{
+  name: "Jordan – Basketball Player", color: 0xf76707, place: "stadium", x: 28.0, z: 10.5,
+  steps: [
+    { say: "Hey! What sport do you like?",
+      q: { w: "What sport …?", pic: "❓", ex: "What sport do you like?" },
+      card: { w: "I like basketball.", pic: "🏀", ex: "I like basketball. It is fun." },
+      choices: [
+        { t: "I like basketball.", ok: true, fb: "Me too! +10" },
+        { t: "I likes basketball.", ok: false, fb: "Chủ ngữ “I” thì “like”, không có “s”." },
+        { t: "Basketball like I.", ok: false, fb: "Thứ tự: “I like basketball.”" } ] },
+    { say: "I play every day. When do you play?",
+      card: { w: "on Sundays", pic: "📅", ex: "I play basketball on Sundays." },
+      choices: [
+        { t: "I play on Sundays.", ok: true, fb: "Cool! +10" },
+        { t: "I plays on Sundays.", ok: false, fb: "Chủ ngữ “I” thì “play”." },
+        { t: "I play in Sundays.", ok: false, fb: "Dùng “on” với thứ trong tuần: “on Sundays”." } ] },
+    { say: "Let’s shoot some hoops! Can you pass me the ball?",
+      card: { w: "Pass me the ball.", pic: "🏀", ex: "Pass me the ball, please." },
+      choices: [
+        { t: "Sure! Here you are.", ok: true, fb: "Nice pass! +10" },
+        { t: "Sure! Here you is.", ok: false, fb: "Dùng “Here you are.”" },
+        { t: "No pass ball.", ok: false, fb: "Be kind: “Sure! Here you are.”" } ] }
+  ]
+},
+{
+  name: "Sam – Commentator", color: 0x7048e8, place: "stadium", x: 36.5, z: -3.2, minLv: 5,
+  steps: [
+    { say: "Welcome, everyone! The game is exciting. Who is winning now?",
+      q: { w: "Who is winning?", pic: "❓", ex: "Who is winning? The blue team is." },
+      card: { w: "The blue team is winning.", pic: "📣", ex: "The blue team is winning now." },
+      choices: [
+        { t: "The blue team is winning.", ok: true, fb: "Right! +10" },
+        { t: "The blue team winning.", ok: false, fb: "Thiếu “is”: “The blue team is winning.”" },
+        { t: "The blue team win is.", ok: false, fb: "Thứ tự: “is winning”." } ] },
+    { say: "What is the score?",
+      card: { w: "The score is two to one.", pic: "📟", ex: "The score is two to one." },
+      choices: [
+        { t: "The score is two to one.", ok: true, fb: "Correct! +10" },
+        { t: "The score are two to one.", ok: false, fb: "“Score” là số ít: “The score is…”" },
+        { t: "Score the is two.", ok: false, fb: "Thứ tự: “The score is two to one.”" } ] },
+    { say: "What a goal! How do you feel?",
+      q: { w: "How do you feel?", pic: "❓", ex: "How do you feel? I feel happy." },
+      card: { w: "I’m so excited!", pic: "🤩", ex: "I’m so excited about this game!" },
+      choices: [
+        { t: "I’m so excited!", ok: true, fb: "Me too! +10" },
+        { t: "I’m so excite!", ok: false, fb: "Cảm xúc dùng “excited”." },
+        { t: "I excited so.", ok: false, fb: "Thứ tự: “I’m so excited!”" } ] }
+  ]
+},
+{
+  name: "Fiona – Fan", color: 0xe03131, place: "stadium", x: -33.0, z: -30.0,
+  steps: [
+    { say: "Go team, go! Which team do you like?",
+      q: { w: "Which team …?", pic: "❓", ex: "Which team do you like?" },
+      card: { w: "I like the blue team.", pic: "💙", ex: "I like the blue team." },
+      choices: [
+        { t: "I like the blue team.", ok: true, fb: "Go blue! +10" },
+        { t: "I likes the blue team.", ok: false, fb: "Chủ ngữ “I” thì “like”." },
+        { t: "I like blue the team.", ok: false, fb: "Thứ tự: “the blue team”." } ] },
+    { say: "Cheer with me! What do we shout?",
+      card: { w: "Come on, team!", pic: "📣", ex: "Come on, team! You can do it!" },
+      choices: [
+        { t: "Come on, team!", ok: true, fb: "Louder! +10" },
+        { t: "Go to bed, team!", ok: false, fb: "Haha! We cheer: “Come on, team!”" },
+        { t: "Come on, teams is!", ok: false, fb: "Say “Come on, team!”" } ] },
+    { say: "Shouting is hard work! Do you want some water?",
+      card: { w: "I’m thirsty.", pic: "💧", ex: "Yes, please. I’m thirsty." },
+      choices: [
+        { t: "Yes, please. I’m thirsty.", ok: true, fb: "Here you are! +10" },
+        { t: "Yes, please. I thirsty.", ok: false, fb: "Cần “am”: “I’m thirsty.”" },
+        { t: "No, please. I am water.", ok: false, fb: "Say “Yes, please. I’m thirsty.”" } ] }
+  ]
+},
+{
+  name: "Mia – Sprinter", color: 0xfab005, place: "stadium", x: -7.0, z: -11.0,
+  steps: [
+    { say: "Hi! I run the 100 metres. Can you run fast?",
+      card: { w: "I can run fast.", pic: "🏃", ex: "I can run very fast." },
+      choices: [
+        { t: "Yes, I can run fast.", ok: true, fb: "Awesome! +10" },
+        { t: "Yes, I can running fast.", ok: false, fb: "Sau “can” dùng “run”." },
+        { t: "Yes, I run can fast.", ok: false, fb: "Thứ tự: “I can run fast.”" } ] },
+    { say: "Before we run, we must stretch. What do we stretch?",
+      card: { w: "stretch", pic: "🧘", ex: "We stretch our legs before we run." },
+      choices: [
+        { t: "We stretch our legs.", ok: true, fb: "Good! No pain, no gain. +10" },
+        { t: "We eat our legs.", ok: false, fb: "Haha! We stretch our legs." },
+        { t: "We stretchs our legs.", ok: false, fb: "Chủ ngữ “we” thì “stretch”." } ] },
+    { say: "Race you to the finish line! Who is faster, you or me?",
+      card: { w: "faster than", pic: "💨", ex: "You are faster than me." },
+      choices: [
+        { t: "You are faster than me.", ok: true, fb: "Hehe, thank you! +10" },
+        { t: "You are fast than me.", ok: false, fb: "So sánh hơn: “faster than”." },
+        { t: "You faster are me.", ok: false, fb: "Thứ tự: “You are faster than me.”" } ] }
+  ]
+},
+{
+  name: "Tom – Gym Trainer", color: 0x343a40, place: "stadium", x: -26.5, z: 34.8,
+  steps: [
+    { say: "Welcome to the gym! Do you exercise every day?",
+      card: { w: "I exercise every day.", pic: "💪", ex: "I exercise every day to stay healthy." },
+      choices: [
+        { t: "I exercise every day.", ok: true, fb: "Great! +10" },
+        { t: "I exercises every day.", ok: false, fb: "Chủ ngữ “I” thì “exercise”." },
+        { t: "I am exercise every day.", ok: false, fb: "Không cần “am”: “I exercise.”" } ] },
+    { say: "How many push-ups can you do?",
+      q: { w: "How many …?", pic: "❓", ex: "How many push-ups can you do?" },
+      card: { w: "I can do ten.", pic: "🔟", ex: "I can do ten push-ups." },
+      choices: [
+        { t: "I can do ten push-ups.", ok: true, fb: "Strong! +10" },
+        { t: "I can does ten push-ups.", ok: false, fb: "Sau “can” dùng “do”." },
+        { t: "I can do push-ups ten.", ok: false, fb: "Số đứng trước: “ten push-ups”." } ] },
+    { say: "Good! Now drink water and rest. It’s good for your body.",
+      card: { w: "Drink water.", pic: "💧", ex: "Drink water after exercise." },
+      choices: [
+        { t: "OK, I will drink water.", ok: true, fb: "Healthy! +10" },
+        { t: "OK, I will drinks water.", ok: false, fb: "Sau “will” dùng “drink”." },
+        { t: "OK, I will eat water.", ok: false, fb: "We drink water!" } ] }
+  ]
+},
+{
+  name: "Yuki – Judo Teacher", color: 0xf8f9fa, place: "stadium", x: 39.2, z: 13.8, minLv: 5,
+  steps: [
+    { say: "Hello! In judo, we bow first to say thank you. Do you bow to your teacher?",
+      card: { w: "bow", pic: "🙇", ex: "We bow to our teacher." },
+      choices: [
+        { t: "Yes, I bow to my teacher.", ok: true, fb: "Respect! +10" },
+        { t: "Yes, I bows to my teacher.", ok: false, fb: "Chủ ngữ “I” thì “bow”." },
+        { t: "Yes, I bow at my teacher.", ok: false, fb: "Dùng “to”: “bow to my teacher”." } ] },
+    { say: "Are you strong?",
+      card: { w: "not very strong", pic: "💪", ex: "I’m not very strong yet." },
+      choices: [
+        { t: "No, I’m not very strong yet.", ok: true, fb: "You will be! +10" },
+        { t: "No, I not strong.", ok: false, fb: "Phủ định với “be”: “I’m not strong.”" },
+        { t: "Yes, I am a table.", ok: false, fb: "Haha! Say “No, I’m not very strong yet.”" } ] },
+    { say: "Practise every day, and you will get better.",
+      card: { w: "practice makes perfect", pic: "🥋", ex: "Practice makes perfect." },
+      choices: [
+        { t: "I will practise every day.", ok: true, fb: "Well done! +10" },
+        { t: "I will practises every day.", ok: false, fb: "Sau “will” dùng “practise”." },
+        { t: "I practise will every day.", ok: false, fb: "Thứ tự: “I will practise.”" } ] }
+  ]
+},
+{
+  name: "Leo – Lifeguard", color: 0xe8590c, place: "stadium", x: -38.5, z: 17.4,
+  steps: [
+    { say: "Stop! Is it safe to swim alone?",
+      card: { w: "It isn’t safe.", pic: "⚠️", ex: "No, it isn’t safe to swim alone." },
+      choices: [
+        { t: "No, it isn’t safe.", ok: true, fb: "Always swim with a friend. +10" },
+        { t: "Yes, it’s safe alone.", ok: false, fb: "Never swim alone!" },
+        { t: "No, it isn’t safes.", ok: false, fb: "Dùng tính từ “safe”, không thêm “s”." } ] },
+    { say: "If a friend needs help in the water, what do you shout?",
+      card: { w: "Help!", pic: "🆘", ex: "Help! My friend needs help!" },
+      choices: [
+        { t: "I shout “Help!”", ok: true, fb: "And tell me fast! +10" },
+        { t: "I shout “Hello!”", ok: false, fb: "“Hello” is not for danger. Shout “Help!”" },
+        { t: "I shouts “Help!”", ok: false, fb: "Chủ ngữ “I” thì “shout”." } ] },
+    { say: "Good! One more rule. What do you do before you swim?",
+      q: { w: "What do you do …?", pic: "❓", ex: "What do you do before you swim?" },
+      card: { w: "Take a shower.", pic: "🚿", ex: "I take a shower before I swim." },
+      choices: [
+        { t: "I take a shower first.", ok: true, fb: "Clean and safe! +10" },
+        { t: "I takes a shower first.", ok: false, fb: "Chủ ngữ “I” thì “take”." },
+        { t: "I take a dinner first.", ok: false, fb: "Haha! Before we swim, we take a shower." } ] }
+  ]
+},
+{
+  name: "Ava – Archery Coach", color: 0x2b8a3e, place: "stadium", x: 28.5, z: 39.5,
+  steps: [
+    { say: "Hello! Look at the target. What colour is the middle?",
+      q: { w: "What colour …?", pic: "❓", ex: "What colour is the middle?" },
+      card: { w: "It’s gold.", pic: "🟡", ex: "The middle is gold." },
+      choices: [
+        { t: "It’s gold.", ok: true, fb: "Yes! Aim for the gold. +10" },
+        { t: "It gold.", ok: false, fb: "Thiếu “is”: “It’s gold.”" },
+        { t: "They are gold.", ok: false, fb: "“The middle” là số ít: “It’s gold.”" } ] },
+    { say: "Archery is not easy. Is it easy or difficult for you?",
+      card: { w: "difficult, but fun", pic: "😅", ex: "It’s difficult, but fun!" },
+      choices: [
+        { t: "It’s difficult, but fun!", ok: true, fb: "Keep trying! +10" },
+        { t: "It difficult, but fun.", ok: false, fb: "Thiếu “is”: “It’s difficult.”" },
+        { t: "It’s difficult, but funs.", ok: false, fb: "“Fun” không thêm “s”." } ] },
+    { say: "Nice shot! You hit the target! How many points do you get?",
+      card: { w: "ten points", pic: "🎯", ex: "I get ten points!" },
+      choices: [
+        { t: "I get ten points!", ok: true, fb: "Bullseye! +10" },
+        { t: "I gets ten points!", ok: false, fb: "Chủ ngữ “I” thì “get”." },
+        { t: "I get ten point.", ok: false, fb: "Số nhiều: “ten points”." } ] }
+  ]
+},
+/* ===== hết NPC MEGA STADIUM ===== */
+
+
+/* ===== 02/12 đợt 5: NPC ROBOTICS LAB (place: "robotics") – thêm ngay dưới dòng này ===== */
+{
+  name: "Dr. Mira – Robot Engineer", color: 0x364fc7, place: "robotics", x: -8.5, z: 20.5,
+  steps: [
+    { say: "Welcome to the Robotics Lab! Look at our robots. What can this robot do?",
+      q: { w: "What can it do?", pic: "❓", ex: "What can your robot do?" },
+      card: { w: "It can walk and talk.", pic: "🤖", ex: "My robot can walk and talk." },
+      choices: [
+        { t: "It can walk and talk.", ok: true, fb: "Yes! Robots can do many things. +10" },
+        { t: "It can to walk and talk.", ok: false, fb: "Sau “can” dùng động từ nguyên mẫu, không có “to”: “It can walk.”" },
+        { t: "It cans walk and talk.", ok: false, fb: "“Can” không thêm -s: “It can walk.”" } ] },
+    { say: "Our robot dog is very friendly. Can it jump?",
+      card: { w: "Yes, it can jump.", pic: "🐕", ex: "Yes, it can jump and run." },
+      choices: [
+        { t: "Yes, it can jump.", ok: true, fb: "Right! It jumps very high. +10" },
+        { t: "Yes, it jumps can.", ok: false, fb: "Thứ tự: “Yes, it can jump.”" },
+        { t: "Yes, it is can.", ok: false, fb: "Không dùng “is” với “can”: “Yes, it can.”" } ] },
+    { say: "Robots are helpers. How do they help people?",
+      card: { w: "Robots help people.", pic: "🤝", ex: "Robots help people at home and at work." },
+      choices: [
+        { t: "Robots help people.", ok: true, fb: "Great! They clean, carry and teach. +10" },
+        { t: "Robots helps people.", ok: false, fb: "“Robots” là số nhiều nên dùng “help”, không thêm -s." },
+        { t: "Robots help to people.", ok: false, fb: "Sau “help” không cần “to”: “help people”." } ] }
+  ]
+},
+{
+  name: "Ms. Pixel – Coding Teacher", color: 0x7048e8, place: "robotics", x: -16, z: 6.5,
+  steps: [
+    { say: "Hello! In coding, we give the robot a command. How do you make it go ahead?",
+      q: { w: "What is a command?", pic: "❓", ex: "What is a command? It tells the robot what to do." },
+      card: { w: "Move forward!", pic: "⬆️", ex: "Move forward three steps!" },
+      choices: [
+        { t: "Move forward!", ok: true, fb: "Perfect! A command starts with a verb. +10" },
+        { t: "Forward move!", ok: false, fb: "Lệnh bắt đầu bằng động từ: “Move forward!”" },
+        { t: "Moving forward!", ok: false, fb: "Dùng động từ nguyên mẫu: “Move forward!”" } ] },
+    { say: "Good! Now the robot is at the wall. What command do you give?",
+      card: { w: "Turn left!", pic: "↰", ex: "Turn left at the wall." },
+      choices: [
+        { t: "Turn left!", ok: true, fb: "Yes! Now it can go on. +10" },
+        { t: "Turn to left!", ok: false, fb: "Nói “Turn left!”, không có “to”." },
+        { t: "Left turn!", ok: false, fb: "Động từ đứng trước: “Turn left!”" } ] },
+    { say: "Oh no! Our program has a bug. The robot does not stop. What do we do?",
+      q: { w: "What do we do?", pic: "❓", ex: "What do we do with a bug?" },
+      card: { w: "Let's fix the bug.", pic: "🐞", ex: "Let's fix the bug in the program." },
+      choices: [
+        { t: "Let's fix the bug.", ok: true, fb: "Good team! The robot stops now. +10" },
+        { t: "Let's fixing the bug.", ok: false, fb: "Sau “Let's” dùng động từ nguyên mẫu: “Let's fix”." },
+        { t: "Let's to fix the bug.", ok: false, fb: "Sau “Let's” không có “to”." } ] }
+  ]
+},
+{
+  name: "Ken – Young Racer", color: 0x12b886, place: "robotics", x: 8, z: 19.5,
+  steps: [
+    { say: "Hi! I race my robot on the line track. Do you like robots?",
+      q: { w: "Do you like …?", pic: "❓", ex: "Do you like robots?" },
+      card: { w: "I like robots.", pic: "🤖", ex: "I like robots very much." },
+      choices: [
+        { t: "I like robots.", ok: true, fb: "Me too! Robots are cool. +10" },
+        { t: "I likes robots.", ok: false, fb: "Với “I” dùng “like”, không thêm -s." },
+        { t: "I am like robots.", ok: false, fb: "Không dùng “am” trước “like”: “I like robots.”" } ] },
+    { say: "My robot won the race! Who is faster, my robot or yours?",
+      card: { w: "Your robot is faster.", pic: "🏎️", ex: "Your robot is faster than mine." },
+      choices: [
+        { t: "Your robot is faster.", ok: true, fb: "Thanks! But mine will win next time. +10" },
+        { t: "Your robot is more fast.", ok: false, fb: "Từ ngắn thêm -er: “faster”, không dùng “more fast”." },
+        { t: "Your robot fast more.", ok: false, fb: "Thứ tự: “Your robot is faster.”" } ] },
+    { say: "Let's race again. Are you ready?",
+      card: { w: "Ready, steady, go!", pic: "🏁", ex: "Ready, steady, go!" },
+      choices: [
+        { t: "Ready, steady, go!", ok: true, fb: "Go go go! +10" },
+        { t: "Go, steady, ready!", ok: false, fb: "Thứ tự đúng: “Ready, steady, go!”" },
+        { t: "Ready go steady!", ok: false, fb: "Thứ tự đúng: “Ready, steady, go!”" } ] }
+  ]
+},
+{
+  name: "Mr. Volt – Sensor Technician", color: 0xf76707, place: "robotics", x: 21.5, z: -4.5,
+  steps: [
+    { say: "A sensor helps a robot see or feel. What does a light sensor do?",
+      q: { w: "What does it do?", pic: "❓", ex: "What does a sensor do?" },
+      card: { w: "It sees the light.", pic: "🔆", ex: "It sees the light." },
+      choices: [
+        { t: "It sees the light.", ok: true, fb: "Right! It knows day and night. +10" },
+        { t: "It see the light.", ok: false, fb: "Chủ ngữ “It” thì động từ thêm -s: “sees”." },
+        { t: "It seeing the light.", ok: false, fb: "Dùng “sees”: “It sees the light.”" } ] },
+    { say: "A motion sensor sees movement. When do the lights turn on?",
+      card: { w: "They turn on when I walk in.", pic: "📡", ex: "They turn on when I walk in." },
+      choices: [
+        { t: "They turn on when I walk in.", ok: true, fb: "Smart! The sensor sees you. +10" },
+        { t: "They turn on when I walking in.", ok: false, fb: "Sau “when I” dùng “walk”: “when I walk in”." },
+        { t: "They turns on when I walk in.", ok: false, fb: "“They” dùng “turn”, không thêm -s." } ] },
+    { say: "Be careful! The battery is hot. What should we do?",
+      card: { w: "We should wear gloves.", pic: "🧤", ex: "We should wear gloves and glasses." },
+      choices: [
+        { t: "We should wear gloves.", ok: true, fb: "Safety first! +10" },
+        { t: "We should wearing gloves.", ok: false, fb: "Sau “should” dùng động từ nguyên mẫu: “wear”." },
+        { t: "We should to wear gloves.", ok: false, fb: "Sau “should” không có “to”." } ] }
+  ]
+},
+{
+  name: "Coach Bao – Arena Referee", color: 0xc92a2a, place: "robotics", x: -11.6, z: -3,
+  steps: [
+    { say: "Welcome to the arena! What is the rule for the sumo ring?",
+      card: { w: "Stay in the ring.", pic: "⭕", ex: "Stay in the ring. Do not fall out." },
+      choices: [
+        { t: "Stay in the ring.", ok: true, fb: "Yes! The robot outside the ring loses. +10" },
+        { t: "Stays in the ring.", ok: false, fb: "Câu lệnh dùng động từ nguyên mẫu: “Stay”." },
+        { t: "Staying in ring.", ok: false, fb: "Nói “Stay in the ring.”" } ] },
+    { say: "Your robot hit the obstacle. What does it do now?",
+      q: { w: "What does it do?", pic: "❓", ex: "What does your robot do?" },
+      card: { w: "It stops and turns.", pic: "🚧", ex: "It stops and turns around the obstacle." },
+      choices: [
+        { t: "It stops and turns.", ok: true, fb: "Good robot! It goes around. +10" },
+        { t: "It stop and turn.", ok: false, fb: "Chủ ngữ “It”: “stops” và “turns”." },
+        { t: "It stops and turning.", ok: false, fb: "Hai động từ cùng dạng: “stops and turns”." } ] },
+    { say: "Safety first! Before the race, where do you stand?",
+      q: { w: "Where do you stand?", pic: "❓", ex: "Where do you stand?" },
+      card: { w: "I stand behind the line.", pic: "🧍", ex: "I stand behind the line." },
+      choices: [
+        { t: "I stand behind the line.", ok: true, fb: "Correct! Keep your hands away. +10" },
+        { t: "I stand behind of the line.", ok: false, fb: "Nói “behind the line”, không có “of”." },
+        { t: "I standing behind the line.", ok: false, fb: "Với “I” dùng “stand”." } ] }
+  ]
+},
+{
+  name: "Zed – Drone Pilot", color: 0x1864ab, place: "robotics", x: -6.5, z: -5, minLv: 5,
+  steps: [
+    { say: "My drone has a camera. It flew over the mountain yesterday. What did it see?",
+      q: { w: "What did it see?", pic: "❓", ex: "What did the drone see?" },
+      card: { w: "It saw a big lake.", pic: "🚁", ex: "The drone saw a big lake." },
+      choices: [
+        { t: "It saw a big lake.", ok: true, fb: "Wow! A big blue lake. +10" },
+        { t: "It seed a big lake.", ok: false, fb: "“See” là động từ bất quy tắc: quá khứ là “saw”." },
+        { t: "It sees a big lake yesterday.", ok: false, fb: "“Yesterday” là quá khứ: dùng “saw”." } ] },
+    { say: "If it is windy, the drone will not fly. What will you do?",
+      card: { w: "If it is windy, I will wait.", pic: "💨", ex: "If it is windy, I will wait for a calm day." },
+      choices: [
+        { t: "If it is windy, I will wait.", ok: true, fb: "Safe pilot! +10" },
+        { t: "If it will be windy, I wait.", ok: false, fb: "Mệnh đề “if” dùng hiện tại: “If it is windy”." },
+        { t: "If it is windy, I waiting.", ok: false, fb: "Sau “will” dùng động từ nguyên mẫu: “will wait”." } ] },
+    { say: "How high can the drone fly?",
+      card: { w: "It can fly 100 meters high.", pic: "📏", ex: "It can fly 100 meters high." },
+      choices: [
+        { t: "It can fly 100 meters high.", ok: true, fb: "Yes! Very high. +10" },
+        { t: "It can flies 100 meters high.", ok: false, fb: "Sau “can” dùng động từ nguyên mẫu: “fly”." },
+        { t: "It can to fly 100 meters high.", ok: false, fb: "Sau “can” không có “to”." } ] }
+  ]
+},
+{
+  name: "Dr. Iris – AI Researcher", color: 0x862e9c, place: "robotics", x: 0, z: -20.5, minLv: 5,
+  steps: [
+    { say: "AI means artificial intelligence. A chatbot is an example. Would you like to talk to it?",
+      q: { w: "Would you like to …?", pic: "❓", ex: "Would you like to talk to the chatbot?" },
+      card: { w: "I would like to talk to it.", pic: "💬", ex: "I would like to talk to the chatbot." },
+      choices: [
+        { t: "I would like to talk to it.", ok: true, fb: "Nice! Say hello to it. +10" },
+        { t: "I would like talk to it.", ok: false, fb: "“Would like” + to + động từ: “would like to talk”." },
+        { t: "I like would to talk to it.", ok: false, fb: "Thứ tự: “I would like to talk to it.”" } ] },
+    { say: "The voice assistant learned to understand children. What did it learn?",
+      q: { w: "What did it learn?", pic: "❓", ex: "What did the assistant learn?" },
+      card: { w: "It learned to understand you.", pic: "🗣️", ex: "It learned to understand you." },
+      choices: [
+        { t: "It learned to understand you.", ok: true, fb: "Yes! It listens to many voices. +10" },
+        { t: "It learn to understand you.", ok: false, fb: "Quá khứ của “learn” là “learned”." },
+        { t: "It learned understand you.", ok: false, fb: "Sau “learned” cần “to”: “learned to understand”." } ] },
+    { say: "AI can help us, but people must decide. Why do we check the answer?",
+      card: { w: "Because AI can make mistakes.", pic: "✅", ex: "Because AI can make mistakes." },
+      choices: [
+        { t: "Because AI can make mistakes.", ok: true, fb: "Wise thinking! Always check. +10" },
+        { t: "Because AI can makes mistakes.", ok: false, fb: "Sau “can” dùng động từ nguyên mẫu: “make”." },
+        { t: "Because AI make mistake can.", ok: false, fb: "Thứ tự: “AI can make mistakes.”" } ] }
+  ]
+},
+/* ===== hết NPC ROBOTICS LAB ===== */
+
+
+/* ===== 02/12 đợt 5: NPC BOOKSHOP (place: "bookshop") – thêm ngay dưới dòng này ===== */
+{
+  name: "Penny – Book Lover", color: 0xf08c00, place: "bookshop", x: -7.4, z: -2.5,
+  steps: [
+    { say: "Hi! I come here every Saturday. What kind of book do you like?",
+      card: { w: "favorite book", pic: "📚", ex: "My favorite book is about a dragon." },
+      choices: [
+        { t: "My favorite book is about a dragon.", ok: true,  fb: "Great answer! +10" },
+        { t: "I like book dragon.",                 ok: false, fb: "Say “My favorite book is about a dragon.”" },
+        { t: "Books are my favorite eat.",          ok: false, fb: "Hmm, we read books, we don’t eat them!" } ] },
+    { say: "Nice! This fairy tale is very good. Do you want to read it?",
+      card: { w: "recommend", pic: "👍", ex: "Can you recommend a book for me?" },
+      q: { w: "fairy tale", pic: "🧚", ex: "I read a fairy tale before bed." },
+      choices: [
+        { t: "Can you recommend a book for me?", ok: true,  fb: "Polite and clear! +10" },
+        { t: "You recommend book me.",           ok: false, fb: "Word order: “Can you recommend a book for me?”" },
+        { t: "I am a fairy tale.",               ok: false, fb: "Ha! You READ a fairy tale." } ] },
+    { say: "Try this one. It’s funny, and the pictures are big. You can read it in two days.",
+      card: { w: "in two days", pic: "📆", ex: "I can finish it in two days." },
+      choices: [
+        { t: "Thank you! I will read it tonight.", ok: true,  fb: "Lovely! +10" },
+        { t: "Thank you! I read it yesterday night.", ok: false, fb: "It’s a new book. Use “I will read it tonight.”" },
+        { t: "Thanks book you.",                    ok: false, fb: "Try “Thank you! I will read it.”" } ] }
+  ]
+},
+{
+  name: "Leo – Stationery Clerk", color: 0x1c7ed6, place: "bookshop", x: 7.4, z: -2.5,
+  steps: [
+    { say: "Welcome! Pens, paper and paint are on this side. Can I help you?",
+      card: { w: "How much is…?", pic: "💰", ex: "How much is this notepad?" },
+      choices: [
+        { t: "How much is this notepad?", ok: true,  fb: "Perfect shopping English! +10" },
+        { t: "How many is this notepad?", ok: false, fb: "For price we say “How much”." },
+        { t: "What is cost notepad?",     ok: false, fb: "Say “How much is this notepad?”" } ] },
+    { say: "It’s ten coins. The gel pens are only five coins each.",
+      card: { w: "I’ll take it.", pic: "🛒", ex: "I’ll take two gel pens, please." },
+      q: { w: "gel pen", pic: "🖋️", ex: "I’ll take two gel pens, please." },
+      choices: [
+        { t: "I’ll take two gel pens, please.", ok: true,  fb: "Clear order! +10" },
+        { t: "I take two gel pens.",             ok: false, fb: "Add “I’ll” and “please” to be polite." },
+        { t: "Two gel pens is me.",              ok: false, fb: "Say “I’ll take two gel pens, please.”" } ] },
+    { say: "Two gel pens, ten coins. Do you need a bag?",
+      card: { w: "No, thanks.", pic: "🙅", ex: "No, thanks. I have a bag." },
+      choices: [
+        { t: "No, thanks. I have a bag.", ok: true,  fb: "Natural! +10" },
+        { t: "No thanks bag I have.",     ok: false, fb: "Word order: “No, thanks. I have a bag.”" },
+        { t: "Yes, I am a bag.",          ok: false, fb: "Ha! You HAVE a bag." } ] }
+  ]
+},
+{
+  name: "Prof. Hale – Storyteller", color: 0x7048e8, place: "bookshop", x: -7, z: 11.6, minLv: 5,
+  steps: [
+    { say: "Shh… the reading corner is for quiet readers. Which story are you reading?",
+      card: { w: "I’m reading…", pic: "📖", ex: "I’m reading a book about a brave girl." },
+      choices: [
+        { t: "I’m reading a book about a brave girl.", ok: true,  fb: "Present continuous! +10" },
+        { t: "I read a book now about brave girl.",     ok: false, fb: "Use “I’m reading…” for something happening now." },
+        { t: "I’m reader a book.",                      ok: false, fb: "The verb is “reading”: “I’m reading a book.”" } ] },
+    { say: "Wonderful! Who is your favorite character, and why?",
+      card: { w: "character", pic: "🦸", ex: "My favorite character is brave because she helps people." },
+      q: { w: "because", pic: "💡", ex: "I like her because she is kind." },
+      choices: [
+        { t: "I like her because she is kind.", ok: true,  fb: "Good reason! +10" },
+        { t: "I like her because kind.",         ok: false, fb: "You need a verb: “because she is kind.”" },
+        { t: "I like her, so she is kind because.", ok: false, fb: "Put “because” before the reason." } ] },
+    { say: "A good reader always says thank you to the author. Would you like a bookmark?",
+      card: { w: "Would you like…?", pic: "🔖", ex: "Yes, please. I’d like a blue bookmark." },
+      choices: [
+        { t: "Yes, please. I’d like a blue bookmark.", ok: true,  fb: "Polite! +10" },
+        { t: "Yes, I want blue bookmark give.",         ok: false, fb: "Try “I’d like a blue bookmark, please.”" },
+        { t: "No, the bookmark is yes.",                ok: false, fb: "Answer her question: “Yes, please.” or “No, thanks.”" } ] }
+  ]
+},
+/* ===== hết NPC BOOKSHOP ===== */
+
+
+/* ===== 02/12 đợt 5: NPC TOY STORE (place: "toystore") – thêm ngay dưới dòng này ===== */
+{
+  name: "Bella – Toy Shopper", color: 0xf06595, place: "toystore", x: -2.6, z: 5.5,
+  steps: [
+    { say: "Hi! I’m looking for a present for my little brother. He is five. What do you think?",
+      card: { w: "How old…?", pic: "🎂", ex: "How old is your brother?" },
+      choices: [
+        { t: "How old is your brother?", ok: true,  fb: "Good question! +10" },
+        { t: "How year is your brother?", ok: false, fb: "For age we say “How old”." },
+        { t: "Your brother is how many?", ok: false, fb: "Try “How old is your brother?”" } ] },
+    { say: "He is five. He loves animals. Maybe a stuffed rabbit?",
+      card: { w: "Good idea", pic: "💡", ex: "That’s a good idea. It’s soft and safe." },
+      q: { w: "soft", pic: "🧸", ex: "The stuffed rabbit is very soft." },
+      choices: [
+        { t: "That’s a good idea. It’s soft and safe.", ok: true,  fb: "Great! Safe toys matter! +10" },
+        { t: "That is idea good, soft safe.",             ok: false, fb: "Say “That’s a good idea.”" },
+        { t: "No, rabbit is eat vegetable.",              ok: false, fb: "It’s a TOY rabbit. Answer her idea." } ] },
+    { say: "Thanks for your help! Small toys can be dangerous for small children, right?",
+      card: { w: "safe", pic: "🛡️", ex: "Choose toys with no small parts." },
+      choices: [
+        { t: "Yes. Choose toys with no small parts.", ok: true,  fb: "Smart and safe! +10" },
+        { t: "Yes. Small toys is delicious.",          ok: false, fb: "Never put toys in your mouth!" },
+        { t: "No. Children can eat all toys.",         ok: false, fb: "Careful! Small parts are dangerous." } ] }
+  ]
+},
+{
+  name: "Max – Little Builder", color: 0x4dabf7, place: "toystore", x: 2.8, z: -0.5,
+  steps: [
+    { say: "Look! I am building a tall tower with blocks. Do you want to play?",
+      card: { w: "Let’s play!", pic: "🧱", ex: "Yes! Let’s build a bridge together." },
+      choices: [
+        { t: "Yes! Let’s build a bridge together.", ok: true,  fb: "Teamwork! +10" },
+        { t: "Yes! We build bridge you.",            ok: false, fb: "Say “Let’s build a bridge together.”" },
+        { t: "No, the tower is a bridge.",           ok: false, fb: "He asked: Do you want to play?" } ] },
+    { say: "OK! Can you pass me the red block?",
+      card: { w: "Here you are.", pic: "🔴", ex: "Here you are. Is it OK?" },
+      q: { w: "red block", pic: "🟥", ex: "Pass me the red block, please." },
+      choices: [
+        { t: "Here you are. Is it OK?", ok: true,  fb: "Friendly! +10" },
+        { t: "Here is you.",             ok: false, fb: "When you give something say “Here you are.”" },
+        { t: "I am the red block.",      ok: false, fb: "You are not a block! Give him the block." } ] },
+    { say: "Wow, it’s very tall! It’s taller than me. Let’s take turns now.",
+      card: { w: "It’s my turn.", pic: "🔁", ex: "OK. Now it’s my turn." },
+      choices: [
+        { t: "OK. Now it’s my turn.", ok: true,  fb: "Sharing is caring! +10" },
+        { t: "OK. Now is turn I.",     ok: false, fb: "Say “It’s my turn.”" },
+        { t: "No. Always my turn.",    ok: false, fb: "Take turns. Say “OK. Now it’s my turn.”" } ] }
+  ]
+},
+{
+  name: "Grandpa Tuan – Toy Maker", color: 0x2f9e44, place: "toystore", x: 6.5, z: 11.5, minLv: 5,
+  steps: [
+    { say: "Ah, a new visitor! I made all the wooden toys on that shelf. Do you like them?",
+      card: { w: "handmade", pic: "🪵", ex: "Wow! Did you make them by hand?" },
+      choices: [
+        { t: "Wow! Did you make them by hand?", ok: true,  fb: "Curious! +10" },
+        { t: "Wow! You made hand?",              ok: false, fb: "Say “Did you make them by hand?”" },
+        { t: "I do not like, I am wood.",        ok: false, fb: "Be kind to the toy maker!" } ] },
+    { say: "Yes, it takes me two days to make one train. Which toy is your favorite?",
+      card: { w: "My favorite is…", pic: "🚂", ex: "My favorite toy is the red train because it moves." },
+      q: { w: "because", pic: "💡", ex: "I like it because it moves." },
+      choices: [
+        { t: "My favorite toy is the red train because it moves.", ok: true,  fb: "Good reason! +10" },
+        { t: "Favorite toy me train red.",                          ok: false, fb: "Say “My favorite toy is the red train.”" },
+        { t: "My favorite is moves because.",                       ok: false, fb: "“Because” comes before the reason." } ] },
+    { say: "You have a good eye! Remember: a good toy is safe, strong and fun. Have a nice day!",
+      card: { w: "safe, strong and fun", pic: "✅", ex: "A good toy is safe, strong and fun." },
+      choices: [
+        { t: "Thank you, Grandpa. I will remember that!", ok: true,  fb: "Respectful! +10" },
+        { t: "Thank you, Grandpa. I forget that.",         ok: false, fb: "He wants you to REMEMBER." },
+        { t: "Grandpa thank remember you.",                ok: false, fb: "Say “Thank you. I will remember that!”" } ] }
+  ]
+},
+/* ===== hết NPC TOY STORE ===== */
+
+
+/* ===== 02/12 đợt 5: NPC GIFT SHOP (place: "giftshop") – thêm ngay dưới dòng này ===== */
+{
+  name: "Lily – Birthday Planner", color: 0xe64980, place: "giftshop", x: -7.2, z: -3,
+  steps: [
+    { say: "Hi! My best friend’s birthday is tomorrow. I need a present. What do you think?",
+      card: { w: "birthday present", pic: "🎂", ex: "What does your friend like?" },
+      choices: [
+        { t: "What does your friend like?", ok: true,  fb: "Good question! +10" },
+        { t: "What your friend like does?", ok: false, fb: "Word order: “What does your friend like?”" },
+        { t: "Tomorrow is my present.",     ok: false, fb: "She needs help choosing a gift." } ] },
+    { say: "She likes flowers and pink things. Maybe a bouquet and a card?",
+      card: { w: "How about…?", pic: "💐", ex: "How about a bouquet and a greeting card?" },
+      q: { w: "bouquet", pic: "💐", ex: "I bought a bouquet for her." },
+      choices: [
+        { t: "How about a bouquet and a greeting card?", ok: true,  fb: "Lovely idea! +10" },
+        { t: "How about bouquet card is pink?",           ok: false, fb: "Say “How about a bouquet and a greeting card?”" },
+        { t: "She likes pink so she is a flower.",        ok: false, fb: "Ha! She LIKES flowers." } ] },
+    { say: "Perfect! I will write “Happy birthday!” inside. Thank you for your help!",
+      card: { w: "Happy birthday!", pic: "🎉", ex: "I hope she likes it. Happy birthday to her!" },
+      choices: [
+        { t: "I hope she likes it. Have fun at the party!", ok: true,  fb: "Kind words! +10" },
+        { t: "I hope she like it, party have fun.",          ok: false, fb: "Say “I hope she likes it.”" },
+        { t: "I hope the party is tomorrow.",                ok: false, fb: "Wish her a nice party instead." } ] }
+  ]
+},
+{
+  name: "Tom – Wrapping Helper", color: 0xf08c00, place: "giftshop", x: 6.8, z: -3,
+  steps: [
+    { say: "Hello! This is the wrapping table. Do you want me to wrap your present?",
+      card: { w: "wrap", pic: "🎁", ex: "Yes, please. Can you wrap this gift?" },
+      choices: [
+        { t: "Yes, please. Can you wrap this gift?", ok: true,  fb: "Polite and clear! +10" },
+        { t: "Yes, you wrap gift is me.",              ok: false, fb: "Say “Can you wrap this gift?”" },
+        { t: "No, I want to wrap you.",                ok: false, fb: "Wrap the GIFT, not Tom!" } ] },
+    { say: "Sure! What color paper do you want? We have red, blue and gold.",
+      card: { w: "What color…?", pic: "🎨", ex: "I’d like gold paper and a red ribbon." },
+      q: { w: "gold", pic: "🥇", ex: "The paper is gold and shiny." },
+      choices: [
+        { t: "I’d like gold paper and a red ribbon.", ok: true,  fb: "Great choice! +10" },
+        { t: "I like gold paper ribbon red.",           ok: false, fb: "Say “I’d like gold paper and a red ribbon.”" },
+        { t: "Color is me gold.",                       ok: false, fb: "Tell him the paper color." } ] },
+    { say: "All done! It looks beautiful. That’s eight coins for the paper and the ribbon.",
+      card: { w: "How much…?", pic: "💰", ex: "Here are eight coins. Thank you!" },
+      choices: [
+        { t: "Here are eight coins. Thank you!", ok: true,  fb: "Perfect! +10" },
+        { t: "Here is eight coins you.",          ok: false, fb: "Say “Here are eight coins.”" },
+        { t: "Eight coins is gift.",              ok: false, fb: "Pay him and say thanks." } ] }
+  ]
+},
+{
+  name: "Mrs. Lan – Souvenir Maker", color: 0xc92a2a, place: "giftshop", x: 6.5, z: 8, minLv: 5,
+  steps: [
+    { say: "Xin chào! Welcome! These crafts are from Viet Nam. My friend from Canada wants a souvenir. Which one is good?",
+      card: { w: "souvenir for a friend", pic: "🇻🇳", ex: "I want a souvenir for my friend from Canada." },
+      choices: [
+        { t: "I want a souvenir for my friend from Canada.", ok: true,  fb: "Clear! +10" },
+        { t: "I want souvenir friend is Canada.",             ok: false, fb: "Say “a souvenir for my friend from Canada.”" },
+        { t: "My friend is a souvenir.",                      ok: false, fb: "Ha! The souvenir is the gift." } ] },
+    { say: "Then take this lacquer box or a water puppet. A water puppet is a very old Vietnamese art.",
+      card: { w: "traditional", pic: "🎎", ex: "I’ll take the water puppet. It’s traditional." },
+      q: { w: "water puppet", pic: "🎎", ex: "The water puppet dances on the pond." },
+      choices: [
+        { t: "I’ll take the water puppet. It’s traditional.", ok: true,  fb: "Culture and English! +10" },
+        { t: "I take the water puppet is old.",                 ok: false, fb: "Say “It’s traditional.” or “It’s old.”" },
+        { t: "The pond takes me, puppet.",                      ok: false, fb: "Choose a gift: “I’ll take the water puppet.”" } ] },
+    { say: "Very nice. Shall I put it in a gift bag with a thank-you card?",
+      card: { w: "Shall I…?", pic: "🛍️", ex: "Yes, please. That would be great." },
+      choices: [
+        { t: "Yes, please. That would be great.", ok: true,  fb: "Polite! +10" },
+        { t: "Yes, shall you be great.",           ok: false, fb: "Say “That would be great.”" },
+        { t: "No, the bag is a card.",             ok: false, fb: "Answer her offer: “Yes, please.”" } ] }
+  ]
+},
+/* ===== hết NPC GIFT SHOP ===== */
 
 ];
