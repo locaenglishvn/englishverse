@@ -76,12 +76,33 @@
   "author": "(c) Elias Levy, some rights reserved (CC BY)",
   "page": "https://www.inaturalist.org/photos/87122115"
  },
+ "nail": {
+  "file": "assets/cards/photos/nail.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "InspiredImages",
+  "page": "https://pixabay.com/photos/metal-nails-steel-metallic-950169/"
+ },
+ "nut": {
+  "file": "assets/cards/photos/nut.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "andreas160578",
+  "page": "https://pixabay.com/photos/screw-nut-metal-allen-iron-2117600/"
+ },
  "orchid": {
   "file": "assets/cards/photos/orchid.webp",
   "source": "Pixabay",
   "license": "Pixabay Content License",
   "author": "antonin77",
   "page": "https://pixabay.com/photos/flowers-orchids-white-petals-bloom-743373/"
+ },
+ "paint roller": {
+  "file": "assets/cards/photos/paint-roller.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "byrev",
+  "page": "https://pixabay.com/photos/brush-paint-plastic-red-roller-88079/"
  },
  "papaya": {
   "file": "assets/cards/photos/papaya.webp",
@@ -125,6 +146,27 @@
   "author": "(c) Pauline Walsh Jacobson, some rights reserved (CC BY)",
   "page": "https://www.inaturalist.org/photos/244960636"
  },
+ "seed": {
+  "file": "assets/cards/photos/seed.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "MolnarSzabolcsErdely",
+  "page": "https://pixabay.com/photos/sunflower-seeds-shell-seeds-kernels-7637612/"
+ },
+ "snow globe": {
+  "file": "assets/cards/photos/snow-globe.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "suju-foto",
+  "page": "https://pixabay.com/photos/snow-globe-santa-claus-3852330/"
+ },
+ "spade": {
+  "file": "assets/cards/photos/spade.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Pexels",
+  "page": "https://pixabay.com/photos/beach-shovel-toy-sand-coast-ocean-1853230/"
+ },
  "stingray": {
   "file": "assets/cards/photos/stingray.webp",
   "source": "iNaturalist",
@@ -138,6 +180,13 @@
   "license": "Pixabay Content License",
   "author": "Penny_K30",
   "page": "https://pixabay.com/photos/moon-fish-klumpfisk-bone-fish-4856358/"
+ },
+ "tire": {
+  "file": "assets/cards/photos/tire.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "switerdu",
+  "page": "https://pixabay.com/photos/tire-tyre-wheel-driving-car-tires-4807271/"
  },
  "toaster": {
   "file": "assets/cards/photos/toaster.webp",

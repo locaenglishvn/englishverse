@@ -115,7 +115,7 @@ const ICONS = (function () {
 /* Emoji Unicode đúng hơn (đổi thẳng, không cần vẽ) */
 const ICON_SWAP = {};   // 02/12: skull 💀, oyster 🦪, scooter 🛵 đã đổi thẳng trong places.js
 /* ẢNH THẬT ĐÃ XOÁ NỀN (assets/cards/photos/<từ>.webp, 256 px, nguồn + giấy phép: assets/cards/photos/CREDITS.json) – ưu tiên hơn icon vẽ */
-const PHOTOS = { "blender": 1, "bolt": 1, "dragon fruit": 1, "drill": 1, "eel": 1, "eraser": 1, "gold bar": 1, "hair dryer": 1, "lettuce": 1, "lychee": 1, "manta ray": 1, "orchid": 1, "papaya": 1, "parrotfish": 1, "pliers": 1, "sea urchin": 1, "seagull": 1, "seahorse": 1, "stingray": 1, "sunfish": 1, "toaster": 1 };
+const PHOTOS = { "blender": 1, "bolt": 1, "dragon fruit": 1, "drill": 1, "eel": 1, "eraser": 1, "gold bar": 1, "hair dryer": 1, "lettuce": 1, "lychee": 1, "manta ray": 1, "nail": 1, "nut": 1, "orchid": 1, "paint roller": 1, "papaya": 1, "parrotfish": 1, "pliers": 1, "sea urchin": 1, "seagull": 1, "seahorse": 1, "seed": 1, "snow globe": 1, "spade": 1, "stingray": 1, "sunfish": 1, "tire": 1, "toaster": 1 };
 /* PIC: chỗ DUY NHẤT quyết định hình của 1 từ: ảnh thật → icon vẽ → emoji trong places.js. Dùng ở sổ thẻ, bảng hỏi từ, đồ trưng bày 3D, câu hỏi khi đánh quái. */
 const PIC = (function () {
   const cache = {}, imgs = {};
