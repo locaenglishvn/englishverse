@@ -14,11 +14,13 @@ PER = int(os.environ.get("PER", 4))
 for a in sys.argv[1:]:
     w, _, kw = a.partition("="); kw = kw or w
     q = urllib.parse.urlencode({"key": KEY, "q": kw + " isolated", "image_type": "photo", "safesearch": "true", "per_page": max(6, PER + 2)})
-    d = json.loads(urllib.request.urlopen(urllib.request.Request("https://pixabay.com/api/?" + q, headers=UA), timeout=30).read())
+    if any(k.startswith(w.replace(' ', '_') + "_p") for k in meta): continue
+    try: d = json.loads(urllib.request.urlopen(urllib.request.Request("https://pixabay.com/api/?" + q, headers=UA), timeout=30).read())
+    except Exception as e: print(w, "LỖI", e, flush=True); time.sleep(5); continue
     hits = d.get("hits") or json.loads(urllib.request.urlopen(urllib.request.Request("https://pixabay.com/api/?" + q.replace("+isolated", ""), headers=UA), timeout=30).read()).get("hits", [])
     for n, h in enumerate(hits[:PER]):
         fn = f"{w.replace(' ', '_')}_p{n}.jpg"
         open(f"{W}/raw/{fn}", "wb").write(urllib.request.urlopen(urllib.request.Request(h["webformatURL"], headers=UA), timeout=30).read())
         meta[fn] = {"word": w, "source": "Pixabay", "license": "Pixabay Content License", "author": h.get("user"), "page": h.get("pageURL")}
     print(w, len(hits[:PER]), flush=True); time.sleep(1)
-json.dump(meta, open(mp, "w"), ensure_ascii=False, indent=1)
+    json.dump(meta, open(mp, "w"), ensure_ascii=False, indent=1)
