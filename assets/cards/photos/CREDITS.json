@@ -1280,6 +1280,13 @@
   "author": "1644199",
   "page": "https://pixabay.com/photos/package-parcel-packaging-logistics-6896557/"
  },
+ "parchment": {
+  "file": "assets/cards/photos/parchment.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "stux",
+  "page": "https://pixabay.com/photos/certificate-document-260529/"
+ },
  "parrotfish": {
   "file": "assets/cards/photos/parrotfish.webp",
   "source": "iNaturalist",
@@ -1301,12 +1308,117 @@
   "author": "flyerwerk",
   "page": "https://pixabay.com/photos/ec-cash-card-payment-money-cashless-1750490/"
  },
+ "pearl": {
+  "file": "assets/cards/photos/pearl.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Briam-Cute",
+  "page": "https://pixabay.com/photos/oyster-pearls-seashells-pearl-5006336/"
+ },
+ "pencil case": {
+  "file": "assets/cards/photos/pencil-case.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Hans",
+  "page": "https://pixabay.com/photos/pencil-cases-leather-case-505328/"
+ },
+ "pencil holder": {
+  "file": "assets/cards/photos/pencil-holder.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "PublicDomainPictures",
+  "page": "https://pixabay.com/photos/artistic-bright-color-colored-2068/"
+ },
+ "pendant lamp": {
+  "file": "assets/cards/photos/pendant-lamp.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "StockSnap",
+  "page": "https://pixabay.com/photos/lamp-light-bulb-925872/"
+ },
+ "pendulum": {
+  "file": "assets/cards/photos/pendulum.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "jarmoluk",
+  "page": "https://pixabay.com/photos/newtons-cradle-balls-ball-share-256213/"
+ },
+ "pennywort": {
+  "file": "assets/cards/photos/pennywort.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "MYCCF",
+  "page": "https://pixabay.com/photos/plant-leaves-growth-botany-foliage-7127198/"
+ },
+ "pepper": {
+  "file": "assets/cards/photos/pepper.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "congerdesign",
+  "page": "https://pixabay.com/photos/pepper-condiment-spice-white-pepper-525696/"
+ },
  "perfume": {
   "file": "assets/cards/photos/perfume.webp",
   "source": "Pixabay",
   "license": "Pixabay Content License",
   "author": "u_1vi1uevcha",
   "page": "https://pixabay.com/photos/perfume-perfume-bottle-glass-bottle-10582024/"
+ },
+ "petri dish": {
+  "file": "assets/cards/photos/petri-dish.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "nadya_il",
+  "page": "https://pixabay.com/photos/bacteria-black-health-microbiology-359956/"
+ },
+ "phin filter": {
+  "file": "assets/cards/photos/phin-filter.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "tathanhtuan",
+  "page": "https://pixabay.com/photos/coffee-vietnam-vietnamese-robusta-4847393/"
+ },
+ "phone booth": {
+  "file": "assets/cards/photos/phone-booth.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "No-longer-here",
+  "page": "https://pixabay.com/photos/telephone-telephone-booth-booth-1768768/"
+ },
+ "phone case": {
+  "file": "assets/cards/photos/phone-case.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "cocojorden",
+  "page": "https://pixabay.com/photos/telephone-cellular-telephone-3070734/"
+ },
+ "phone charger": {
+  "file": "assets/cards/photos/phone-charger.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "d97jro",
+  "page": "https://pixabay.com/photos/iphone-apple-mobile-smartphone-1985005/"
+ },
+ "photo frame": {
+  "file": "assets/cards/photos/photo-frame.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "MR1313",
+  "page": "https://pixabay.com/photos/frame-photo-frame-sample-photoshop-2482970/"
+ },
+ "pill bottle": {
+  "file": "assets/cards/photos/pill-bottle.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "AVAKAphoto",
+  "page": "https://pixabay.com/photos/medicine-pills-tablets-capsules-6392469/"
+ },
+ "pill box": {
+  "file": "assets/cards/photos/pill-box.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "stevepb",
+  "page": "https://pixabay.com/photos/medicine-pills-blood-pressure-2994788/"
  },
  "pipette": {
   "file": "assets/cards/photos/pipette.webp",
@@ -1315,12 +1427,47 @@
   "author": "ирина1233215",
   "page": "https://pixabay.com/photos/massage-oil-essential-oil-serum-6999335/"
  },
+ "place mat": {
+  "file": "assets/cards/photos/place-mat.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Engin_Akyurt",
+  "page": "https://pixabay.com/photos/wicker-ground-decor-decoration-5255277/"
+ },
+ "placemat": {
+  "file": "assets/cards/photos/placemat.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Engin_Akyurt",
+  "page": "https://pixabay.com/photos/wicker-ground-decor-decoration-5255277/"
+ },
+ "plastic bag": {
+  "file": "assets/cards/photos/plastic-bag.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Servetphotograph",
+  "page": "https://pixabay.com/photos/resealable-plastic-bag-6380424/"
+ },
+ "play dough": {
+  "file": "assets/cards/photos/play-dough.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "BrickBard",
+  "page": "https://pixabay.com/photos/play-doh-dough-childrens-toy-9676395/"
+ },
  "pliers": {
   "file": "assets/cards/photos/pliers.webp",
   "source": "Pixabay",
   "license": "Pixabay Content License",
   "author": "Bru-nO",
   "page": "https://pixabay.com/photos/pliers-tool-combination-pliers-1031962/"
+ },
+ "pottery bowl": {
+  "file": "assets/cards/photos/pottery-bowl.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "27707",
+  "page": "https://pixabay.com/photos/old-ancient-goblet-drinking-vessel-945466/"
  },
  "power bank": {
   "file": "assets/cards/photos/power-bank.webp",
@@ -1336,12 +1483,47 @@
   "author": "digipictures",
   "page": "https://pixabay.com/photos/cable-usb-electricity-computer-1338414/"
  },
+ "pressure gauge": {
+  "file": "assets/cards/photos/pressure-gauge.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "4volvos",
+  "page": "https://pixabay.com/photos/vacuum-gauge-pressure-gauge-mechanic-523171/"
+ },
+ "prism": {
+  "file": "assets/cards/photos/prism.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "emkanicepic",
+  "page": "https://pixabay.com/photos/glass-prism-colour-technology-3781924/"
+ },
  "pruning shears": {
   "file": "assets/cards/photos/pruning-shears.webp",
   "source": "Pixabay",
   "license": "Pixabay Content License",
   "author": "artursfoto",
   "page": "https://pixabay.com/photos/background-isolated-garden-scissors-1744951/"
+ },
+ "pulley": {
+  "file": "assets/cards/photos/pulley.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Momentmal",
+  "page": "https://pixabay.com/photos/role-pulley-elevator-chain-hook-2698100/"
+ },
+ "quill": {
+  "file": "assets/cards/photos/quill.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Bru-nO",
+  "page": "https://pixabay.com/photos/pen-feather-fountain-pen-write-3237969/"
+ },
+ "rain barrel": {
+  "file": "assets/cards/photos/rain-barrel.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "kalhh",
+  "page": "https://pixabay.com/photos/wooden-barrel-barrel-wooden-barrels-2815838/"
  },
  "reading lamp": {
   "file": "assets/cards/photos/reading-lamp.webp",
@@ -1357,12 +1539,33 @@
   "author": "Alexas_Fotos",
   "page": "https://pixabay.com/photos/refrigerator-can-cookie-jar-blue-1728503/"
  },
+ "robot vacuum": {
+  "file": "assets/cards/photos/robot-vacuum.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "ed_rsnhr",
+  "page": "https://pixabay.com/photos/vacuum-cleaner-robot-household-4827253/"
+ },
  "rolling pin": {
   "file": "assets/cards/photos/rolling-pin.webp",
   "source": "Pixabay",
   "license": "Pixabay Content License",
   "author": "_Alicja_",
   "page": "https://pixabay.com/photos/roller-plasticity-paint-creativity-3116195/"
+ },
+ "root": {
+  "file": "assets/cards/photos/root.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "ArtTower",
+  "page": "https://pixabay.com/photos/roots-tree-natural-organic-forest-57035/"
+ },
+ "rope barrier": {
+  "file": "assets/cards/photos/rope-barrier.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Janson_G",
+  "page": "https://pixabay.com/photos/delimitation-gold-red-rope-2993095/"
  },
  "rubber band": {
   "file": "assets/cards/photos/rubber-band.webp",
@@ -1371,12 +1574,61 @@
   "author": "stevepb",
   "page": "https://pixabay.com/photos/rubber-bands-elastic-bands-503028/"
  },
+ "rubber stamp": {
+  "file": "assets/cards/photos/rubber-stamp.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "foturo",
+  "page": "https://pixabay.com/photos/rubber-stamp-wooden-stamp-wood-600602/"
+ },
  "safe": {
   "file": "assets/cards/photos/safe.webp",
   "source": "Pixabay",
   "license": "Pixabay Content License",
   "author": "Felix-Mittermeier",
   "page": "https://pixabay.com/photos/safe-money-security-2049948/"
+ },
+ "safety boots": {
+  "file": "assets/cards/photos/safety-boots.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "dhila2021",
+  "page": "https://pixabay.com/photos/boot-shoe-foot-wear-lace-leather-7288666/"
+ },
+ "samosa": {
+  "file": "assets/cards/photos/samosa.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "newhallpublishing",
+  "page": "https://pixabay.com/photos/studio-samosas-side-dish-indian-7006977/"
+ },
+ "saucer": {
+  "file": "assets/cards/photos/saucer.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "gadost0",
+  "page": "https://pixabay.com/photos/cappuccino-drink-cup-coffee-756490/"
+ },
+ "scarecrow": {
+  "file": "assets/cards/photos/scarecrow.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Schwarzenarzisse",
+  "page": "https://pixabay.com/photos/isolated-scarecrow-fall-forest-1009175/"
+ },
+ "screw": {
+  "file": "assets/cards/photos/screw.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "InspiredImages",
+  "page": "https://pixabay.com/photos/screws-construction-equipment-950205/"
+ },
+ "scroll": {
+  "file": "assets/cards/photos/scroll.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "garten-gg",
+  "page": "https://pixabay.com/photos/certificate-contract-document-proof-3177940/"
  },
  "sea urchin": {
   "file": "assets/cards/photos/sea-urchin.webp",
@@ -1413,6 +1665,27 @@
   "author": "SilviaP_Design",
   "page": "https://pixabay.com/photos/table-clock-time-brown-2580246/"
  },
+ "silk": {
+  "file": "assets/cards/photos/silk.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Nika_Akin",
+  "page": "https://pixabay.com/photos/red-silk-scarf-textile-fashion-4646367/"
+ },
+ "sketchbook": {
+  "file": "assets/cards/photos/sketchbook.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "BRRT",
+  "page": "https://pixabay.com/photos/kraft-notebook-with-elastic-band-2542530/"
+ },
+ "smoke detector": {
+  "file": "assets/cards/photos/smoke-detector.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "PublicDomainPictures",
+  "page": "https://pixabay.com/photos/smoke-detector-fire-alarm-burning-315874/"
+ },
  "snow globe": {
   "file": "assets/cards/photos/snow-globe.webp",
   "source": "Pixabay",
@@ -1426,6 +1699,13 @@
   "license": "Pixabay Content License",
   "author": "Bru-nO",
   "page": "https://pixabay.com/photos/soldering-iron-soldering-1038540/"
+ },
+ "sorting bin": {
+  "file": "assets/cards/photos/sorting-bin.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "anaterate",
+  "page": "https://pixabay.com/photos/garbage-can-waste-container-2652779/"
  },
  "soy milk": {
   "file": "assets/cards/photos/soy-milk.webp",
@@ -1441,6 +1721,13 @@
   "author": "Pexels",
   "page": "https://pixabay.com/photos/beach-shovel-toy-sand-coast-ocean-1853230/"
  },
+ "spice rack": {
+  "file": "assets/cards/photos/spice-rack.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "dference",
+  "page": "https://pixabay.com/photos/spice-rack-spices-herb-cooking-2490869/"
+ },
  "spinning top": {
   "file": "assets/cards/photos/spinning-top.webp",
   "source": "Pixabay",
@@ -1455,6 +1742,48 @@
   "author": "fda54",
   "page": "https://pixabay.com/photos/staircase-upwards-rails-railings-274614/"
  },
+ "sponge cake": {
+  "file": "assets/cards/photos/sponge-cake.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Alexas_Fotos",
+  "page": "https://pixabay.com/photos/cakes-carrot-cake-yummy-meal-3128876/"
+ },
+ "spotlight": {
+  "file": "assets/cards/photos/spotlight.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "MilanWulf",
+  "page": "https://pixabay.com/photos/headlights-light-stand-tripod-light-1734718/"
+ },
+ "spring roll": {
+  "file": "assets/cards/photos/spring-roll.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "genshes2013",
+  "page": "https://pixabay.com/photos/food-refreshment-plate-meal-3228057/"
+ },
+ "star anise": {
+  "file": "assets/cards/photos/star-anise.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Ajale",
+  "page": "https://pixabay.com/photos/star-anise-pepper-fragrant-1049585/"
+ },
+ "starfish": {
+  "file": "assets/cards/photos/starfish.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "cristty",
+  "page": "https://pixabay.com/photos/starfish-dried-decorative-marine-732391/"
+ },
+ "sticky note": {
+  "file": "assets/cards/photos/sticky-note.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Alexandra_Koch",
+  "page": "https://pixabay.com/photos/notes-memo-sticky-notes-notepad-1726554/"
+ },
  "stingray": {
   "file": "assets/cards/photos/stingray.webp",
   "source": "iNaturalist",
@@ -1462,12 +1791,61 @@
   "author": "(c) Ewout Knoester, some rights reserved (CC BY-SA), uploaded by Ewout Knoester",
   "page": "https://www.inaturalist.org/photos/356050613"
  },
+ "straw": {
+  "file": "assets/cards/photos/straw.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "JennieCrocus",
+  "page": "https://pixabay.com/photos/straws-drinking-straws-colorful-6570245/"
+ },
+ "succulent": {
+  "file": "assets/cards/photos/succulent.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "karishea",
+  "page": "https://pixabay.com/photos/plant-succulent-isolated-nature-1842299/"
+ },
+ "sugar": {
+  "file": "assets/cards/photos/sugar.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Humusak",
+  "page": "https://pixabay.com/photos/lump-sugar-sugar-cubes-white-sweet-549096/"
+ },
  "sunfish": {
   "file": "assets/cards/photos/sunfish.webp",
   "source": "Pixabay",
   "license": "Pixabay Content License",
   "author": "Penny_K30",
   "page": "https://pixabay.com/photos/moon-fish-klumpfisk-bone-fish-4856358/"
+ },
+ "table lamp": {
+  "file": "assets/cards/photos/table-lamp.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Felix-Mittermeier",
+  "page": "https://pixabay.com/photos/lamp-light-source-light-lighting-2099940/"
+ },
+ "tablet": {
+  "file": "assets/cards/photos/tablet.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "WikimediaImages",
+  "page": "https://pixabay.com/photos/ipad-wifi-device-mobile-ereader-2202228/"
+ },
+ "tape": {
+  "file": "assets/cards/photos/tape.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "s_sopian",
+  "page": "https://pixabay.com/photos/tape-glue-repair-defect-tools-4717183/"
+ },
+ "tea leaves": {
+  "file": "assets/cards/photos/tea-leaves.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "martabystron",
+  "page": "https://pixabay.com/photos/tea-leaf-plant-nature-sprig-3292829/"
  },
  "teacher’s desk": {
   "file": "assets/cards/photos/teacher’s-desk.webp",
@@ -1483,12 +1861,26 @@
   "author": "Alexas_Fotos",
   "page": "https://pixabay.com/photos/lightbulb-plant-stones-arrangement-3279742/"
  },
+ "throw pillow": {
+  "file": "assets/cards/photos/throw-pillow.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Marlon_Delibasic",
+  "page": "https://pixabay.com/photos/pillow-sleep-dream-comfortable-1738023/"
+ },
  "tip jar": {
   "file": "assets/cards/photos/tip-jar.webp",
   "source": "Pixabay",
   "license": "Pixabay Content License",
   "author": "nattanan23",
   "page": "https://pixabay.com/photos/money-coin-investment-business-2724241/"
+ },
+ "tiramisu": {
+  "file": "assets/cards/photos/tiramisu.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "pastel100",
+  "page": "https://pixabay.com/photos/dessert-desserts-tiramisu-food-3330261/"
  },
  "tire": {
   "file": "assets/cards/photos/tire.webp",
@@ -1511,12 +1903,96 @@
   "author": "TonyZhu",
   "page": "https://pixabay.com/photos/bread-machine-household-appliances-6047/"
  },
+ "tom yum": {
+  "file": "assets/cards/photos/tom-yum.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "petrovhey",
+  "page": "https://pixabay.com/photos/tom-yam-thai-cuisine-soup-5313181/"
+ },
+ "toothpick": {
+  "file": "assets/cards/photos/toothpick.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Crosslap",
+  "page": "https://pixabay.com/photos/background-isolated-equipment-wood-3236672/"
+ },
+ "tote bag": {
+  "file": "assets/cards/photos/tote-bag.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "9159032",
+  "page": "https://pixabay.com/photos/non-woven-bags-eco-friendly-bags-3917805/"
+ },
+ "traffic cone": {
+  "file": "assets/cards/photos/traffic-cone.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "memyselfaneye",
+  "page": "https://pixabay.com/photos/caution-cone-orange-traffic-white-389408/"
+ },
+ "trampoline": {
+  "file": "assets/cards/photos/trampoline.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Hans",
+  "page": "https://pixabay.com/photos/trampoline-sports-equipment-sports-114582/"
+ },
+ "tray": {
+  "file": "assets/cards/photos/tray.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "molobe",
+  "page": "https://pixabay.com/photos/black-blender-3d-green-serving-6874001/"
+ },
+ "treasure chest": {
+  "file": "assets/cards/photos/treasure-chest.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Shutterbug26",
+  "page": "https://pixabay.com/photos/bank-billionaire-bills-box-brown-1238319/"
+ },
  "trellis": {
   "file": "assets/cards/photos/trellis.webp",
   "source": "Pixabay",
   "license": "Pixabay Content License",
   "author": "Engin_Akyurt",
   "page": "https://pixabay.com/photos/wooden-perforated-wood-yellow-5262512/"
+ },
+ "trunk": {
+  "file": "assets/cards/photos/trunk.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Angeleses",
+  "page": "https://pixabay.com/photos/png-trunk-lena-tree-2653383/"
+ },
+ "tuning fork": {
+  "file": "assets/cards/photos/tuning-fork.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "auntmasako",
+  "page": "https://pixabay.com/photos/tuning-fork-432hz-harmony-of-nature-1906402/"
+ },
+ "tweezers": {
+  "file": "assets/cards/photos/tweezers.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "HeungSoon",
+  "page": "https://pixabay.com/photos/pincette-tongs-medical-tools-cure-2671515/"
+ },
+ "vanilla": {
+  "file": "assets/cards/photos/vanilla.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Bru-nO",
+  "page": "https://pixabay.com/photos/vanilla-vanilla-bars-seasoning-3144602/"
+ },
+ "velvet rope": {
+  "file": "assets/cards/photos/velvet-rope.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Janson_G",
+  "page": "https://pixabay.com/photos/delimitation-gold-red-rope-2993095/"
  },
  "vine": {
   "file": "assets/cards/photos/vine.webp",
@@ -1525,12 +2001,47 @@
   "author": "steinchen",
   "page": "https://pixabay.com/photos/grapevine-vine-tendrils-tendril-437245/"
  },
+ "vinegar": {
+  "file": "assets/cards/photos/vinegar.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "stux",
+  "page": "https://pixabay.com/photos/vinegar-aceto-raspberry-vinegar-234340/"
+ },
+ "wafer": {
+  "file": "assets/cards/photos/wafer.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "beernc29",
+  "page": "https://pixabay.com/photos/snack-food-sweet-yummy-tasty-1618855/"
+ },
+ "wall lamp": {
+  "file": "assets/cards/photos/wall-lamp.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Ben_Kerckx",
+  "page": "https://pixabay.com/photos/lantern-street-light-lamp-light-238386/"
+ },
  "water bottle": {
   "file": "assets/cards/photos/water-bottle.webp",
   "source": "Pixabay",
   "license": "Pixabay Content License",
   "author": "ds_30",
   "page": "https://pixabay.com/photos/water-bottle-bottle-of-water-5501652/"
+ },
+ "water cooler": {
+  "file": "assets/cards/photos/water-cooler.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "WilsonBlanco",
+  "page": "https://pixabay.com/photos/drum-water-bottle-plastic-4261129/"
+ },
+ "water dispenser": {
+  "file": "assets/cards/photos/water-dispenser.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "WilsonBlanco",
+  "page": "https://pixabay.com/photos/drum-water-bottle-plastic-4261129/"
  },
  "water heater": {
   "file": "assets/cards/photos/water-heater.webp",
@@ -1539,6 +2050,27 @@
   "author": "Vijayanarasimha",
   "page": "https://pixabay.com/photos/solar-water-heater-shimoga-india-331314/"
  },
+ "water jug": {
+  "file": "assets/cards/photos/water-jug.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "WilsonBlanco",
+  "page": "https://pixabay.com/photos/drum-water-bottle-plastic-5-litres-4261139/"
+ },
+ "water lily": {
+  "file": "assets/cards/photos/water-lily.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "hbieser",
+  "page": "https://pixabay.com/photos/water-lily-flower-white-plant-4584863/"
+ },
+ "watercolors": {
+  "file": "assets/cards/photos/watercolors.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "bylly122001",
+  "page": "https://pixabay.com/photos/water-colors-palette-paint-colors-3907883/"
+ },
  "watering can": {
   "file": "assets/cards/photos/watering-can.webp",
   "source": "Pixabay",
@@ -1546,12 +2078,33 @@
   "author": "Momentmal",
   "page": "https://pixabay.com/photos/watering-can-can-garden-to-water-2610032/"
  },
+ "wax seal": {
+  "file": "assets/cards/photos/wax-seal.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "WolfBlur",
+  "page": "https://pixabay.com/photos/seal-sealing-wax-rubber-stamp-red-1463732/"
+ },
+ "weight": {
+  "file": "assets/cards/photos/weight.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Momentmal",
+  "page": "https://pixabay.com/photos/weight-libra-weigh-old-kilogram-2541653/"
+ },
  "whisk": {
   "file": "assets/cards/photos/whisk.webp",
   "source": "Pixabay",
   "license": "Pixabay Content License",
   "author": "InspiredImages",
   "page": "https://pixabay.com/photos/utensils-whisk-kitchen-food-1056226/"
+ },
+ "wind turbine": {
+  "file": "assets/cards/photos/wind-turbine.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "bigblockbobber",
+  "page": "https://pixabay.com/photos/wind-power-energy-193661/"
  },
  "wire coil": {
   "file": "assets/cards/photos/wire-coil.webp",
@@ -1567,11 +2120,32 @@
   "author": "Bru-nO",
   "page": "https://pixabay.com/photos/pliers-tool-side-cutter-metal-1031976/"
  },
+ "wok": {
+  "file": "assets/cards/photos/wok.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Fxq19910504",
+  "page": "https://pixabay.com/photos/stir-fry-potato-floss-1797624/"
+ },
+ "wool": {
+  "file": "assets/cards/photos/wool.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "ds_30",
+  "page": "https://pixabay.com/photos/wools-knitting-hobbies-craft-white-4867422/"
+ },
  "work gloves": {
   "file": "assets/cards/photos/work-gloves.webp",
   "source": "Pixabay",
   "license": "Pixabay Content License",
   "author": "noktao",
   "page": "https://pixabay.com/photos/glove-ok-hand-2465687/"
+ },
+ "wrapping paper": {
+  "file": "assets/cards/photos/wrapping-paper.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "jasongillman",
+  "page": "https://pixabay.com/photos/present-christmas-package-surprise-3886312/"
  }
 }
