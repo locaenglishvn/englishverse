@@ -1161,6 +1161,13 @@
   "author": "Briam-Cute",
   "page": "https://pixabay.com/photos/music-communication-headphones-5455222/"
  },
+ "high chair": {
+  "file": "assets/cards/photos/high-chair.webp",
+  "source": "Wikimedia Commons",
+  "license": "CC BY 2.0",
+  "author": "ajay_suresh",
+  "page": "https://commons.wikimedia.org/wiki/File:Baby_High_Chair_(50841207558).jpg"
+ },
  "highlighter": {
   "file": "assets/cards/photos/highlighter.webp",
   "source": "Pixabay",
@@ -1426,6 +1433,13 @@
   "license": "Pixabay Content License",
   "author": "laterjay",
   "page": "https://pixabay.com/photos/odd-different-lockers-row-1037935/"
+ },
+ "long table": {
+  "file": "assets/cards/photos/long-table.webp",
+  "source": "Wikimedia Commons",
+  "license": "CC0",
+  "author": "W.carter",
+  "page": "https://commons.wikimedia.org/wiki/File:Long_wooden_table_at_Loddebo.jpg"
  },
  "lychee": {
   "file": "assets/cards/photos/lychee.webp",
@@ -2372,6 +2386,13 @@
   "author": "(c) Ewout Knoester, some rights reserved (CC BY-SA), uploaded by Ewout Knoester",
   "page": "https://www.inaturalist.org/photos/356050613"
  },
+ "stool": {
+  "file": "assets/cards/photos/stool.webp",
+  "source": "Wikimedia Commons",
+  "license": "Public domain",
+  "author": "Ditigibt",
+  "page": "https://commons.wikimedia.org/wiki/File:Wooden_stool_made_in_1930_in_France.jpeg"
+ },
  "straw": {
   "file": "assets/cards/photos/straw.webp",
   "source": "Pixabay",
@@ -2756,6 +2777,13 @@
   "license": "Pixabay Content License",
   "author": "InspiredImages",
   "page": "https://pixabay.com/photos/utensils-whisk-kitchen-food-1056226/"
+ },
+ "whiteboard": {
+  "file": "assets/cards/photos/whiteboard.webp",
+  "source": "Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "author": "BrokenSphere",
+  "page": "https://commons.wikimedia.org/wiki/File:Combo_whiteboard_and_bulletin_board.JPG"
  },
  "wind turbine": {
   "file": "assets/cards/photos/wind-turbine.webp",
