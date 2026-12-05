@@ -6,6 +6,20 @@
   "author": "Graftencom",
   "page": "https://pixabay.com/photos/printer-3d-graften-they-red-2847970/"
  },
+ "PIN pad": {
+  "file": "assets/cards/photos/PIN-pad.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "videoplasty",
+  "page": "https://pixabay.com/vectors/card-reader-card-terminal-reader-6640216/"
+ },
+ "TV antenna": {
+  "file": "assets/cards/photos/TV-antenna.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Jazella",
+  "page": "https://pixabay.com/illustrations/television-tv-ears-sound-picture-3988835/"
+ },
  "TV stand": {
   "file": "assets/cards/photos/TV-stand.webp",
   "source": "Pixabay",
@@ -47,6 +61,20 @@
   "license": "Pixabay Content License",
   "author": "geraldrose",
   "page": "https://pixabay.com/photos/angelfish-fish-small-fish-animal-8093917/"
+ },
+ "anglerfish": {
+  "file": "assets/cards/photos/anglerfish.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "2567670",
+  "page": "https://pixabay.com/illustrations/lantern-fish-fish-jaw-big-mouth-1433046/"
+ },
+ "application form": {
+  "file": "assets/cards/photos/application-form.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "472301",
+  "page": "https://pixabay.com/illustrations/checklist-clipboard-questionnaire-1622517/"
  },
  "archive box": {
   "file": "assets/cards/photos/archive-box.webp",
@@ -167,12 +195,33 @@
   "author": "Es_Parody",
   "page": "https://pixabay.com/photos/lab-equipment-chemistry-tube-9893570/"
  },
+ "bean sprouts": {
+  "file": "assets/cards/photos/bean-sprouts.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "52600603",
+  "page": "https://pixabay.com/illustrations/sprout-growth-nature-bud-soil-9906994/"
+ },
+ "beanbag": {
+  "file": "assets/cards/photos/beanbag.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "ridvan-selli",
+  "page": "https://pixabay.com/illustrations/bean-bag-chair-room-furniture-8710287/"
+ },
  "bedside table": {
   "file": "assets/cards/photos/bedside-table.webp",
   "source": "Pixabay",
   "license": "Pixabay Content License",
   "author": "Pexels",
   "page": "https://pixabay.com/photos/bed-bedroom-closet-furniture-lamp-1839184/"
+ },
+ "beehive": {
+  "file": "assets/cards/photos/beehive.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Królestwo_Nauki",
+  "page": "https://pixabay.com/vectors/beehive-branch-tree-honey-6140622/"
  },
  "belt": {
   "file": "assets/cards/photos/belt.webp",
@@ -265,6 +314,13 @@
   "author": "JillWellington",
   "page": "https://pixabay.com/photos/rose-pink-macro-nature-flower-3142525/"
  },
+ "bunk bed": {
+  "file": "assets/cards/photos/bunk-bed.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Clker-Free-Vector-Images",
+  "page": "https://pixabay.com/vectors/bunk-bed-stack-wooden-brown-310272/"
+ },
  "buttons": {
   "file": "assets/cards/photos/buttons.webp",
   "source": "Pixabay",
@@ -293,6 +349,13 @@
   "author": "flyerwerk",
   "page": "https://pixabay.com/photos/ec-cash-card-payment-money-cashless-1750490/"
  },
+ "card reader": {
+  "file": "assets/cards/photos/card-reader.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "videoplasty",
+  "page": "https://pixabay.com/vectors/card-reader-card-terminal-reader-6640216/"
+ },
  "cardboard box": {
   "file": "assets/cards/photos/cardboard-box.webp",
   "source": "Pixabay",
@@ -307,12 +370,26 @@
   "author": "AlkeMade",
   "page": "https://pixabay.com/photos/checkout-old-nostalgia-money-3527225/"
  },
+ "ceiling fan": {
+  "file": "assets/cards/photos/ceiling-fan.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "rocklang",
+  "page": "https://pixabay.com/illustrations/fan-ceiling-fan-decorative-5789660/"
+ },
  "ceiling light": {
   "file": "assets/cards/photos/ceiling-light.webp",
   "source": "Pixabay",
   "license": "Pixabay Content License",
   "author": "Alexas_Fotos",
   "page": "https://pixabay.com/photos/light-lamps-light-bulbs-2705920/"
+ },
+ "chain": {
+  "file": "assets/cards/photos/chain.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "PIRO4D",
+  "page": "https://pixabay.com/illustrations/chain-chain-link-connection-2364830/"
  },
  "chandelier": {
   "file": "assets/cards/photos/chandelier.webp",
@@ -377,6 +454,13 @@
   "author": "BRRT",
   "page": "https://pixabay.com/photos/clipboard-blank-empty-show-3150730/"
  },
+ "coconut water": {
+  "file": "assets/cards/photos/coconut-water.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "CreativeCanvasDesign",
+  "page": "https://pixabay.com/vectors/coconut-tropical-drink-coconut-shell-10392076/"
+ },
  "coffee bag": {
   "file": "assets/cards/photos/coffee-bag.webp",
   "source": "Pixabay",
@@ -418,6 +502,20 @@
   "license": "Pixabay Content License",
   "author": "webandi",
   "page": "https://pixabay.com/photos/sieve-flour-metal-seven-meal-1177720/"
+ },
+ "comb": {
+  "file": "assets/cards/photos/comb.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "AceClipart",
+  "page": "https://pixabay.com/illustrations/hair-clip-hair-accessories-fashion-4344802/"
+ },
+ "compost bin": {
+  "file": "assets/cards/photos/compost-bin.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Painter06",
+  "page": "https://pixabay.com/illustrations/compost-trash-waste-recycling-3340486/"
  },
  "convex lens": {
   "file": "assets/cards/photos/convex-lens.webp",
@@ -517,12 +615,47 @@
   "author": "ds_30",
   "page": "https://pixabay.com/photos/desktop-lamp-clip-on-lampshade-5690155/"
  },
+ "dim sum": {
+  "file": "assets/cards/photos/dim-sum.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "azmilumry",
+  "page": "https://pixabay.com/illustrations/ai-generated-dim-sum-dumplings-food-8713140/"
+ },
+ "dining table": {
+  "file": "assets/cards/photos/dining-table.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "PIRO4D",
+  "page": "https://pixabay.com/illustrations/kitchen-living-room-3d-mockup-1687121/"
+ },
+ "dish soap": {
+  "file": "assets/cards/photos/dish-soap.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Clker-Free-Vector-Images",
+  "page": "https://pixabay.com/vectors/blue-bottle-dish-kitchen-sink-304501/"
+ },
  "display case": {
   "file": "assets/cards/photos/display-case.webp",
   "source": "Pixabay",
   "license": "Pixabay Content License",
   "author": "garten-gg",
   "page": "https://pixabay.com/photos/furniture-showcase-glass-cabinet-2767938/"
+ },
+ "diving board": {
+  "file": "assets/cards/photos/diving-board.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "vgrenon",
+  "page": "https://pixabay.com/illustrations/diving-board-swimming-pool-swimming-1703150/"
+ },
+ "donation box": {
+  "file": "assets/cards/photos/donation-box.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "febrianes86",
+  "page": "https://pixabay.com/vectors/box-donate-charity-donation-gift-5636479/"
  },
  "doormat": {
   "file": "assets/cards/photos/doormat.webp",
@@ -537,6 +670,13 @@
   "license": "Pixabay Content License",
   "author": "HelgaKa",
   "page": "https://pixabay.com/photos/fruit-exotic-fruits-pitaya-vitamins-2100678/"
+ },
+ "dresser": {
+  "file": "assets/cards/photos/dresser.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Pnguy",
+  "page": "https://pixabay.com/illustrations/chest-furniture-interior-drawer-10396670/"
  },
  "drill": {
   "file": "assets/cards/photos/drill.webp",
@@ -601,6 +741,13 @@
   "author": "semihnural",
   "page": "https://pixabay.com/photos/mass-that-boiler-electronic-677561/"
  },
+ "electric oven": {
+  "file": "assets/cards/photos/electric-oven.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "thegiwi",
+  "page": "https://pixabay.com/vectors/oven-cooker-kitchen-stove-cooking-2814567/"
+ },
  "eraser": {
   "file": "assets/cards/photos/eraser.webp",
   "source": "Pixabay",
@@ -608,12 +755,33 @@
   "author": "MasterTux",
   "page": "https://pixabay.com/photos/eraser-abrasion-stationery-office-3822402/"
  },
+ "escalator": {
+  "file": "assets/cards/photos/escalator.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "insspirito",
+  "page": "https://pixabay.com/illustrations/lift-elevator-terminal-abstract-1277964/"
+ },
+ "espresso machine": {
+  "file": "assets/cards/photos/espresso-machine.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "u_4mx5rfd1yn",
+  "page": "https://pixabay.com/illustrations/espresso-machine-coffee-machine-10555867/"
+ },
  "exit sign": {
   "file": "assets/cards/photos/exit-sign.webp",
   "source": "Pixabay",
   "license": "Pixabay Content License",
   "author": "sharpdesign94",
   "page": "https://pixabay.com/photos/emergency-exit-escape-fire-4168808/"
+ },
+ "face shield": {
+  "file": "assets/cards/photos/face-shield.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "ArmandoAre1",
+  "page": "https://pixabay.com/vectors/coronavirus-doctor-face-mask-virus-5304397/"
  },
  "fern": {
   "file": "assets/cards/photos/fern.webp",
@@ -628,6 +796,13 @@
   "license": "Pixabay Content License",
   "author": "Josch13",
   "page": "https://pixabay.com/photos/lightbulb-on-burn-shining-glowed-376930/"
+ },
+ "filing cabinet": {
+  "file": "assets/cards/photos/filing-cabinet.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "OpenClipart-Vectors",
+  "page": "https://pixabay.com/vectors/filing-cabinet-office-furniture-146160/"
  },
  "first aid kit": {
   "file": "assets/cards/photos/first-aid-kit.webp",
@@ -657,12 +832,26 @@
   "author": "nuzree",
   "page": "https://pixabay.com/photos/toy-football-rubber-toys-children-205826/"
  },
+ "fossil": {
+  "file": "assets/cards/photos/fossil.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Sunriseforever",
+  "page": "https://pixabay.com/illustrations/seashells-sink-sand-sea-malus-bc-4846258/"
+ },
  "frame": {
   "file": "assets/cards/photos/frame.webp",
   "source": "Pixabay",
   "license": "Pixabay Content License",
   "author": "avantrend",
   "page": "https://pixabay.com/photos/picture-frame-stucco-frame-frame-427233/"
+ },
+ "fried rice": {
+  "file": "assets/cards/photos/fried-rice.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "XD3ARTExtra",
+  "page": "https://pixabay.com/illustrations/fried-rice-egg-thai-food-10252395/"
  },
  "frozen peas": {
   "file": "assets/cards/photos/frozen-peas.webp",
@@ -720,6 +909,13 @@
   "author": "BRRT",
   "page": "https://pixabay.com/photos/label-kraft-brown-paper-tag-5300703/"
  },
+ "glass": {
+  "file": "assets/cards/photos/glass.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "OpenClipart-Vectors",
+  "page": "https://pixabay.com/vectors/glass-drinking-glass-glassware-161034/"
+ },
  "glue": {
   "file": "assets/cards/photos/glue.webp",
   "source": "Pixabay",
@@ -733,6 +929,13 @@
   "license": "Pixabay Content License",
   "author": "Zhanat86",
   "page": "https://pixabay.com/photos/glue-hot-gun-adhesive-tool-do-4046244/"
+ },
+ "glue stick": {
+  "file": "assets/cards/photos/glue-stick.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "frau_tinkla",
+  "page": "https://pixabay.com/illustrations/glue-stick-adhesive-glue-6940885/"
  },
  "gold bar": {
   "file": "assets/cards/photos/gold-bar.webp",
@@ -755,6 +958,13 @@
   "author": "Hans",
   "page": "https://pixabay.com/photos/chewing-gum-sweetness-dental-care-115162/"
  },
+ "hair cape": {
+  "file": "assets/cards/photos/hair-cape.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Mohamed_hassan",
+  "page": "https://pixabay.com/illustrations/man-haircut-barber-shop-style-8765248/"
+ },
  "hair clip": {
   "file": "assets/cards/photos/hair-clip.webp",
   "source": "Pixabay",
@@ -775,6 +985,13 @@
   "license": "Pixabay Content License",
   "author": "Hans",
   "page": "https://pixabay.com/photos/hairdryer-hair-dryer-equipment-295618/"
+ },
+ "hammock": {
+  "file": "assets/cards/photos/hammock.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "RoadLight",
+  "page": "https://pixabay.com/illustrations/hammock-leaves-trees-forest-lake-5580643/"
  },
  "hand gel": {
   "file": "assets/cards/photos/hand-gel.webp",
@@ -832,6 +1049,13 @@
   "author": "jakob5200",
   "page": "https://pixabay.com/photos/marker-pen-orange-office-3981633/"
  },
+ "hoodie": {
+  "file": "assets/cards/photos/hoodie.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Pheladii",
+  "page": "https://pixabay.com/illustrations/guy-model-portrait-male-person-9798371/"
+ },
  "hoop": {
   "file": "assets/cards/photos/hoop.webp",
   "source": "Pixabay",
@@ -873,6 +1097,13 @@
   "license": "Pixabay Content License",
   "author": "358611",
   "page": "https://pixabay.com/photos/iceberg-antarctica-polar-ice-sea-404966/"
+ },
+ "ink bottle": {
+  "file": "assets/cards/photos/ink-bottle.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "PixelLabs",
+  "page": "https://pixabay.com/illustrations/quill-pen-ink-bottle-vintage-writing-10257172/"
  },
  "ink brush": {
   "file": "assets/cards/photos/ink-brush.webp",
@@ -972,6 +1203,13 @@
   "author": "BLACK17BG",
   "page": "https://pixabay.com/photos/vegetable-lettuce-romaine-lettuce-5554160/"
  },
+ "license plate": {
+  "file": "assets/cards/photos/license-plate.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "blickpixel",
+  "page": "https://pixabay.com/illustrations/car-sign-car-license-plates-471973/"
+ },
  "life ring": {
   "file": "assets/cards/photos/life-ring.webp",
   "source": "Pixabay",
@@ -992,6 +1230,13 @@
   "license": "Pixabay Content License",
   "author": "AbigailGina",
   "page": "https://pixabay.com/photos/led-led-strip-lights-festive-2953657/"
+ },
+ "light switch": {
+  "file": "assets/cards/photos/light-switch.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Conmongt",
+  "page": "https://pixabay.com/illustrations/stud-switch-on-off-power-switch-7330418/"
  },
  "lily pad": {
   "file": "assets/cards/photos/lily-pad.webp",
@@ -1140,6 +1385,13 @@
   "author": "jeanvdmeulen",
   "page": "https://pixabay.com/photos/fluke-179-true-rms-multimeter-4623180/"
  },
+ "nachos": {
+  "file": "assets/cards/photos/nachos.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Ray_Shrewsberry",
+  "page": "https://pixabay.com/illustrations/nacho-chips-nachos-food-chips-8683904/"
+ },
  "nail": {
   "file": "assets/cards/photos/nail.webp",
   "source": "Pixabay",
@@ -1182,12 +1434,33 @@
   "author": "andreas160578",
   "page": "https://pixabay.com/photos/screw-nut-metal-allen-iron-2117600/"
  },
+ "office chair": {
+  "file": "assets/cards/photos/office-chair.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Memed_Nurrohmad",
+  "page": "https://pixabay.com/vectors/desk-chair-icon-design-furniture-2389205/"
+ },
+ "oil can": {
+  "file": "assets/cards/photos/oil-can.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "PixelLabs",
+  "page": "https://pixabay.com/illustrations/antique-oil-can-vintage-oiler-9827484/"
+ },
  "oil lamp": {
   "file": "assets/cards/photos/oil-lamp.webp",
   "source": "Pixabay",
   "license": "Pixabay Content License",
   "author": "Momentmal",
   "page": "https://pixabay.com/photos/kerosene-lamp-lamp-light-lantern-2572573/"
+ },
+ "ointment": {
+  "file": "assets/cards/photos/ointment.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "u_ff2b6ic1rv",
+  "page": "https://pixabay.com/illustrations/cosmetic-tube-plastic-tube-skincare-7713222/"
  },
  "open sign": {
   "file": "assets/cards/photos/open-sign.webp",
@@ -1315,6 +1588,13 @@
   "author": "Briam-Cute",
   "page": "https://pixabay.com/photos/oyster-pearls-seashells-pearl-5006336/"
  },
+ "pedestal": {
+  "file": "assets/cards/photos/pedestal.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "geralt",
+  "page": "https://pixabay.com/illustrations/ai-generated-podium-background-8428578/"
+ },
  "pencil case": {
   "file": "assets/cards/photos/pencil-case.webp",
   "source": "Pixabay",
@@ -1406,6 +1686,13 @@
   "author": "MR1313",
   "page": "https://pixabay.com/photos/frame-photo-frame-sample-photoshop-2482970/"
  },
+ "photocopier": {
+  "file": "assets/cards/photos/photocopier.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Clker-Free-Vector-Images",
+  "page": "https://pixabay.com/vectors/photocopier-photocopy-photo-copier-28692/"
+ },
  "pill bottle": {
   "file": "assets/cards/photos/pill-bottle.webp",
   "source": "Pixabay",
@@ -1440,6 +1727,13 @@
   "license": "Pixabay Content License",
   "author": "Engin_Akyurt",
   "page": "https://pixabay.com/photos/wicker-ground-decor-decoration-5255277/"
+ },
+ "plankton": {
+  "file": "assets/cards/photos/plankton.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "HeckiMG",
+  "page": "https://pixabay.com/illustrations/microbe-deep-sea-ocean-nature-sea-10062166/"
  },
  "plastic bag": {
   "file": "assets/cards/photos/plastic-bag.webp",
@@ -1490,6 +1784,13 @@
   "author": "4volvos",
   "page": "https://pixabay.com/photos/vacuum-gauge-pressure-gauge-mechanic-523171/"
  },
+ "price tag": {
+  "file": "assets/cards/photos/price-tag.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "OpenClipart-Vectors",
+  "page": "https://pixabay.com/vectors/tag-label-yellow-price-tag-151102/"
+ },
  "prism": {
   "file": "assets/cards/photos/prism.webp",
   "source": "Pixabay",
@@ -1525,6 +1826,13 @@
   "author": "kalhh",
   "page": "https://pixabay.com/photos/wooden-barrel-barrel-wooden-barrels-2815838/"
  },
+ "raincoat": {
+  "file": "assets/cards/photos/raincoat.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "ninikvaratskhelia_",
+  "page": "https://pixabay.com/illustrations/girl-umbrella-rain-wet-raining-6356393/"
+ },
  "reading lamp": {
   "file": "assets/cards/photos/reading-lamp.webp",
   "source": "Pixabay",
@@ -1532,12 +1840,26 @@
   "author": "ds_30",
   "page": "https://pixabay.com/photos/desktop-lamp-clip-on-lampshade-5690155/"
  },
+ "red carpet": {
+  "file": "assets/cards/photos/red-carpet.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Peggy_Marco",
+  "page": "https://pixabay.com/illustrations/redder-carpet-wool-yarn-red-star-1013667/"
+ },
  "refrigerator": {
   "file": "assets/cards/photos/refrigerator.webp",
   "source": "Pixabay",
   "license": "Pixabay Content License",
   "author": "Alexas_Fotos",
   "page": "https://pixabay.com/photos/refrigerator-can-cookie-jar-blue-1728503/"
+ },
+ "rice noodles": {
+  "file": "assets/cards/photos/rice-noodles.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "31192603",
+  "page": "https://pixabay.com/illustrations/noodle-soup-pho-vietnamese-cuisine-8021418/"
  },
  "robot vacuum": {
   "file": "assets/cards/photos/robot-vacuum.webp",
@@ -1630,6 +1952,13 @@
   "author": "garten-gg",
   "page": "https://pixabay.com/photos/certificate-contract-document-proof-3177940/"
  },
+ "sea anemone": {
+  "file": "assets/cards/photos/sea-anemone.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Sachinsth4",
+  "page": "https://pixabay.com/illustrations/sea-anemone-aquarium-sea-ocean-7978617/"
+ },
  "sea urchin": {
   "file": "assets/cards/photos/sea-urchin.webp",
   "source": "iNaturalist",
@@ -1657,6 +1986,41 @@
   "license": "Pixabay Content License",
   "author": "MolnarSzabolcsErdely",
   "page": "https://pixabay.com/photos/sunflower-seeds-shell-seeds-kernels-7637612/"
+ },
+ "seed packet": {
+  "file": "assets/cards/photos/seed-packet.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Katamaheen",
+  "page": "https://pixabay.com/illustrations/seeds-nature-gardening-7842304/"
+ },
+ "seedling tray": {
+  "file": "assets/cards/photos/seedling-tray.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "TyliJura",
+  "page": "https://pixabay.com/illustrations/ai-generated-tomato-seedlings-9404405/"
+ },
+ "server rack": {
+  "file": "assets/cards/photos/server-rack.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "TheDigitalArtist",
+  "page": "https://pixabay.com/illustrations/ai-generated-data-centre-computer-7957987/"
+ },
+ "shampoo": {
+  "file": "assets/cards/photos/shampoo.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Memed_Nurrohmad",
+  "page": "https://pixabay.com/vectors/skincare-bottles-icon-dispenser-5786677/"
+ },
+ "sharpener": {
+  "file": "assets/cards/photos/sharpener.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "macetin1975",
+  "page": "https://pixabay.com/vectors/sharpener-stationery-school-pencil-4704862/"
  },
  "side table": {
   "file": "assets/cards/photos/side-table.webp",
@@ -1720,6 +2084,13 @@
   "license": "Pixabay Content License",
   "author": "Pexels",
   "page": "https://pixabay.com/photos/beach-shovel-toy-sand-coast-ocean-1853230/"
+ },
+ "spatula": {
+  "file": "assets/cards/photos/spatula.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "IdeaTivas-TLM",
+  "page": "https://pixabay.com/illustrations/kitchen-kitchen-utensils-10152781/"
  },
  "spice rack": {
   "file": "assets/cards/photos/spice-rack.webp",
@@ -1798,6 +2169,13 @@
   "author": "JennieCrocus",
   "page": "https://pixabay.com/photos/straws-drinking-straws-colorful-6570245/"
  },
+ "stretcher": {
+  "file": "assets/cards/photos/stretcher.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Peggy_Marco",
+  "page": "https://pixabay.com/illustrations/rescue-rescue-operation-1015453/"
+ },
  "succulent": {
   "file": "assets/cards/photos/succulent.webp",
   "source": "Pixabay",
@@ -1812,12 +2190,33 @@
   "author": "Humusak",
   "page": "https://pixabay.com/photos/lump-sugar-sugar-cubes-white-sweet-549096/"
  },
+ "sugarcane juice": {
+  "file": "assets/cards/photos/sugarcane-juice.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Clker-Free-Vector-Images",
+  "page": "https://pixabay.com/vectors/sugarcane-cane-harvested-bunch-311914/"
+ },
+ "summer roll": {
+  "file": "assets/cards/photos/summer-roll.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "PIRO4D",
+  "page": "https://pixabay.com/illustrations/ai-generated-spring-roll-food-8890639/"
+ },
  "sunfish": {
   "file": "assets/cards/photos/sunfish.webp",
   "source": "Pixabay",
   "license": "Pixabay Content License",
   "author": "Penny_K30",
   "page": "https://pixabay.com/photos/moon-fish-klumpfisk-bone-fish-4856358/"
+ },
+ "sunscreen": {
+  "file": "assets/cards/photos/sunscreen.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Katillustrationlondon",
+  "page": "https://pixabay.com/illustrations/sunscreen-spf-sun-protection-4646527/"
  },
  "table lamp": {
   "file": "assets/cards/photos/table-lamp.webp",
@@ -1860,6 +2259,13 @@
   "license": "Pixabay Content License",
   "author": "Alexas_Fotos",
   "page": "https://pixabay.com/photos/lightbulb-plant-stones-arrangement-3279742/"
+ },
+ "test tube rack": {
+  "file": "assets/cards/photos/test-tube-rack.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "izhar-ahamed",
+  "page": "https://pixabay.com/illustrations/ai-generated-laboratory-biology-9061886/"
  },
  "throw pillow": {
   "file": "assets/cards/photos/throw-pillow.webp",
@@ -1910,6 +2316,13 @@
   "author": "petrovhey",
   "page": "https://pixabay.com/photos/tom-yam-thai-cuisine-soup-5313181/"
  },
+ "tongs": {
+  "file": "assets/cards/photos/tongs.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "IdeaTivas-TLM",
+  "page": "https://pixabay.com/illustrations/kitchen-kitchen-utensils-10152782/"
+ },
  "toothpick": {
   "file": "assets/cards/photos/toothpick.webp",
   "source": "Pixabay",
@@ -1923,6 +2336,13 @@
   "license": "Pixabay Content License",
   "author": "9159032",
   "page": "https://pixabay.com/photos/non-woven-bags-eco-friendly-bags-3917805/"
+ },
+ "towel rack": {
+  "file": "assets/cards/photos/towel-rack.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "davidswidjaja",
+  "page": "https://pixabay.com/vectors/towel-bathroom-clean-cartoon-5944730/"
  },
  "traffic cone": {
   "file": "assets/cards/photos/traffic-cone.webp",
@@ -1972,6 +2392,13 @@
   "license": "Pixabay Content License",
   "author": "auntmasako",
   "page": "https://pixabay.com/photos/tuning-fork-432hz-harmony-of-nature-1906402/"
+ },
+ "turkish delight": {
+  "file": "assets/cards/photos/turkish-delight.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Mehmet_Egrik",
+  "page": "https://pixabay.com/illustrations/turkish-delight-lokum-candy-5912005/"
  },
  "tweezers": {
   "file": "assets/cards/photos/tweezers.webp",
@@ -2063,6 +2490,13 @@
   "license": "Pixabay Content License",
   "author": "hbieser",
   "page": "https://pixabay.com/photos/water-lily-flower-white-plant-4584863/"
+ },
+ "water tank": {
+  "file": "assets/cards/photos/water-tank.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "IdeaTivas-TLM",
+  "page": "https://pixabay.com/illustrations/water-tank-tank-container-8175999/"
  },
  "watercolors": {
   "file": "assets/cards/photos/watercolors.webp",
