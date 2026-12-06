@@ -1,0 +1,81 @@
+deodorant w0 keep box=0.39,0.14,0.6,0.9 hide=0.04,0.16,0.96,0.8
+baby powder w0 cut hide=0.15,0.37,0.85,0.46 hide=0.15,0.82,0.85,0.92 hide=0.25,0.6,0.75,0.68
+hair gel w1 cut hide=0.3,0.24,0.72,0.5 hide=0.26,0.5,0.74,0.76
+conditioner w2 cut
+kitchen cabinet p0 crop
+garden hose p3 crop
+shower head r2 cut
+shower curtain r1 crop
+pyjamas p1 cut
+single bed r0 crop
+hospital bed q3 cut
+exam table p0 cut
+sprinkler p0 crop
+study desk q1 cut
+skylight q0 keep
+curtain p1 crop
+poster q1 keep
+Bunsen burner q1 keep
+blueprint q1 keep
+hula hoop q1 cut
+egg coffee r0 crop
+menu q3 keep
+notice board r1 crop noface
+kitchen island q1 crop
+tablecloth r1 crop
+balance beam q2 cut
+parallel bars q1 cut
+high jump r1 crop box=0.3,0.02,0.85,0.72
+flour bag r1 cut
+welding mask q0 crop
+medicine ball p0 crop box=0.5,0.55,1,0.92
+rug p0 keep
+floor tile q2 keep
+photo album p1 cut
+medicine cup p1 cut
+coloring book p0 cut
+cough drops p1 cut
+fume hood w0 cut
+duvet p1 cut
+bath mat q0 cut
+loom p2 crop
+sweater p0 cut
+periodic table q1 keep
+eyepiece p4 cut
+asteroid p0 cut
+bulletin board q3 keep
+bicycle wheel p3 crop
+yoga mat p1 cut
+training mat q2 cut
+phone stand p0 cut
+condensed milk p0 crop
+postcard r0 crop
+cheque q1 keep
+comic book r1 crop
+claw r0 crop
+satellite dish r1 crop
+starting block q2 cut
+fin p3 cut
+compost r1 crop
+soy sauce q2 cut
+bookend r2 crop
+stamp pad r2 cut
+kickboard p0 crop
+cotton pads r1 crop
+wash basin p0 cut
+sideboard r0 cut
+computer desk r1 crop
+sun lounger p4 crop
+sandpit p1 crop
+fish scales q1 keep
+pom-poms p0 cut
+armband r2 crop
+pull-up bar q0 cut
+propeller q3 cut
+podium q1 cut
+stamp q1 keep
+rice cooker q1 cut
+yogurt q3 crop
+whistle p4 cut
+pram p1 cut
+wheelbarrow q0 keep

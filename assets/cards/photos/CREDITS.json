@@ -6,6 +6,14 @@
   "author": "Graftencom",
   "page": "https://pixabay.com/photos/printer-3d-graften-they-red-2847970/"
  },
+ "Bunsen burner": {
+  "file": "assets/cards/photos/Bunsen-burner.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Clker-Free-Vector-Images",
+  "page": "https://pixabay.com/vectors/bunsen-burner-gas-flame-blue-flame-38187/",
+  "edit": "tự làm mờ mặt người nếu có"
+ },
  "PIN pad": {
   "file": "assets/cards/photos/PIN-pad.webp",
   "source": "Pixabay",
@@ -83,6 +91,14 @@
   "author": "PublicDomainPictures",
   "page": "https://pixabay.com/photos/beige-board-box-brown-business-316395/"
  },
+ "armband": {
+  "file": "assets/cards/photos/armband.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "PublicDomainPictures",
+  "page": "https://pixabay.com/photos/boy-happy-playing-swimming-pool-165221/",
+  "edit": "cắt khung, tự làm mờ mặt người nếu có"
+ },
  "armchair": {
   "file": "assets/cards/photos/armchair.webp",
   "source": "Pixabay",
@@ -90,12 +106,28 @@
   "author": "garten-gg",
   "page": "https://pixabay.com/photos/reside-furniture-chair-comfortable-3402501/"
  },
+ "asteroid": {
+  "file": "assets/cards/photos/asteroid.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "AlexAntropov86",
+  "page": "https://pixabay.com/photos/asteroid-rock-astronomy-space-3113282/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
+ },
  "astrolabe": {
   "file": "assets/cards/photos/astrolabe.webp",
   "source": "Pixabay",
   "license": "Pixabay Content License",
   "author": "cristinamacia",
   "page": "https://pixabay.com/photos/clock-chain-black-golden-luxury-1437482/"
+ },
+ "baby powder": {
+  "file": "assets/cards/photos/baby-powder.webp",
+  "source": "Wikimedia Commons",
+  "license": "CC0",
+  "author": "Alf van Beem",
+  "page": "https://commons.wikimedia.org/wiki/File:Johnsons_Baby_Powder_1,5_OZS_talc,_pic1.JPG",
+  "edit": "che nhãn hãng, xoá nền, tự làm mờ mặt người nếu có"
  },
  "baby wipes": {
   "file": "assets/cards/photos/baby-wipes.webp",
@@ -117,6 +149,14 @@
   "license": "Pixabay Content License",
   "author": "luckyhand2010",
   "page": "https://pixabay.com/photos/food-eastern-sweets-baklava-sweet-5158702/"
+ },
+ "balance beam": {
+  "file": "assets/cards/photos/balance-beam.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "tanrıca",
+  "page": "https://pixabay.com/vectors/ai-generated-gymnast-9437561/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
  },
  "balance scale": {
   "file": "assets/cards/photos/balance-scale.webp",
@@ -195,6 +235,14 @@
   "author": "Compose_the_Seen",
   "page": "https://pixabay.com/photos/starrail-starry-sky-night-sky-10222204/"
  },
+ "bath mat": {
+  "file": "assets/cards/photos/bath-mat.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "OpenClipart-Vectors",
+  "page": "https://pixabay.com/vectors/beach-towel-towel-sauna-towel-beach-149936/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
+ },
  "bathroom cabinet": {
   "file": "assets/cards/photos/bathroom-cabinet.webp",
   "source": "Pixabay",
@@ -258,6 +306,14 @@
   "author": "nikluv",
   "page": "https://pixabay.com/photos/bibimbap-korean-food-gochujang-4887417/"
  },
+ "bicycle wheel": {
+  "file": "assets/cards/photos/bicycle-wheel.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "RoonzNL",
+  "page": "https://pixabay.com/photos/fiers-racing-bike-wheel-cycling-3752556/",
+  "edit": "cắt khung, tự làm mờ mặt người nếu có"
+ },
  "big pot": {
   "file": "assets/cards/photos/big-pot.webp",
   "source": "Pixabay",
@@ -293,6 +349,14 @@
   "author": "opaye",
   "page": "https://pixabay.com/photos/blender-mixer-juicer-food-processor-10935/"
  },
+ "blueprint": {
+  "file": "assets/cards/photos/blueprint.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "TyliJura",
+  "page": "https://pixabay.com/illustrations/futuristic-car-car-sketch-8806926/",
+  "edit": "tự làm mờ mặt người nếu có"
+ },
  "bolt": {
   "file": "assets/cards/photos/bolt.webp",
   "source": "Pixabay",
@@ -306,6 +370,14 @@
   "license": "Pixabay Content License",
   "author": "3282700",
   "page": "https://pixabay.com/photos/books-library-closet-trade-read-1684417/"
+ },
+ "bookend": {
+  "file": "assets/cards/photos/bookend.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Alexas_Fotos",
+  "page": "https://pixabay.com/photos/bookends-dog-books-read-library-1745858/",
+  "edit": "cắt khung, tự làm mờ mặt người nếu có"
  },
  "bread roll": {
   "file": "assets/cards/photos/bread-roll.webp",
@@ -341,6 +413,14 @@
   "license": "Pixabay Content License",
   "author": "JillWellington",
   "page": "https://pixabay.com/photos/rose-pink-macro-nature-flower-3142525/"
+ },
+ "bulletin board": {
+  "file": "assets/cards/photos/bulletin-board.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "geralt",
+  "page": "https://pixabay.com/illustrations/bulletin-board-stickies-note-paper-2768204/",
+  "edit": "tự làm mờ mặt người nếu có"
  },
  "bunk bed": {
   "file": "assets/cards/photos/bunk-bed.webp",
@@ -461,6 +541,14 @@
   "author": "IstiakHossen",
   "page": "https://pixabay.com/photos/cheesecake-strawberry-dessert-10571831/"
  },
+ "cheque": {
+  "file": "assets/cards/photos/cheque.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "suethomas",
+  "page": "https://pixabay.com/vectors/check-bank-payment-silver-banking-7479061/",
+  "edit": "tự làm mờ mặt người nếu có"
+ },
  "chocolate muffin": {
   "file": "assets/cards/photos/chocolate-muffin.webp",
   "source": "Pixabay",
@@ -481,6 +569,14 @@
   "license": "Pixabay Content License",
   "author": "Surprising_Media",
   "page": "https://pixabay.com/photos/circuit-electronic-phone-samsung-9365237/"
+ },
+ "claw": {
+  "file": "assets/cards/photos/claw.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "12019",
+  "page": "https://pixabay.com/photos/crab-beach-sand-crawling-eyes-1990198/",
+  "edit": "cắt khung, tự làm mờ mặt người nếu có"
  },
  "clay pot": {
   "file": "assets/cards/photos/clay-pot.webp",
@@ -545,6 +641,14 @@
   "author": "webandi",
   "page": "https://pixabay.com/photos/sieve-flour-metal-seven-meal-1177720/"
  },
+ "coloring book": {
+  "file": "assets/cards/photos/coloring-book.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "chachbrand",
+  "page": "https://pixabay.com/photos/book-black-and-white-sketch-library-10462061/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
+ },
  "column": {
   "file": "assets/cards/photos/column.webp",
   "source": "Pixabay",
@@ -559,12 +663,52 @@
   "author": "AceClipart",
   "page": "https://pixabay.com/illustrations/hair-clip-hair-accessories-fashion-4344802/"
  },
+ "comic book": {
+  "file": "assets/cards/photos/comic-book.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "jackmac34",
+  "page": "https://pixabay.com/photos/books-albums-comic-flea-market-1678014/",
+  "edit": "cắt khung, tự làm mờ mặt người nếu có"
+ },
+ "compost": {
+  "file": "assets/cards/photos/compost.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "pixel2013",
+  "page": "https://pixabay.com/photos/fall-meadow-leaves-nature-grass-3755125/",
+  "edit": "cắt khung, tự làm mờ mặt người nếu có"
+ },
  "compost bin": {
   "file": "assets/cards/photos/compost-bin.webp",
   "source": "Pixabay",
   "license": "Pixabay Content License",
   "author": "Painter06",
   "page": "https://pixabay.com/illustrations/compost-trash-waste-recycling-3340486/"
+ },
+ "computer desk": {
+  "file": "assets/cards/photos/computer-desk.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "lukasbieri",
+  "page": "https://pixabay.com/photos/laptop-mockup-graphics-tablet-2838921/",
+  "edit": "cắt khung, tự làm mờ mặt người nếu có"
+ },
+ "condensed milk": {
+  "file": "assets/cards/photos/condensed-milk.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "TheUjulala",
+  "page": "https://pixabay.com/photos/milkmaid-sweetened-condensed-milk-1237364/",
+  "edit": "cắt khung, tự làm mờ mặt người nếu có"
+ },
+ "conditioner": {
+  "file": "assets/cards/photos/conditioner.webp",
+  "source": "Wikimedia Commons",
+  "license": "CC BY 2.0",
+  "author": "geehairimages",
+  "page": "https://commons.wikimedia.org/wiki/File:Conditioner_-_Hair_treatment.jpg",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
  },
  "cone": {
   "file": "assets/cards/photos/cone.webp",
@@ -622,12 +766,28 @@
   "author": "Digital_Expert",
   "page": "https://pixabay.com/photos/cotton-boll-cotton-plant-raw-cotton-10195901/"
  },
+ "cotton pads": {
+  "file": "assets/cards/photos/cotton-pads.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "chezbeate",
+  "page": "https://pixabay.com/photos/skincare-cleaning-skin-cotton-pads-1461395/",
+  "edit": "cắt khung, tự làm mờ mặt người nếu có"
+ },
  "cotton swab": {
   "file": "assets/cards/photos/cotton-swab.webp",
   "source": "Pixabay",
   "license": "Pixabay Content License",
   "author": "Hans",
   "page": "https://pixabay.com/photos/cotton-swab-ear-sticks-hygiene-5634/"
+ },
+ "cough drops": {
+  "file": "assets/cards/photos/cough-drops.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "erodriguex",
+  "page": "https://pixabay.com/photos/candy-lemondrop-lemon-hard-candy-4010679/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
  },
  "cough syrup": {
   "file": "assets/cards/photos/cough-syrup.webp",
@@ -664,6 +824,14 @@
   "author": "C781",
   "page": "https://pixabay.com/photos/turmeric-curry-powder-spice-yellow-3665656/"
  },
+ "curtain": {
+  "file": "assets/cards/photos/curtain.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Dieter_G",
+  "page": "https://pixabay.com/photos/curtain-stage-theatre-red-941716/",
+  "edit": "cắt khung, tự làm mờ mặt người nếu có"
+ },
  "cutting board": {
   "file": "assets/cards/photos/cutting-board.webp",
   "source": "Pixabay",
@@ -677,6 +845,14 @@
   "license": "Pixabay Content License",
   "author": "anaterate",
   "page": "https://pixabay.com/photos/corridor-container-transport-vehicle-4582217/"
+ },
+ "deodorant": {
+  "file": "assets/cards/photos/deodorant.webp",
+  "source": "Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "author": "Jacek Halicki",
+  "page": "https://commons.wikimedia.org/wiki/File:2023_Dezodoranty.jpg",
+  "edit": "che nhãn hãng, cắt khung, tự làm mờ mặt người nếu có"
  },
  "desk": {
   "file": "assets/cards/photos/desk.webp",
@@ -783,6 +959,14 @@
   "author": "lidianic",
   "page": "https://pixabay.com/photos/vamp-mask-coronavirus-virus-4908218/"
  },
+ "duvet": {
+  "file": "assets/cards/photos/duvet.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "46044664",
+  "page": "https://pixabay.com/photos/bed-bedroom-room-blankets-pillow-9107614/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
+ },
  "earphones": {
   "file": "assets/cards/photos/earphones.webp",
   "source": "Pixabay",
@@ -817,6 +1001,14 @@
   "license": "cc-by",
   "author": "(c) coenobita, some rights reserved (CC BY)",
   "page": "https://www.inaturalist.org/photos/27649517"
+ },
+ "egg coffee": {
+  "file": "assets/cards/photos/egg-coffee.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "ioanamtc",
+  "page": "https://pixabay.com/photos/spring-easter-coffee-bloom-blossom-7098125/",
+  "edit": "cắt khung, tự làm mờ mặt người nếu có"
  },
  "electric kettle": {
   "file": "assets/cards/photos/electric-kettle.webp",
@@ -853,12 +1045,28 @@
   "author": "u_4mx5rfd1yn",
   "page": "https://pixabay.com/illustrations/espresso-machine-coffee-machine-10555867/"
  },
+ "exam table": {
+  "file": "assets/cards/photos/exam-table.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Peggy_Marco",
+  "page": "https://pixabay.com/photos/white-male-3d-model-isolated-3d-1834118/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
+ },
  "exit sign": {
   "file": "assets/cards/photos/exit-sign.webp",
   "source": "Pixabay",
   "license": "Pixabay Content License",
   "author": "sharpdesign94",
   "page": "https://pixabay.com/photos/emergency-exit-escape-fire-4168808/"
+ },
+ "eyepiece": {
+  "file": "assets/cards/photos/eyepiece.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Vector8DIY",
+  "page": "https://pixabay.com/photos/scope-microscope-camera-experiment-4256715/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
  },
  "face shield": {
   "file": "assets/cards/photos/face-shield.webp",
@@ -888,12 +1096,28 @@
   "author": "OpenClipart-Vectors",
   "page": "https://pixabay.com/vectors/filing-cabinet-office-furniture-146160/"
  },
+ "fin": {
+  "file": "assets/cards/photos/fin.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "endriqstudio",
+  "page": "https://pixabay.com/photos/nature-siamese-aquarium-color-4526924/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
+ },
  "first aid kit": {
   "file": "assets/cards/photos/first-aid-kit.webp",
   "source": "Pixabay",
   "license": "Pixabay Content License",
   "author": "Engin_Akyurt",
   "page": "https://pixabay.com/photos/first-aid-emergency-help-medical-4507747/"
+ },
+ "fish scales": {
+  "file": "assets/cards/photos/fish-scales.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "TheDigitalArtist",
+  "page": "https://pixabay.com/illustrations/scales-backdrop-texture-pattern-1972344/",
+  "edit": "tự làm mờ mặt người nếu có"
  },
  "flipper": {
   "file": "assets/cards/photos/flipper.webp",
@@ -922,6 +1146,22 @@
   "license": "Pixabay Content License",
   "author": "Momentmal",
   "page": "https://pixabay.com/photos/floor-lamp-wood-turned-lampshade-2950389/"
+ },
+ "floor tile": {
+  "file": "assets/cards/photos/floor-tile.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Jazella",
+  "page": "https://pixabay.com/illustrations/checkered-floor-checked-black-white-4327693/",
+  "edit": "tự làm mờ mặt người nếu có"
+ },
+ "flour bag": {
+  "file": "assets/cards/photos/flour-bag.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Sweetaholic",
+  "page": "https://pixabay.com/photos/flour-sack-mill-open-air-museum-785763/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
  },
  "football boots": {
   "file": "assets/cards/photos/football-boots.webp",
@@ -965,12 +1205,28 @@
   "author": "garten-gg",
   "page": "https://pixabay.com/photos/peas-vegetables-food-green-harvest-855943/"
  },
+ "fume hood": {
+  "file": "assets/cards/photos/fume-hood.webp",
+  "source": "Wikimedia Commons",
+  "license": "Public domain",
+  "author": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Fume_hood.jpg",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
+ },
  "garden gloves": {
   "file": "assets/cards/photos/garden-gloves.webp",
   "source": "Pixabay",
   "license": "Pixabay Content License",
   "author": "anaterate",
   "page": "https://pixabay.com/photos/work-glove-glove-work-garden-2412918/"
+ },
+ "garden hose": {
+  "file": "assets/cards/photos/garden-hose.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Ralphs_Fotos",
+  "page": "https://pixabay.com/photos/water-jet-shower-to-water-water-8007873/",
+  "edit": "cắt khung, tự làm mờ mặt người nếu có"
  },
  "gauze": {
   "file": "assets/cards/photos/gauze.webp",
@@ -1098,6 +1354,14 @@
   "author": "Hans",
   "page": "https://pixabay.com/photos/hairdryer-hair-dryer-equipment-295618/"
  },
+ "hair gel": {
+  "file": "assets/cards/photos/hair-gel.webp",
+  "source": "Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "author": "FASTILY",
+  "page": "https://commons.wikimedia.org/wiki/File:Hair_gel_2018-06-08_1.jpg",
+  "edit": "che nhãn hãng, xoá nền, tự làm mờ mặt người nếu có"
+ },
  "hair spray": {
   "file": "assets/cards/photos/hair-spray.webp",
   "source": "Pixabay",
@@ -1168,6 +1432,14 @@
   "author": "ajay_suresh",
   "page": "https://commons.wikimedia.org/wiki/File:Baby_High_Chair_(50841207558).jpg"
  },
+ "high jump": {
+  "file": "assets/cards/photos/high-jump.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "domeckopol",
+  "page": "https://pixabay.com/photos/sports-athletics-high-jump-659549/",
+  "edit": "cắt khung, tự làm mờ mặt người nếu có"
+ },
  "highlighter": {
   "file": "assets/cards/photos/highlighter.webp",
   "source": "Pixabay",
@@ -1210,6 +1482,14 @@
   "author": "Janson_G",
   "page": "https://pixabay.com/photos/metal-hose-isolated-metal-2722099/"
  },
+ "hospital bed": {
+  "file": "assets/cards/photos/hospital-bed.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Peggy_Marco",
+  "page": "https://pixabay.com/illustrations/patient-care-white-male-3d-model-1874756/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
+ },
  "hot pot": {
   "file": "assets/cards/photos/hot-pot.webp",
   "source": "Pixabay",
@@ -1223,6 +1503,14 @@
   "license": "Pixabay Content License",
   "author": "succo",
   "page": "https://pixabay.com/photos/hot-water-bottle-warm-sleep-1800752/"
+ },
+ "hula hoop": {
+  "file": "assets/cards/photos/hula-hoop.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "HoggyArt",
+  "page": "https://pixabay.com/illustrations/cartoon-character-floral-hippie-10042950/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
  },
  "hurdle": {
   "file": "assets/cards/photos/hurdle.webp",
@@ -1307,6 +1595,30 @@
   "license": "Pixabay Content License",
   "author": "cocoparisienne",
   "page": "https://pixabay.com/photos/key-keychain-door-key-house-keys-453480/"
+ },
+ "kickboard": {
+  "file": "assets/cards/photos/kickboard.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "leoleobobeo",
+  "page": "https://pixabay.com/photos/young-swimmer-child-kick-board-2494906/",
+  "edit": "cắt khung, tự làm mờ mặt người nếu có"
+ },
+ "kitchen cabinet": {
+  "file": "assets/cards/photos/kitchen-cabinet.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "anaterate",
+  "page": "https://pixabay.com/photos/sideboard-kitchen-cabinet-2855773/",
+  "edit": "cắt khung, tự làm mờ mặt người nếu có"
+ },
+ "kitchen island": {
+  "file": "assets/cards/photos/kitchen-island.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "_leoneil",
+  "page": "https://pixabay.com/illustrations/ai-generated-kitchen-house-8626394/",
+  "edit": "cắt khung, tự làm mờ mặt người nếu có"
  },
  "kitchen sink": {
   "file": "assets/cards/photos/kitchen-sink.webp",
@@ -1441,6 +1753,14 @@
   "author": "W.carter",
   "page": "https://commons.wikimedia.org/wiki/File:Long_wooden_table_at_Loddebo.jpg"
  },
+ "loom": {
+  "file": "assets/cards/photos/loom.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "TyliJura",
+  "page": "https://pixabay.com/photos/weaving-artisan-tapestry-loom-10208671/",
+  "edit": "cắt khung, tự làm mờ mặt người nếu có"
+ },
  "lychee": {
   "file": "assets/cards/photos/lychee.webp",
   "source": "Pixabay",
@@ -1510,6 +1830,30 @@
   "license": "Pixabay Content License",
   "author": "WikimediaImages",
   "page": "https://pixabay.com/photos/measuring-tape-length-cm-measure-2202258/"
+ },
+ "medicine ball": {
+  "file": "assets/cards/photos/medicine-ball.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Keifit",
+  "page": "https://pixabay.com/photos/sport-fitness-exercise-pilates-1685851/",
+  "edit": "cắt khung, tự làm mờ mặt người nếu có"
+ },
+ "medicine cup": {
+  "file": "assets/cards/photos/medicine-cup.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "EmilianDanaila",
+  "page": "https://pixabay.com/photos/medicine-medical-pharmacy-capsule-1905067/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
+ },
+ "menu": {
+  "file": "assets/cards/photos/menu.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "flutie8211",
+  "page": "https://pixabay.com/illustrations/menu-restaurant-food-cafe-template-8498598/",
+  "edit": "tự làm mờ mặt người nếu có"
  },
  "metal can": {
   "file": "assets/cards/photos/metal-can.webp",
@@ -1615,6 +1959,14 @@
   "license": "Pixabay Content License",
   "author": "Pixel_perfect",
   "page": "https://pixabay.com/photos/vector-notepad-notepad-5x8-notepad-2111645/"
+ },
+ "notice board": {
+  "file": "assets/cards/photos/notice-board.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Pexels",
+  "page": "https://pixabay.com/photos/sticky-notes-note-notice-board-1284667/",
+  "edit": "cắt khung, tự làm mờ mặt người nếu có"
  },
  "nut": {
   "file": "assets/cards/photos/nut.webp",
@@ -1735,6 +2087,14 @@
   "author": "sentidocomun",
   "page": "https://pixabay.com/photos/ball-crystal-glass-sphere-fortune-905331/"
  },
+ "parallel bars": {
+  "file": "assets/cards/photos/parallel-bars.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Peggy_Marco",
+  "page": "https://pixabay.com/illustrations/white-male-3d-man-isolated-3d-1871430/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
+ },
  "parcel": {
   "file": "assets/cards/photos/parcel.webp",
   "source": "Pixabay",
@@ -1833,6 +2193,14 @@
   "author": "u_1vi1uevcha",
   "page": "https://pixabay.com/photos/perfume-perfume-bottle-glass-bottle-10582024/"
  },
+ "periodic table": {
+  "file": "assets/cards/photos/periodic-table.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Calua",
+  "page": "https://pixabay.com/vectors/periodic-table-painting-chemistry-1626299/",
+  "edit": "tự làm mờ mặt người nếu có"
+ },
  "petri dish": {
   "file": "assets/cards/photos/petri-dish.webp",
   "source": "Pixabay",
@@ -1867,6 +2235,22 @@
   "license": "Pixabay Content License",
   "author": "d97jro",
   "page": "https://pixabay.com/photos/iphone-apple-mobile-smartphone-1985005/"
+ },
+ "phone stand": {
+  "file": "assets/cards/photos/phone-stand.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "shahinshahshahin5",
+  "page": "https://pixabay.com/photos/htc-mobile-tripod-android-2193216/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
+ },
+ "photo album": {
+  "file": "assets/cards/photos/photo-album.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "jonata_pf0",
+  "page": "https://pixabay.com/photos/album-green-analyze-630446/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
  },
  "photo frame": {
   "file": "assets/cards/photos/photo-frame.webp",
@@ -1952,6 +2336,38 @@
   "author": "Bru-nO",
   "page": "https://pixabay.com/photos/pliers-tool-combination-pliers-1031962/"
  },
+ "podium": {
+  "file": "assets/cards/photos/podium.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "qimono",
+  "page": "https://pixabay.com/illustrations/cup-champion-award-trophy-winner-1613315/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
+ },
+ "pom-poms": {
+  "file": "assets/cards/photos/pom-poms.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Jerryblessed",
+  "page": "https://pixabay.com/photos/chullo-knit-beanie-winter-hat-10563445/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
+ },
+ "postcard": {
+  "file": "assets/cards/photos/postcard.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "DariuszSankowski",
+  "page": "https://pixabay.com/photos/camera-photographs-souvenir-1130731/",
+  "edit": "cắt khung, tự làm mờ mặt người nếu có"
+ },
+ "poster": {
+  "file": "assets/cards/photos/poster.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "yayangart",
+  "page": "https://pixabay.com/vectors/mountain-naive-nature-organic-8401084/",
+  "edit": "tự làm mờ mặt người nếu có"
+ },
  "pottery bowl": {
   "file": "assets/cards/photos/pottery-bowl.webp",
   "source": "Pixabay",
@@ -1972,6 +2388,14 @@
   "license": "Pixabay Content License",
   "author": "digipictures",
   "page": "https://pixabay.com/photos/cable-usb-electricity-computer-1338414/"
+ },
+ "pram": {
+  "file": "assets/cards/photos/pram.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "garten-gg",
+  "page": "https://pixabay.com/photos/stroller-old-nostalgia-teddy-1721857/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
  },
  "pressure gauge": {
   "file": "assets/cards/photos/pressure-gauge.webp",
@@ -1994,6 +2418,14 @@
   "author": "emkanicepic",
   "page": "https://pixabay.com/photos/glass-prism-colour-technology-3781924/"
  },
+ "propeller": {
+  "file": "assets/cards/photos/propeller.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "dexmac",
+  "page": "https://pixabay.com/illustrations/ai-generated-steampunk-plane-9031649/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
+ },
  "pruning shears": {
   "file": "assets/cards/photos/pruning-shears.webp",
   "source": "Pixabay",
@@ -2001,12 +2433,28 @@
   "author": "artursfoto",
   "page": "https://pixabay.com/photos/background-isolated-garden-scissors-1744951/"
  },
+ "pull-up bar": {
+  "file": "assets/cards/photos/pull-up-bar.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Peggy_Marco",
+  "page": "https://pixabay.com/illustrations/white-male-3d-man-isolated-3d-1871427/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
+ },
  "pulley": {
   "file": "assets/cards/photos/pulley.webp",
   "source": "Pixabay",
   "license": "Pixabay Content License",
   "author": "Momentmal",
   "page": "https://pixabay.com/photos/role-pulley-elevator-chain-hook-2698100/"
+ },
+ "pyjamas": {
+  "file": "assets/cards/photos/pyjamas.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "infomasweb",
+  "page": "https://pixabay.com/photos/bear-teddy-bear-stuffed-toy-toy-5600328/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
  },
  "quill": {
   "file": "assets/cards/photos/quill.webp",
@@ -2064,6 +2512,14 @@
   "author": "Alexas_Fotos",
   "page": "https://pixabay.com/photos/refrigerator-can-cookie-jar-blue-1728503/"
  },
+ "rice cooker": {
+  "file": "assets/cards/photos/rice-cooker.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "buntom",
+  "page": "https://pixabay.com/illustrations/rice-cooking-appliance-cutout-7189498/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
+ },
  "rice noodles": {
   "file": "assets/cards/photos/rice-noodles.webp",
   "source": "Pixabay",
@@ -2113,6 +2569,14 @@
   "author": "foturo",
   "page": "https://pixabay.com/photos/rubber-stamp-wooden-stamp-wood-600602/"
  },
+ "rug": {
+  "file": "assets/cards/photos/rug.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Shehriya",
+  "page": "https://pixabay.com/photos/carpet-textile-fabric-woven-5793523/",
+  "edit": "tự làm mờ mặt người nếu có"
+ },
  "safe": {
   "file": "assets/cards/photos/safe.webp",
   "source": "Pixabay",
@@ -2133,6 +2597,22 @@
   "license": "Pixabay Content License",
   "author": "newhallpublishing",
   "page": "https://pixabay.com/photos/studio-samosas-side-dish-indian-7006977/"
+ },
+ "sandpit": {
+  "file": "assets/cards/photos/sandpit.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Couleur",
+  "page": "https://pixabay.com/photos/toy-excavator-sand-dumper-10506741/",
+  "edit": "cắt khung, tự làm mờ mặt người nếu có"
+ },
+ "satellite dish": {
+  "file": "assets/cards/photos/satellite-dish.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "WikiImages",
+  "page": "https://pixabay.com/photos/radar-dish-radar-earth-station-63013/",
+  "edit": "cắt khung, tự làm mờ mặt người nếu có"
  },
  "saucer": {
   "file": "assets/cards/photos/saucer.webp",
@@ -2232,12 +2712,36 @@
   "author": "macetin1975",
   "page": "https://pixabay.com/vectors/sharpener-stationery-school-pencil-4704862/"
  },
+ "shower curtain": {
+  "file": "assets/cards/photos/shower-curtain.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "jarmoluk",
+  "page": "https://pixabay.com/photos/shower-bathroom-toilets-apartment-2094713/",
+  "edit": "cắt khung, tự làm mờ mặt người nếu có"
+ },
+ "shower head": {
+  "file": "assets/cards/photos/shower-head.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "ReinhardThrainer",
+  "page": "https://pixabay.com/photos/shower-head-shower-bathroom-water-5724716/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
+ },
  "side table": {
   "file": "assets/cards/photos/side-table.webp",
   "source": "Pixabay",
   "license": "Pixabay Content License",
   "author": "SilviaP_Design",
   "page": "https://pixabay.com/photos/table-clock-time-brown-2580246/"
+ },
+ "sideboard": {
+  "file": "assets/cards/photos/sideboard.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Monoar_CGI_Artist",
+  "page": "https://pixabay.com/photos/room-interior-showpiece-design-1336497/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
  },
  "silk": {
   "file": "assets/cards/photos/silk.webp",
@@ -2246,12 +2750,28 @@
   "author": "Nika_Akin",
   "page": "https://pixabay.com/photos/red-silk-scarf-textile-fashion-4646367/"
  },
+ "single bed": {
+  "file": "assets/cards/photos/single-bed.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "GKW_Retail1",
+  "page": "https://pixabay.com/photos/bed-bedroom-furniture-interior-8591970/",
+  "edit": "cắt khung, tự làm mờ mặt người nếu có"
+ },
  "sketchbook": {
   "file": "assets/cards/photos/sketchbook.webp",
   "source": "Pixabay",
   "license": "Pixabay Content License",
   "author": "BRRT",
   "page": "https://pixabay.com/photos/kraft-notebook-with-elastic-band-2542530/"
+ },
+ "skylight": {
+  "file": "assets/cards/photos/skylight.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "StruffelProductions",
+  "page": "https://pixabay.com/illustrations/interior-cgi-wireframe-explanation-1944348/",
+  "edit": "tự làm mờ mặt người nếu có"
  },
  "smoke detector": {
   "file": "assets/cards/photos/smoke-detector.webp",
@@ -2294,6 +2814,14 @@
   "license": "Pixabay Content License",
   "author": "bigfatcat",
   "page": "https://pixabay.com/photos/soy-milk-soy-soybean-soy-milk-2263942/"
+ },
+ "soy sauce": {
+  "file": "assets/cards/photos/soy-sauce.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "OpenClipart-Vectors",
+  "page": "https://pixabay.com/vectors/asian-bottle-chinese-cuisine-food-1294266/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
  },
  "spade": {
   "file": "assets/cards/photos/spade.webp",
@@ -2358,6 +2886,30 @@
   "author": "genshes2013",
   "page": "https://pixabay.com/photos/food-refreshment-plate-meal-3228057/"
  },
+ "sprinkler": {
+  "file": "assets/cards/photos/sprinkler.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "manfredrichter",
+  "page": "https://pixabay.com/photos/lawn-sprinkler-water-meadow-lawn-4971510/",
+  "edit": "cắt khung, tự làm mờ mặt người nếu có"
+ },
+ "stamp": {
+  "file": "assets/cards/photos/stamp.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "OpenClipart-Vectors",
+  "page": "https://pixabay.com/vectors/bluenose-boat-canada-1293452/",
+  "edit": "tự làm mờ mặt người nếu có"
+ },
+ "stamp pad": {
+  "file": "assets/cards/photos/stamp-pad.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Brett_Hondow",
+  "page": "https://pixabay.com/photos/stamp-rubber-stamp-stamped-ink-1415724/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
+ },
  "star anise": {
   "file": "assets/cards/photos/star-anise.webp",
   "source": "Pixabay",
@@ -2371,6 +2923,14 @@
   "license": "Pixabay Content License",
   "author": "cristty",
   "page": "https://pixabay.com/photos/starfish-dried-decorative-marine-732391/"
+ },
+ "starting block": {
+  "file": "assets/cards/photos/starting-block.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Peggy_Marco",
+  "page": "https://pixabay.com/illustrations/running-run-sports-athletic-1013719/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
  },
  "sticky note": {
   "file": "assets/cards/photos/sticky-note.webp",
@@ -2407,6 +2967,14 @@
   "author": "Peggy_Marco",
   "page": "https://pixabay.com/illustrations/rescue-rescue-operation-1015453/"
  },
+ "study desk": {
+  "file": "assets/cards/photos/study-desk.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Mzaya_Blan",
+  "page": "https://pixabay.com/vectors/boy-child-kid-childhood-young-9087310/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
+ },
  "succulent": {
   "file": "assets/cards/photos/succulent.webp",
   "source": "Pixabay",
@@ -2435,6 +3003,14 @@
   "author": "PIRO4D",
   "page": "https://pixabay.com/illustrations/ai-generated-spring-roll-food-8890639/"
  },
+ "sun lounger": {
+  "file": "assets/cards/photos/sun-lounger.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "RichardMc",
+  "page": "https://pixabay.com/photos/luxury-resort-ranong-thailand-3115234/",
+  "edit": "cắt khung, tự làm mờ mặt người nếu có"
+ },
  "sunfish": {
   "file": "assets/cards/photos/sunfish.webp",
   "source": "Pixabay",
@@ -2449,12 +3025,28 @@
   "author": "Katillustrationlondon",
   "page": "https://pixabay.com/illustrations/sunscreen-spf-sun-protection-4646527/"
  },
+ "sweater": {
+  "file": "assets/cards/photos/sweater.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Pexels",
+  "page": "https://pixabay.com/photos/fashion-sweater-wool-clothing-1283863/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
+ },
  "table lamp": {
   "file": "assets/cards/photos/table-lamp.webp",
   "source": "Pixabay",
   "license": "Pixabay Content License",
   "author": "Felix-Mittermeier",
   "page": "https://pixabay.com/photos/lamp-light-source-light-lighting-2099940/"
+ },
+ "tablecloth": {
+  "file": "assets/cards/photos/tablecloth.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "JillWellington",
+  "page": "https://pixabay.com/photos/summer-still-life-garden-outdoors-783347/",
+  "edit": "cắt khung, tự làm mờ mặt người nếu có"
  },
  "tablet": {
   "file": "assets/cards/photos/tablet.webp",
@@ -2589,6 +3181,14 @@
   "author": "memyselfaneye",
   "page": "https://pixabay.com/photos/caution-cone-orange-traffic-white-389408/"
  },
+ "training mat": {
+  "file": "assets/cards/photos/training-mat.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Peggy_Marco",
+  "page": "https://pixabay.com/illustrations/yoga-kondalini-sports-3dman-2566577/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
+ },
  "trampoline": {
   "file": "assets/cards/photos/trampoline.webp",
   "source": "Pixabay",
@@ -2687,6 +3287,14 @@
   "author": "Ben_Kerckx",
   "page": "https://pixabay.com/photos/lantern-street-light-lamp-light-238386/"
  },
+ "wash basin": {
+  "file": "assets/cards/photos/wash-basin.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "ThomasWolter",
+  "page": "https://pixabay.com/photos/washboard-to-wash-tub-old-formerly-982990/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
+ },
  "washing powder": {
   "file": "assets/cards/photos/washing-powder.webp",
   "source": "Pixabay",
@@ -2771,12 +3379,36 @@
   "author": "Momentmal",
   "page": "https://pixabay.com/photos/weight-libra-weigh-old-kilogram-2541653/"
  },
+ "welding mask": {
+  "file": "assets/cards/photos/welding-mask.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "Ray_Shrewsberry",
+  "page": "https://pixabay.com/illustrations/ai-generated-man-welder-welding-8438032/",
+  "edit": "cắt khung, tự làm mờ mặt người nếu có"
+ },
+ "wheelbarrow": {
+  "file": "assets/cards/photos/wheelbarrow.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "RichardsDrawings",
+  "page": "https://pixabay.com/illustrations/garden-flowers-spade-shovel-9480210/",
+  "edit": "tự làm mờ mặt người nếu có"
+ },
  "whisk": {
   "file": "assets/cards/photos/whisk.webp",
   "source": "Pixabay",
   "license": "Pixabay Content License",
   "author": "InspiredImages",
   "page": "https://pixabay.com/photos/utensils-whisk-kitchen-food-1056226/"
+ },
+ "whistle": {
+  "file": "assets/cards/photos/whistle.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "makamuki0",
+  "page": "https://pixabay.com/photos/whistle-toy-1115360/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
  },
  "whiteboard": {
   "file": "assets/cards/photos/whiteboard.webp",
@@ -2833,5 +3465,21 @@
   "license": "Pixabay Content License",
   "author": "jasongillman",
   "page": "https://pixabay.com/photos/present-christmas-package-surprise-3886312/"
+ },
+ "yoga mat": {
+  "file": "assets/cards/photos/yoga-mat.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "089photoshootings",
+  "page": "https://pixabay.com/photos/blonde-woman-sports-attractive-1979271/",
+  "edit": "xoá nền, tự làm mờ mặt người nếu có"
+ },
+ "yogurt": {
+  "file": "assets/cards/photos/yogurt.webp",
+  "source": "Pixabay",
+  "license": "Pixabay Content License",
+  "author": "52600603",
+  "page": "https://pixabay.com/illustrations/yogurt-food-breakfast-healthy-milk-9872389/",
+  "edit": "cắt khung, tự làm mờ mặt người nếu có"
  }
 }
