@@ -322,16 +322,9 @@ Verse City chia **9 khu như bàn cờ 3 × 3** (dữ liệu `ZONES`, `METRO`, `
 
 ### 🔁 BÀN GIAO PHIÊN 04–07/12 (HÌNH THẺ TỪ VỰNG) → PHIÊN SAU – ĐỌC PHẦN NÀY TRƯỚC
 **Nhánh:** `claude/blissful-thompson-6qlh53` (CHƯA merge – chờ chủ dự án duyệt trang docs/design/photo-pixabay.html rồi nói "merge").
-**Đã xong:** 493 từ có ảnh thật / hình AI (`PHOTOS` trong parts/ui/icons.js, file assets/cards/photos/, nguồn + giấy phép assets/cards/photos/CREDITS.json) + 116 icon vẽ (`ICONS`). Công cụ: tools/cards/pixabay.py (cần PIXABAY_KEY), wikimedia.py, fix.py (cắt khung / xoá nền / làm mờ mặt / che nhãn hãng; danh sách lệnh mẫu fix-list.txt), cut.py. Chi tiết từng đợt: các mục 04–07/12 ngay dưới.
-**Việc còn lại – 9 từ cần ảnh Creative Commons (máy cloud bị Wikimedia chặn IP, Openverse giới hạn lượt):**
-- Đang emoji: fish sauce (nước mắm), perilla (tía tô), bronze drum (trống đồng Đông Sơn).
-- Có hình nhưng sai / chưa đúng chất Việt: rice paper (bánh tráng – đang 📄), conical hat (nón lá – đang 👒), banh mi, mugwort (ngải cứu – đang 🌾), egg coffee (cà phê trứng), summer roll (gỏi cuốn).
-**Cách làm phiên sau (chạy TRÊN MÁY chủ dự án – IP riêng không bị chặn):**
-1. `PER=4 python3 tools/cards/wikimedia.py "fish sauce=nuoc mam bottle" "perilla=perilla frutescens leaves" "bronze drum=Dong Son drum" "rice paper=banh trang rice paper" "conical hat=non la" "banh mi=banh mi sandwich" "mugwort=artemisia vulgaris leaves" "egg coffee=ca phe trung egg coffee" "summer roll=goi cuon"`
-   (hoặc dùng Claude in Chrome: Google Images → Tools → Usage rights → Creative Commons / commons.wikimedia.org, ghi link trang gốc + tác giả + giấy phép).
-2. `python3 tools/cards/cut.py` (xoá nền) hoặc `python3 tools/cards/fix.py <danh sách>` (cắt khung khi cảnh quan trọng, vd. bún/gỏi cuốn trên đĩa).
-3. Chọn ảnh rõ nhất → chép `assets/cards/photos/<từ-gạch-nối>.webp`, thêm vào `PHOTOS` + CREDITS.json (source, license, author, page, edit). Với từ đang có ảnh: ghi đè file + sửa CREDITS.
-4. `node tools/qa/run.js` → commit, push lên nhánh trên.
+**Đã xong:** 500 từ có ảnh thật / hình AI (`PHOTOS` trong parts/ui/icons.js, file assets/cards/photos/, nguồn + giấy phép assets/cards/photos/CREDITS.json) + 116 icon vẽ (`ICONS`). Công cụ: tools/cards/pixabay.py (cần PIXABAY_KEY), wikimedia.py, fix.py (cắt khung / xoá nền / làm mờ mặt / che nhãn hãng; danh sách lệnh mẫu fix-list.txt), cut.py. Chi tiết từng đợt: các mục 04–07/12 ngay dưới.
+**07/12 – ĐÃ XONG 9 từ ảnh Creative Commons (Wikimedia Commons, wikimedia.py chạy được từ máy cloud, chỉ chậm vì bị giới hạn tốc độ):** fish sauce, perilla, bronze drum, rice paper, conical hat (mới thêm vào `PHOTOS`); banh mi, mugwort (mới), egg coffee, summer roll (ghi đè ảnh cũ). Nguồn + tác giả + giấy phép trong CREDITS.json. Tổng: 500 từ có ảnh.
+**Cách làm khi cần thêm ảnh CC:** `PER=4 python3 tools/cards/wikimedia.py "<từ>=<từ khoá>"` → `python3 tools/cards/fix.py <danh sách>` (cut / crop / keep) → chép `assets/cards/photos/<từ-gạch-nối>.webp`, thêm `PHOTOS` + CREDITS.json → `node tools/qa/run.js` → commit.
 **Lưu ý:** KHÔNG dùng ảnh chụp màn hình Google (bản quyền). Canva AI đã hết lượt tạo ảnh (07/12).
 
 ### 🔁 BÀN GIAO PHIÊN 02–04/12 → PHIÊN SAU (main đã gộp tới PR #112; nhánh `claude/happy-feynman-tfpnkh` CHƯA merge: đợt 5 + hình từ vựng) – ĐỌC PHẦN NÀY TRƯỚC

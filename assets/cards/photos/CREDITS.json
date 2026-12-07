@@ -194,6 +194,14 @@
   "author": "PublicDomainPictures",
   "page": "https://pixabay.com/photos/variety-chinese-dumplings-snacks-18900/"
  },
+ "banh mi": {
+  "file": "assets/cards/photos/banh-mi.webp",
+  "source": "Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "author": "経済特区",
+  "page": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_mi_Sandwich(Takadanobaba)IMG_20220215_104413_03.jpg",
+  "edit": "xoá nền"
+ },
  "bar stool": {
   "file": "assets/cards/photos/bar-stool.webp",
   "source": "Pixabay",
@@ -1044,11 +1052,11 @@
  },
  "egg coffee": {
   "file": "assets/cards/photos/egg-coffee.webp",
-  "source": "Pixabay",
-  "license": "Pixabay Content License",
-  "author": "ioanamtc",
-  "page": "https://pixabay.com/photos/spring-easter-coffee-bloom-blossom-7098125/",
-  "edit": "cắt khung, tự làm mờ mặt người nếu có"
+  "source": "Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "author": "Baoothersks",
+  "page": "https://commons.wikimedia.org/wiki/File:C%C3%A0_ph%C3%AA_tr%E1%BB%A9ng_(egg_coffee).jpg",
+  "edit": "cắt khung vuông"
  },
  "electric kettle": {
   "file": "assets/cards/photos/electric-kettle.webp",
@@ -1990,6 +1998,14 @@
   "license": "Pixabay Content License",
   "author": "Deniz_Turgut",
   "page": "https://pixabay.com/photos/automatic-switch-motion-detector-5111513/"
+ },
+ "mugwort": {
+  "file": "assets/cards/photos/mugwort.webp",
+  "source": "Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "author": "Dmitry Makeev",
+  "page": "https://commons.wikimedia.org/wiki/File:2020_year._Herbarium._Artemisia_vulgaris._img-020.jpg",
+  "edit": "xoá nền"
  },
  "multimeter": {
   "file": "assets/cards/photos/multimeter.webp",
@@ -3094,10 +3110,11 @@
  },
  "summer roll": {
   "file": "assets/cards/photos/summer-roll.webp",
-  "source": "Pixabay",
-  "license": "Pixabay Content License",
-  "author": "PIRO4D",
-  "page": "https://pixabay.com/illustrations/ai-generated-spring-roll-food-8890639/"
+  "source": "Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "author": "N509FZ",
+  "page": "https://commons.wikimedia.org/wiki/File:G%E1%BB%8Fi_cu%E1%BB%91n_at_a_Vietnamese-style_restaurant_in_Beijing_(20180103175625).jpg",
+  "edit": "xoá nền"
  },
  "sun lounger": {
   "file": "assets/cards/photos/sun-lounger.webp",
