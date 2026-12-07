@@ -401,6 +401,14 @@
   "author": "TheDigitalArtist",
   "page": "https://pixabay.com/photos/magazine-photo-book-brochure-layout-2614854/"
  },
+ "bronze drum": {
+  "file": "assets/cards/photos/bronze-drum.webp",
+  "source": "Wikimedia Commons",
+  "license": "Public domain",
+  "author": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Tambour-song-da2.jpg",
+  "edit": "xoá nền"
+ },
  "brownie": {
   "file": "assets/cards/photos/brownie.webp",
   "source": "Pixabay",
@@ -740,6 +748,14 @@
   "license": "Pixabay Content License",
   "author": "planet_fox",
   "page": "https://pixabay.com/photos/athletic-field-sports-field-lawn-6583046/"
+ },
+ "conical hat": {
+  "file": "assets/cards/photos/conical-hat.webp",
+  "source": "Wikimedia Commons",
+  "license": "CC BY-SA 2.0",
+  "author": "steve the archivist",
+  "page": "https://commons.wikimedia.org/wiki/File:Vietnamese_conical_hat_nonla.jpg",
+  "edit": "xoá nền"
  },
  "convex lens": {
   "file": "assets/cards/photos/convex-lens.webp",
@@ -1142,6 +1158,14 @@
   "license": "Pixabay Content License",
   "author": "Engin_Akyurt",
   "page": "https://pixabay.com/photos/first-aid-emergency-help-medical-4507747/"
+ },
+ "fish sauce": {
+  "file": "assets/cards/photos/fish-sauce.webp",
+  "source": "Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "author": "vi:User:Bdanh",
+  "page": "https://commons.wikimedia.org/wiki/File:N%C6%B0%E1%BB%9Bc_m%E1%BA%AFm_bottle.JPG",
+  "edit": "xoá nền"
  },
  "fish scales": {
   "file": "assets/cards/photos/fish-scales.webp",
@@ -2249,6 +2273,14 @@
   "author": "u_1vi1uevcha",
   "page": "https://pixabay.com/photos/perfume-perfume-bottle-glass-bottle-10582024/"
  },
+ "perilla": {
+  "file": "assets/cards/photos/perilla.webp",
+  "source": "Wikimedia Commons",
+  "license": "CC BY 4.0",
+  "author": "Alex Abair",
+  "page": "https://commons.wikimedia.org/wiki/File:Perilla_frutescens_732814528.jpg",
+  "edit": "cắt khung vuông"
+ },
  "periodic table": {
   "file": "assets/cards/photos/periodic-table.webp",
   "source": "Pixabay",
@@ -2582,6 +2614,14 @@
   "license": "Pixabay Content License",
   "author": "31192603",
   "page": "https://pixabay.com/illustrations/noodle-soup-pho-vietnamese-cuisine-8021418/"
+ },
+ "rice paper": {
+  "file": "assets/cards/photos/rice-paper.webp",
+  "source": "Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "author": "Hoangvantoanajc",
+  "page": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_Tr%C3%A1ng_C%C3%B9_Lao_M%C3%A2y.JPG",
+  "edit": "cắt khung vuông (góc dưới trái)"
  },
  "robot vacuum": {
   "file": "assets/cards/photos/robot-vacuum.webp",
