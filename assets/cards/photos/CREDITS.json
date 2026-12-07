@@ -430,6 +430,14 @@
   "page": "https://pixabay.com/illustrations/bulletin-board-stickies-note-paper-2768204/",
   "edit": "tự làm mờ mặt người nếu có"
  },
+ "bun cha": {
+  "file": "assets/cards/photos/bun-cha.webp",
+  "source": "Openverse (flickr)",
+  "license": "by-sa 2.0",
+  "author": "stu_spivack",
+  "page": "https://www.flickr.com/photos/35034346243@N01/3853098028",
+  "edit": "cắt khung"
+ },
  "bunk bed": {
   "file": "assets/cards/photos/bunk-bed.webp",
   "source": "Pixabay",
@@ -1585,6 +1593,14 @@
   "license": "Pixabay Content License",
   "author": "HeungSoon",
   "page": "https://pixabay.com/photos/brush-calligraphy-calligraphic-4000177/"
+ },
+ "inkstone": {
+  "file": "assets/cards/photos/inkstone.webp",
+  "source": "Openverse (flickr)",
+  "license": "by 2.0",
+  "author": "Kanko*",
+  "page": "https://www.flickr.com/photos/29282750@N00/14761429",
+  "edit": "cắt khung"
  },
  "jug": {
   "file": "assets/cards/photos/jug.webp",
