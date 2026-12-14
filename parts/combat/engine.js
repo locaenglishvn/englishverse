@@ -665,8 +665,9 @@ function resolveCast(alts, err) {
   const c = CB.cast; if (!c) return;
   endCast();
   if (err === "not-allowed" || err === "service-not-allowed") { CB.mp += c.S.mana; flash("🎤 Hãy cho phép micro để tung chiêu"); return; }
-  if (!alts.length && err !== "timeout") { CB.mp += c.S.mana; popText("🔇", player.position, "#868e96"); return; }   // không nghe thấy gì: không phạt
-  const acc = grade(c.task, alts), st = c.task.know ? { n: 0, good: 0 } : (save.combat.deck[c.task.type] = save.combat.deck[c.task.type] || { n: 0, good: 0 }); st.n++;   // câu kiến thức: không tính vào thống kê loại bài
+  if (!alts.length && err !== "timeout") { CB.mp += c.S.mana; popText("🔇", player.position, "#868e96"); if (typeof PILOT !== "undefined") PILOT.cast(c.task, alts, null, err); return; }   // không nghe thấy gì: không phạt
+  const acc = grade(c.task, alts); if (typeof PILOT !== "undefined") PILOT.cast(c.task, alts, acc, err);
+  const st = c.task.know ? { n: 0, good: 0 } : (save.combat.deck[c.task.type] = save.combat.deck[c.task.type] || { n: 0, good: 0 }); st.n++;   // câu kiến thức: không tính vào thống kê loại bài
   if (c.task.listen || c.task.type === "fill") setTimeout(() => flash("📝 " + c.task.target, 2200), 300);   // cho thấy câu đúng sau khi nói (noticing) if (acc >= 0.7) st.good++;
   if (acc === 0) { CB.mp += c.S.mana / 2; popText("Miss", player.position, "#868e96"); CB.cd[c.id] = 1; return; }
   popText(acc === 1 ? "Perfect!" : acc >= 0.7 ? "Good!" : "Weak", player.position, acc === 1 ? "#f08c00" : acc >= 0.7 ? "#2f9e44" : "#868e96");
@@ -759,7 +760,7 @@ function dealDamage(M, dmg, bySkill, who) {
 }
 
 /* ---------- 10. HẠ QUÁI: kinh nghiệm theo phần sát thương do CHIÊU NÓI + rơi đồ ---------- */
-function gainXp(n) { if (save.combat.daySec > DAY_LIMIT) return 0; if (typeof teamXpMul === "function") n = Math.round(n * teamXpMul()); const L0 = save.level || 1; score += n; $("score").textContent = score; checkLevel();
+function gainXp(n) { if (save.combat.daySec > DAY_LIMIT) return 0; if (typeof teamXpMul === "function") n = Math.round(n * teamXpMul()); if (typeof PILOT !== "undefined") n = Math.round(n * PILOT.xpMul()); const L0 = save.level || 1; score += n; $("score").textContent = score; checkLevel();
   if ((save.level || 1) > L0) setTimeout(() => { if (typeof LORE !== "undefined") LORE.checkLearn(); }, 4500);
   if ((save.level || 1) > L0) setTimeout(() => flash("🌟 +" + (spTotal() - 2 * L0 - 3 * Math.floor(L0 / 10)) + " skill points! / Có điểm kỹ năng mới<div style='font-size:13px;font-weight:400'>Bấm 🌟 Skills để học hoặc nâng chiêu.</div>"), 2500);
   return n; }

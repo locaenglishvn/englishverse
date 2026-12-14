@@ -6,7 +6,8 @@
    Dùng biến/hàm của index.html: save, score, owned, stars, cardCap, CARD_TYPES, LESSONS, VOCAB, CITY, npcInfo, hasCard, guideTo, flash, player, room;
    của engine.js: XP_CUM. */
 const GATE_FROM = 3, GATE_PCT = 0.7;
-function gateNeed(type, L) { return L < GATE_FROM ? 0 : Math.round(GATE_PCT * cardCap(type, L)); }
+function gateNeed(type, L) { if (L >= GATE_FROM && typeof VG !== "undefined" && VG.active()) return VG.gateNeed(type, L);   // nhiệm vụ mở đầu Voice Guard: tính theo thẻ của nhiệm vụ
+  return L < GATE_FROM ? 0 : Math.round(GATE_PCT * cardCap(type, L)); }
 function gateRows(L) {
   L = L || save.level || 1;
   return ["p", "q", "v"].map(t => ({ t, need: gateNeed(t, L), have: owned.filter(id => id[0] === t && stars(id) >= 2).length, own: owned.filter(id => id[0] === t).length, cap: cardCap(t, L) }));
@@ -22,9 +23,10 @@ function chapterLeft(to) {
 }
 function levelGate() {
   const L = save.level || 1, sp = xpSpan(); if (!sp) return null;
-  const rows = gateRows(L), chap = chapterLeft(L + 1), missing = rows.reduce((a, r) => a + Math.max(0, r.need - r.have), 0) + (chap ? chap.left : 0);
+  const rows = gateRows(L), chap = chapterLeft(L + 1), vg = typeof VG !== "undefined" && VG.active() && L >= VG.maxLevel();   // vg: nhiệm vụ mở đầu – phải học bài kế với Commander Vy rồi mới lên cấp tiếp
+  const missing = rows.reduce((a, r) => a + Math.max(0, r.need - r.have), 0) + (chap ? chap.left : 0) + (vg ? 1 : 0);
   const frac = Math.max(0, Math.min(1, (score - sp[0]) / (sp[1] - sp[0])));
-  return { blocked: missing > 0 && score >= sp[1], near: missing > 0 && frac >= 0.8, missing, to: L + 1, rows, frac, chap: chap && chap.left ? chap : null };
+  return { blocked: missing > 0 && score >= sp[1], near: missing > 0 && frac >= 0.8, missing, to: L + 1, rows, frac, chap: chap && chap.left ? chap : null, vg };
 }
 function clampXp() {   // EXP không vượt quá mốc cấp kế tiếp khi còn thiếu thẻ
   const g = levelGate(); if (!g || !g.missing) return;
@@ -33,6 +35,7 @@ function clampXp() {   // EXP không vượt quá mốc cấp kế tiếp khi c�
 
 /* ---- tìm nơi gần nhất còn thẻ chưa có (để dẫn đường) ---- */
 function cardSource(t) {
+  if (typeof VG !== "undefined" && VG.active()) return VG.source();   // đang học với Commander Vy: thẻ mới chỉ có ở Vy
   const L = save.level || 1, p = room ? room.P.doorPos : player.position, list = [];
   if (t === "v") {
     Object.keys(VOCAB).forEach(pl => { const P = CITY.find(c => c.id === pl); if (!P || !P.doorPos) return;
@@ -52,8 +55,9 @@ function levelPanelHtml() {
   const g = levelGate(), L = save.level || 1;
   if (!g) return "<div class='ev-title'>Lv.100 · max level</div>";
   const vi = viHelp();   // tiếng Việt chỉ là gợi ý phụ, hiện 3 lần mở bảng đầu tiên
-  if (L < GATE_FROM) return "<div class='ev-title'>⬆️ Level up to Lv." + g.to + "</div><p style='font-size:14px'>Just fight monsters to get EXP. From Lv." + GATE_FROM + " you also need cards with ⭐⭐.</p>";
+  if (L < GATE_FROM && !g.vg) return "<div class='ev-title'>⬆️ Level up to Lv." + g.to + "</div><p style='font-size:14px'>Just fight monsters to get EXP. From Lv." + GATE_FROM + " you also need cards with ⭐⭐.</p>";
   let h = "<div class='ev-title' style='display:flex;justify-content:space-between;gap:8px'><span>" + (g.blocked ? "🔒 " : "⬆️ ") + "To reach Lv." + g.to + " you need</span><span style='color:var(--ev-xp);font-size:13px'>EXP " + Math.round(g.frac * 100) + "%</span></div>";
+  if (g.vg) h += "<div style='background:var(--ev-panel);padding:9px 11px;margin-top:8px;font-weight:700;font-size:14px'>🎖️ Learn your next lesson with Commander Vy (plaza)<div style='font-size:12.5px;font-weight:400;color:var(--ev-mut);margin-top:5px'>" + (vi ? "<i>Về quảng trường gặp Commander Vy học bài tiếp theo rồi mới lên cấp được.</i>" : "") + "</div></div>";
   if (g.chap) h += "<div style='background:var(--ev-panel);padding:9px 11px;margin-top:8px'><div style='display:flex;justify-content:space-between;font-weight:700;font-size:14px'><span>📜 Finish Chapter " + ["I", "II", "III", "IV"][g.chap.ch - 1] + " quests</span><span style='color:var(--ev-bad)'>" + (g.chap.all - g.chap.left) + " / " + g.chap.all + "</span></div>" +
     "<div style='font-size:12.5px;color:var(--ev-mut);margin-top:5px'>Help the great minds in the Hall of Scholars. Talk to the Knowledge Collector in the Grand Archive." + (vi ? "<br><i>Hoàn thành các nhiệm vụ danh nhân của chương này để mở cấp tiếp theo.</i>" : "") + "</div></div>";
   g.rows.forEach(r => {
@@ -115,6 +119,8 @@ function onMastery(id) {
     if (!E || owned.some(id => E.steps.some(s => s.card && id === "p:" + s.card.w))) { save.metEcho = 1; return; }
     if (window.EV_LOCKED || creating || room || maze || talking || !document.getElementById("talk")) return setTimeout(tryStart, 1500);
     save.metEcho = 1; saveNow();
+    if (typeof VG !== "undefined" && VG.active()) {   // người mới làm nhiệm vụ mở đầu: Commander Vy chào + dạy bài 1 (thẻ của Captain Echo nhận sau, khi sưu tầm tự do)
+      const G = VG_QUEST.giver; player.position.set(G.x, 0, G.z + 2.6); camAngle = 0; camSnap = true; VG.talk(); return; }
     player.position.set(E.x - 0.5, 0, E.z + 2.6); camAngle = 0; camSnap = true;
     near = E; document.getElementById("talk").onclick();
   };

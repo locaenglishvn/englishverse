@@ -252,6 +252,7 @@ button{font:inherit;cursor:pointer}
 <script src="lib/supabase.js"></script>
 <script src="lessons.js"></script>
 <script src="quests.js"></script>
+<script src="voiceguard.js"></script>
 <script src="places.js"></script>
 <script src="parts/characters/assemble.js"></script>
 <script src="parts/ui/theme.js"></script>
@@ -316,6 +317,8 @@ button{font:inherit;cursor:pointer}
 <script src="parts/quests/labs-ch3.js"></script>
 <script src="parts/quests/labs-ch4.js"></script>
 <script src="parts/quests/quest.js"></script>
+<script src="parts/quests/voiceguard.js"></script>
+<script src="parts/ui/pilot.js"></script>
 <script src="parts/ui/kbook.js"></script>
 <script src="parts/interiors/homegallery.js"></script>
 <script src="parts/exteriors/aquarium.js"></script>
@@ -952,6 +955,7 @@ function showStep() {
     const b = document.createElement("button");
     b.className = "opt"; b.textContent = c.t; c.btn = b;
     b.onclick = () => {
+      if (typeof PILOT !== "undefined") PILOT.log("npc", { npc: NPC.name, i: step + 1, ok: !!c.ok, by: c.voice ? "voice" : "tap" }); c.voice = false;
       document.querySelectorAll(".opt").forEach(o => o.disabled = true);
       b.classList.add(c.ok ? "ok" : "bad");
       $("fb").textContent = c.fb;
@@ -1040,7 +1044,8 @@ holdMic($("mic"), t => $("heard").textContent = "🎙️ " + t, (alts, conf, err
   let best = null, bs = 0;
   NPC.steps[step].choices.forEach(c => alts.forEach(h => { const m = match(c.t, h); if (m > bs) { bs = m; best = c; } }));
   $("heard").textContent = "Heard: “" + alts[0] + "”";
-  if (best && bs >= 0.6 && !best.btn.disabled) { if (best.ok) spokeOk(); best.btn.click(); }
+  if (typeof PILOT !== "undefined") PILOT.log("npc_say", { npc: NPC.name, i: step + 1, heard: alts[0], m: Math.round(bs * 100) / 100 });
+  if (best && bs >= 0.6 && !best.btn.disabled) { if (best.ok) spokeOk(); best.voice = true; best.btn.click(); }
   else $("heard").textContent += " – chưa khớp, thử nói lại nhé!";
 });
 
@@ -1071,6 +1076,7 @@ function allCards() {   // mọi thẻ trong game: { id, type, w, pic, ex, from,
     if (s.card) CARDS.push(Object.assign({ id: "p:" + s.card.w, type: "p", from, place: L.place }, s.card));
     if (s.q) CARDS.push(Object.assign({ id: "q:" + s.q.w, type: "q", from, place: L.place }, s.q)); }); });
   if (typeof QUESTS !== "undefined") Object.keys(QUESTS).forEach(k => { const q = QUESTS[k]; if (q.card && hasCard("p:" + q.card)) CARDS.push({ id: "p:" + q.card, type: "p", w: q.card, ex: q.card, pic: ((typeof SKILLS !== "undefined" && SKILLS[q.skill]) || {}).icon || "🎴", from: q.show, know: true }); });   // thẻ kiến thức danh nhân (nhận sau KNOW_N lần dùng chiêu – parts/combat/engine.js)
+  if (typeof VG !== "undefined") VG.cards().forEach(c => CARDS.some(o => o.id === c.id) || CARDS.push(c));   // nhiệm vụ mở đầu Voice Guard (parts/quests/voiceguard.js)
   Object.keys(typeof VOCAB !== "undefined" ? VOCAB : {}).forEach(pl => VOCAB[pl].forEach(v => CARDS.some(c => c.id === "v:" + v.w) || CARDS.push(Object.assign({ id: "v:" + v.w, type: "v", from: (CITY.find(c => c.id === pl) || {}).name || pl, place: pl }, v))));
   return CARDS;
 }
@@ -1084,11 +1090,12 @@ function gainCard(card, type) {   // trả về true nếu nhận được thẻ
   type = type || card.type || "p";
   const id = type + ":" + card.w;
   if (hasCard(id)) { practice(id); return false; }   // gặp lại: tính là luyện tập
+  if (typeof VG !== "undefined" && VG.blocks(id)) { flash("🎖️ Finish Voice Guard training first!<div style='font-size:13px;font-weight:400'>Commander Vy gives you your first cards. Reach Lv.5 to collect cards everywhere. / Học xong với Commander Vy (Lv.5) rồi mới sưu tầm thẻ ở nơi khác.</div>", 3200); return false; }
   if (ownedOf(type) >= cardCap(type)) {   // đầy hạn mức → phải đi luyện để lên cấp
     flash("📕 " + CARD_TYPES[type].icon + " " + CARD_TYPES[type].name + " full (" + ownedOf(type) + "/" + cardCap(type) + ")<div style='font-size:13px;font-weight:400'>Practice with Echo Ghosts and level up to collect more! / Đi đánh quái luyện thẻ để lên cấp rồi quay lại nhé.</div>", 5000);
     return false;
   }
-  owned.push(id); saveCards(); updateCardCount();
+  owned.push(id); saveCards(); updateCardCount(); if (typeof PILOT !== "undefined") PILOT.log("card", { id });
   $("toast").innerHTML = '<div style="font-size:13px;font-weight:700;color:#e67700">NEW ' + CARD_TYPES[type].name.toUpperCase().replace(/S$/, "") + ' CARD! ' + CARD_TYPES[type].icon + '</div><div style="font-size:56px">' + (type === "v" && typeof PIC !== "undefined" ? PIC.html(card.w, card.pic) : card.pic) + '</div><div style="font-size:20px;font-weight:700">' + card.w + "</div>";
   $("toast").classList.add("show");
   clearTimeout(toastTimer); toastTimer = setTimeout(() => $("toast").classList.remove("show"), 1800);
@@ -1096,7 +1103,7 @@ function gainCard(card, type) {   // trả về true nếu nhận được thẻ
 }
 function practice(id) {   // nói đúng câu của thẻ → +1 ⭐ (tối đa 3)
   if (!hasCard(id) || stars(id) >= 3) return;
-  save.mastery[id] = stars(id) + 1; saveNow(); if (typeof onMastery === "function") onMastery(id); checkLevel();
+  save.mastery[id] = stars(id) + 1; saveNow(); if (typeof PILOT !== "undefined") PILOT.log("star", { id, s: save.mastery[id] }); if (typeof onMastery === "function") onMastery(id); checkLevel();
 }
 function masteryRatio() { return owned.length ? owned.filter(id => stars(id) >= 2).length / owned.length : 1; }
 let albumTab = "p";
@@ -1818,6 +1825,7 @@ function checkLevel() {
     const g = typeof levelGate === "function" ? levelGate() : null;   // từ Lv.3: mỗi loại thẻ cần ≥ 70% hạn mức đạt ⭐⭐ (parts/ui/progress.js)
     if (g && g.missing) {   // chưa đủ thẻ → EXP dừng ở 100%, không tích luỹ
       clampXp();
+      if (!lvBlockedShown && g.vg) { lvBlockedShown = true; flash("🔒 EXP full! Talk to Commander Vy for your next lesson.<div style='font-size:13px;font-weight:400'>Về quảng trường gặp Commander Vy học bài mới rồi mới lên Lv." + g.to + " được.</div>", 3200); }
       if (!lvBlockedShown && g.chap) { lvBlockedShown = true; flash("🔒 EXP full! Finish Chapter " + ["I", "II", "III", "IV"][g.chap.ch - 1] + " to reach Lv." + g.to + "<div style='font-size:13px;font-weight:400'>Còn " + g.chap.left + " nhiệm vụ danh nhân của chương này. Gặp The Knowledge Collector ở Grand Archive.</div>"); }
       if (!lvBlockedShown) { lvBlockedShown = true; flash("🔒 EXP full! Collect & practice cards to reach Lv." + g.to + "<div style='font-size:13px;font-weight:400'>Còn thiếu " + g.missing + " thẻ đạt ⭐⭐. Bấm chip tím 🔒 trên góc màn hình để xem cần làm gì.</div>"); }
       return;
@@ -1826,6 +1834,7 @@ function checkLevel() {
     flash("🎉 LEVEL UP! Lv." + save.level + "<div style='font-size:13px;font-weight:400'>New cards unlocked: +" + (cardCap("p") - cardCap("p", save.level - 1)) + " 💬 +" + (cardCap("q") - cardCap("q", save.level - 1)) + " ❓ +" + (cardCap("v") - cardCap("v", save.level - 1)) + " 📦</div>");
     charAct(player, "Cheer"); speak("Level up! You are now level " + save.level + "!");
     if (typeof onLevelUp === "function") onLevelUp(save.level);
+    if (typeof PILOT !== "undefined") PILOT.log("level", { lv: save.level, xp: score });
   }
 }
 function pickLine(G) {   // chọn đề riêng: ưu tiên thẻ đã có mà còn ít sao (cả 3 loại), thỉnh thoảng câu mới i+1
@@ -3276,7 +3285,8 @@ function updateCity(dt) {
     METRO.forEach(M => { if (M.doorPos && Math.hypot(player.position.x - M.doorPos.x, player.position.z - M.doorPos.z) < 3) nearSpot = { label: "🚇 Metro", fn: () => openMetro(M) }; });
     if (typeof RIFTS !== "undefined") { const rs = RIFTS.nearSpot(); if (rs) nearSpot = rs; }   // cổng vết rách sang khu văn hoá / về thành phố   // trạm metro
   }
-  if (typeof QUEST !== "undefined") { const qs = QUEST.nearSpot(); if (qs) nearSpot = qs; }   // việc của nhiệm vụ danh nhân (parts/quests/quest.js)
+  if (typeof QUEST !== "undefined") { const qs = QUEST.nearSpot(); if (qs) nearSpot = qs; }
+  if (typeof VG !== "undefined") { const vs = VG.nearSpot(); if (vs) nearSpot = vs; }   // Commander Vy – nhiệm vụ mở đầu (parts/quests/voiceguard.js)   // việc của nhiệm vụ danh nhân (parts/quests/quest.js)
   $("doorBtn").textContent = room ? "🚪 Exit" : nearDoor ? "🚪 Enter " + nearDoor.name : "";
   $("doorBtn").style.display = nearDoor ? "block" : "none";
   $("shopBtn").style.display = nearKeeper ? "block" : "none";
@@ -3406,7 +3416,7 @@ holdMic($("vocabMic"), t => $("vocabFb").textContent = "🎙️ " + t, (alts, co
   if (MIC_DENIED(err)) { $("vocabFb").textContent = "Hãy cho phép micro, hoặc bấm nút ❓."; return; }
   if (!alts.length) { $("vocabFb").textContent = "Không nghe thấy – giữ nút và nói to hơn nhé!"; return; }
   const v = vocabCur; if (!v) return;
-  const h = alts.join(" ").toLowerCase();
+  const h = alts.join(" ").toLowerCase(); if (typeof PILOT !== "undefined") PILOT.log("vocab_say", { w: v.w, heard: alts[0], has: hasCard("v:" + v.w) });
   if (hasCard("v:" + v.w)) {   // đã có thẻ: nói lại từ để luyện
     if (alts.some(a => match(v.say, a) >= 0.6 || a.toLowerCase().indexOf(v.w) >= 0)) { $("vocabFb").textContent = "👍 Great! +1 ⭐"; $("vocabFb").style.color = "var(--ok)"; practice("v:" + v.w); spokeOk(); score += 1; renderHud(); refreshVocab(room.P); }
     else { $("vocabFb").textContent = "“" + alts[0] + "” – try: “" + v.say + "”"; $("vocabFb").style.color = "var(--bad)"; }

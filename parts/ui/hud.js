@@ -17,7 +17,7 @@ function evHudUpdate() {   // gọi từ renderHud() (thành phố) và hudTick(
   const xb = evEl("hXp"); xb.classList.toggle("lock", blocked); xb.firstElementChild.style.width = k * 100 + "%";
   xb.lastElementChild.textContent = (blocked ? "🔒 " : "") + "EXP " + Math.floor(k * 100) + "%";
   const gc = evEl("gateChip");
-  if (near && gate.missing > 0) { gc.style.display = "block"; gc.textContent = "🔒 Need " + gate.missing + " more ⭐⭐ card" + (gate.missing > 1 ? "s" : "") + " ›"; } else gc.style.display = "none";
+  if (near && gate.missing > 0 && !gate.vg) { gc.style.display = "block"; gc.textContent = "🔒 Need " + gate.missing + " more ⭐⭐ card" + (gate.missing > 1 ? "s" : "") + " ›"; } else gc.style.display = "none";
   // xu, sức mạnh, cấp
   evEl("coins").textContent = save.coins;
   evEl("hPow").textContent = "";   // Lực chiến chỉ hiện trong túi đồ (chủ dự án 16/11)
