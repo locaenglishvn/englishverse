@@ -534,7 +534,7 @@ function skillButton(btn, i) {   // GIỮ nút: hiện đề và nói luôn, th�
     downAt = performance.now(); heard = false; held = true; hush(true);
     let talking = false; SPEAK_U = null; try { talking = speechSynthesis.speaking || speechSynthesis.pending; if (talking) speechSynthesis.cancel(); } catch (x) {}
     CB.cast.rec = true; btn.classList.add("rec");
-    if (talking || SR_IOS) { waiting = true; setTimeout(() => begin(0), talking ? 300 : 80); } else begin(0);   // iPhone: chờ bộ đọc / nhạc nhả loa rồi mới mở micro
+    if (talking || SR_IOS) { waiting = true; const t = performance.now(); micKeep().then(() => setTimeout(() => begin(0), Math.max(0, (talking ? 300 : 80) - (performance.now() - t)))); } else begin(0);   // iPhone: giữ micro luôn mở (micKeep, index.html) + chờ bộ đọc nhả loa rồi mới nhận giọng
   });
   ["pointerup", "pointercancel"].forEach(ev => btn.addEventListener(ev, () => { held = false; if (!rec || rec.stale) return; const r = rec;
     if (performance.now() - downAt < 350 && !heard) r.quick = true; r.stale = performance.now(); try { r.stop(); } catch (x) {}

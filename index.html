@@ -1016,6 +1016,17 @@ $("talk").onclick = () => {
 
 /* ===== 4b. NHẬN DIỆN GIỌNG NÓI (Web Speech API, miễn phí, chạy trong trình duyệt) ===== */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+/* 15/12 (trang kiểm tra trên iPhone thật của chủ dự án): iPhone chỉ nhận giọng LẦN ĐẦU, các lần sau báo "No speech detected".
+   Giữ micro luôn mở (getUserMedia) trong lúc chơi thì nhận được mọi lần (kiểu D: 3/3). Chỉ làm trên iPhone / iPad
+   (Android dùng chung micro sẽ xung đột). Ẩn app thì nhả micro, lần nói sau mở lại. Góc màn hình iPhone hiện chấm cam = micro đang mở. */
+const MIC_IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+let MIC_STREAM = null;
+function micKeep() {   // trả về Promise; luôn xong (lỗi thì bỏ qua, vẫn nhận giọng kiểu cũ)
+  if (!MIC_IOS || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.resolve();
+  if (MIC_STREAM && MIC_STREAM.getTracks().some(t => t.readyState === "live")) return Promise.resolve();
+  return navigator.mediaDevices.getUserMedia({ audio: true }).then(s => { MIC_STREAM = s; }).catch(() => {});
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && MIC_STREAM) { try { MIC_STREAM.getTracks().forEach(t => t.stop()); } catch (e) {} MIC_STREAM = null; } });
 function norm(s) { return s.toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(Boolean); }
 function lcs(a, b) {  // dãy từ chung dài nhất, GIỮ THỨ TỰ từ nên nói sai trật tự sẽ bị nhận ra
   const d = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0));
@@ -1044,9 +1055,9 @@ function holdMic(btn, live, done) {   // nút "giữ để nói" dùng chung: gi
       if (live) live(alts[0]);
     };
     r.onerror = ev => { err = ev.error; };
-    r.onend = () => { if (fin) return; fin = true; clearTimeout(r.dog); if (rec === r) rec = null; btn.classList.remove("rec"); if (window.MUSIC_HUSH) window.MUSIC_HUSH(false); done(alts.filter(Boolean), conf, err); };
-    rec = r; btn.classList.add("rec"); if (window.MUSIC_HUSH) window.MUSIC_HUSH(true);   // iPhone: tạm dừng nhạc khi thu micro
-    try { r.start(); } catch (x) { rec = null; btn.classList.remove("rec"); if (window.MUSIC_HUSH) window.MUSIC_HUSH(false); }
+    r.onend = () => { if (fin) return; fin = true; clearTimeout(r.dog); if (rec === r) rec = null; btn.classList.remove("rec"); done(alts.filter(Boolean), conf, err); };
+    rec = r; btn.classList.add("rec");
+    micKeep().then(() => { if (rec !== r) return; if (r.dog) { clearTimeout(r.dog); r.onend(); return; } try { r.start(); } catch (x) { rec = null; btn.classList.remove("rec"); } });   // iPhone: giữ micro mở rồi mới nhận giọng
   });
   ["pointerup", "pointercancel", "pointerleave"].forEach(ev => btn.addEventListener(ev, () => { if (!rec || rec.dog) return; const r = rec; try { r.stop(); } catch (x) {}
     r.dog = setTimeout(() => { try { r.abort(); } catch (x) {} setTimeout(() => r.onend(), 400); }, 2500); }));   // máy không báo tắt micro → tự kết thúc, nút không bị khoá
@@ -1493,7 +1504,8 @@ function holdStart(e) {
     else { $("liveText").textContent = t ? "“" + t + "” – chưa rõ, nói lại nhé!" : "Không nghe thấy, giữ nút và nói to hơn nhé!"; $("liveText").style.display = "block"; }
   };
   holdRec = r; $("talkBtn").classList.add("rec");
-  try { r.start(); } catch (err) { holdRec = null; $("talkBtn").classList.remove("rec"); }
+  { const st = r.stop.bind(r); r.stop = () => { r.halt = true; try { st(); } catch (x) {} }; }   // thả tay trước khi kịp mở micro
+  micKeep().then(() => { if (holdRec !== r) return; if (r.halt) { if (r.onend) r.onend(); return; } try { r.start(); } catch (err) { holdRec = null; $("talkBtn").classList.remove("rec"); } });   // iPhone: giữ micro mở (micKeep)
 }
 function holdEnd() { if (holdRec) try { holdRec.stop(); } catch (err) {} }
 $("talkBtn").addEventListener("pointerdown", holdStart);
@@ -2000,7 +2012,8 @@ function fightStart(e) {
     else { $("fightFb").textContent = alts[0] ? "😕 “" + alts[0] + "” – try again!" : "Giữ nút và nói to hơn nhé!"; $("fightFb").style.color = "var(--bad)"; }
   };
   fightRec = r; $("fightMic").classList.add("rec");
-  try { r.start(); } catch (err) { fightRec = null; $("fightMic").classList.remove("rec"); }
+  { const st = r.stop.bind(r); r.stop = () => { r.halt = true; try { st(); } catch (x) {} }; }   // thả tay trước khi kịp mở micro
+  micKeep().then(() => { if (fightRec !== r) return; if (r.halt) { if (r.onend) r.onend(); return; } try { r.start(); } catch (err) { fightRec = null; $("fightMic").classList.remove("rec"); } });   // iPhone: giữ micro mở (micKeep)
 }
 $("fightMic").addEventListener("pointerdown", fightStart);
 ["pointerup", "pointercancel", "pointerleave"].forEach(ev => $("fightMic").addEventListener(ev, () => { if (fightRec) try { fightRec.stop(); } catch (e) {} }));
@@ -3390,7 +3403,8 @@ function shopStart(e) {
     else { $("shopFb").textContent = heard ? "😕 “" + heard + "” – Sorry, what would you like?" : "Giữ nút và nói to hơn nhé!"; $("shopFb").style.color = "var(--bad)"; if (heard) speak("Sorry, what would you like?"); }
   };
   shopRec = r; $("shopMic").classList.add("rec");
-  try { r.start(); } catch (err) { shopRec = null; $("shopMic").classList.remove("rec"); }
+  { const st = r.stop.bind(r); r.stop = () => { r.halt = true; try { st(); } catch (x) {} }; }   // thả tay trước khi kịp mở micro
+  micKeep().then(() => { if (shopRec !== r) return; if (r.halt) { if (r.onend) r.onend(); return; } try { r.start(); } catch (err) { shopRec = null; $("shopMic").classList.remove("rec"); } });   // iPhone: giữ micro mở (micKeep)
 }
 $("shopMic").addEventListener("pointerdown", shopStart);
 ["pointerup", "pointercancel", "pointerleave"].forEach(ev => $("shopMic").addEventListener(ev, () => { if (shopRec) try { shopRec.stop(); } catch (e) {} }));
