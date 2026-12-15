@@ -119,11 +119,11 @@ function profile() {
     if (!r.ok) { $("msg").textContent = r.msg; return; } beforeTest();
   };
 }
-/* ---------- 2b. phiếu hỏi (survey.js): ④ trước bài nói (cả 2 nhóm, lần Trước + Sau) · ① sau bài nói (nhóm G, lần Sau) ---------- */
+/* ---------- 2b. phiếu hỏi trải nghiệm (survey.js): sau bài nói, chỉ nhóm G, lần Sau ---------- */
 const svKey = key => "evpt_" + key + "_" + CODE + "_" + TEST;
 const needSurvey = key => { const sv = typeof PILOT_SURVEY !== "undefined" && PILOT_SURVEY[key];
   return !!sv && sv.when.includes(TEST) && (sv.who === "all" || sv.who === GRP) && !localStorage.getItem(svKey(key)); };
-function beforeTest() { needSurvey("s4") ? survey("s4", micCheck) : micCheck(); }
+function beforeTest() { micCheck(); }
 function survey(key, next) {
   const sv = PILOT_SURVEY[key], ans = {}; let pi = 0;
   const page = () => {

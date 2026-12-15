@@ -8,7 +8,7 @@
 | `Bo-kit-pilot-Voice-Guard.docx` | Hướng dẫn trọn bộ (Word): thiết kế 2 nhóm, 18 + 6 mục, lịch, đề in, đáp án, phiếu chấm giấy, mô tả dữ liệu, mẫu phiếu đồng ý, hạn chế |
 | `Huong-dan-chay-pilot.docx` | Hướng dẫn từng bước cho người nghiên cứu (cài máy chủ, mật khẩu, tạo mã, lịch, chấm, tải dữ liệu) |
 | `Huong-dan-giao-vien-kiem-tra.docx` | Cho giáo viên hỗ trợ: tổ chức pretest / posttest, lời dặn học sinh, xử lý sự cố, chấm 0/1/2, đáp án 24 câu |
-| `Phieu-hoi-pilot.docx` | Bản giấy phiếu hỏi ④ (lo âu khi nói FLCAS + sẵn sàng nói WTC, cả 2 nhóm, Trước + Sau) và ① (hứng thú IMI + dễ dùng SUS, nhóm G, lần Sau) + cách tính điểm, bản gốc tiếng Anh. Bản điện thoại nằm sẵn trong `lam-bai.html` |
+| `Phieu-hoi-pilot.docx` | Bản giấy phiếu hỏi trải nghiệm game (hứng thú IMI + dễ dùng SUS, nhóm G, lần Sau) + cách tính điểm, bản gốc tiếng Anh. Bản điện thoại nằm sẵn trong `lam-bai.html` |
 | `survey.js` | Nội dung phiếu hỏi + cách tính điểm (nguồn chung cho trang học sinh, trang giáo viên, bản giấy) |
 | `items.js` | Nội dung bài kiểm tra (nguồn chung cho 2 trang + file Word) |
 | `api.js` | Kết nối máy chủ + câu hỏi hồ sơ (tuổi, giới tính, lớp…) |

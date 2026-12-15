@@ -1,5 +1,5 @@
--- EnglishVerse – PILOT · CẬP NHẬT 2: phiếu hỏi ① (trải nghiệm, nhóm G) và ④ (cảm xúc khi nói, cả 2 nhóm) trong trang làm bài.
--- Trang làm bài cần biết học sinh thuộc nhóm nào (chỉ nhóm G mới trả lời phiếu ① về game). File này chỉ sửa 1 hàm cho nó trả thêm nhóm.
+-- EnglishVerse – PILOT · CẬP NHẬT 2: phiếu hỏi trải nghiệm game (IMI + SUS, chỉ nhóm G, lần Sau) trong trang làm bài.
+-- Trang làm bài cần biết học sinh thuộc nhóm nào (chỉ nhóm G mới trả lời phiếu về game). File này chỉ sửa 1 hàm cho nó trả thêm nhóm.
 -- Chạy file này nếu đã cài pilot.sql TRƯỚC khi có phiếu hỏi (cài mới bằng pilot.sql thì không cần). Cần đã chạy pilot-update-1.sql (hoặc pilot.sql mới).
 -- Cách chạy: Supabase → SQL Editor → New query → dán toàn bộ → Run. Không đụng tới mật khẩu và dữ liệu cũ. Chạy lại nhiều lần không sao.
 -- Bắt đầu (hoặc làm tiếp) 1 bài kiểm tra tự làm → các câu đã nộp, để làm tiếp chỗ đang dở. Mã sai → null.

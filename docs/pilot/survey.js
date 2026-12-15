@@ -1,38 +1,11 @@
 /* EnglishVerse Pilot – PHIẾU HỎI (dùng chung cho lam-bai.html, test.html, tools/pilot/build-survey.js).
-   ④ Cảm xúc khi nói (cả 2 nhóm, lần Trước + Sau, làm TRƯỚC bài nói): 10 câu về nói trong FLCAS (Horwitz, Horwitz & Cope, 1986)
-     + 8 câu nói trong thang WTC trong lớp (MacIntyre, Baker, Clément & Conrod, 2001).
    ① Trải nghiệm (chỉ nhóm G, lần Sau, làm SAU bài nói): IMI tiểu thang Interest/Enjoyment (7 câu, Ryan & Deci) + SUS (Brooke, 1996, 10 câu) + 1 câu có/không.
    Bản dịch tiếng Việt do nhóm nghiên cứu soạn (đơn giản hoá cho học sinh) – nên nhờ người thứ 2 dịch ngược trước khi dùng; báo cáo trong bài:
-   thang 5 mức cho mọi phần (IMI gốc 7 mức), "foreign language" → "tiếng Anh", SUS: "system" → "game".
+   thang 5 mức (IMI gốc 7 mức), "this activity" = nhiệm vụ Voice Guard, SUS: "system" → "game".
+   (Phiếu ④ FLCAS/WTC đã bỏ 15/12: can thiệp quá ngắn để lo âu / sẵn sàng nói thay đổi; để dành cho luận văn.)
    r: 1 = câu đảo chiều (tính điểm = 6 − x). Sửa câu ở đây thì sửa luôn bản giấy (node tools/pilot/build-survey.js). */
 const PILOT_SURVEY = {
-  s4: { title: "④ Em thấy thế nào khi nói tiếng Anh?", when: ["pre", "post"], who: "all",
-    parts: [
-      { id: "anx", name: "Lo âu khi nói (FLCAS)", intro: "Mỗi câu, em chọn mức đúng với em nhất. Không có câu trả lời đúng hay sai.",
-        scale: ["Hoàn toàn không đúng", "Không đúng", "Phân vân", "Đúng", "Rất đúng"],
-        items: [
-          { k: "a1", vi: "Em không bao giờ thấy thật tự tin khi nói trong giờ học tiếng Anh.", en: "I never feel quite sure of myself when I am speaking in my foreign language class. (FLCAS 1)" },
-          { k: "a2", vi: "Em bắt đầu hoảng khi phải nói tiếng Anh mà không được chuẩn bị trước.", en: "I start to panic when I have to speak without preparation in language class. (9)" },
-          { k: "a3", r: 1, vi: "Em sẽ không thấy lo nếu được nói tiếng Anh với người nước ngoài.", en: "I would not be nervous speaking the foreign language with native speakers. (14, R)" },
-          { k: "a4", r: 1, vi: "Em thấy tự tin khi nói trong giờ học tiếng Anh.", en: "I feel confident when I speak in foreign language class. (18, R)" },
-          { k: "a5", vi: "Tim em đập mạnh khi sắp bị gọi lên nói trong giờ tiếng Anh.", en: "I can feel my heart pounding when I'm going to be called on in language class. (20)" },
-          { k: "a6", vi: "Em rất ngại nói tiếng Anh trước mặt các bạn.", en: "I feel very self-conscious about speaking the foreign language in front of other students. (24)" },
-          { k: "a7", vi: "Em thấy lo và rối khi đang nói trong giờ học tiếng Anh.", en: "I get nervous and confused when I am speaking in my language class. (27)" },
-          { k: "a8", vi: "Em sợ các bạn sẽ cười khi em nói tiếng Anh.", en: "I am afraid that the other students will laugh at me when I speak the foreign language. (31)" },
-          { k: "a9", r: 1, vi: "Em sẽ thấy thoải mái khi ở cạnh người nước ngoài nói tiếng Anh.", en: "I would probably feel comfortable around native speakers of the foreign language. (32, R)" },
-          { k: "a10", vi: "Em thấy lo khi thầy/cô hỏi câu mà em chưa chuẩn bị trước.", en: "I get nervous when the language teacher asks questions which I haven't prepared in advance. (33)" }] },
-      { id: "wtc", name: "Mức sẵn sàng nói (WTC)", intro: "Em có MUỐN nói bằng TIẾNG ANH trong những lúc sau không?",
-        scale: ["Hầu như không bao giờ", "Ít khi", "Thỉnh thoảng", "Thường", "Hầu như luôn luôn"],
-        items: [
-          { k: "w1", vi: "Kể với cả nhóm về kỳ nghỉ hè của em.", en: "Speaking in a group about your summer vacation." },
-          { k: "w2", vi: "Nói với thầy/cô về bài tập về nhà.", en: "Speaking to your teacher about your homework assignment." },
-          { k: "w3", vi: "Một người lạ vào phòng và nói chuyện với em trước – em trò chuyện lại.", en: "A stranger enters the room you are in; would you have a conversation if he talked to you first?" },
-          { k: "w4", vi: "Em không hiểu một bài phải làm – em hỏi lại để được hướng dẫn.", en: "You are confused about a task you must complete; ask for instructions/clarification." },
-          { k: "w5", vi: "Nói chuyện với bạn trong lúc xếp hàng chờ.", en: "Talking to a friend while waiting in line." },
-          { k: "w6", vi: "Đóng một vai trong một vở kịch.", en: "Be an actor in a play." },
-          { k: "w7", vi: "Kể luật chơi của trò chơi em thích nhất.", en: "Describe the rules of your favorite game." },
-          { k: "w8", vi: "Chơi một trò chơi bằng tiếng Anh (ví dụ cờ tỷ phú).", en: "Play a game in English, for example Monopoly." }] }] },
-  s1: { title: "① Em thấy game EnglishVerse thế nào?", when: ["post"], who: "G",
+  s1: { title: "Em thấy game EnglishVerse thế nào?", when: ["post"], who: "G",
     parts: [
       { id: "imi", name: "Hứng thú (IMI – Interest/Enjoyment)", intro: "Nghĩ về lúc em chơi nhiệm vụ “Trở thành Voice Guard”.",
         scale: ["Hoàn toàn không đúng", "Không đúng", "Phân vân", "Đúng", "Rất đúng"],
@@ -59,7 +32,7 @@ const PILOT_SURVEY = {
           { k: "u10", vi: "Em phải học nhiều thứ rồi mới chơi được game này.", en: "I needed to learn a lot of things before I could get going with this system." }] }],
     yesno: { k: "more", vi: "Nếu được, em có muốn chơi tiếp game này không?" } }
 };
-/* Điểm: anx, wtc, imi = trung bình 1–5 (đã đảo câu r); sus = 0–100 theo cách tính chuẩn (câu lẻ x−1, câu chẵn 5−x, tổng × 2,5). Thiếu câu → null. */
+/* Điểm: imi = trung bình 1–5 (đã đảo câu r); sus = 0–100 theo cách tính chuẩn (câu lẻ x−1, câu chẵn 5−x, tổng × 2,5). Thiếu câu → null. */
 function pilotSurveyScore(sv, ans) {
   const out = {}; if (!ans) return out;
   sv.parts.forEach(p => {

@@ -85,8 +85,8 @@ A.push(box("🔑 Đổi mật khẩu thế nào? (1 mật khẩu dùng chung cho
 A.push(sp());
 A.push(P("Chạy lại cả file lần nữa cũng không sao (không xoá dữ liệu)."));
 A.push(box("Đã cài pilot.sql từ trước (bản cũ)?", [
-  "Không cần chạy lại cả file. Chỉ chạy thêm, mỗi file 1 lần, theo thứ tự (New query → dán → Run): `docs/setup/pilot-update-1.sql` (làm bài từ xa) → `docs/setup/pilot-update-2.sql` (phiếu hỏi ① ④). Không đụng mật khẩu, không mất dữ liệu.",
-  "Thiếu update-1: học sinh vẫn làm bài nói được nhưng không lưu nơi làm, thời gian từng câu và phiếu hỏi. Thiếu update-2: nhóm G không được hỏi phiếu ① sau posttest."]));
+  "Không cần chạy lại cả file. Chỉ chạy thêm, mỗi file 1 lần, theo thứ tự (New query → dán → Run): `docs/setup/pilot-update-1.sql` (làm bài từ xa) → `docs/setup/pilot-update-2.sql` (phiếu hỏi trải nghiệm). Không đụng mật khẩu, không mất dữ liệu.",
+  "Thiếu update-1: học sinh vẫn làm bài nói được nhưng không lưu nơi làm, thời gian từng câu và phiếu hỏi. Thiếu update-2: nhóm G không được hỏi phiếu trải nghiệm sau posttest."]));
 
 A.push(H1("Bước 1 · Chuẩn bị (khoảng 1 tuần trước)"));
 A.push(...steps(["Gửi **phiếu đồng ý** (mục 10 trong file Bo-kit-pilot-Voice-Guard.docx) cho phụ huynh ký; đọc lời ưng thuận cho học sinh.",
@@ -104,7 +104,7 @@ A.push(...steps(["Tạo 1 mã thử (ghi chú “THU”). Cho 1 em (không thu�
 
 A.push(H1("Bước 3 · Pretest (cả 2 nhóm)"));
 A.push(...steps([`Gửi link ${L.pre} (Zalo / mã QR / viết lên bảng). Nên làm **tập trung tại lớp** có giáo viên trông.`,
-  "Học sinh: nhập mã → điền tuổi, giới tính, lớp, số năm học tiếng Anh… → **phiếu hỏi ④** (18 câu bấm 1–5, khoảng 3 phút) → thử micro → 24 câu (khoảng 8 phút).",
+  "Học sinh: nhập mã → điền tuổi, giới tính, lớp, số năm học tiếng Anh… → thử micro → 24 câu (khoảng 8 phút).",
   "Theo dõi ở tab **Học sinh**, cột **Trước**: 🎙 18/24 … = đã nộp 18 câu; ✓ = đã xong. Bấm 🔄 để cập nhật.",
   "Em nào vắng: hẹn làm bù trước buổi chơi 1. **Không cho em nào chơi game trước khi làm pretest.**"]));
 A.push(box("🏠 Không tập trung được cả lớp? Cho làm TỪ XA (ở nhà) – được", [
@@ -123,13 +123,12 @@ A.push(...steps([`Học sinh mở ${L.game} → ô **“invite code”** nhập 
   "Nhóm C: học bình thường. Nếu em nhóm C thử nhập mã vào game, sẽ thấy thông báo chờ."]));
 
 A.push(H1("Bước 5 · Posttest (cả 2 nhóm, ngay sau buổi 2)"));
-A.push(P(`Gửi link ${L.post}. Làm **đúng cách như pretest** (cùng kiểu tổ chức, cùng thời lượng). Học sinh chỉ nhập mã (không phải điền lại thông tin). Trang tự hỏi phiếu ④ trước bài nói (cả 2 nhóm) và **phiếu ① sau bài nói (chỉ nhóm G)** – nhóm G cần thêm khoảng 4 phút.`));
-A.push(box("📝 Phiếu hỏi ① ④ (đo kèm)", [
-  "**④ Cảm xúc khi nói:** 10 câu lo âu khi nói (FLCAS) + 8 câu sẵn sàng nói (WTC). Cả 2 nhóm, lần Trước và Sau, làm **trước** bài nói.",
-  "**① Trải nghiệm game:** 7 câu hứng thú (IMI) + 10 câu dễ dùng (SUS) + “có muốn chơi tiếp không”. Chỉ nhóm G, lần Sau, làm **sau** bài nói.",
+A.push(P(`Gửi link ${L.post}. Làm **đúng cách như pretest** (cùng kiểu tổ chức, cùng thời lượng). Học sinh chỉ nhập mã (không phải điền lại thông tin). Riêng **nhóm G**: sau bài nói, trang tự hỏi **phiếu trải nghiệm game** (khoảng 4 phút).`));
+A.push(box("📝 Phiếu hỏi trải nghiệm game (đo kèm)", [
+  "**Gồm:** 7 câu hứng thú (IMI) + 10 câu dễ dùng (SUS) + “có muốn chơi tiếp không”. Chỉ nhóm G, lần Sau, làm **sau** bài nói.",
   "Trên điện thoại: tự hiện trong trang làm bài, câu trả lời tự lưu lên máy chủ. Tab Học sinh hiện 📝 khi em đã làm phiếu.",
-  "Em làm **1:1** hoặc mất mạng: dùng bản giấy **Phieu-hoi-pilot.docx** (in 1 tờ ④ mỗi lần, thêm 1 tờ ① cho nhóm G lần Sau), sau đó nhập tay vào survey_items.csv.",
-  "Lần trì hoãn không có phiếu."], "E6FCF5"));
+  "Em làm **1:1** hoặc mất mạng: dùng bản giấy **Phieu-hoi-pilot.docx** (in cho nhóm G, lần Sau), sau đó nhập tay vào survey_items.csv.",
+  "Lần Trước và lần trì hoãn không có phiếu. Nhóm C không làm phiếu (chưa chơi game)."], "E6FCF5"));
 
 A.push(H1("Bước 6 · Chấm điểm"));
 A.push(...steps(["Người chấm 1 (GV1): trang giáo viên → tab **🎧 Chấm bài nộp** → để bật **Chấm mù** → bấm **🎧 Chấm** từng bài → nghe từng câu → bấm 0 / 1 / 2 (lưu ngay).",
@@ -149,7 +148,7 @@ A.push(table([28, 72], [["File (tab Kết quả & dữ liệu)", "Dùng để"],
   ["items_prepost.csv", "Học sinh × 24 mục: điểm từng mục + số ⭐, số lần luyện trong game → H3"],
   ["test_scores.csv", "Mọi điểm, mỗi người chấm 1 cột → độ tin cậy trong SPSS / R. Kèm nơi làm (place), thời gian nghĩ / tổng mỗi câu (think_s, total_s), số lần rời trang (left_app), câu bị đánh dấu (flag = 1)"],
   ["game_events.csv", "Mọi lượt nói, thẻ, cấp trong game → mô tả quá trình học"],
-  ["survey_items.csv", "Phiếu hỏi: từng câu trả lời 1–5 + điểm đã đảo câu ngược → tính Cronbach’s α. Điểm tổng (pre_anx, post_anx, pre_wtc, post_wtc, imi, sus, want_more) đã nằm sẵn trong participants.csv"]]));
+  ["survey_items.csv", "Phiếu trải nghiệm (nhóm G): từng câu trả lời 1–5 + điểm đã đảo câu ngược → tính Cronbach’s α. Điểm tổng (imi, sus, want_more) đã nằm sẵn trong participants.csv"]]));
 A.push(sp());
 A.push(P("Ô **Tổng quan** trên trang cho xem nhanh điểm trung bình từng nhóm. Phân tích chính thức làm trong SPSS / JASP / R (xem mục 2 file Bo-kit)."));
 
@@ -196,12 +195,12 @@ G.push(H2("Học sinh sẽ thấy lần lượt"));
 G.push(...steps(["**Nhập mã** → Bắt đầu.",
   "**Trước khi bắt đầu**: chọn đang làm ở đâu (🏫 lớp / 💻 video / 🏠 nhà) và tick **“Em hứa”** tự làm, không tra từ.",
   "(Chỉ bài đầu tiên) **Vài thông tin về em**: tuổi, giới tính, lớp, số năm học tiếng Anh, có học thêm không, chơi game bao lâu. Nhắc các em điền đúng.",
-  "**Phiếu hỏi ④** (2 trang, 18 câu): em bấm 1–5 theo cảm nhận của mình. Nhắc: không có đúng sai, trả lời thật lòng. (Bài Sau của nhóm G: cuối bài còn **phiếu ①** về game.)",
   "**Thử micro**: bấm 🎙, nói “One, two, three”, bấm lại, nghe lại. Không nghe thấy → xem mục 4.",
   "**Phần A** (14 hình): máy đọc “What is this?”, em nói tên đồ vật.",
   "**Phần B** (7 tình huống): đọc tình huống tiếng Việt, em nói câu tiếng Anh.",
   "**Phần C** (3 tình huống): em đặt câu hỏi tiếng Anh.",
   "Mỗi phần có 1 **câu mẫu** (không tính điểm, không ghi âm).",
+  "(Chỉ bài Sau của nhóm G) **Phiếu hỏi về game** (2 trang, 17 câu bấm 1–5 + 1 câu có/không). Nhắc: không có đúng sai, trả lời thật lòng.",
   "Màn hình **🎉 Xong rồi!** → em giơ tay, thầy/cô xác nhận rồi em mới đóng trang."]));
 G.push(P("Nếu màn hình báo **“Đang gửi bài…”**: giữ trang mở, có mạng là tự gửi; vẫn kẹt thì bấm **Gửi lại**."));
 
