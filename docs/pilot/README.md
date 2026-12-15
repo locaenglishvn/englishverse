@@ -2,12 +2,14 @@
 
 | File | Dùng để |
 |---|---|
-| `../setup/pilot.sql` | **Cài máy chủ 1 lần** (Supabase → SQL Editor → dán → đổi mật khẩu giáo viên ở dòng cuối → Run). Gom tiến độ game, dữ liệu, ghi âm bài kiểm tra, điểm, hồ sơ HS về 1 chỗ |
+| `../setup/pilot.sql` | **Cài máy chủ 1 lần** (đã cài bản cũ: chỉ chạy thêm `pilot-update-1.sql` rồi `pilot-update-2.sql`) (Supabase → SQL Editor → dán → đổi mật khẩu giáo viên ở dòng cuối → Run). Gom tiến độ game, dữ liệu, ghi âm bài kiểm tra, điểm, hồ sơ HS về 1 chỗ |
 | `test.html` | **Trang giáo viên**: tạo mã học sinh (nhóm G chơi / C đối chứng chờ), in phiếu mã, mở game cho nhóm C, chấm bài nộp (nghe ghi âm, chấm mù), chấm trực tiếp 1:1, độ tin cậy 2 người chấm, tải CSV |
 | `lam-bai.html?t=pre` | **Trang học sinh tự làm bài nói** (`t=post`, `t=delayed`): nhập mã → tuổi / giới tính… → thử micro → 24 câu ghi âm, tự gửi lên máy chủ, mất mạng làm tiếp được |
 | `Bo-kit-pilot-Voice-Guard.docx` | Hướng dẫn trọn bộ (Word): thiết kế 2 nhóm, 18 + 6 mục, lịch, đề in, đáp án, phiếu chấm giấy, mô tả dữ liệu, mẫu phiếu đồng ý, hạn chế |
 | `Huong-dan-chay-pilot.docx` | Hướng dẫn từng bước cho người nghiên cứu (cài máy chủ, mật khẩu, tạo mã, lịch, chấm, tải dữ liệu) |
 | `Huong-dan-giao-vien-kiem-tra.docx` | Cho giáo viên hỗ trợ: tổ chức pretest / posttest, lời dặn học sinh, xử lý sự cố, chấm 0/1/2, đáp án 24 câu |
+| `Phieu-hoi-pilot.docx` | Bản giấy phiếu hỏi ④ (lo âu khi nói FLCAS + sẵn sàng nói WTC, cả 2 nhóm, Trước + Sau) và ① (hứng thú IMI + dễ dùng SUS, nhóm G, lần Sau) + cách tính điểm, bản gốc tiếng Anh. Bản điện thoại nằm sẵn trong `lam-bai.html` |
+| `survey.js` | Nội dung phiếu hỏi + cách tính điểm (nguồn chung cho trang học sinh, trang giáo viên, bản giấy) |
 | `items.js` | Nội dung bài kiểm tra (nguồn chung cho 2 trang + file Word) |
 | `api.js` | Kết nối máy chủ + câu hỏi hồ sơ (tuổi, giới tính, lớp…) |
 
@@ -18,4 +20,5 @@ Game: học sinh nhập **mã học sinh** (VG-XXXX-XXXX) vào ô mã mời → 
 python3 tools/pilot/img.py
 node tools/pilot/build-kit.js docs/pilot/Bo-kit-pilot-Voice-Guard.docx
 node tools/pilot/build-guides.js
+node tools/pilot/build-survey.js      # sửa câu hỏi ở survey.js
 ```

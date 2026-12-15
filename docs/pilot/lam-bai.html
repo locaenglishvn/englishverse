@@ -35,6 +35,7 @@ label{display:block;font-weight:600;font-size:15px;margin:12px 0 5px}
 .hint{text-align:center;font-size:14px;color:var(--mut);min-height:20px}
 .model{background:#0d3b30;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:15px}
 .hide{display:none!important}
+.opts.sc button{flex:1 1 0;padding:12px 0;font-size:18px} .sq{border-top:1px solid var(--line)} .sl{min-height:18px;text-align:center}
 </style>
 </head>
 <body>
@@ -44,11 +45,12 @@ label{display:block;font-weight:600;font-size:15px;margin:12px 0 5px}
 </main>
 <script src="items.js"></script>
 <script src="api.js"></script>
+<script src="survey.js"></script>
 <script>
 const $ = id => document.getElementById(id), V = $("view");
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const Q = new URLSearchParams(location.search);
-let TEST = PILOT_TESTS[Q.get("t")] ? Q.get("t") : "", CODE = "", DONE = new Set(), seq = [], k = 0, stream = null, mime = "", queue = [], sending = false, failed = 0;
+let TEST = PILOT_TESTS[Q.get("t")] ? Q.get("t") : "", CODE = "", GRP = "", DONE = new Set(), seq = [], k = 0, stream = null, mime = "", queue = [], sending = false, failed = 0;
 const MAXS = 12;   // giây tối đa mỗi câu
 const STU = { A: "Nhìn hình. Đồ vật này tiếng Anh là gì? Bấm 🎙 rồi NÓI tên của nó.", B: "Đọc tình huống. Em sẽ NÓI câu gì bằng tiếng Anh? Bấm 🎙 rồi nói.", C: "Đọc tình huống. Em sẽ HỎI thế nào bằng tiếng Anh? Bấm 🎙 rồi hỏi." };
 const EX = { A: { emo: "🍎", text: "", model: "It's an apple. / An apple." },
@@ -75,8 +77,8 @@ function start() {
     if (!r.val) { $("msg").textContent = "Mã chưa đúng, em kiểm tra lại nhé."; return; }
     if (r.val.mode !== "self") { $("msg").textContent = "Bài này thầy/cô đã chấm trực tiếp với em rồi."; return; }
     if (r.val.finished) { V.innerHTML = `<div class="card"><h2>✅ Em đã nộp bài này rồi</h2><p>Cảm ơn em! Nếu cần làm lại, em báo thầy/cô nhé.</p></div>`; return; }
-    CODE = r.val.code; localStorage.setItem("evpt_code", CODE); DONE = new Set(r.val.done || []);
-    pledge(() => r.val.profile ? micCheck() : profile());
+    CODE = r.val.code; GRP = r.val.grp || ""; localStorage.setItem("evpt_code", CODE); DONE = new Set(r.val.done || []);
+    pledge(() => r.val.profile ? beforeTest() : profile());
   };
 }
 /* ---------- 1b. cam kết + làm ở đâu (cho bài làm từ xa) ---------- */
@@ -114,8 +116,39 @@ function profile() {
     }
     v.at = new Date().toISOString(); $("ok").disabled = true;
     const r = await pilotRpc("pilot_profile", { p_code: CODE, p_profile: v }); $("ok").disabled = false;
-    if (!r.ok) { $("msg").textContent = r.msg; return; } micCheck();
+    if (!r.ok) { $("msg").textContent = r.msg; return; } beforeTest();
   };
+}
+/* ---------- 2b. phiếu hỏi (survey.js): ④ trước bài nói (cả 2 nhóm, lần Trước + Sau) · ① sau bài nói (nhóm G, lần Sau) ---------- */
+const svKey = key => "evpt_" + key + "_" + CODE + "_" + TEST;
+const needSurvey = key => { const sv = typeof PILOT_SURVEY !== "undefined" && PILOT_SURVEY[key];
+  return !!sv && sv.when.includes(TEST) && (sv.who === "all" || sv.who === GRP) && !localStorage.getItem(svKey(key)); };
+function beforeTest() { needSurvey("s4") ? survey("s4", micCheck) : micCheck(); }
+function survey(key, next) {
+  const sv = PILOT_SURVEY[key], ans = {}; let pi = 0;
+  const page = () => {
+    const last = pi === sv.parts.length - 1, p = sv.parts[pi];
+    V.innerHTML = `<div class="card"><div class="top"><span>${esc(sv.title)}</span><span>${pi + 1} / ${sv.parts.length}</span></div>
+      <p><b>${esc(p.intro)}</b></p><p class="mut">1 = ${esc(p.scale[0])} · 5 = ${esc(p.scale[4])}</p>
+      ${p.items.map((it, i) => `<div class="sq" data-k="${it.k}"><p style="margin:14px 0 6px">${i + 1}. ${esc(it.vi)}</p>
+        <div class="opts sc">${[1, 2, 3, 4, 5].map(x => `<button data-v="${x}">${x}</button>`).join("")}</div><div class="mut sl">&nbsp;</div></div>`).join("")}
+      ${last && sv.yesno ? `<div class="sq" data-k="${sv.yesno.k}" data-yn="1"><p style="margin:16px 0 6px"><b>${esc(sv.yesno.vi)}</b></p><div class="opts"><button data-v="Y">Có</button><button data-v="N">Không</button></div></div>` : ""}
+      <button class="btn" id="ok">${last ? "Xong ▶" : "Tiếp ▶"}</button><div class="msg" id="msg"></div></div>`;
+    V.querySelectorAll(".sq").forEach(q => q.querySelectorAll("button").forEach(b => b.onclick = () => {
+      ans[q.dataset.k] = q.dataset.yn ? b.dataset.v : +b.dataset.v; q.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+      const sl = q.querySelector(".sl"); if (sl) sl.textContent = p.scale[+b.dataset.v - 1]; }));
+    $("ok").onclick = async () => {
+      const miss = [...V.querySelectorAll(".sq")].findIndex(q => ans[q.dataset.k] == null);
+      if (miss >= 0) { $("msg").textContent = "Em còn câu " + (miss + 1) + " chưa chọn."; V.querySelectorAll(".sq")[miss].scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+      if (!last) { pi++; page(); scrollTo(0, 0); return; }
+      $("ok").disabled = true; $("msg").textContent = "Đang gửi…";
+      const r = await pilotRpc("pilot_meta", { p_code: CODE, p_test: TEST, p_info: { [key]: Object.assign({ at: new Date().toISOString() }, ans) } });
+      if (r.ok && r.val === true) { localStorage.setItem(svKey(key), "1"); next(); }
+      else if (r.err === "offline") { $("ok").disabled = false; $("msg").textContent = "Chưa gửi được (mạng?) – em bấm lại nhé."; }
+      else next();   // máy chủ cũ chưa có pilot_meta: bỏ qua phiếu, vẫn làm bài
+    };
+  };
+  page();
 }
 /* ---------- 3. thử micro ---------- */
 async function getMic() {
@@ -194,6 +227,7 @@ async function finish() {
   const missing = ALL.filter(i => !DONE.has(i.id));
   if (missing.length) { DONE = new Set(); const r = await pilotRpc("pilot_take", { p_code: CODE, p_test: TEST, p_ua: navigator.userAgent.slice(0, 200) }); if (r.ok && r.val) DONE = new Set(r.val.done);
     if (ALL.some(i => !DONE.has(i.id))) { seq = buildSeq(); k = 0; while (k < seq.length && (seq[k].example || DONE.has(seq[k].id))) k++; if (k < seq.length) return show(); } }
+  if (needSurvey("s1")) { if (stream) stream.getTracks().forEach(t => t.stop()); return survey("s1", finish); }
   await pilotRpc("pilot_meta", { p_code: CODE, p_test: TEST, p_info: { ["end_" + Date.now()]: { away: awayAll.n, away_s: Math.round(awayAll.ms / 1000) } } });
   await pilotRpc("pilot_finish", { p_code: CODE, p_test: TEST });
   if (stream) stream.getTracks().forEach(t => t.stop());

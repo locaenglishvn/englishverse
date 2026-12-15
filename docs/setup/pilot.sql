@@ -137,7 +137,7 @@ begin
   if not found or p_test not in ('pre', 'post', 'delayed') then return null; end if;
   insert into pilot_takes (code, test, mode, ua) values (c.code, p_test, 'self', left(p_ua, 200)) on conflict (code, test) do nothing;
   select * into tk from pilot_takes where code = c.code and test = p_test;
-  return jsonb_build_object('code', c.code, 'profile', c.profile <> '{}'::jsonb, 'mode', tk.mode, 'finished', tk.finished_at is not null,
+  return jsonb_build_object('code', c.code, 'grp', c.grp, 'profile', c.profile <> '{}'::jsonb, 'mode', tk.mode, 'finished', tk.finished_at is not null,
     'done', coalesce((select jsonb_agg(item) from pilot_answers where code = c.code and test = p_test), '[]'::jsonb));
 end $$;
 

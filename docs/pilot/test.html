@@ -155,10 +155,12 @@ td .btn{padding:4px 9px;font-size:13px}
         <button class="btn" id="mI">⬇️ items_prepost.csv</button>
         <button class="btn" id="expLong">⬇️ test_scores.csv</button>
         <button class="btn" id="mE">⬇️ game_events.csv</button>
+        <button class="btn" id="mS">⬇️ survey_items.csv</button>
       </div>
       <p class="mut" style="margin-top:10px"><b>participants.csv</b>: 1 dòng / học sinh – nhóm, tuổi, giới tính, lớp, số năm học tiếng Anh…, điểm trước / sau / trì hoãn (mục tiêu & đối chứng), mức tăng, thời gian chơi thật, cấp, số lượt nói, tỉ lệ nói đạt…<br>
       <b>items_prepost.csv</b>: 1 dòng / học sinh × 24 mục – điểm trước / sau của mục + số sao ⭐, số lần luyện khi đánh quái (kiểm định H3).<br>
       <b>test_scores.csv</b>: mọi điểm, mỗi người chấm 1 cột (để tính độ tin cậy trong SPSS / R).<br>
+      <b>survey_items.csv</b>: phiếu hỏi, 1 dòng / học sinh × lần × câu – câu trả lời 1–5 và điểm đã đảo câu ngược (cột scored). Điểm tổng nằm trong participants.csv: pre_anx / post_anx (lo âu khi nói, 1–5, cao = lo hơn), pre_wtc / post_wtc (sẵn sàng nói, 1–5), imi (hứng thú, 1–5), sus (dễ dùng, 0–100), want_more (Y/N). Học sinh làm 1:1 trả lời phiếu giấy – nhập tay vào file này theo cùng cột.<br>
       <b>game_events.csv</b>: mọi sự kiện trong game (mỗi lần nói, máy nghe được gì, Perfect/Good/Weak/Miss…). Điểm cuối cùng mỗi mục = trung bình các người chấm.</p>
       <h3>Dự phòng (không dùng máy chủ)</h3>
       <p class="mut">File EV_….json xuất từ nút 🧪 trong game (chế độ không máy chủ): chọn để gộp thêm. Điểm chấm trực tiếp lúc chưa kết nối nằm trên máy này: <span id="localN"></span></p>
@@ -189,6 +191,7 @@ td .btn{padding:4px 9px;font-size:13px}
 </main>
 <script src="items.js"></script>
 <script src="api.js"></script>
+<script src="survey.js"></script>
 <script>
 const $ = id => document.getElementById(id), KEY = "evpt_results";
 $("ver").textContent = PILOT_TEST.version;
@@ -268,7 +271,7 @@ function drawRoster() {
     const g = gameOf(c.code), s = g && g.data.summary;
     const game = !c.play ? "🔒 khoá" : s ? `Lv.${s.final_level} · ${s.active_min}′ · VG ${s.vg_done ? "✅" : (g.data.ev ? "" : "") + "…"}<br><span class="mut">${new Date(g.updated_at).toLocaleString().slice(0, 17)}</span>` : "chưa vào";
     const tc = t => { const i = takeInfo(c.code, t); if (!i) return "—"; const m = i.t.mode === "live" ? "1:1" : "🎙" + i.ans + "/24", mm = takeMeta(c.code, t);
-      return `${m}${i.t.finished_at ? " ✓" : " …"}${mm.place ? " " + PLACES[mm.place].split(" ")[0] : ""}${mm.flags ? ` <span class="warn" title="câu bị đánh dấu: rời trang hoặc nghĩ > ${THINK_MAX}s">⚠️${mm.flags}</span>` : ""}<br><span class="mut">chấm ${i.sc}/24</span> <button class="btn alt" data-reopen="${esc(c.code)}|${t}" title="Cho làm lại">↺</button>`; };
+      return `${m}${i.t.finished_at ? " ✓" : " …"}${mm.place ? " " + PLACES[mm.place].split(" ")[0] : ""}${(I => I.s4 || I.s1 ? ` <span title="đã làm phiếu hỏi${I.s4 ? " ④" : ""}${I.s1 ? " ①" : ""}">📝</span>` : "")(tInfo(c.code, t))}${mm.flags ? ` <span class="warn" title="câu bị đánh dấu: rời trang hoặc nghĩ > ${THINK_MAX}s">⚠️${mm.flags}</span>` : ""}<br><span class="mut">chấm ${i.sc}/24</span> <button class="btn alt" data-reopen="${esc(c.code)}|${t}" title="Cho làm lại">↺</button>`; };
     return `<tr><td><b>${esc(c.code)}</b></td><td>${esc(c.grp)}${+c.xp !== 1 ? " ×" + c.xp : ""}</td><td>${esc(c.note)}</td><td>${esc(profTxt(c.profile))}</td><td>${game}</td>${Object.keys(TESTS).map(t => `<td>${tc(t)}</td>`).join("")}<td><button class="btn alt" data-edit="${esc(c.code)}">✏️</button></td></tr>`; }).join("")}</table>`;
   $("roster").querySelectorAll("[data-edit]").forEach(b => b.onclick = () => editCode(b.dataset.edit));
   $("roster").querySelectorAll("[data-reopen]").forEach(b => b.onclick = async () => { const [code, t] = b.dataset.reopen.split("|");
@@ -488,7 +491,9 @@ $("mP").onclick = () => { const W = Object.fromEntries(wideRows(recs()).map(o =>
   dl("participants.csv", csv([...ids].sort().map(id => { const g = G.find(d => d.id === id), s = (g && g.summary) || {}, c = DB && DB.codes.find(x => x.code === id), p = (c && c.profile) || {};
     return Object.assign({ participant: id, group: c ? c.grp : (g && g.group) || "", class_note: c ? c.note : "", age: p.age == null ? "" : p.age, gender: p.gender || "", grade: p.grade == null ? "" : p.grade, years_english: p.years == null ? "" : p.years, extra_class: p.extra || "", phone_games: p.games || "" },
       W[id] || {}, DB ? Object.fromEntries(Object.keys(TESTS).flatMap(tt => { const mm = takeMeta(id, tt); if (!DB.takes.some(x => x.code === id && x.test === tt)) return [];
-        return [[tt + "_place", mm.place], [tt + "_pledge", mm.pledge], [tt + "_minutes", mm.minutes], [tt + "_flagged_items", mm.timed ? mm.flags : ""], [tt + "_left_app", mm.timed ? mm.left_app : ""]]; })) : {},
+        const I = tInfo(id, tt), s4 = pilotSurveyScore(PILOT_SURVEY.s4, I.s4), s1 = pilotSurveyScore(PILOT_SURVEY.s1, I.s1), v = x => x == null ? "" : x;
+        return [[tt + "_place", mm.place], [tt + "_pledge", mm.pledge], [tt + "_minutes", mm.minutes], [tt + "_flagged_items", mm.timed ? mm.flags : ""], [tt + "_left_app", mm.timed ? mm.left_app : ""],
+          [tt + "_anx", v(s4.anx)], [tt + "_wtc", v(s4.wtc)]].concat(tt === "post" ? [["imi", v(s1.imi)], ["sus", v(s1.sus)], ["want_more", v(s1.more)]] : []); })) : {},
       Object.fromEntries(Object.entries(s).filter(([k]) => k !== "participant" && k !== "group").map(([k, v]) => ["game_" + k, v]))); }))); };
 $("mI").onclick = () => { const R = recs(), rows = [], G = gameList();
   const ids = new Set(G.map(d => d.id).concat(R.map(r => r.pid)));
@@ -499,6 +504,13 @@ $("mI").onclick = () => { const R = recs(), rows = [], G = gameList();
       rows.push({ participant: id, group: grpOf(id) || (g && g.group) || "", item: it.id, section: it.sec, kind: it.kind, pre, post, delayed: sc("delayed"), gain: pre !== "" && post !== "" ? Math.round((post - pre) * 100) / 100 : "", pre_flag: fl("pre"), post_flag: fl("post"), delayed_flag: fl("delayed"),
         lesson: gi.lesson || "", got_min: gi.got_min == null ? "" : gi.got_min, stars: gi.stars == null ? "" : gi.stars, cast_n: gi.cast_n == null ? "" : gi.cast_n, cast_good: gi.cast_good == null ? "" : gi.cast_good, cast_mean_acc: gi.cast_mean_acc == null ? "" : gi.cast_mean_acc }); }); });
   dl("items_prepost.csv", csv(rows)); };
+$("mS").onclick = () => { if (!DB) return alert("Cần kết nối máy chủ (phiếu hỏi lưu trên máy chủ).");
+  const rows = []; DB.takes.slice().sort((a, b) => (a.code + a.test).localeCompare(b.code + b.test)).forEach(t => ["s4", "s1"].forEach(key => { const ans = (t.info || {})[key], sv = PILOT_SURVEY[key]; if (!ans) return;
+    sv.parts.forEach(p => p.items.forEach((it, i) => { const x = ans[it.k]; if (x == null) return;
+      rows.push({ participant: t.code, group: grpOf(t.code), test: t.test, form: key, scale: p.id, item: it.k, n: i + 1, answer: x, reverse: it.r ? 1 : 0,
+        scored: p.id === "sus" ? (i % 2 === 0 ? x - 1 : 5 - x) : it.r ? 6 - x : x, at: ans.at || "", text_vi: it.vi }); }));
+    if (sv.yesno && ans[sv.yesno.k]) rows.push({ participant: t.code, group: grpOf(t.code), test: t.test, form: key, scale: "yesno", item: sv.yesno.k, n: "", answer: ans[sv.yesno.k], reverse: 0, scored: "", at: ans.at || "", text_vi: sv.yesno.vi }); }));
+  dl("survey_items.csv", csv(rows)); };
 $("mE").onclick = async () => {
   if (DB && !DB.events) { $("mE").disabled = true; $("mE").textContent = "Đang tải…"; await refresh(true); $("mE").disabled = false; $("mE").textContent = "⬇️ game_events.csv"; }
   const rows = []; gameList().forEach(d => { let sN = 0; (d.ev || []).forEach(e => { if (e.k === "session") sN = e.n; const { t, a, lv, k, ...o } = e;
