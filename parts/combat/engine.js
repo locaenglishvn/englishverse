@@ -696,7 +696,7 @@ function grade(task, alts) {   // → 1 (Perfect) · 0.7 (Good) · 0.3 (Weak) ·
 function resolveCast(alts, err) {
   const c = CB.cast; if (!c) return;
   endCast();
-  if (err === "not-allowed" || err === "service-not-allowed") { CB.mp += c.S.mana; flash("🎤 Hãy cho phép micro để tung chiêu"); return; }
+  if (err === "not-allowed" || err === "service-not-allowed") { CB.mp += c.S.mana; flash(window.EV_INAPP ? "🧭 Em đang mở game trong " + (/Zalo/i.test(EV_INAPP) ? "Zalo" : "một app") + " – micro không chạy ở đây.<br>Mở bằng Safari / Chrome nhé.<!--vi-->" : "🎤 Hãy cho phép micro để tung chiêu", 4000); return; }
   if (!alts.length && err !== "timeout") { CB.mp += c.S.mana; popText("🔇", player.position, "#868e96"); if (typeof PILOT !== "undefined") PILOT.cast(c.task, alts, null, err); return; }   // không nghe thấy gì: không phạt
   const acc = grade(c.task, alts); if (typeof PILOT !== "undefined") PILOT.cast(c.task, alts, acc, err);
   const st = c.task.know ? { n: 0, good: 0 } : (save.combat.deck[c.task.type] = save.combat.deck[c.task.type] || { n: 0, good: 0 }); st.n++;   // câu kiến thức: không tính vào thống kê loại bài
