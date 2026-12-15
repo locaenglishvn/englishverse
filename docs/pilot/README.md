@@ -6,6 +6,8 @@
 | `test.html` | **Trang giáo viên**: tạo mã học sinh (nhóm G chơi / C đối chứng chờ), in phiếu mã, mở game cho nhóm C, chấm bài nộp (nghe ghi âm, chấm mù), chấm trực tiếp 1:1, độ tin cậy 2 người chấm, tải CSV |
 | `lam-bai.html?t=pre` | **Trang học sinh tự làm bài nói** (`t=post`, `t=delayed`): nhập mã → tuổi / giới tính… → thử micro → 24 câu ghi âm, tự gửi lên máy chủ, mất mạng làm tiếp được |
 | `Bo-kit-pilot-Voice-Guard.docx` | Hướng dẫn trọn bộ (Word): thiết kế 2 nhóm, 18 + 6 mục, lịch, đề in, đáp án, phiếu chấm giấy, mô tả dữ liệu, mẫu phiếu đồng ý, hạn chế |
+| `Huong-dan-chay-pilot.docx` | Hướng dẫn từng bước cho người nghiên cứu (cài máy chủ, mật khẩu, tạo mã, lịch, chấm, tải dữ liệu) |
+| `Huong-dan-giao-vien-kiem-tra.docx` | Cho giáo viên hỗ trợ: tổ chức pretest / posttest, lời dặn học sinh, xử lý sự cố, chấm 0/1/2, đáp án 24 câu |
 | `items.js` | Nội dung bài kiểm tra (nguồn chung cho 2 trang + file Word) |
 | `api.js` | Kết nối máy chủ + câu hỏi hồ sơ (tuổi, giới tính, lớp…) |
 
@@ -15,4 +17,5 @@ Game: học sinh nhập **mã học sinh** (VG-XXXX-XXXX) vào ô mã mời → 
 ```
 python3 tools/pilot/img.py
 node tools/pilot/build-kit.js docs/pilot/Bo-kit-pilot-Voice-Guard.docx
+node tools/pilot/build-guides.js
 ```
