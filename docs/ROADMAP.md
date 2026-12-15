@@ -320,7 +320,7 @@ Verse City chia **9 khu như bàn cờ 3 × 3** (dữ liệu `ZONES`, `METRO`, `
 
 ## 6. Việc tiếp theo (theo thứ tự đề xuất) – cập nhật 30/11 khi bàn giao sang phiên mới
 
-### 🔁 PHIÊN 14/12 – NHIỆM VỤ MỞ ĐẦU "TRỞ THÀNH VOICE GUARD" + CHẾ ĐỘ PILOT NGHIÊN CỨU (nhánh `claude/brave-curie-fft05r`, chưa merge)
+### 🔁 PHIÊN 14/12 – NHIỆM VỤ MỞ ĐẦU "TRỞ THÀNH VOICE GUARD" + CHẾ ĐỘ PILOT NGHIÊN CỨU (nhánh `claude/brave-curie-fft05r`, đã merge main 15/12)
 **Mục đích:** pilot bài báo (pretest–posttest, 2 buổi × 35–40 phút) + làm hướng dẫn người mới lâu dài cho game.
 - **Nhiệm vụ tuyến tính Lv.1–5** (người chơi MỚI, áp dụng luôn cho game): Commander Vy (quảng trường, x 4.5 z 28.5) dạy 4 bài ở Lv.1/2/3/4 = 18 thẻ cố định (10 📦 · 6 💬 · 2 ❓), giữa các bài ra đánh quái. Chưa học bài kế thì EXP dừng; từ Lv.3 cổng ⭐⭐ = 70% thẻ của các bài đã mở; trong nhiệm vụ không nhận thẻ ở nơi khác; Lv.5 nhận huy hiệu → sưu tầm tự do. Captain Echo không tự chào người mới nữa (Vy chào thay). Người chơi cũ: bỏ qua (`save.vg.done = -1`). Nội dung: `voiceguard.js` · code: `parts/quests/voiceguard.js` · lưu: `save.vg`.
 - **Chế độ pilot** (`index.html?pilot=1`, `&xp=1.5` tuỳ chọn): mã người tham gia (không tên), thời gian chơi thật, ghi mọi lượt nói / bước học / thẻ / sao / cấp, nút 🧪 → xuất JSON + 3 CSV. Chỉ lưu trên máy, không gửi mạng. `parts/ui/pilot.js`.
