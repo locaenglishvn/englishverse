@@ -938,7 +938,16 @@ let SPEAK_U = null;   // giữ câu đang đọc (Chrome hay "dọn" mất câu 
    bộ đọc Android bị kẹt). Nay: sau 1,6 giây chưa bắt đầu đọc → huỷ, đọc lại bằng giọng mặc định của máy; vẫn câm → gọi fail()
    (bài LISTEN sẽ hiện chữ để học sinh vẫn làm được) và nhắc kiểm tra âm lượng / chế độ im lặng. */
 let SPEAK_HINTED = false;
-function speak(t, fail) {   // 02/12: đang đọc dở mà huỷ rồi đọc ngay thì Safari / Chrome Android hay nuốt mất câu mới → huỷ, chờ 1 nhịp rồi mới đọc
+/* 15/12 (đã xác nhận trên iPhone thật): bật CHẾ ĐỘ IM LẶNG thì iPhone tắt tiếng máy đọc câu của web (YouTube / nhạc vẫn kêu,
+   nên học sinh không nghĩ tới) và máy vẫn báo "đọc xong" → game không tự biết. Nhắc 1 lần mỗi buổi, lúc máy đọc câu đầu tiên. */
+let SILENT_TIP = false;
+function silentTip() {
+  if (SILENT_TIP || !/iPhone|iPad|iPod/i.test(navigator.userAgent)) return; SILENT_TIP = true;
+  try { if (sessionStorage.getItem("ev_silent_tip")) return; sessionStorage.setItem("ev_silent_tip", "1"); } catch (e) {}
+  setTimeout(() => { if (typeof flash === "function") flash("🔕 Không nghe máy đọc? Tắt <b>chế độ im lặng</b> của iPhone (nút bên hông hoặc biểu tượng 🔕 trong Trung tâm điều khiển).<!--vi-->", 5000); }, 400);
+}
+function speak(t, fail) {
+  silentTip();   // 02/12: đang đọc dở mà huỷ rồi đọc ngay thì Safari / Chrome Android hay nuốt mất câu mới → huỷ, chờ 1 nhịp rồi mới đọc
   try {
     const busy = speechSynthesis.speaking || speechSynthesis.pending; speechSynthesis.cancel();
     const make = plain => { const u = new SpeechSynthesisUtterance(t); u.lang = !plain && VOICE ? VOICE.lang : "en-US"; if (!plain && VOICE) u.voice = VOICE; u.rate = 0.95; u.volume = 1;

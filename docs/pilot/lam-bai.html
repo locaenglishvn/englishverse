@@ -159,7 +159,7 @@ async function getMic() {
   return true;
 }
 function micCheck() {
-  V.innerHTML = `<div class="card"><h2>🎙 Thử micro</h2><p>Bấm nút xanh, nói <b>“One, two, three”</b>, rồi bấm lại để dừng. Sau đó nghe lại xem có rõ không.</p>
+  V.innerHTML = `<div class="card"><h2>🎙 Thử micro</h2><p>Bấm nút xanh, nói <b>“One, two, three”</b>, rồi bấm lại để dừng. Sau đó nghe lại xem có rõ không.</p>${/iPhone|iPad|iPod/i.test(navigator.userAgent) ? `<p style="font-size:14px">📱 iPhone: tắt <b>chế độ im lặng</b> (🔕) trước khi làm – bật im lặng thì máy không đọc được câu hỏi.</p>` : ""}
     <button class="mic" id="mic">🎙</button><div class="hint" id="hint">Bấm để nói</div><audio id="play" controls class="hide" style="width:100%;margin-top:8px"></audio>
     <div class="row hide" id="yn"><button class="btn alt" id="again">🔁 Thử lại</button><button class="btn" id="ok">Nghe rõ ✓</button></div><div class="msg" id="msg"></div></div>`;
   recBtn($("mic"), $("hint"), blob => { $("play").src = URL.createObjectURL(blob); $("play").classList.remove("hide"); $("yn").classList.remove("hide"); }, () => { $("msg").textContent = "Không mở được micro. Em cho phép trình duyệt dùng micro (biểu tượng 🔒 / ⓘ cạnh địa chỉ web) rồi tải lại trang."; });
