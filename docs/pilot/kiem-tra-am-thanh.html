@@ -28,6 +28,13 @@ button.rec{background:#e03131}button.alt{background:#343a5c}
 <div id="modes" style="display:grid;grid-template-columns:1fr 1fr;gap:6px"></div>
 <button id="b2">🎤 Giữ để nói</button></div>
 
+<div class="box"><b>Bước 1b – Loa đọc không ra tiếng?</b> Bấm lần lượt 4 nút, ghi nhớ nút nào <b>nghe được</b> (kết quả tự ghi, nhưng máy không biết em có nghe hay không – hãy bấm “Nghe được” ngay sau khi nghe).
+<button class="alt" id="t1">① Tiếng “bíp” kiểu nhạc web (thẻ audio)</button>
+<button class="alt" id="t2">② Tiếng “bíp” kiểu game (Web Audio)</button>
+<button class="alt" id="t3">③ Đọc câu – bật chế độ phát (playback)</button>
+<button class="alt" id="t4">④ Đọc câu bằng giọng tiếng Anh có sẵn trong máy</button>
+<button id="heard" style="background:#2b8a3e">✅ Nghe được (bấm ngay sau tiếng vừa phát)</button></div>
+
 <div class="box"><b>Bước 3 – Loa sau khi dùng micro:</b> bấm đọc thử lần nữa (iPhone hay mất tiếng sau khi dùng micro).
 <button id="b3">🔊 Đọc thử lần 2</button></div>
 
@@ -59,8 +66,27 @@ function say(tag) {
     setTimeout(() => { if (!started) log(tag + ": sau 2 giây vẫn CHƯA đọc (speaking=" + speechSynthesis.speaking + ", pending=" + speechSynthesis.pending + ")", "bad"); }, 2000);
   } catch (e) { log(tag + ": lỗi " + e.message, "bad"); }
 }
-document.getElementById("b1").onclick = () => say("Loa 1");
-document.getElementById("b3").onclick = () => say("Loa 2 (sau micro)");
+document.getElementById("b1").onclick = () => { last = "Loa 1"; say("Loa 1"); };
+/* 15/12: iPhone báo "đọc xong" mà không ra tiếng → tách nguyên nhân: chế độ im lặng (Web Audio câm, thẻ audio vẫn kêu) hay bộ đọc thiếu giọng */
+let last = "";
+try { speechSynthesis.onvoiceschanged = () => log("Giọng đọc (cập nhật): " + voices()); } catch (e) {}
+setTimeout(() => log("Giọng đọc (sau 3 giây): " + voices()), 3000);
+function wav() {   // tạo 0,4 giây tiếng bíp 660 Hz dạng file WAV trong bộ nhớ
+  const sr = 22050, n = Math.round(sr * 0.4), b = new ArrayBuffer(44 + n * 2), v = new DataView(b), w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  w(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.sin(2 * Math.PI * 660 * i / sr) * 12000 * Math.min(1, (n - i) / 800), true);
+  return URL.createObjectURL(new Blob([b], { type: "audio/wav" }));
+}
+document.getElementById("t1").onclick = () => { last = "① thẻ audio"; const a = new Audio(wav()); a.volume = 1; a.play().then(() => log("① thẻ audio: đang phát")).catch(e => log("① thẻ audio: lỗi " + e.name, "bad")); };
+document.getElementById("t2").onclick = () => { last = "② Web Audio"; try { const A = window.AudioContext || window.webkitAudioContext, c = new A(), o = c.createOscillator(), g = c.createGain(); c.resume(); o.frequency.value = 660; g.gain.value = 0.3; o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.4); log("② Web Audio: đang phát (state=" + c.state + ")"); } catch (e) { log("② Web Audio: lỗi " + e.message, "bad"); } };
+document.getElementById("t3").onclick = () => { last = "③ playback"; try { if (navigator.audioSession) { navigator.audioSession.type = "playback"; log("③ audioSession.type → " + navigator.audioSession.type); } else log("③ máy không có audioSession"); } catch (e) { log("③ lỗi " + e.message, "bad"); } say("③ Đọc (playback)"); };
+document.getElementById("t4").onclick = () => { last = "④ giọng có sẵn"; try {
+  const vs = speechSynthesis.getVoices(), v = vs.find(v => /^en/i.test(v.lang) && v.localService) || vs.find(v => /^en/i.test(v.lang)) || vs[0];
+  log("④ " + vs.length + " giọng trong máy" + (v ? ", dùng: " + v.name + " (" + v.lang + ", " + (v.localService ? "có sẵn" : "online") + ")" : ", KHÔNG có giọng nào"), v ? "" : "bad");
+  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance("Hello! Can you hear me?"); if (v) { u.voice = v; u.lang = v.lang; } u.volume = 1;
+  u.onstart = () => log("④ bắt đầu đọc"); u.onend = () => log("④ đọc xong"); u.onerror = e => log("④ LỖI " + e.error, "bad"); speechSynthesis.speak(u); } catch (e) { log("④ lỗi " + e.message, "bad"); } };
+document.getElementById("heard").onclick = () => log("👂 NGHE ĐƯỢC: " + (last || "?"), "ok");
+document.getElementById("b3").onclick = () => { last = "Loa 2"; say("Loa 2 (sau micro)"); };
 
 /* 15/12: iPhone (iOS 18, Safari) nhận được 1 lần rồi các lần sau "aborted – No speech detected" dù micro đã mở.
    Thử 4 kiểu mở micro để xem kiểu nào iPhone nhận ổn định, rồi game dùng kiểu đó. */
