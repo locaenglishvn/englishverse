@@ -38,7 +38,7 @@ const out = [];
 /* ---------- BÌA ---------- */
 out.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 1600, after: 200 }, children: [t("BỘ KIT PILOT", { bold: true, size: 40, color: "12355B" })] }));
 out.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 200 }, children: [t("Nhiệm vụ “Trở thành Voice Guard” (Lv.1–5) – EnglishVerse", { bold: true, size: 30 })] }));
-out.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 600 }, children: [t("Kiểm tra nói trước – sau · Kịch bản 2 buổi · Dữ liệu xuất từ game · Mẫu phiếu đồng ý", { size: 24, italics: true })] }));
+out.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 600 }, children: [t("2 nhóm (thực nghiệm + chờ) · Kiểm tra nói trước – sau · Thu dữ liệu tập trung · Mẫu phiếu đồng ý", { size: 24, italics: true })] }));
 out.push(new Paragraph({ alignment: AlignmentType.CENTER, children: [t("Phiên bản bài kiểm tra: " + PILOT_TEST.version, { size: 22 })] }));
 out.push(new Paragraph({ alignment: AlignmentType.CENTER, children: [t("Nội dung bài kiểm tra lấy từ docs/pilot/items.js; 18 mục mục tiêu khớp với voiceguard.js trong game.", { size: 20, color: "667085" })] }));
 out.push(pb());
@@ -47,8 +47,10 @@ out.push(pb());
 out.push(H1("1. Bộ kit gồm những gì"));
 out.push(table([28, 44, 28], [
   [hd("Thành phần"), hd("Ở đâu"), hd("Dùng khi nào")],
-  ["Game, chế độ pilot", "https://locaenglishvn.github.io/englishverse/index.html?pilot=1", "Buổi chơi 1 và 2"],
-  ["Trang chấm điểm nói (máy tính bảng / điện thoại)", "https://locaenglishvn.github.io/englishverse/docs/pilot/test.html", "Kiểm tra trước, sau, trì hoãn; gộp dữ liệu"],
+  ["Máy chủ thu dữ liệu (cài 1 lần)", "docs/setup/pilot.sql – chạy trong Supabase, đặt mật khẩu giáo viên", "Trước khi tạo mã học sinh"],
+  ["Trang giáo viên: tạo mã, chấm, tải dữ liệu", "https://locaenglishvn.github.io/englishverse/docs/pilot/test.html", "Suốt nghiên cứu"],
+  ["Trang học sinh tự làm bài nói (ghi âm)", "https://locaenglishvn.github.io/englishverse/docs/pilot/lam-bai.html?t=pre (t=post, t=delayed)", "Kiểm tra trước, sau, trì hoãn"],
+  ["Game (học sinh nhập mã vào ô mã mời)", "https://locaenglishvn.github.io/englishverse/", "Buổi chơi 1 và 2"],
   ["Đề kiểm tra in + đáp án + thang chấm", "Mục 6–7 của tài liệu này", "Khi không dùng máy, hoặc để người chấm thứ 2 đối chiếu"],
   ["Phiếu chấm giấy", "Mục 8", "Chấm tay, mỗi học sinh 1 tờ"],
   ["Mô tả dữ liệu game xuất ra", "Mục 9", "Khi phân tích, khi viết phần Phương pháp"],
@@ -59,15 +61,17 @@ out.push(P(rich("**Lưu ý:** 2 đường link trên chỉ chạy sau khi nhánh
 
 /* ---------- 2. THIẾT KẾ ---------- */
 out.push(H1("2. Thiết kế nghiên cứu (gợi ý cho phần Phương pháp)"));
-out.push(P(rich("**Kiểu thiết kế:** một nhóm, kiểm tra trước – sau (one-group pretest–posttest), có **mục đối chứng trong cùng người học** (within-subject control items). Tuỳ chọn thêm một lần kiểm tra trì hoãn sau 1–2 tuần để đo độ ghi nhớ.")));
+out.push(P(rich("**Kiểu thiết kế khuyến nghị:** bán thực nghiệm **2 nhóm, kiểm tra trước – sau** (pretest–posttest control-group design), nhóm đối chứng **chờ** (waitlist): nhóm C làm pretest và posttest cùng lịch nhưng chưa chơi game, học bình thường ở lớp; sau posttest nhóm C được mở game (công bằng cho các em, và hội đồng đạo đức dễ duyệt). Giữ thêm **6 mục đối chứng trong cùng người học** (within-subject control items) – gần như không tốn thêm gì mà cho thêm một lớp bằng chứng. Tuỳ chọn: kiểm tra trì hoãn sau 1–2 tuần để đo độ ghi nhớ.")));
+out.push(P(rich("**Chia nhóm:** tốt nhất là bốc thăm **từng học sinh** vào G / C (thực nghiệm thật). Nếu phải chia theo **lớp** (lớp A chơi, lớp B chờ) thì gọi là bán thực nghiệm, nêu rõ trong phần hạn chế, và dùng điểm pretest làm biến kiểm soát. Trang giáo viên tạo mã theo nhóm; mã nhóm C bị khoá game cho tới khi bấm “Mở game cho nhóm C”.")));
 out.push(P(rich("**Can thiệp:** nhiệm vụ “Trở thành Voice Guard” trong game, Lv.1 → Lv.5, 2 buổi × 35–40 phút. Nội dung **tuyến tính**: mọi người chơi nhận cùng 18 thẻ theo cùng thứ tự từ NPC Commander Vy (4 bài, mở ở Lv.1, 2, 3, 4). Giữa các bài, người chơi ra vùng hoang dã đánh quái bằng giọng nói. Đề khi đánh quái lấy từ chính các thẻ đã nhận, thẻ ít ⭐ ra nhiều hơn (lặp lại ngắt quãng đơn giản). Từ Lv.3, muốn lên cấp phải có 70% số thẻ của các bài đã mở đạt ⭐⭐. Trong lúc làm nhiệm vụ, người chơi không nhận được thẻ ở nơi khác.")));
-out.push(P(rich("**Công cụ đo:** bài kiểm tra nói 1:1, 24 mục (18 mục tiêu + 6 đối chứng), chấm 0 / 1 / 2. Điểm tối đa: mục tiêu 36, đối chứng 12.")));
-out.push(P(rich("**Giả thuyết kiểm định được:**")));
-out.push(B(rich("**H1:** điểm mục tiêu sau > trước (so sánh cặp: Wilcoxon signed-rank, hoặc t-test cặp nếu phân phối chuẩn; báo cáo cỡ hiệu ứng r hoặc d).")));
-out.push(B(rich("**H2:** mức tăng ở mục tiêu > mức tăng ở mục đối chứng (Wilcoxon trên hiệu số gain_target/36 – gain_control/12, hoặc mô hình hỗn hợp điểm ~ lần × loại mục + (1|học sinh) + (1|mục)).")));
+out.push(P(rich("**Công cụ đo:** bài kiểm tra nói 24 mục (18 mục tiêu + 6 đối chứng), chấm 0 / 1 / 2. Điểm tối đa: mục tiêu 36, đối chứng 12. Làm theo 1 trong 2 cách (chọn 1 cách và giữ nguyên cho mọi học sinh, mọi lần): (a) học sinh **tự làm trên điện thoại** qua link, ghi âm từng câu, giáo viên nghe và chấm sau – nên tổ chức tập trung tại lớp có giáo viên trông; (b) **1:1** với giáo viên, chấm ngay trên trang giáo viên.")));
+out.push(P(rich("**Thông tin nền:** tuổi, giới tính, lớp, số năm học tiếng Anh, có học thêm hay không, thời gian chơi game mỗi tuần – học sinh tự điền ở đầu bài pretest. Dùng để (1) mô tả mẫu, (2) kiểm tra 2 nhóm có tương đương không, (3) làm biến kiểm soát. Với cỡ mẫu pilot, **không** nên đặt giả thuyết chính về khác biệt nam / nữ hay theo tuổi – chỉ báo cáo mô tả / thăm dò.")));
+out.push(P(rich("**Giả thuyết và phân tích:**")));
+out.push(B(rich("**H1 (hiệu quả):** nhóm G tiến bộ ở mục tiêu nhiều hơn nhóm C. Phân tích chính: **ANCOVA** điểm mục tiêu lần Sau theo nhóm, kiểm soát điểm Trước (hoặc ANOVA hỗn hợp nhóm × lần, xem tương tác). Báo cáo partial η² và Cohen’s d. Chỉ có 1 nhóm: t-test cặp / Wilcoxon trước – sau.")));
+out.push(B(rich("**H2 (đặc hiệu):** trong nhóm G, mức tăng ở mục tiêu > mức tăng ở mục đối chứng (Wilcoxon trên hiệu số gain_target/36 – gain_control/12, hoặc mô hình hỗn hợp điểm ~ lần × loại mục + (1|học sinh) + (1|mục)).")));
 out.push(B(rich("**H3 (gắn MĐ3):** ở cấp từng mục, số ⭐ và số lần nói đúng khi đánh quái dự đoán điểm sau, khi đã kiểm soát điểm trước (mô hình thứ bậc hoặc logistic hỗn hợp trên file items_prepost.csv).")));
-out.push(P(rich("**Độ tin cậy chấm:** ghi âm (nếu được phép) và cho người chấm thứ 2 chấm lại ít nhất 20% số bài; báo cáo Cohen’s weighted kappa hoặc ICC.")));
-out.push(P(rich("**Cỡ mẫu:** 20–30 học sinh là đủ cho pilot. Nói rõ trong bài: đây là nghiên cứu thăm dò, không có nhóm đối chứng riêng. Mục đối chứng chỉ thay thế một phần cho nhóm đối chứng.")));
+out.push(P(rich("**Độ tin cậy chấm:** chấm **mù** (trang giáo viên ẩn mã và lần kiểm tra khi nghe ghi âm). Người chấm thứ 2 chấm lại ít nhất 20–30% số bài; trang tự tính % trùng khớp, Cohen’s κ và κ có trọng số – báo cáo κ có trọng số (≥ 0,61 là tốt).")));
+out.push(P(rich("**Cỡ mẫu:** 2 nhóm × 25–30 em cho pilot (đủ ước lượng cỡ hiệu ứng, phát hiện được hiệu ứng lớn d ≈ 0,8 với độ mạnh 80%). Muốn phát hiện hiệu ứng vừa (d ≈ 0,5) bằng ANCOVA cần khoảng 50 em / nhóm. Chỉ 1 nhóm: 20–30 em, ghi rõ là nghiên cứu thăm dò.")));
 
 /* ---------- 3. NỘI DUNG 18 + 6 ---------- */
 out.push(H1("3. Nội dung học: 18 mục mục tiêu + 6 mục đối chứng"));
@@ -89,26 +93,29 @@ out.push(P(rich("**Tránh hiệu ứng trần:** bộ thẻ trộn 3 mức: dễ
 /* ---------- 4. LỊCH ---------- */
 out.push(H1("4. Kịch bản tổ chức"));
 out.push(table([22, 18, 60], [[hd("Khi nào"), hd("Thời lượng"), hd("Việc")],
-  ["Trước buổi 1 (1–2 ngày)", "~4–5 phút / em", "Kiểm tra TRƯỚC, 1:1, trang test.html (Lần kiểm tra = Trước). 2 người chấm làm song song: 25 em ≈ 1 giờ. Không cho học sinh xem game trước."],
-  ["Buổi 1", "35–40 phút", "0–5′: giới thiệu, phát mã (HS01…), mở link pilot, nhập mã, cho phép micro. 5–10′: Commander Vy tự chào, học Bài 1 (5 thẻ). 10–38′: ra cổng đánh quái, quay lại học Bài 2 khi lên Lv.2… 38–40′: dừng, KHÔNG xoá máy."],
-  ["Buổi 2 (cách 1–3 ngày)", "35–40 phút", "Mở lại cùng máy, cùng trình duyệt (tiến độ lưu trên máy). Chơi tiếp tới Lv.5, nhận huy hiệu. Ai xong sớm: tự do khám phá thành phố (thời gian vẫn được ghi). Cuối buổi: nút 🧪 → 📤 Xuất dữ liệu."],
-  ["Ngay sau buổi 2", "~4–5 phút / em", "Kiểm tra SAU (Lần kiểm tra = Sau), cùng người chấm nếu được."],
-  ["Sau 1–2 tuần (tuỳ chọn)", "~4–5 phút / em", "Kiểm tra TRÌ HOÃN, không chơi game giữa chừng. Rất nên làm nếu muốn kiểm định MĐ3 (ghi nhớ)."],
+  ["1 tuần trước", "30 phút", "Cài máy chủ (docs/setup/pilot.sql), tạo mã nhóm G và C trên trang giáo viên, in phiếu mã. Giữ riêng bảng “mã ↔ tên” (không đưa lên máy chủ)."],
+  ["Trước buổi 1 (1–2 ngày)", "~8 phút (tự làm) · ~5 phút / em (1:1)", "Kiểm tra TRƯỚC cho CẢ 2 nhóm: link lam-bai.html?t=pre, học sinh nhập mã, điền tuổi / giới tính…, thử micro, làm 24 câu. Không cho học sinh xem game trước."],
+  ["Buổi 1 – nhóm G", "35–40 phút", "0–5′: mở game, nhập mã vào ô mã mời, cho phép micro. 5–10′: Commander Vy tự chào, học Bài 1 (5 thẻ). 10–38′: ra cổng đánh quái, quay lại học Bài 2 khi lên Lv.2… Tiến độ tự lưu lên máy chủ – thoát ra hay đổi máy vẫn chơi tiếp được."],
+  ["Buổi 2 – nhóm G (cách 1–3 ngày)", "35–40 phút", "Mở game, (nhập lại mã nếu máy hỏi), chơi tiếp tới Lv.5, nhận huy hiệu. Ai xong sớm: tự do khám phá thành phố (thời gian vẫn được ghi). Không cần xuất file."],
+  ["Nhóm C trong thời gian này", "—", "Học bình thường theo chương trình lớp, không chơi game (mã nhóm C đang khoá game)."],
+  ["Ngay sau buổi 2", "~8 phút / em", "Kiểm tra SAU cho CẢ 2 nhóm (link lam-bai.html?t=post), cùng cách làm như lần Trước."],
+  ["Sau 1–2 tuần (tuỳ chọn)", "~8 phút / em", "Kiểm tra TRÌ HOÃN (t=delayed), không chơi game giữa chừng. Rất nên làm nếu muốn kiểm định MĐ3 (ghi nhớ). Xong thì bấm “Mở game cho nhóm C”."],
   ["Sau buổi 2", "10–15 phút / em", "Phỏng vấn 6–8 em (chọn đều theo mức tiến bộ và số lượt nói)."]]));
 out.push(sp());
-out.push(P(rich("**Thời gian để tới Lv.5:** theo đường cong lên cấp trong game, chơi đều tay mất khoảng 50 phút đánh quái, cộng khoảng 12 phút học 4 bài với Vy. Tổng 2 buổi chơi (70–80 phút) là vừa. **Bắt buộc chạy thử với 1 học sinh trước.** Nếu em đó không tới Lv.5 trong 70 phút, dùng link có tăng tốc EXP: …/index.html?pilot=1&xp=1.5 (EXP ×1,5), và dùng **cùng một hệ số cho mọi học sinh**. Hệ số được ghi vào dữ liệu (cột xp_mul), nhớ báo cáo trong bài.")));
+out.push(P(rich("**Thời gian để tới Lv.5:** theo đường cong lên cấp trong game, chơi đều tay mất khoảng 50 phút đánh quái, cộng khoảng 12 phút học 4 bài với Vy. Tổng 2 buổi chơi (70–80 phút) là vừa. **Bắt buộc chạy thử với 1 học sinh trước.** Nếu em đó không tới Lv.5 trong 70 phút, đặt EXP ×1,5 khi tạo mã (trang giáo viên), và dùng **cùng một hệ số cho mọi học sinh**. Hệ số được ghi vào dữ liệu (cột xp_mul), nhớ báo cáo trong bài.")));
 out.push(H2("Chuẩn bị kỹ thuật"));
 [["Thiết bị:", " điện thoại hoặc máy tính bảng, Chrome (Android) hoặc Safari (iPhone/iPad). Nhận dạng giọng nói của trình duyệt **cần internet**."],
  ["Âm thanh:", " tai nghe có micro, hoặc ngồi cách xa nhau. Lớp ồn thì máy dễ nghe nhầm tiếng bạn bên cạnh."],
- ["Mã mời:", " game hiện đang bật cổng mã mời. Mỗi máy cần một mã mời hợp lệ, hoặc chủ dự án tạm tắt cổng này (INVITE_ON trong parts/ui/invite.js) trong thời gian pilot. Cần quyết trước ngày tuyển."],
- ["Mỗi em một máy, một trình duyệt", " suốt 2 buổi. Không xoá lịch sử duyệt web, không dùng chế độ ẩn danh (mất tiến độ)."],
- ["Máy dùng chung:", " chỉ bấm 🧪 → 🔄 Người tiếp theo SAU KHI đã xuất dữ liệu. Nút này xoá toàn bộ tiến độ trên máy."],
- ["Gom file:", " mỗi em 1 file EV_<mã>_….json, gửi qua Zalo / Drive / email. Đặt tất cả vào 1 thư mục."]].forEach(([a, b]) => out.push(B([t(a, { bold: true })].concat(rich(b)))));
+ ["Mã học sinh:", " mỗi em 1 mã dạng VG-XXXX-XXXX, dùng chung cho game và bài kiểm tra. Nhập vào ô “invite code” khi mở game. Mã không khoá theo máy (đổi máy vẫn được) – dặn các em không đưa mã cho bạn."],
+ ["Lưu tự động:", " game gửi tiến độ + dữ liệu lên máy chủ khoảng 30 giây / lần và khi thoát. Mất mạng thì thử lại sau. Thoát trình duyệt, xoá dữ liệu hay đổi máy: nhập lại mã là chơi tiếp đúng chỗ cũ."],
+ ["Máy dùng chung:", " cuối buổi bấm 🧪 → 🚪 Đăng xuất để em sau dùng máy (dữ liệu đã nằm trên máy chủ)."],
+ ["Bài tự làm:", " cần chỗ yên tĩnh (hoặc tai nghe có micro) và cho phép trình duyệt dùng micro. Mất mạng giữa chừng: mở lại link, nhập mã, làm tiếp câu còn lại. Làm lại cả bài: nút ↺ ở trang giáo viên."]].forEach(([a, b]) => out.push(B([t(a, { bold: true })].concat(rich(b)))));
 
 /* ---------- 5. QUY TẮC CHẤM ---------- */
 out.push(H1("5. Cách tiến hành bài kiểm tra"));
 [["Lời mở đầu (đọc cho học sinh):", " “Cô/thầy sẽ cho em xem hình và kể vài tình huống. Em nói bằng tiếng Anh nhé. Không biết thì nói ‘I don’t know’, không sao cả. Bài này không tính điểm học tập.”"],
  ["Câu mẫu:", " mỗi phần có 1 câu mẫu không tính điểm (apple · Open the door, please. · What's your name?)."],
+ ["Bài tự làm qua link:", " trang tự đọc “What is this?” ở phần A; học sinh bấm 🎙 nói, được nghe lại và nói lại 1 lần, tối đa 12 giây / câu; không biết thì bấm “Em không biết” (tự chấm 0). Giáo viên trông, không gợi ý. Giáo viên nghe ghi âm và chấm ở tab “Chấm bài nộp” theo đúng thang dưới đây."],
  ["Nhắc lại:", " được hỏi lại / đọc lại tình huống 1 lần. Chờ tối đa khoảng 8 giây. Im lặng thì chấm 0 và sang mục sau."],
  ["Không gợi ý, không sửa lỗi,", " không khen “đúng rồi” trong lúc kiểm tra (chỉ nói “Cảm ơn em” sau mỗi mục)."],
  ["Thứ tự:", " phần A → B → C. Trong mỗi phần, thứ tự các mục khác nhau giữa lần Trước / Sau / Trì hoãn (trang test.html tự xáo; bản in ở mục 6 dùng thứ tự lần Trước)."],
@@ -154,15 +161,18 @@ out.push(pb());
 
 /* ---------- 9. DỮ LIỆU GAME ---------- */
 out.push(H1("9. Dữ liệu game xuất ra"));
-out.push(P(rich("Chế độ pilot chỉ bật khi mở game bằng link có **?pilot**. Học sinh nhập **mã** (không nhập tên). Dữ liệu nằm trên máy (bộ nhớ trình duyệt) cho tới khi bấm 🧪 → 📤 Xuất dữ liệu. Game **không gửi dữ liệu pilot lên mạng**. Thời gian chơi thật chỉ cộng khi màn hình đang mở **và** có chạm / phím trong 60 giây gần nhất.")));
+out.push(P(rich("Chế độ pilot chỉ bật khi học sinh vào game bằng **mã học sinh** (không nhập tên). Mọi dữ liệu – tiến độ game, sự kiện trong game, ghi âm bài kiểm tra, điểm chấm, hồ sơ tuổi / giới tính – tự gom về **một máy chủ** (cơ sở dữ liệu Supabase của dự án). Chỉ trang giáo viên (có mật khẩu) đọc được; học sinh chỉ đọc / ghi được dữ liệu của chính mã mình. Người chơi thường (không có mã pilot) **không bị ghi gì**. Thời gian chơi thật chỉ cộng khi màn hình đang mở **và** có chạm / phím trong 60 giây gần nhất. Dự phòng khi chưa cài máy chủ: nút 🧪 trong game xuất file JSON / CSV như cũ.")));
 out.push(H2("Các file"));
+out.push(P(rich("Tải ở trang giáo viên → tab **Kết quả & dữ liệu** (4 file cuối). 4 file đầu chỉ dùng khi chạy không có máy chủ.")));
 out.push(table([30, 70], [[hd("File"), hd("Nội dung")],
   ["EV_<mã>_<giờ>.json", "Đầy đủ: mọi sự kiện, tổng hợp, 18 mục, sao từng thẻ. Trang test.html đọc file này để gộp."],
   ["EV_<mã>_summary.csv", "1 dòng / học sinh (các cột ở bảng dưới)."],
   ["EV_<mã>_items.csv", "1 dòng / mục trong 18 mục: nhận lúc nào, số ⭐ cuối, số lần ra đề khi đánh quái, số lần nói đạt, độ khớp trung bình."],
   ["EV_<mã>_events.csv", "Mọi sự kiện theo thời gian (mỗi lần nói, máy nghe được gì…)."],
-  ["participants.csv (gộp)", "Từ test.html: điểm Trước / Sau / Trì hoãn + toàn bộ cột tổng hợp game (tiền tố game_)."],
-  ["items_prepost.csv (gộp)", "Từ test.html: học sinh × 24 mục, điểm Trước / Sau / Trì hoãn + số ⭐, số lần luyện của mục đó."]]));
+  ["participants.csv", "Trang giáo viên: 1 dòng / học sinh – nhóm, tuổi, giới tính, lớp, số năm học tiếng Anh, học thêm, thời gian chơi game; điểm Trước / Sau / Trì hoãn (mục tiêu, đối chứng, từng phần), mức tăng, cách làm bài (self / live) + toàn bộ cột tổng hợp game (tiền tố game_)."],
+  ["items_prepost.csv", "Trang giáo viên: học sinh × 24 mục, điểm Trước / Sau / Trì hoãn + số ⭐, số lần luyện của mục đó."],
+  ["test_scores.csv", "Trang giáo viên: mọi điểm chấm, mỗi người chấm 1 cột (rater1/score1, rater2/score2…) + score_final = trung bình – dùng tính độ tin cậy."],
+  ["game_events.csv", "Trang giáo viên: mọi sự kiện game của mọi học sinh (bảng sự kiện bên dưới)."]]));
 out.push(H2("Cột trong bảng tổng hợp (summary)"));
 out.push(table([32, 68], [[hd("Cột"), hd("Ý nghĩa")],
   ["active_min · sessions", "Phút chơi thật · số buổi (cách nhau > 30 phút là buổi mới)"],
@@ -192,19 +202,22 @@ out.push(H2("Phiếu đồng ý của phụ huynh"));
   "Kính gửi Quý phụ huynh,",
   "Tôi là ………………, học viên cao học ngành Ngôn ngữ Anh, trường ………………. Tôi đang thực hiện nghiên cứu thử nghiệm về việc học nói tiếng Anh qua trò chơi EnglishVerse. Con của Quý phụ huynh được mời tham gia.",
   "Con sẽ: (1) làm một bài nói ngắn khoảng 5 phút trước và sau khi chơi; (2) chơi game trên điện thoại / máy tính bảng 2 buổi, mỗi buổi khoảng 40 phút, tại ………………; (3) có thể được phỏng vấn ngắn 10–15 phút.",
-  "Dữ liệu thu thập: điểm bài nói; dữ liệu trong game (thời gian chơi, các câu con nói được máy nhận dạng thành chữ, số thẻ, cấp độ). Con chỉ dùng MÃ SỐ, không dùng họ tên trong game và trong dữ liệu. Dữ liệu chỉ dùng cho nghiên cứu, được lưu an toàn, và chỉ công bố ở dạng tổng hợp, không nhận diện được cá nhân.",
-  "Ghi âm bài nói (để người chấm thứ hai chấm lại) chỉ thực hiện khi Quý phụ huynh đồng ý ở ô bên dưới. File ghi âm sẽ được xoá sau khi phân tích xong.",
+  "Học sinh được chia ngẫu nhiên vào 2 nhóm: nhóm chơi game trước, và nhóm chờ (học bình thường, được chơi game sau khi làm xong bài kiểm tra cuối). Hai nhóm làm cùng các bài kiểm tra.",
+  "Dữ liệu thu thập: tuổi, giới tính, lớp, số năm học tiếng Anh; điểm bài nói; bản ghi âm bài nói (con nói vào điện thoại khi làm bài); dữ liệu trong game (thời gian chơi, các câu con nói được máy nhận dạng thành chữ, số thẻ, cấp độ). Con chỉ dùng MÃ SỐ, không dùng họ tên trong game và trong dữ liệu. Dữ liệu được lưu trên máy chủ có mật khẩu, chỉ nhóm nghiên cứu truy cập, chỉ dùng cho nghiên cứu và chỉ công bố ở dạng tổng hợp, không nhận diện được cá nhân.",
+  "Bản ghi âm chỉ dùng để giáo viên chấm điểm (và người chấm thứ hai chấm lại), không công bố, và được xoá sau khi phân tích xong (dự kiến ………………).",
   "Việc tham gia là tự nguyện. Quý phụ huynh và con có thể dừng bất cứ lúc nào, không cần nêu lý do và không ảnh hưởng tới kết quả học tập.",
   "Liên hệ: ……………… (điện thoại / email)."
 ].forEach(s => out.push(P(s)));
-out.push(P("☐ Tôi đồng ý cho con tham gia.        ☐ Tôi đồng ý cho ghi âm bài nói của con.        ☐ Tôi không đồng ý."));
+out.push(P("☐ Tôi đồng ý cho con tham gia, kể cả ghi âm bài nói.        ☐ Tôi không đồng ý."));
 out.push(P("Họ tên học sinh: ……………………   Lớp: ……   Họ tên phụ huynh: ……………………   Chữ ký: ……………   Ngày: ……………"));
 out.push(H2("Lời ưng thuận của học sinh (đọc cho các em nghe)"));
-out.push(P("“Cô/thầy mời em chơi một trò chơi học nói tiếng Anh và làm một bài nói ngắn trước và sau khi chơi. Bài này không tính điểm. Em có thể dừng bất cứ lúc nào. Em có muốn tham gia không?”   ☐ Có   ☐ Không"));
+out.push(P("“Cô/thầy mời em chơi một trò chơi học nói tiếng Anh và làm một bài nói ngắn trước và sau khi chơi (em nói vào điện thoại, máy sẽ ghi âm để thầy cô chấm). Bài này không tính điểm. Em có thể dừng bất cứ lúc nào. Em có muốn tham gia không?”   ☐ Có   ☐ Không"));
 
 /* ---------- 11. HẠN CHẾ ---------- */
 out.push(H1("11. Hạn chế và lưu ý khi viết bài"));
-["Không có nhóm đối chứng riêng. Mục đối chứng trong cùng người học chỉ loại trừ một phần ảnh hưởng của việc quen bài kiểm tra và của việc học ngoài giờ.",
+["Nếu chia nhóm theo lớp (không bốc thăm từng em) thì là bán thực nghiệm: khác biệt giáo viên / lớp có thể lẫn vào kết quả – kiểm soát bằng điểm pretest, báo cáo sự tương đương 2 nhóm (tuổi, giới tính, số năm học tiếng Anh). Nếu chỉ có 1 nhóm: mục đối chứng chỉ loại trừ một phần ảnh hưởng của việc quen bài kiểm tra.",
+ "Bài tự làm qua link: không kiểm soát được việc tra từ / hỏi bạn nếu làm ở nhà – nên tổ chức tập trung có giáo viên trông, và giữ một cách làm cho mọi lần.",
+ "Nhóm chờ có thể biết bạn mình được chơi game (hiệu ứng thất vọng / bắt chước) – dặn nhóm G không cho bạn mượn mã.",
  "Phần A dùng cùng ảnh với thẻ trong game, nên có thể học sinh nhớ hình. Nếu muốn đo chuyển giao, in thêm một bộ ảnh khác cho lần Sau và Trì hoãn.",
  "Thời gian tiếp xúc khác nhau giữa các em: báo cáo active_min và đưa vào phân tích làm biến kiểm soát.",
  "Hiệu ứng mới lạ (novelty) của game trong 2 buổi ngắn.",

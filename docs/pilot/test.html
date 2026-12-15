@@ -41,22 +41,82 @@ table{width:100%;border-collapse:collapse;font-size:14px} th,td{border-bottom:1p
 .rec{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--bad);animation:bl 1s infinite;margin-right:4px}@keyframes bl{50%{opacity:.2}}
 .hide{display:none!important}
 @media print{nav,header,.noprint{display:none}}
+.login{display:grid;grid-template-columns:1fr 120px auto;gap:8px;align-items:end}
+@media(max-width:560px){.login{grid-template-columns:1fr 1fr}.login .btn{grid-column:1/-1}}
+.ok{color:var(--pri2);font-weight:700} .warn{color:var(--bad);font-weight:600}
+.tbl{overflow:auto} .tbl table{min-width:640px}
+td .btn{padding:4px 9px;font-size:13px}
+.gi{border-top:1px solid var(--line);padding:12px 0} .gi:first-of-type{border-top:0}
+.gq{display:flex;gap:10px;align-items:center} .gq img{width:72px;height:72px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#fff}
+.gq .emo{font-size:34px} .gq .t{font-size:15px}
+.gi audio{width:100%;margin:8px 0 2px;height:40px}
+.gi .scores button{padding:8px 4px;font-size:22px}
+.gi details{font-size:13.5px;color:var(--mut);margin-top:4px}
+.gi.done{background:linear-gradient(90deg,#e6fcf5,transparent 40%)}
+.stat td,.stat th{text-align:center}
+.slip{display:inline-block;width:48%;border:1px dashed #999;padding:8px;margin:4px 0;font-size:13px;vertical-align:top}
 </style>
 </head>
 <body>
-<header><b>🎖️ EnglishVerse Pilot</b><small>Kiểm tra nói trước / sau · “Trở thành Voice Guard” · <span id="ver"></span></small></header>
-<nav><button data-tab="test" class="on">📝 Chấm điểm</button><button data-tab="res">📊 Kết quả</button><button data-tab="merge">🔗 Gộp dữ liệu game</button><button data-tab="help">ℹ️ Hướng dẫn</button></nav>
+<header><b>🎖️ EnglishVerse Pilot · Trang giáo viên</b><small>“Trở thành Voice Guard” · <span id="ver"></span></small></header>
+<nav><button data-tab="roster" class="on">👥 Học sinh</button><button data-tab="grade">🎧 Chấm bài nộp</button><button data-tab="test">📝 Chấm trực tiếp</button><button data-tab="res">📊 Kết quả & dữ liệu</button><button data-tab="help">ℹ️ Hướng dẫn</button></nav>
 <main>
-  <!-- ========== CHẤM ĐIỂM ========== -->
-  <section id="tab-test">
+  <div class="card noprint" id="loginCard">
+    <div class="login">
+      <div><label>🔑 Mật khẩu giáo viên</label><input type="text" id="kp" autocomplete="off" style="-webkit-text-security:disc" placeholder="mật khẩu đặt trong pilot.sql"></div>
+      <div><label>Người chấm</label><input type="text" id="rater" maxlength="10" placeholder="GV1" style="text-transform:uppercase"></div>
+      <button class="btn" id="login">Kết nối</button>
+    </div>
+    <label style="display:flex;gap:8px;align-items:center;font-weight:500;margin-top:8px"><input type="checkbox" id="remember"> Nhớ mật khẩu trên máy này (chỉ dùng máy riêng)</label>
+    <div class="mut" id="conn">Chưa kết nối máy chủ.</div>
+  </div>
+
+  <!-- ========== HỌC SINH ========== -->
+  <section id="tab-roster">
+    <div class="card">
+      <h2>Tạo mã học sinh</h2>
+      <p class="mut">Mỗi em 1 mã: dùng để vào game <b>và</b> làm bài kiểm tra; trong dữ liệu chỉ có mã, không có tên. Giữ riêng 1 danh sách “mã ↔ tên” trên giấy / file của bạn.</p>
+      <div class="row">
+        <div style="flex:1 1 90px"><label>Số mã</label><input type="text" id="nNew" value="10" inputmode="numeric"></div>
+        <div style="flex:2 1 170px"><label>Nhóm</label><select id="gNew"><option value="G">G – chơi game (thực nghiệm)</option><option value="C">C – đối chứng (chơi sau posttest)</option></select></div>
+        <div style="flex:1 1 90px"><label>Ghi chú (lớp)</label><input type="text" id="noteNew" placeholder="7A"></div>
+        <div style="flex:1 1 90px"><label>EXP ×</label><select id="xpNew"><option>1</option><option>1.5</option><option>2</option></select></div>
+      </div>
+      <div class="row" style="margin-top:10px"><button class="btn" id="mkCodes">➕ Tạo mã</button><button class="btn alt" id="slips">🖨️ In phiếu mã</button><button class="btn alt" id="codesCsv">⬇️ Danh sách mã (CSV)</button></div>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Danh sách</h2><div class="row"><button class="btn alt" id="openC">▶ Mở game cho nhóm C</button><button class="btn alt" id="closeC">⏸ Khoá game nhóm C</button><button class="btn alt" id="reload">🔄</button></div></div>
+      <div id="edit"></div>
+      <div class="tbl" id="roster" style="margin-top:8px"><span class="mut">Kết nối máy chủ để xem.</span></div>
+    </div>
+  </section>
+
+  <!-- ========== CHẤM BÀI NỘP (nghe ghi âm) ========== -->
+  <section id="tab-grade" class="hide">
+    <div class="card" id="gList">
+      <h2>Bài học sinh tự làm (ghi âm)</h2>
+      <div class="row">
+        <select id="gTest" style="flex:1 1 160px"><option value="">Mọi lần kiểm tra</option><option value="pre">Trước</option><option value="post">Sau</option><option value="delayed">Trì hoãn</option></select>
+        <label style="display:flex;gap:6px;align-items:center;font-weight:500;margin:0"><input type="checkbox" id="gMine" checked> Chỉ bài tôi chưa chấm xong</label>
+        <label style="display:flex;gap:6px;align-items:center;font-weight:500;margin:0"><input type="checkbox" id="gBlind" checked> Chấm mù (ẩn mã + lần kiểm tra)</label>
+      </div>
+      <p class="mut">Chấm mù: người chấm không biết bài của ai, trước hay sau → tránh thiên vị (nên ghi vào bài báo). Mỗi lần bấm 0/1/2 là lưu ngay lên máy chủ theo tên người chấm. Người chấm thứ 2 đăng nhập bằng tên khác (vd. GV2) và chấm lại ~20–30% số bài để tính độ tin cậy.</p>
+      <div id="gRows" class="tbl"></div>
+    </div>
+    <div class="card hide" id="gOne"></div>
+  </section>
+
+  <!-- ========== CHẤM TRỰC TIẾP ========== -->
+  <section id="tab-test" class="hide">
     <div class="card" id="setup">
-      <h2>Bắt đầu một lượt kiểm tra</h2>
-      <label>Mã học sinh (không dùng tên thật)</label><input type="text" id="pid" placeholder="HS07" maxlength="12" autocomplete="off" style="text-transform:uppercase">
+      <h2>Chấm trực tiếp (kiểm tra 1:1 tại lớp)</h2>
+      <label>Mã học sinh</label><input type="text" id="pid" list="codeList" placeholder="VG-XXXX-XXXX" maxlength="20" autocomplete="off" style="text-transform:uppercase"><datalist id="codeList"></datalist>
       <label>Lần kiểm tra</label>
       <select id="test"><option value="pre">Trước (pretest) – trước buổi chơi 1</option><option value="post">Sau (posttest) – ngay sau buổi chơi 2</option><option value="delayed">Sau 1–2 tuần (delayed)</option></select>
-      <label>Người chấm (viết tắt)</label><input type="text" id="exam" placeholder="GV1" maxlength="10">
+      <label>Người chấm (viết tắt)</label><input type="text" id="exam" placeholder="GV1" maxlength="10" style="text-transform:uppercase">
+      <div id="liveProf"></div>
       <label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="recOn"> Ghi âm cả lượt (chỉ khi phụ huynh đã đồng ý ghi âm) – để người chấm thứ 2 chấm lại</label>
-      <p class="mut">24 mục · khoảng 4–5 phút. Mỗi phần có 1 câu làm mẫu (không tính điểm). Đưa màn hình cho học sinh nhìn hình / chữ; đáp án chỉ hiện khi người chấm bấm 👁.</p>
+      <p class="mut">24 mục · khoảng 4–5 phút. Mỗi phần có 1 câu làm mẫu (không tính điểm). Đưa màn hình cho học sinh nhìn hình / chữ; đáp án chỉ hiện khi người chấm bấm 👁. Đã kết nối máy chủ thì điểm tự gửi lên; không thì lưu trên máy này.</p>
       <div class="row"><button class="btn" id="go">▶ Bắt đầu</button><span class="mut" id="setMsg"></span></div>
     </div>
     <div class="card stage hide" id="stage">
@@ -80,36 +140,31 @@ table{width:100%;border-collapse:collapse;font-size:14px} th,td{border-bottom:1p
     <div class="card hide" id="done"></div>
   </section>
 
-  <!-- ========== KẾT QUẢ ========== -->
+  <!-- ========== KẾT QUẢ & DỮ LIỆU ========== -->
   <section id="tab-res" class="hide">
     <div class="card">
-      <h2>Kết quả đã lưu trên máy này</h2>
-      <div id="resTable" class="mut">Chưa có lượt nào.</div>
-      <div class="row" style="margin-top:12px">
-        <button class="btn" id="expLong">⬇️ Điểm từng mục (CSV)</button><button class="btn" id="expWide">⬇️ Tổng điểm từng HS (CSV)</button>
-      </div>
-      <h3>Gộp kết quả từ máy khác</h3>
-      <p class="mut">Nhiều người chấm dùng nhiều máy: mỗi máy tải “Điểm từng mục (CSV)”, rồi nhập vào đây để có 1 bảng chung.</p>
-      <input type="file" id="impLong" accept=".csv">
-      <div class="row" style="margin-top:12px"><button class="btn red" id="wipe">🗑️ Xoá hết kết quả trên máy này</button></div>
+      <h2>Tổng quan</h2>
+      <div id="stat" class="mut">Chưa có dữ liệu.</div>
+      <h3>Độ tin cậy giữa 2 người chấm</h3><div id="irr" class="mut">Chưa có mục nào được 2 người chấm.</div>
     </div>
-  </section>
-
-  <!-- ========== GỘP DỮ LIỆU GAME ========== -->
-  <section id="tab-merge" class="hide">
     <div class="card">
-      <h2>Gộp dữ liệu game + điểm kiểm tra</h2>
-      <p class="mut">Chọn cùng lúc các file <b>EV_&lt;mã&gt;_….json</b> xuất từ game (nút 🧪 trong game → Xuất dữ liệu). Trang này ghép với điểm kiểm tra đang lưu ở tab Kết quả, rồi cho tải 3 bảng sẵn để phân tích (Excel / SPSS / R / JASP).</p>
-      <input type="file" id="evFiles" accept=".json" multiple>
-      <div id="mergeOut" class="mut" style="margin-top:10px"></div>
-      <div class="row" style="margin-top:12px">
-        <button class="btn" id="mP" disabled>⬇️ participants.csv</button>
-        <button class="btn" id="mI" disabled>⬇️ items_prepost.csv</button>
-        <button class="btn" id="mE" disabled>⬇️ game_events.csv</button>
+      <h2>Tải dữ liệu để phân tích</h2>
+      <p class="mut" id="srcNote"></p>
+      <div class="row">
+        <button class="btn" id="mP">⬇️ participants.csv</button>
+        <button class="btn" id="mI">⬇️ items_prepost.csv</button>
+        <button class="btn" id="expLong">⬇️ test_scores.csv</button>
+        <button class="btn" id="mE">⬇️ game_events.csv</button>
       </div>
-      <p class="mut" style="margin-top:10px"><b>participants.csv</b>: 1 dòng / học sinh – điểm trước, sau, trì hoãn (mục tiêu & đối chứng), mức tăng, thời gian chơi thật, cấp, số lượt nói, tỉ lệ nói đạt…<br>
-      <b>items_prepost.csv</b>: 1 dòng / học sinh × 18 mục – điểm trước / sau của mục đó + số sao ⭐, số lần luyện khi đánh quái (để kiểm định MĐ3: thẻ luyện bằng lời nói nhiều hơn → nhớ tốt hơn).<br>
-      <b>game_events.csv</b>: mọi sự kiện của mọi học sinh (mỗi lần nói, máy nghe được gì, Perfect/Good/Weak/Miss…).</p>
+      <p class="mut" style="margin-top:10px"><b>participants.csv</b>: 1 dòng / học sinh – nhóm, tuổi, giới tính, lớp, số năm học tiếng Anh…, điểm trước / sau / trì hoãn (mục tiêu & đối chứng), mức tăng, thời gian chơi thật, cấp, số lượt nói, tỉ lệ nói đạt…<br>
+      <b>items_prepost.csv</b>: 1 dòng / học sinh × 24 mục – điểm trước / sau của mục + số sao ⭐, số lần luyện khi đánh quái (kiểm định H3).<br>
+      <b>test_scores.csv</b>: mọi điểm, mỗi người chấm 1 cột (để tính độ tin cậy trong SPSS / R).<br>
+      <b>game_events.csv</b>: mọi sự kiện trong game (mỗi lần nói, máy nghe được gì, Perfect/Good/Weak/Miss…). Điểm cuối cùng mỗi mục = trung bình các người chấm.</p>
+      <h3>Dự phòng (không dùng máy chủ)</h3>
+      <p class="mut">File EV_….json xuất từ nút 🧪 trong game (chế độ không máy chủ): chọn để gộp thêm. Điểm chấm trực tiếp lúc chưa kết nối nằm trên máy này: <span id="localN"></span></p>
+      <input type="file" id="evFiles" accept=".json" multiple> <div id="mergeOut" class="mut"></div>
+      <div class="row" style="margin-top:8px"><button class="btn alt" id="pushLocal">☁️ Gửi điểm trên máy này lên máy chủ</button><button class="btn alt" id="expLocal">⬇️ Điểm trên máy này (CSV)</button><button class="btn red" id="wipe">🗑️ Xoá điểm trên máy này</button></div>
+      <label>Nhập điểm từ máy khác (CSV “Điểm trên máy này”)</label><input type="file" id="impLong" accept=".csv">
     </div>
   </section>
 
@@ -118,17 +173,21 @@ table{width:100%;border-collapse:collapse;font-size:14px} th,td{border-bottom:1p
     <div class="card">
       <h2>Cách dùng nhanh</h2>
       <ol>
-        <li><b>Trước buổi chơi 1</b>: kiểm tra từng em 1:1 (Lần kiểm tra = Trước). Đưa máy cho em nhìn hình / tình huống, người chấm bấm 0 / 1 / 2.</li>
-        <li><b>Buổi chơi</b>: học sinh mở game bằng link <code>…/index.html?pilot=1</code>, nhập mã (HS07…). Chơi theo ô xanh “🎖️ Talk to Commander Vy”.</li>
-        <li><b>Hết buổi 2</b>: kiểm tra lại (Lần kiểm tra = Sau). Trên máy chơi: nút 🧪 → 📤 Xuất dữ liệu → gửi file về cho người nghiên cứu → 🔄 Người tiếp theo (nếu máy dùng chung).</li>
-        <li><b>Gộp</b>: tab “Gộp dữ liệu game” → chọn các file EV_….json → tải participants.csv và items_prepost.csv.</li>
+        <li><b>Cài máy chủ 1 lần</b>: chạy <code>docs/setup/pilot.sql</code> trong Supabase (đổi mật khẩu ở dòng cuối). Rồi nhập mật khẩu ở ô 🔑 phía trên.</li>
+        <li><b>Tạo mã</b> (tab Học sinh): nhóm G = chơi game, nhóm C = đối chứng (game khoá tới khi bạn bấm “Mở game cho nhóm C” sau posttest). In phiếu mã phát cho học sinh.</li>
+        <li><b>Pretest</b>: gửi link <code id="lnkPre"></code> (học sinh tự làm, ghi âm từng câu – tập trung tại lớp hoặc ở nhà) <i>hoặc</i> kiểm tra 1:1 ở tab “Chấm trực tiếp”. Học sinh tự điền tuổi, giới tính, lớp, số năm học tiếng Anh ở bài đầu.</li>
+        <li><b>Buổi chơi</b>: học sinh nhóm G mở game <code id="lnkGame"></code>, nhập mã vào ô mã mời. Tiến độ tự lưu lên máy chủ – thoát ra / đổi máy nhập lại mã là chơi tiếp. Không cần xuất file.</li>
+        <li><b>Posttest / delayed</b>: link <code id="lnkPost"></code> (đổi <code>t=post</code> → <code>t=delayed</code> cho bài trì hoãn).</li>
+        <li><b>Chấm</b>: tab “Chấm bài nộp” – nghe từng câu, bấm 0 / 1 / 2. Người chấm 2 chấm lại ~25% số bài.</li>
+        <li><b>Tải dữ liệu</b>: tab “Kết quả & dữ liệu”.</li>
       </ol>
       <h3>Thang chấm 0 / 1 / 2</h3><div id="rubric"></div>
-      <p class="mut">Mỗi phần có 1 câu mẫu không tính điểm. Được nhắc lại câu hỏi / tình huống 1 lần. Chờ tối đa ~8 giây; im lặng thì cho 0 và sang mục sau. Không sửa lỗi, không gợi ý từ.</p>
+      <p class="mut">Mỗi phần có 1 câu mẫu không tính điểm. Chấm trực tiếp: được nhắc lại câu hỏi / tình huống 1 lần, chờ tối đa ~8 giây; im lặng thì cho 0. Không sửa lỗi, không gợi ý từ.</p>
     </div>
   </section>
 </main>
 <script src="items.js"></script>
+<script src="api.js"></script>
 <script>
 const $ = id => document.getElementById(id), KEY = "evpt_results";
 $("ver").textContent = PILOT_TEST.version;
@@ -138,25 +197,176 @@ const ALL = PILOT_TEST.sections.flatMap(s => s.items.map(it => Object.assign({ s
 const ITEM = Object.fromEntries(ALL.map(i => [i.id, i]));
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; } };
 const saveAll = R => localStorage.setItem(KEY, JSON.stringify(R));
-document.querySelectorAll("nav button").forEach(b => b.onclick = () => { document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
-  ["test", "res", "merge", "help"].forEach(t => $("tab-" + t).classList.toggle("hide", t !== b.dataset.tab)); if (b.dataset.tab === "res") drawRes(); });
+const TABS = ["roster", "grade", "test", "res", "help"];
+function tab(t) { document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x.dataset.tab === t)); TABS.forEach(x => $("tab-" + x).classList.toggle("hide", x !== t));
+  if (t === "res") drawRes(); if (t === "grade") drawGrade(); if (t === "roster") drawRoster(); }
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => tab(b.dataset.tab));
 $("rubric").innerHTML = PILOT_TEST.sections.map(s => `<p><b>Phần ${s.id} · ${esc(s.name)}</b><br>2 = ${esc(s.rule2)}<br>1 = ${esc(s.rule1)}<br>0 = ${esc(s.rule0)}</p>`).join("");
+const BASE = location.href.replace(/[?#].*$/, "").replace(/[^/]*$/, ""), GAME_URL = new URL("../../index.html", BASE).href, TAKE_URL = BASE + "lam-bai.html";
+$("lnkPre").textContent = TAKE_URL + "?t=pre"; $("lnkPost").textContent = TAKE_URL + "?t=post"; $("lnkGame").textContent = GAME_URL;
 
-/* ---------- câu mẫu mỗi phần (không tính điểm) ---------- */
+/* ---------- kết nối máy chủ ---------- */
+let KP = sessionStorage.getItem("evpt_key") || localStorage.getItem("evpt_key") || "", DB = null;
+$("kp").value = KP; $("rater").value = localStorage.getItem("evpt_rater") || ""; $("exam").value = $("rater").value; $("remember").checked = !!localStorage.getItem("evpt_key");
+const rater = () => ($("rater").value || "").trim().toUpperCase();
+$("rater").oninput = () => { localStorage.setItem("evpt_rater", rater()); if (!$("exam").value) $("exam").value = rater(); };
+async function admin(fn, args) {
+  const r = await pilotRpc(fn, Object.assign({ p_key: KP }, args || {}));
+  if (r.ok && r.val && r.val.error === "key") return { err: "key", msg: "Sai mật khẩu (sai 10 lần liền thì khoá 15 phút)." };
+  return r;
+}
+async function refresh(events) {
+  if (!KP) return false;
+  const r = await admin("pilot_admin_dump", { p_events: !!events });
+  if (!r.ok) { $("conn").innerHTML = `<span class="warn">${esc(r.msg)}</span>`; return false; }
+  DB = r.val; DB.events = !!events;
+  $("conn").innerHTML = `<span class="ok">✅ Đã kết nối</span> · ${DB.codes.length} mã · ${DB.takes.length} lượt kiểm tra · ${DB.scores.length} điểm · cập nhật ${new Date().toLocaleTimeString().slice(0, 5)}`;
+  $("codeList").innerHTML = DB.codes.map(c => `<option value="${esc(c.code)}">${esc(c.grp + " · " + c.note)}</option>`).join("");
+  return true;
+}
+$("login").onclick = async () => {
+  KP = $("kp").value.trim(); if (!KP) return; $("conn").textContent = "Đang kết nối…";
+  sessionStorage.setItem("evpt_key", KP); if ($("remember").checked) localStorage.setItem("evpt_key", KP); else localStorage.removeItem("evpt_key");
+  if (await refresh()) { const cur = document.querySelector("nav button.on").dataset.tab; tab(cur === "help" ? "roster" : cur); }
+};
+
+/* ---------- tab HỌC SINH ---------- */
+const ABC = "ACDEFGHJKMNPQRTUVWXY34679";
+const newCode = () => { const r = crypto.getRandomValues(new Uint32Array(8)); let s = ""; r.forEach((x, i) => { s += ABC[x % ABC.length]; if (i === 3) s += "-"; }); return "VG-" + s; };
+$("mkCodes").onclick = async () => {
+  if (!DB) return alert("Kết nối máy chủ trước (ô 🔑).");
+  const n = Math.max(1, Math.min(200, parseInt($("nNew").value) || 0)), g = $("gNew").value, note = $("noteNew").value.trim(), xp = +$("xpNew").value;
+  const have = DB.codes.filter(c => c.note.startsWith(note ? note + " #" : "#")).length;
+  const rows = Array.from({ length: n }, (_, i) => ({ code: newCode(), grp: g, note: (note ? note + " " : "") + "#" + (have + i + 1), xp }));
+  const r = await admin("pilot_admin_add", { p_rows: rows }); if (!r.ok || r.err) return alert(r.msg);
+  await refresh(); drawRoster(); alert("Đã tạo " + r.val.added + " mã nhóm " + g + ".");
+};
+function gameOf(code) { const g = DB && DB.game.find(x => x.code === code); return g && g.data ? g : null; }
+function takeInfo(code, test) {
+  const t = DB.takes.find(x => x.code === code && x.test === test); if (!t) return null;
+  const ans = DB.answers.filter(a => a.code === code && a.test === test).length, sc = new Set(DB.scores.filter(s => s.code === code && s.test === test).map(s => s.item)).size;
+  return { t, ans, sc };
+}
+const profTxt = p => !p || !Object.keys(p).length ? "—" : [p.age ? p.age + "t" : "", { F: "Nữ", M: "Nam", O: "Khác", N: "—" }[p.gender] || "", p.grade ? "L" + p.grade : "", p.years != null ? p.years + " năm TA" : ""].filter(Boolean).join(" · ");
+function drawRoster() {
+  if (!DB) return;
+  if (!DB.codes.length) { $("roster").innerHTML = '<span class="mut">Chưa có mã nào – tạo ở trên.</span>'; return; }
+  $("roster").innerHTML = `<table><tr><th>Mã</th><th>Nhóm</th><th>Ghi chú</th><th>Hồ sơ</th><th>Game</th>${Object.keys(TESTS).map(t => `<th>${TESTS[t]}</th>`).join("")}<th></th></tr>${DB.codes.map(c => {
+    const g = gameOf(c.code), s = g && g.data.summary;
+    const game = !c.play ? "🔒 khoá" : s ? `Lv.${s.final_level} · ${s.active_min}′ · VG ${s.vg_done ? "✅" : (g.data.ev ? "" : "") + "…"}<br><span class="mut">${new Date(g.updated_at).toLocaleString().slice(0, 17)}</span>` : "chưa vào";
+    const tc = t => { const i = takeInfo(c.code, t); if (!i) return "—"; const m = i.t.mode === "live" ? "1:1" : "🎙" + i.ans + "/24";
+      return `${m}${i.t.finished_at ? " ✓" : " …"}<br><span class="mut">chấm ${i.sc}/24</span> <button class="btn alt" data-reopen="${esc(c.code)}|${t}" title="Cho làm lại">↺</button>`; };
+    return `<tr><td><b>${esc(c.code)}</b></td><td>${esc(c.grp)}${+c.xp !== 1 ? " ×" + c.xp : ""}</td><td>${esc(c.note)}</td><td>${esc(profTxt(c.profile))}</td><td>${game}</td>${Object.keys(TESTS).map(t => `<td>${tc(t)}</td>`).join("")}<td><button class="btn alt" data-edit="${esc(c.code)}">✏️</button></td></tr>`; }).join("")}</table>`;
+  $("roster").querySelectorAll("[data-edit]").forEach(b => b.onclick = () => editCode(b.dataset.edit));
+  $("roster").querySelectorAll("[data-reopen]").forEach(b => b.onclick = async () => { const [code, t] = b.dataset.reopen.split("|");
+    if (prompt(`Cho ${code} làm lại bài “${TESTS[t]}”: XOÁ ghi âm + điểm của lượt này. Gõ LAM LAI để xác nhận:`) !== "LAM LAI") return;
+    await admin("pilot_admin_reopen", { p_code: code, p_test: t }); await refresh(); drawRoster(); });
+}
+function editCode(code) {
+  const c = DB.codes.find(x => x.code === code), p = Object.assign({}, c.profile);
+  $("edit").innerHTML = `<div class="card" style="background:#f8f9fc"><h3 style="margin-top:0">✏️ ${esc(code)}</h3><div class="row">
+    <div style="flex:1 1 120px"><label>Nhóm</label><select id="eG"><option ${c.grp === "G" ? "selected" : ""}>G</option><option ${c.grp === "C" ? "selected" : ""}>C</option></select></div>
+    <div style="flex:1 1 120px"><label>Ghi chú</label><input type="text" id="eN" value="${esc(c.note)}"></div>
+    <div style="flex:1 1 90px"><label>EXP ×</label><input type="text" id="eX" value="${esc(c.xp)}"></div>
+    <div style="flex:1 1 120px"><label>Vào game</label><select id="eP"><option value="true" ${c.play ? "selected" : ""}>Được</option><option value="false" ${!c.play ? "selected" : ""}>Khoá</option></select></div></div>
+    <div class="row">${PILOT_PROFILE.map(f => `<div style="flex:1 1 130px"><label>${esc(f.label.replace(/^Em /, "").replace(/\?$/, ""))}</label>${f.type === "num" ? `<input type="text" data-p="${f.k}" value="${esc(p[f.k] == null ? "" : p[f.k])}">` :
+      `<select data-p="${f.k}"><option value="">—</option>${f.opts.map(([v, t]) => `<option value="${v}" ${p[f.k] === v ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>`}</div>`).join("")}</div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="eSave">Lưu</button><button class="btn alt" id="eX2">Đóng</button><button class="btn red" id="eDel">Xoá mã</button></div></div>`;
+  $("eX2").onclick = () => $("edit").innerHTML = "";
+  $("eSave").onclick = async () => {
+    PILOT_PROFILE.forEach(f => { const v = $("edit").querySelector(`[data-p="${f.k}"]`).value.trim(); if (v === "") delete p[f.k]; else p[f.k] = f.type === "num" ? +v : v; });
+    const r = await admin("pilot_admin_set", { p_code: code, p_patch: { grp: $("eG").value, note: $("eN").value.trim(), xp: +$("eX").value || 1, play: $("eP").value === "true", profile: p } });
+    if (!r.ok || r.err) return alert(r.msg); $("edit").innerHTML = ""; await refresh(); drawRoster(); };
+  $("eDel").onclick = async () => { if (prompt("XOÁ mã " + code + " cùng MỌI dữ liệu game, bài làm, điểm của mã này. Gõ lại mã để xác nhận:") !== code) return;
+    await admin("pilot_admin_set", { p_code: code, p_patch: { delete: true } }); $("edit").innerHTML = ""; await refresh(); drawRoster(); };
+}
+async function playC(on) { if (!DB) return; if (!confirm((on ? "MỞ" : "KHOÁ") + " game cho cả nhóm C?" + (on ? "\nChỉ mở SAU KHI nhóm C đã làm posttest." : ""))) return;
+  const r = await admin("pilot_admin_play", { p_grp: "C", p_play: on }); if (r.ok && !r.err) alert("Đã cập nhật " + r.val.updated + " mã."); await refresh(); drawRoster(); }
+$("openC").onclick = () => playC(true); $("closeC").onclick = () => playC(false);
+$("reload").onclick = async () => { await refresh(); drawRoster(); };
+$("slips").onclick = () => { if (!DB) return;
+  const w = window.open("", "_blank"); w.document.write(`<meta charset="utf-8"><title>Phiếu mã</title><body style="font:14px system-ui">${DB.codes.map(c => `<div class="slip" style="display:inline-block;width:48%;border:1px dashed #999;padding:8px;margin:4px 0;vertical-align:top">
+    <b>EnglishVerse · Voice Guard</b> <span style="float:right">${esc(c.note)}</span><br>Mã của em: <b style="font-size:20px;letter-spacing:.06em">${esc(c.code)}</b><br>
+    🎮 Chơi game: ${esc(GAME_URL)}<br>🎙 Làm bài: ${esc(TAKE_URL)}<br><small>Nhập mã vào ô “invite code”. Không chia sẻ mã cho bạn.</small></div>`).join("")}<script>print()<\/script>`); w.document.close(); };
+$("codesCsv").onclick = () => DB && dl("pilot_codes.csv", csv(DB.codes.map(c => Object.assign({ code: c.code, group: c.grp, note: c.note, xp: c.xp, play: c.play, name_ghi_tay: "" }, c.profile))));
+
+/* ---------- tab CHẤM BÀI NỘP ---------- */
+const hash = s => { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+function subs() {   // các lượt HS tự làm, đánh số mù cố định
+  const L = DB.takes.filter(t => t.mode === "self").map(t => ({ code: t.code, test: t.test, fin: !!t.finished_at, ans: DB.answers.filter(a => a.code === t.code && a.test === t.test).length,
+    mine: new Set(DB.scores.filter(s => s.code === t.code && s.test === t.test && s.rater === rater()).map(s => s.item)).size,
+    all: new Set(DB.scores.filter(s => s.code === t.code && s.test === t.test).map(s => s.rater)) }));
+  L.sort((a, b) => hash(a.code + a.test) - hash(b.code + b.test)); L.forEach((s, i) => s.no = i + 1); return L;
+}
+$("gTest").onchange = $("gMine").onchange = $("gBlind").onchange = () => drawGrade();
+function drawGrade() {
+  $("gOne").classList.add("hide"); $("gList").classList.remove("hide");
+  if (!DB) { $("gRows").innerHTML = '<span class="mut">Kết nối máy chủ để xem bài nộp.</span>'; return; }
+  if (!rater()) { $("gRows").innerHTML = '<span class="warn">Điền ô “Người chấm” (vd. GV1) ở trên trước khi chấm.</span>'; return; }
+  const blind = $("gBlind").checked, L = subs().filter(s => (!$("gTest").value || s.test === $("gTest").value) && (!$("gMine").checked || s.mine < s.ans || !s.fin));
+  if (!L.length) { $("gRows").innerHTML = '<span class="mut">Không còn bài nào cần chấm 🎉</span>'; return; }
+  $("gRows").innerHTML = `<table><tr><th>Bài</th>${blind ? "" : "<th>Mã</th><th>Lần</th>"}<th>Đã nộp</th><th>Tôi đã chấm</th><th>Người chấm</th><th></th></tr>${L.map(s =>
+    `<tr><td><b>#${s.no}</b></td>${blind ? "" : `<td>${esc(s.code)}</td><td>${TESTS[s.test]}</td>`}<td>${s.ans}/24 ${s.fin ? "✓" : "<span class='mut'>(đang làm)</span>"}</td><td>${s.mine}/${s.ans}</td><td>${esc([...s.all].join(", "))}</td>
+    <td><button class="btn" data-g="${esc(s.code)}|${s.test}|${s.no}">🎧 Chấm</button></td></tr>`).join("")}</table>`;
+  $("gRows").querySelectorAll("[data-g]").forEach(b => b.onclick = () => { const [c, t, n] = b.dataset.g.split("|"); gradeOne(c, t, n); });
+}
+async function saveScore(rows) { const r = await admin("pilot_admin_score", { p_rows: rows }); if (!r.ok || r.err) { alert("Chưa lưu được điểm: " + r.msg); return false; }
+  rows.forEach(x => { DB.scores = DB.scores.filter(s => !(s.code === x.code && s.test === x.test && s.item === x.item && s.rater === x.rater)); if (x.score != null) DB.scores.push(Object.assign({ at: new Date().toISOString() }, x)); }); return true; }
+async function gradeOne(code, test, no) {
+  const blind = $("gBlind").checked, R = rater();
+  $("gList").classList.add("hide"); const box = $("gOne"); box.classList.remove("hide"); box.innerHTML = "Đang tải ghi âm…"; scrollTo(0, 0);
+  const r = await admin("pilot_admin_audio", { p_code: code, p_test: test }); if (!r.ok || r.err) { box.innerHTML = esc(r.msg); return; }
+  const A = Object.fromEntries(r.val.map(a => [a.item, a]));
+  const auto = ALL.filter(it => A[it.id] && !A[it.id].audio && !DB.scores.some(s => s.code === code && s.test === test && s.item === it.id && s.rater === R))
+    .map(it => ({ code, test, item: it.id, rater: R, score: 0, said: "(em không biết – bỏ qua)", mode: "audio" }));
+  if (auto.length) await saveScore(auto);   // câu HS bấm “Em không biết” → 0 điểm tự động
+  const mine = id => { const s = DB.scores.find(s => s.code === code && s.test === test && s.item === id && s.rater === R); return s ? s : null; };
+  const head = () => `<div class="row" style="justify-content:space-between"><h2 style="margin:0">🎧 Bài #${no}${blind ? "" : " · " + esc(code) + " · " + TESTS[test]}</h2><button class="btn alt" id="gBack">◀ Danh sách</button></div>
+    <p class="mut">Người chấm: <b>${esc(R)}</b> · đã chấm <b id="gCount"></b> · bấm 0 / 1 / 2 là lưu ngay. Rubric: tab Hướng dẫn.</p>`;
+  box.innerHTML = head() + PILOT_TEST.sections.map(S => `<h3>Phần ${S.id} · ${esc(S.name)}</h3>` + S.items.map(it0 => { const it = ITEM[it0.id], a = A[it.id];
+    return `<div class="gi" data-i="${esc(it.id)}"><div class="gq">${it.sec === "A" ? `<img src="${pilotPhoto(it)}" alt="">` : `<span class="emo">${it.pic || ""}</span>`}<div class="t">${it.sec === "A" ? "<b>What is this?</b>" : esc(it.prompt)}</div></div>
+      ${!a ? '<div class="warn">— chưa nộp câu này —</div>' : a.audio ? `<audio controls preload="none" src="data:${esc((a.mime || "audio/webm").split(";")[0])};base64,${a.audio}"></audio>` : '<div class="mut">— Em không biết (bỏ qua) —</div>'}
+      <div class="scores"><button data-s="0" class="s0">0</button><button data-s="1" class="s1">1</button><button data-s="2" class="s2">2</button></div>
+      <input type="text" class="gsaid" placeholder="Ghi lại em nói gì (không bắt buộc)" style="margin-top:6px;font-size:14px">
+      <details><summary>Đáp án</summary><b>2:</b> ${esc(it.answer)}<br><b>1 (ví dụ):</b> ${esc(it.one || "")}<br>2 = ${esc(S.rule2)}<br>1 = ${esc(S.rule1)}</details></div>`; }).join("")).join("") +
+    `<div class="row" style="margin-top:12px"><button class="btn" id="gBack2">✓ Xong – về danh sách</button></div>`;
+  const paint = () => { let n = 0; box.querySelectorAll(".gi").forEach(el => { const s = mine(el.dataset.i); if (s) n++; el.classList.toggle("done", !!s);
+      el.querySelectorAll(".scores button").forEach(b => b.classList.toggle("on", !!s && +b.dataset.s === s.score)); const inp = el.querySelector(".gsaid"); if (s && document.activeElement !== inp) inp.value = s.said || ""; });
+    $("gCount").textContent = n + "/24"; };
+  box.querySelectorAll(".gi").forEach(el => {
+    el.querySelectorAll(".scores button").forEach(b => b.onclick = async () => { await saveScore([{ code, test, item: el.dataset.i, rater: R, score: +b.dataset.s, said: el.querySelector(".gsaid").value.trim(), mode: "audio" }]); paint();
+      const nx = el.nextElementSibling && el.nextElementSibling.classList.contains("gi") ? el.nextElementSibling : null; const au = nx && nx.querySelector("audio"); if (au) { nx.scrollIntoView({ behavior: "smooth", block: "center" }); } });
+    el.querySelector(".gsaid").onchange = async e => { const s = mine(el.dataset.i); if (s) { await saveScore([Object.assign({}, s, { said: e.target.value.trim() })]); } };
+  });
+  paint();
+  $("gBack").onclick = $("gBack2").onclick = () => drawGrade();
+}
+
+/* ---------- tab CHẤM TRỰC TIẾP ---------- */
 const EXAMPLE = { A: { emo: "🍎", text: "", ask: "Câu mẫu: “What is this?” → “It's an apple.” (không tính điểm)" },
   B: { emo: "🚪", text: "Em muốn bạn mở cửa giúp. Em nói gì bằng tiếng Anh?", ask: "Câu mẫu → “Open the door, please.” (không tính điểm)" },
   C: { emo: "🙋", text: "Em gặp một bạn mới và muốn biết tên bạn. Em hỏi thế nào?", ask: "Câu mẫu → “What's your name?” (không tính điểm)" } };
-
-/* ---------- một lượt kiểm tra ---------- */
 let cur = null, seq = [], k = 0, rec = null, chunks = [];
 function buildSeq(test) { const f = PILOT_TEST.forms[test] || 1; const out = [];
   PILOT_TEST.sections.forEach(s => { out.push({ example: s.id }); pilotOrder(s, f).forEach(it => out.push({ id: it.id })); }); return out; }
+let profFor = null;
+$("pid").onchange = $("pid").oninput = () => {   // HS chưa có hồ sơ → GV hỏi và điền luôn
+  const c = DB && DB.codes.find(x => x.code === $("pid").value.trim().toUpperCase()); if ((c || null) === profFor) return; profFor = c || null;
+  $("liveProf").innerHTML = c && !Object.keys(c.profile || {}).length ? `<div class="ask">Em này chưa có hồ sơ – hỏi và điền (không bắt buộc):<div class="row">${PILOT_PROFILE.map(f => `<div style="flex:1 1 120px"><label>${esc(f.label.replace(/^Em /, "").replace(/\?$/, ""))}</label>${f.type === "num" ? `<input type="text" data-lp="${f.k}">` :
+    `<select data-lp="${f.k}"><option value="">—</option>${f.opts.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join("")}</select>`}</div>`).join("")}</div></div>` : "";
+};
 $("go").onclick = async () => {
   const pid = $("pid").value.trim().toUpperCase(), test = $("test").value, exam = $("exam").value.trim().toUpperCase();
-  if (!/^[A-Z0-9_-]{2,12}$/.test(pid)) { $("setMsg").textContent = "Mã học sinh chỉ gồm chữ / số (2–12 ký tự)."; return; }
+  if (!/^[A-Z0-9_-]{2,20}$/.test(pid)) { $("setMsg").textContent = "Mã học sinh chỉ gồm chữ / số."; return; }
+  if (!exam) { $("setMsg").textContent = "Điền người chấm (vd. GV1)."; return; }
+  if (DB) { const c = DB.codes.find(x => x.code === pid); if (!c) { $("setMsg").textContent = "Mã này không có trên máy chủ."; return; }
+    const t = DB.takes.find(x => x.code === pid && x.test === test); if (t && t.mode === "self" && !confirm(pid + " đã tự làm bài này qua link (ghi âm). Vẫn chấm trực tiếp? (nên chấm bản ghi âm ở tab Chấm bài nộp)")) return;
+    const p = {}; $("liveProf").querySelectorAll("[data-lp]").forEach(el => { const v = el.value.trim(); if (v !== "") p[el.dataset.lp] = /^\d+$/.test(v) && el.tagName === "INPUT" ? +v : v; });
+    if (Object.keys(p).length) await admin("pilot_admin_set", { p_code: pid, p_patch: { profile: Object.assign({ by: "teacher" }, p) } });
+    if (!t) await admin("pilot_admin_take", { p_code: pid, p_test: test, p_finish: false }); }
   const R = load(), old = R.find(r => r.pid === pid && r.test === test);
-  if (old && !confirm(pid + " đã có bài “" + TESTS[test] + "”. Làm lại sẽ GHI ĐÈ. Tiếp tục?")) return;
-  cur = { pid, test, exam, date: new Date().toISOString(), form: PILOT_TEST.forms[test], version: PILOT_TEST.version, scores: {}, said: {}, done: false };
+  if (old && !DB && !confirm(pid + " đã có bài “" + TESTS[test] + "” trên máy này. Làm lại sẽ GHI ĐÈ. Tiếp tục?")) return;
+  cur = { pid, test, exam, date: new Date().toISOString(), form: PILOT_TEST.forms[test], version: PILOT_TEST.version, scores: {}, said: {}, done: false, srv: !!DB };
   seq = buildSeq(test); k = 0; chunks = []; rec = null;
   if ($("recOn").checked) { try { const st = await navigator.mediaDevices.getUserMedia({ audio: true }); rec = new MediaRecorder(st); rec.ondataavailable = e => chunks.push(e.data); rec.start(); $("recInd").innerHTML = '<span class="rec"></span>Đang ghi âm'; }
     catch (e) { alert("Không bật được micro để ghi âm. Vẫn chấm bình thường."); $("recInd").textContent = ""; } } else $("recInd").textContent = "";
@@ -181,44 +391,112 @@ function show() {
 }
 document.querySelectorAll("#scoreBtns button").forEach(b => b.onclick = () => { const q = seq[k]; if (!q.id) return;
   cur.scores[q.id] = +b.dataset.s; if ($("said").value.trim()) cur.said[q.id] = $("said").value.trim();
-  document.querySelectorAll("#scoreBtns button").forEach(x => x.classList.toggle("on", x === b)); persist(); setTimeout(next, 260); });
+  document.querySelectorAll("#scoreBtns button").forEach(x => x.classList.toggle("on", x === b)); persist(q.id); setTimeout(next, 260); });
 $("said").oninput = () => { const q = seq[k]; if (q && q.id) cur.said[q.id] = $("said").value.trim(); };
 $("eye").onclick = () => { $("key").style.display = $("key").style.display === "block" ? "none" : "block"; };
 $("back").onclick = () => { if (k > 0) { k--; show(); } };
 $("next").onclick = () => { const q = seq[k]; if (q.id && cur.scores[q.id] == null && !confirm("Chưa chấm mục này. Bỏ qua (để trống)?")) return; next(); };
 function next() { if (k < seq.length - 1) { k++; show(); } else finish(); }
-function persist() { const R = load().filter(r => !(r.pid === cur.pid && r.test === cur.test)); R.push(cur); saveAll(R); }
+let unsent = [];
+async function persist(item) {   // luôn lưu trên máy (dự phòng); có máy chủ thì gửi ngay
+  const R = load().filter(r => !(r.pid === cur.pid && r.test === cur.test)); R.push(cur); saveAll(R);
+  if (!cur.srv || !item) return;
+  unsent.push({ code: cur.pid, test: cur.test, item, rater: cur.exam, score: cur.scores[item], said: cur.said[item] || "", mode: "live" });
+  const rows = unsent.splice(0); const r = await admin("pilot_admin_score", { p_rows: rows }); if (!r.ok || r.err) unsent.unshift(...rows);
+}
 function totals(r) { const t = { tgt: 0, ctl: 0, A: 0, B: 0, C: 0, n: 0, miss: 0 };
-  ALL.forEach(it => { const s = r.scores[it.id]; if (s == null) { t.miss++; return; } t.n++; if (it.kind === "target") { t.tgt += s; t[it.sec] += s; } else t.ctl += s; }); return t; }
-function finish() {
+  ALL.forEach(it => { const s = r.scores[it.id]; if (s == null) { t.miss++; return; } t.n++; if (it.kind === "target") { t.tgt += s; t[it.sec] += s; } else t.ctl += s; });
+  ["tgt", "ctl", "A", "B", "C"].forEach(x => t[x] = Math.round(t[x] * 100) / 100); return t; }
+async function finish() {
   cur.done = true; persist(); $("stage").classList.add("hide");
+  if (cur.srv) { await persist(null); if (unsent.length) { const rows = unsent.splice(0); const r = await admin("pilot_admin_score", { p_rows: rows }); if (!r.ok || r.err) unsent.unshift(...rows); }
+    await admin("pilot_admin_take", { p_code: cur.pid, p_test: cur.test, p_finish: true }); refresh(); }
   const t = totals(cur);
   $("done").innerHTML = `<h2>✅ Xong: ${esc(cur.pid)} · ${TESTS[cur.test]}</h2>
     <p>Mục tiêu: <b>${t.tgt}/36</b> (Từ vựng ${t.A}/20 · Câu nói ${t.B}/12 · Câu hỏi ${t.C}/4) · Đối chứng: <b>${t.ctl}/12</b>${t.miss ? ` · <span style="color:var(--bad)">${t.miss} mục để trống</span>` : ""}</p>
+    <p class="mut">${cur.srv ? (unsent.length ? `<span class="warn">⚠️ ${unsent.length} điểm chưa gửi được lên máy chủ – đã lưu trên máy này, gửi lại ở tab Kết quả.</span>` : "☁️ Đã lưu lên máy chủ.") : "💾 Lưu trên máy này (chưa kết nối máy chủ)."}</p>
     <div class="row"><button class="btn" id="again">Học sinh tiếp theo ▶</button><span id="audioDl"></span></div>`;
-  $("done").classList.remove("hide"); $("again").onclick = () => { $("done").classList.add("hide"); $("setup").classList.remove("hide"); $("pid").value = ""; $("pid").focus(); };
+  $("done").classList.remove("hide"); $("again").onclick = () => { $("done").classList.add("hide"); $("setup").classList.remove("hide"); $("pid").value = ""; $("liveProf").innerHTML = ""; profFor = null; $("pid").focus(); };
   if (rec) { const id = cur.pid + "_" + cur.test; rec.onstop = () => { const b = new Blob(chunks, { type: rec.mimeType || "audio/webm" }); const a = document.createElement("a"); a.className = "btn alt"; a.textContent = "⬇️ Tải file ghi âm";
       a.href = URL.createObjectURL(b); a.download = "EVtest_" + id + "." + ((rec.mimeType || "").includes("mp4") ? "m4a" : "webm"); $("audioDl").appendChild(a); a.click(); rec.stream.getTracks().forEach(t => t.stop()); }; rec.stop(); }
 }
 
-/* ---------- kết quả + xuất ---------- */
-function drawRes() {
-  const R = load().sort((a, b) => a.pid.localeCompare(b.pid) || a.test.localeCompare(b.test));
-  if (!R.length) { $("resTable").innerHTML = "Chưa có lượt nào."; return; }
-  $("resTable").innerHTML = `<table><tr><th>Mã</th><th>Lần</th><th>Mục tiêu /36</th><th>Đối chứng /12</th><th>Trống</th><th>Người chấm</th><th>Ngày</th><th></th></tr>${R.map((r, i) => { const t = totals(r);
-    return `<tr><td>${esc(r.pid)}</td><td><span class="pill">${TESTS[r.test]}</span></td><td><b>${t.tgt}</b></td><td>${t.ctl}</td><td>${t.miss || ""}</td><td>${esc(r.exam)}</td><td>${r.date.slice(0, 10)}</td><td><button class="btn alt" data-del="${i}" style="padding:4px 8px">✕</button></td></tr>`; }).join("")}</table>`;
-  $("resTable").querySelectorAll("[data-del]").forEach(b => b.onclick = () => { const r = R[+b.dataset.del]; if (!confirm("Xoá bài " + r.pid + " · " + TESTS[r.test] + "?")) return; saveAll(load().filter(x => !(x.pid === r.pid && x.test === r.test))); drawRes(); });
-}
-const cell = v => { v = v == null ? "" : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+/* ---------- KẾT QUẢ & DỮ LIỆU ---------- */
+const cell = v => { v = v == null ? "" : typeof v === "object" ? JSON.stringify(v) : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
 const csv = rows => { if (!rows.length) return ""; const H = []; rows.forEach(r => Object.keys(r).forEach(k => H.includes(k) || H.push(k))); return "﻿" + [H.join(",")].concat(rows.map(r => H.map(h => cell(r[h])).join(","))).join("\n"); };
 function dl(name, text) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 1000); }
-const longRows = R => R.flatMap(r => ALL.map(it => ({ participant: r.pid, test: r.test, examiner: r.exam, date: r.date, version: r.version || "", section: it.sec, item: it.id, kind: it.kind, answer: it.answer, score: r.scores[it.id] == null ? "" : r.scores[it.id], said: (r.said || {})[it.id] || "" })));
+const mean = a => a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length * 100) / 100 : "";
+function serverRecs() {   // điểm trên máy chủ → mỗi (mã, lần) 1 bản ghi; điểm mỗi mục = trung bình các người chấm
+  const M = {};
+  DB.scores.forEach(s => { const r = M[s.code + "|" + s.test] = M[s.code + "|" + s.test] || { pid: s.code, test: s.test, raters: new Set(), date: s.at, sc: {}, said: {} };
+    r.raters.add(s.rater); (r.sc[s.item] = r.sc[s.item] || []).push(s.score); if (s.said) r.said[s.item] = s.said; if (s.at < r.date) r.date = s.at; });
+  return Object.values(M).map(r => { const t = DB.takes.find(x => x.code === r.pid && x.test === r.test) || {};
+    return { pid: r.pid, test: r.test, exam: [...r.raters].sort().join("+"), date: t.started_at || r.date, mode: t.mode || "", version: PILOT_TEST.version, said: r.said, done: !!t.finished_at,
+      scores: Object.fromEntries(Object.entries(r.sc).map(([i, a]) => [i, mean(a)])) }; });
+}
+const recs = () => DB ? serverRecs() : load();
+const grpOf = id => { const c = DB && DB.codes.find(x => x.code === id); return c ? c.grp : ""; };
 function wideRows(R) { const P = {}; R.forEach(r => { const t = totals(r), o = P[r.pid] = P[r.pid] || { participant: r.pid };
-  o[r.test + "_target"] = t.tgt; o[r.test + "_control"] = t.ctl; o[r.test + "_vocab"] = t.A; o[r.test + "_phrase"] = t.B; o[r.test + "_question"] = t.C; o[r.test + "_blank"] = t.miss; });
-  return Object.values(P).map(o => Object.assign(o, { gain_target: o.post_target != null && o.pre_target != null ? o.post_target - o.pre_target : "", gain_control: o.post_control != null && o.pre_control != null ? o.post_control - o.pre_control : "" })); }
-$("expLong").onclick = () => dl("pilot_test_items.csv", csv(longRows(load())));
-$("expWide").onclick = () => dl("pilot_test_totals.csv", csv(wideRows(load())));
-$("wipe").onclick = () => { if (prompt("Gõ XOA để xoá hết kết quả trên máy này:") === "XOA") { saveAll([]); drawRes(); } };
+  o[r.test + "_target"] = t.tgt; o[r.test + "_control"] = t.ctl; o[r.test + "_vocab"] = t.A; o[r.test + "_phrase"] = t.B; o[r.test + "_question"] = t.C; o[r.test + "_blank"] = t.miss; o[r.test + "_mode"] = r.mode || "live"; });
+  return Object.values(P).map(o => Object.assign(o, { gain_target: o.post_target != null && o.pre_target != null ? Math.round((o.post_target - o.pre_target) * 100) / 100 : "", gain_control: o.post_control != null && o.pre_control != null ? Math.round((o.post_control - o.pre_control) * 100) / 100 : "" })); }
+let FILES = [];   // file JSON xuất từ game (dự phòng)
+function gameList() { const M = {}; FILES.forEach(d => M[d.id] = d); if (DB) DB.game.forEach(g => { if (g.data && g.data.id) M[g.code] = Object.assign({}, g.data, { id: g.code }); }); return Object.values(M); }
+function drawRes() {
+  $("localN").textContent = load().length + " lượt.";
+  $("srcNote").innerHTML = DB ? `Nguồn: <b>máy chủ</b> (${DB.codes.length} mã) ${FILES.length ? "+ " + FILES.length + " file JSON" : ""}.` : `<span class="warn">Chưa kết nối máy chủ</span> – chỉ dùng điểm trên máy này + file JSON.`;
+  const W = wideRows(recs()); if (!W.length) { $("stat").textContent = "Chưa có điểm nào."; $("irr").textContent = ""; return; }
+  const groups = [...new Set(W.map(o => grpOf(o.participant) || "–"))].sort();
+  const cellM = (g, f) => { const v = W.filter(o => (grpOf(o.participant) || "–") === g && o[f] != null && o[f] !== "").map(o => +o[f]); return v.length ? mean(v) + ` <span class="mut">(n=${v.length})</span>` : "—"; };
+  $("stat").innerHTML = `<div class="tbl"><table class="stat"><tr><th>Nhóm</th>${Object.keys(TESTS).map(t => `<th>${TESTS[t]}<br>mục tiêu /36</th><th>${TESTS[t]}<br>đối chứng /12</th>`).join("")}<th>Tăng<br>mục tiêu</th><th>Tăng<br>đối chứng</th></tr>
+    ${groups.map(g => `<tr><td><b>${esc(g)}</b></td>${Object.keys(TESTS).map(t => `<td>${cellM(g, t + "_target")}</td><td>${cellM(g, t + "_control")}</td>`).join("")}<td>${cellM(g, "gain_target")}</td><td>${cellM(g, "gain_control")}</td></tr>`).join("")}</table></div>
+    <p class="mut">Trung bình thô để theo dõi nhanh – phân tích chính thức làm trong SPSS / JASP / R (xem file Word, mục Thiết kế).</p>`;
+  if (!DB) { $("irr").textContent = "Cần máy chủ."; return; }
+  const by = {}; DB.scores.forEach(s => (by[s.code + "|" + s.test + "|" + s.item] = by[s.code + "|" + s.test + "|" + s.item] || []).push(s));
+  const pairs = Object.values(by).filter(a => a.length >= 2).map(a => { a.sort((x, y) => x.rater.localeCompare(y.rater)); return [a[0].score, a[1].score]; });
+  if (!pairs.length) { $("irr").textContent = "Chưa có mục nào được 2 người chấm."; return; }
+  const n = pairs.length, p1 = [0, 0, 0], p2 = [0, 0, 0]; let po = 0, pw = 0; pairs.forEach(([a, b]) => { p1[a]++; p2[b]++; if (a === b) po++; pw += 1 - (a - b) ** 2 / 4; });
+  let pe = 0, pew = 0; for (let i = 0; i < 3; i++) { pe += p1[i] / n * p2[i] / n; for (let j = 0; j < 3; j++) pew += p1[i] / n * p2[j] / n * (1 - (i - j) ** 2 / 4); }
+  const kap = pe < 1 ? (po / n - pe) / (1 - pe) : 1, kw = pew < 1 ? (pw / n - pew) / (1 - pew) : 1;
+  $("irr").innerHTML = `${n} mục được 2 người chấm · trùng khớp tuyệt đối <b>${Math.round(po / n * 100)}%</b> · Cohen's κ = <b>${kap.toFixed(2)}</b> · κ có trọng số bậc hai = <b>${kw.toFixed(2)}</b> <span class="mut">(≥ 0.61 là tốt, ≥ 0.81 rất tốt)</span>`;
+}
+$("expLong").onclick = () => {
+  if (!DB) return dl("test_scores.csv", csv(load().flatMap(r => ALL.map(it => ({ participant: r.pid, test: r.test, rater1: r.exam, score1: r.scores[it.id] == null ? "" : r.scores[it.id], section: it.sec, item: it.id, kind: it.kind, said: (r.said || {})[it.id] || "" })))));
+  const by = {}; DB.scores.forEach(s => (by[s.code + "|" + s.test + "|" + s.item] = by[s.code + "|" + s.test + "|" + s.item] || []).push(s));
+  dl("test_scores.csv", csv(Object.values(by).map(a => { a.sort((x, y) => x.rater.localeCompare(y.rater)); const s = a[0], it = ITEM[s.item] || {}, t = DB.takes.find(x => x.code === s.code && x.test === s.test) || {};
+    const o = { participant: s.code, group: grpOf(s.code), test: s.test, mode: t.mode || s.mode, section: it.sec || "", item: s.item, kind: it.kind || "", answer: it.answer || "", score_final: mean(a.map(x => x.score)) };
+    a.forEach((x, i) => { o["rater" + (i + 1)] = x.rater; o["score" + (i + 1)] = x.score; o["said" + (i + 1)] = x.said; }); return o; })));
+};
+$("mP").onclick = () => { const W = Object.fromEntries(wideRows(recs()).map(o => [o.participant, o])), G = gameList();
+  const ids = new Set(G.map(d => d.id).concat(Object.keys(W)).concat(DB ? DB.codes.map(c => c.code) : []));
+  dl("participants.csv", csv([...ids].sort().map(id => { const g = G.find(d => d.id === id), s = (g && g.summary) || {}, c = DB && DB.codes.find(x => x.code === id), p = (c && c.profile) || {};
+    return Object.assign({ participant: id, group: c ? c.grp : (g && g.group) || "", class_note: c ? c.note : "", age: p.age == null ? "" : p.age, gender: p.gender || "", grade: p.grade == null ? "" : p.grade, years_english: p.years == null ? "" : p.years, extra_class: p.extra || "", phone_games: p.games || "" },
+      W[id] || {}, Object.fromEntries(Object.entries(s).filter(([k]) => k !== "participant" && k !== "group").map(([k, v]) => ["game_" + k, v]))); }))); };
+$("mI").onclick = () => { const R = recs(), rows = [], G = gameList();
+  const ids = new Set(G.map(d => d.id).concat(R.map(r => r.pid)));
+  [...ids].sort().forEach(id => { const g = G.find(d => d.id === id), its = Object.fromEntries(((g && g.items) || []).map(i => [i.item, i]));
+    ALL.forEach(it => { const sc = t => { const r = R.find(x => x.pid === id && x.test === t); return r && r.scores[it.id] != null ? r.scores[it.id] : ""; };
+      const gi = its[it.id] || {}, pre = sc("pre"), post = sc("post");
+      rows.push({ participant: id, group: grpOf(id) || (g && g.group) || "", item: it.id, section: it.sec, kind: it.kind, pre, post, delayed: sc("delayed"), gain: pre !== "" && post !== "" ? Math.round((post - pre) * 100) / 100 : "",
+        lesson: gi.lesson || "", got_min: gi.got_min == null ? "" : gi.got_min, stars: gi.stars == null ? "" : gi.stars, cast_n: gi.cast_n == null ? "" : gi.cast_n, cast_good: gi.cast_good == null ? "" : gi.cast_good, cast_mean_acc: gi.cast_mean_acc == null ? "" : gi.cast_mean_acc }); }); });
+  dl("items_prepost.csv", csv(rows)); };
+$("mE").onclick = async () => {
+  if (DB && !DB.events) { $("mE").disabled = true; $("mE").textContent = "Đang tải…"; await refresh(true); $("mE").disabled = false; $("mE").textContent = "⬇️ game_events.csv"; }
+  const rows = []; gameList().forEach(d => { let sN = 0; (d.ev || []).forEach(e => { if (e.k === "session") sN = e.n; const { t, a, lv, k, ...o } = e;
+    rows.push({ participant: d.id, group: grpOf(d.id) || d.group || "", time: new Date(t).toISOString(), active_min: Math.round(a / 6) / 10, session: sN, level: lv, kind: k, task: o.task || "", target: o.target || "", card: o.card || o.id || "", heard: o.heard || "", acc: o.acc == null ? "" : o.acc, grade: o.grade || "", by: o.by || "", detail: JSON.stringify(o) }); }); });
+  dl("game_events.csv", csv(rows)); };
+$("evFiles").onchange = async e => {
+  const bad = [], M = {}; FILES.forEach(d => M[d.id] = d);
+  for (const f of e.target.files) { try { const d = JSON.parse(await f.text()); if (!d.id || !d.ev) throw 0; if (!M[d.id] || M[d.id].ev.length < d.ev.length) M[d.id] = d; } catch (x) { bad.push(f.name); } }
+  FILES = Object.values(M);
+  $("mergeOut").innerHTML = `Đã đọc ${FILES.length} học sinh từ file: ${FILES.map(d => esc(d.id)).join(", ")}${bad.length ? `<br><span class="warn">Không đọc được: ${bad.map(esc).join(", ")}</span>` : ""}`; drawRes();
+};
+$("expLocal").onclick = () => dl("pilot_test_items_local.csv", csv(load().flatMap(r => ALL.map(it => ({ participant: r.pid, test: r.test, examiner: r.exam, date: r.date, version: r.version || "", section: it.sec, item: it.id, kind: it.kind, answer: it.answer, score: r.scores[it.id] == null ? "" : r.scores[it.id], said: (r.said || {})[it.id] || "" })))));
+$("pushLocal").onclick = async () => { if (!DB) return alert("Kết nối máy chủ trước.");
+  const rows = load().flatMap(r => Object.entries(r.scores).map(([item, score]) => ({ code: r.pid, test: r.test, item, rater: r.exam || rater(), score, said: (r.said || {})[item] || "", mode: "live" })));
+  if (!rows.length) return alert("Máy này không có điểm nào.");
+  const tk = [...new Set(load().map(r => r.pid + "|" + r.test))]; for (const x of tk) { const [c, t] = x.split("|"); await admin("pilot_admin_take", { p_code: c, p_test: t, p_finish: true }); }
+  const r = await admin("pilot_admin_score", { p_rows: rows }); alert(r.ok && !r.err ? "Đã gửi " + r.val.saved + " điểm." : r.msg); await refresh(); drawRes(); };
+$("wipe").onclick = () => { if (prompt("Gõ XOA để xoá hết điểm lưu trên máy này (điểm trên máy chủ không bị xoá):") === "XOA") { saveAll([]); drawRes(); } };
 function parseCsv(t) { t = t.replace(/^﻿/, ""); const rows = []; let r = [], f = "", q = false;
   for (let i = 0; i < t.length; i++) { const c = t[i]; if (q) { if (c === '"' && t[i + 1] === '"') { f += '"'; i++; } else if (c === '"') q = false; else f += c; }
     else if (c === '"') q = true; else if (c === ",") { r.push(f); f = ""; } else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; r.push(f); rows.push(r); r = []; f = ""; } else f += c; }
@@ -229,32 +507,8 @@ $("impLong").onchange = async e => { const f = e.target.files[0]; if (!f) return
     if (x.score !== "") r.scores[x.item] = +x.score; if (x.said) r.said[x.item] = x.said; });
   saveAll(R); drawRes(); alert("Đã nhập " + rows.length + " dòng (" + n + " lượt mới)."); e.target.value = ""; };
 
-/* ---------- gộp dữ liệu game ---------- */
-let GAME = [];
-$("evFiles").onchange = async e => {
-  GAME = []; const bad = [];
-  for (const f of e.target.files) { try { const d = JSON.parse(await f.text()); if (!d.id || !d.ev) throw 0; GAME.push(d); } catch (x) { bad.push(f.name); } }
-  const ids = {}; GAME = GAME.filter(d => { const prev = ids[d.id]; if (prev && prev.ev.length >= d.ev.length) return false; ids[d.id] = d; return true; });   // cùng 1 mã: giữ file mới / đầy đủ hơn
-  GAME = Object.values(ids);
-  const R = load(), tested = new Set(R.map(r => r.pid));
-  $("mergeOut").innerHTML = `Đọc được <b>${GAME.length}</b> học sinh: ${GAME.map(d => esc(d.id)).join(", ")}${bad.length ? `<br><span style="color:var(--bad)">Không đọc được: ${bad.map(esc).join(", ")}</span>` : ""}
-    <br>Có điểm kiểm tra trên máy này: ${GAME.filter(d => tested.has(d.id)).length}/${GAME.length} học sinh.`;
-  ["mP", "mI", "mE"].forEach(id => $(id).disabled = !GAME.length);
-};
-$("mP").onclick = () => { const W = Object.fromEntries(wideRows(load()).map(o => [o.participant, o]));
-  const ids = new Set(GAME.map(d => d.id).concat(Object.keys(W)));
-  dl("participants.csv", csv([...ids].sort().map(id => { const g = GAME.find(d => d.id === id), s = (g && g.summary) || {}; return Object.assign({ participant: id }, W[id] || {}, Object.fromEntries(Object.entries(s).filter(([k]) => k !== "participant").map(([k, v]) => ["game_" + k, v]))); }))); };
-$("mI").onclick = () => { const R = load(), rows = [];
-  const ids = new Set(GAME.map(d => d.id).concat(R.map(r => r.pid)));
-  [...ids].sort().forEach(id => { const g = GAME.find(d => d.id === id), its = Object.fromEntries(((g && g.items) || []).map(i => [i.item, i]));
-    ALL.forEach(it => { const sc = t => { const r = R.find(x => x.pid === id && x.test === t); return r && r.scores[it.id] != null ? r.scores[it.id] : ""; };
-      const gi = its[it.id] || {}, pre = sc("pre"), post = sc("post");
-      rows.push({ participant: id, item: it.id, section: it.sec, kind: it.kind, pre, post, delayed: sc("delayed"), gain: pre !== "" && post !== "" ? post - pre : "",
-        lesson: gi.lesson || "", got_min: gi.got_min == null ? "" : gi.got_min, stars: gi.stars == null ? "" : gi.stars, cast_n: gi.cast_n == null ? "" : gi.cast_n, cast_good: gi.cast_good == null ? "" : gi.cast_good, cast_mean_acc: gi.cast_mean_acc == null ? "" : gi.cast_mean_acc }); }); });
-  dl("items_prepost.csv", csv(rows)); };
-$("mE").onclick = () => { const rows = []; GAME.forEach(d => { let sN = 0; d.ev.forEach(e => { if (e.k === "session") sN = e.n; const { t, a, lv, k, ...o } = e;
-    rows.push({ participant: d.id, time: new Date(t).toISOString(), active_min: Math.round(a / 6) / 10, session: sN, level: lv, kind: k, task: o.task || "", target: o.target || "", card: o.card || o.id || "", heard: o.heard || "", acc: o.acc == null ? "" : o.acc, grade: o.grade || "", by: o.by || "", detail: JSON.stringify(o) }); }); });
-  dl("game_events.csv", csv(rows)); };
+/* khởi động */
+(async () => { if (KP && await refresh()) drawRoster(); else tab(KP ? "roster" : "help"); })();
 </script>
 </body>
 </html>

@@ -7,6 +7,8 @@
      trên máy (vẫn chặn người không có mã, nhưng chưa chặn được việc 1 mã dùng trên 2 máy).
    - Trong code chỉ có mã BĂM (SHA-256), không có mã gốc. Thêm người: thêm mã băm vào INVITE_HASHES + 1 dòng insert trong SQL.
    - Mở khoá 1 mã (bé đổi máy / xoá dữ liệu trình duyệt): chạy câu "update invites set device = null where note = '...';" trong Supabase.
+   - PILOT NGHIÊN CỨU: ô này nhận luôn MÃ HỌC SINH dạng VG-XXXX-XXXX (giáo viên tạo ở docs/pilot/test.html, kiểm trên máy chủ bằng
+     pilot_login – docs/setup/pilot.sql). Mã đúng → vào game ở chế độ pilot, tiến độ lưu theo mã (parts/ui/pilot.js). Mã học sinh không khoá theo máy.
    - Tắt hẳn cổng mã mời (khi mở công khai): INVITE_ON = false. Kiểm thử tự động (QA): localStorage.ev_qa = "1". */
 const INVITE_ON = true;
 const INVITE_HASHES = { "21bb0956ba5adbe5b9a5ff017c28ff06fb347e9bde80d7864c5e77a4879fdde5": "Hoc sinh 1", "80b62c4eb31d03fdd2ed55c155e6f679a9b0300b13d45664afeae97aa466162d": "Hoc sinh 2", "9397753d8749ce49fde7e83137fa8bbd22a4153bf7d4029e76b888b00118f7f9": "Chu du an", "e6d63c8c41ec94e1b46e0b6b589af285cfa42ccbe0061a2aeaf0390e329e1ed0": "Hoc sinh 3", "dd289c91f6ccd068bb89b1e6a16c359bb074b13a6c40d3000cee1e96ce5c2135": "Hoc sinh 4", "11693daa41f9685ab4bce38fe259baa9da89b8790ac19f1f75c2778e1bbec026": "Hoc sinh 5", "c2e5320d71396ef36e94bee141c235cfd700d198a489f2d19e0308743c1137e0": "Hoc sinh 6", "14f585aa69dd38f1d1d5816056cc242180a74d5829dc3f81deb3635a28f2546f": "Hoc sinh 7", "ed81bea1651de38cdc9948e1a1eba2b37cf0704be9090e306fe4c8c1873dca97": "Hoc sinh 8", "f8f2031c096289540fb96c2f7c5a4194f304f433692039574497746bf8def110": "Hoc sinh 9", "b4bae713ac01354a2799b24c22c890e4d2e5a32517b1d381c26b81c74a1748da": "Hoc sinh 10" };
@@ -17,6 +19,7 @@ window.EV_LOCKED = false;
   const get = k => { try { return ls.getItem(k); } catch (e) { return null; } }, set = (k, v) => { try { ls.setItem(k, v); } catch (e) {} };
   if (get("ev_qa") === "1") return;
   if (INVITE_HASHES[get("ev_invite")]) return;   // máy này đã được cấp mã
+  if (get("ev_pcode")) return;                   // đã đăng nhập bằng mã học sinh pilot (máy chủ kiểm lại trong pilot.js)
   window.EV_LOCKED = true;
   const OWNER = "Chu du an";   // mã của chủ dự án: không khoá máy (thử trên nhiều máy)
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}   // xin trình duyệt đừng tự xoá dữ liệu game
@@ -50,6 +53,9 @@ window.EV_LOCKED = false;
       const code = inp.value.trim().toUpperCase().replace(/\s+/g, ""); if (!code) return;
       go.disabled = true; msg.style.color = "var(--ev-mut)"; msg.textContent = "Checking…";
       const h = await sha(code); if (!dev) dev = "fp-" + (await sha(fingerprint())).slice(0, 32);
+      if (!INVITE_HASHES[h] && /^VG-/.test(code) && typeof PILOT !== "undefined") {   // mã học sinh pilot
+        const r = await PILOT.login(code); if (r.ok) { msg.textContent = "OK ✓"; location.reload(); return; }
+        go.disabled = false; msg.style.color = "var(--ev-bad)"; msg.textContent = PILOT.why(r); return; }
       if (!INVITE_HASHES[h]) { go.disabled = false; msg.style.color = "var(--ev-bad)"; msg.innerHTML = "This code is not right. / Mã chưa đúng, em kiểm tra lại nhé."; return; }
       const r = INVITE_HASHES[h] === OWNER ? "ok" : await claim(h);
       if (r === "taken" || r === "unknown") { go.disabled = false; msg.style.color = "var(--ev-bad)"; msg.innerHTML = "This code is already used on another device. / Mã này đã dùng trên máy khác. Em nhờ thầy/cô hỗ trợ nhé."; return; }

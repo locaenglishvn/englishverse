@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EnglishVerse – Bài kiểm tra nói</title>
+<style>
+/* TRANG HỌC SINH TỰ LÀM BÀI KIỂM TRA NÓI (pilot Voice Guard). Link giáo viên gửi: …/docs/pilot/lam-bai.html?t=pre | post | delayed
+   Học sinh nhập MÃ HỌC SINH → (bài đầu) điền tuổi, giới tính… → thử micro → 24 câu, mỗi câu bấm nói, ghi âm tự gửi lên máy chủ.
+   Mất mạng / tắt máy giữa chừng: mở lại link, nhập mã → làm tiếp câu còn lại. Giáo viên nghe và chấm ở test.html (tab Chấm bài nộp). */
+:root{--bg:#0b1024;--card:#161d3a;--ink:#f1f3ff;--mut:#a5acc8;--pri:#0ca678;--bad:#ff6b6b;--gold:#ffd43b;--line:#2b355f}
+*{box-sizing:border-box} html,body{margin:0;height:100%}
+body{font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(ellipse at 50% 0%,#24305c,var(--bg) 70%);color:var(--ink);-webkit-text-size-adjust:100%}
+main{max-width:560px;margin:0 auto;padding:14px 14px 30px;min-height:100%;display:flex;flex-direction:column}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+h1{font-size:21px;margin:4px 0 10px} h2{font-size:18px;margin:0 0 8px}
+p{margin:6px 0} .mut{color:var(--mut);font-size:14px}
+input,select{width:100%;font:700 20px system-ui;padding:11px;border-radius:10px;border:2px solid var(--line);background:#0b1024;color:#fff}
+input.code{text-align:center;letter-spacing:.08em;text-transform:uppercase;border-color:var(--gold)}
+label{display:block;font-weight:600;font-size:15px;margin:12px 0 5px}
+.btn{display:inline-block;border:0;border-radius:12px;padding:13px 18px;font:700 17px system-ui;background:var(--pri);color:#fff;cursor:pointer;width:100%;margin-top:12px}
+.btn.alt{background:#2b355f} .btn:disabled{opacity:.45}
+.row{display:flex;gap:8px} .row .btn{flex:1}
+.opts{display:flex;flex-wrap:wrap;gap:6px} .opts button{flex:1 1 40%;border:2px solid var(--line);background:#0b1024;color:#fff;border-radius:10px;padding:10px;font:600 15px system-ui}
+.opts button.on{border-color:var(--pri);background:#0d3b30}
+.msg{min-height:22px;color:var(--bad);font-size:14px;margin-top:8px}
+.top{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.bar{height:6px;background:#2b355f;border-radius:3px;margin:6px 0 12px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri);transition:width .3s}
+.show{text-align:center;padding:4px 0 10px}
+.show img{width:min(70vw,280px);height:min(70vw,280px);object-fit:contain;background:#fff;border-radius:16px}
+.show .emo{font-size:72px;line-height:1.1} .show .sit{font-size:20px;font-weight:600;margin-top:8px;line-height:1.4}
+.ask{font-size:15px;color:var(--gold);text-align:center;margin:4px 0 8px}
+.mic{display:block;margin:10px auto 4px;width:120px;height:120px;border-radius:50%;border:0;font-size:46px;background:linear-gradient(180deg,#20c997,#087f5b);color:#fff;box-shadow:0 6px 0 #05513c}
+.mic.rec{background:linear-gradient(180deg,#ff8787,#c92a2a);box-shadow:0 6px 0 #7a1414;animation:pu 1s infinite} @keyframes pu{50%{transform:scale(.94)}}
+.hint{text-align:center;font-size:14px;color:var(--mut);min-height:20px}
+.model{background:#0d3b30;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:15px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>🎖️ EnglishVerse · Bài kiểm tra nói</h1>
+  <div id="view"></div>
+</main>
+<script src="items.js"></script>
+<script src="api.js"></script>
+<script>
+const $ = id => document.getElementById(id), V = $("view");
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const Q = new URLSearchParams(location.search);
+let TEST = PILOT_TESTS[Q.get("t")] ? Q.get("t") : "", CODE = "", DONE = new Set(), seq = [], k = 0, stream = null, mime = "", queue = [], sending = false, failed = 0;
+const MAXS = 12;   // giây tối đa mỗi câu
+const STU = { A: "Nhìn hình. Đồ vật này tiếng Anh là gì? Bấm 🎙 rồi NÓI tên của nó.", B: "Đọc tình huống. Em sẽ NÓI câu gì bằng tiếng Anh? Bấm 🎙 rồi nói.", C: "Đọc tình huống. Em sẽ HỎI thế nào bằng tiếng Anh? Bấm 🎙 rồi hỏi." };
+const EX = { A: { emo: "🍎", text: "", model: "It's an apple. / An apple." },
+  B: { emo: "🚪", text: "Em muốn bạn mở cửa giúp. Em nói gì bằng tiếng Anh?", model: "Open the door, please." },
+  C: { emo: "🙋", text: "Em gặp một bạn mới và muốn biết tên bạn. Em hỏi thế nào?", model: "What's your name?" } };
+const ALL = PILOT_TEST.sections.flatMap(s => s.items.map(it => Object.assign({ sec: s.id }, it))), ITEM = Object.fromEntries(ALL.map(i => [i.id, i]));
+const sayEn = t => { try { const u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; u.rate = 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} };
+
+/* ---------- 1. nhập mã ---------- */
+function start() {
+  V.innerHTML = `<div class="card"><h2>Nhập mã học sinh</h2><p class="mut">Mã thầy/cô phát (giống mã vào game). <b>Không nhập tên thật.</b></p>
+    <input class="code" id="code" maxlength="20" placeholder="VG-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    ${TEST ? `<p class="mut" style="margin-top:10px">Bài: <b>${PILOT_TESTS[TEST]}</b></p>` : `<label>Bài kiểm tra</label><select id="test">${Object.entries(PILOT_TESTS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select>`}
+    <button class="btn" id="go">Bắt đầu ▶</button><div class="msg" id="msg"></div></div>
+    <div class="card mut">Cần: chỗ yên tĩnh, tai nghe có micro (nếu có), mạng wifi / 4G. Khoảng 6–8 phút. Làm một mình, không tra từ điển, không hỏi bạn – không biết thì bấm “Em không biết” để sang câu sau.</div>`;
+  $("code").value = localStorage.getItem("evpt_code") || "";
+  $("go").onclick = async () => {
+    const c = $("code").value.trim().toUpperCase().replace(/\s+/g, ""); if (!c) return;
+    if (!TEST) TEST = $("test").value;
+    $("go").disabled = true; $("msg").textContent = "Đang kiểm tra…";
+    const r = await pilotRpc("pilot_take", { p_code: c, p_test: TEST, p_ua: navigator.userAgent.slice(0, 200) });
+    $("go").disabled = false;
+    if (!r.ok) { $("msg").textContent = r.msg; return; }
+    if (!r.val) { $("msg").textContent = "Mã chưa đúng, em kiểm tra lại nhé."; return; }
+    if (r.val.mode !== "self") { $("msg").textContent = "Bài này thầy/cô đã chấm trực tiếp với em rồi."; return; }
+    if (r.val.finished) { V.innerHTML = `<div class="card"><h2>✅ Em đã nộp bài này rồi</h2><p>Cảm ơn em! Nếu cần làm lại, em báo thầy/cô nhé.</p></div>`; return; }
+    CODE = r.val.code; localStorage.setItem("evpt_code", CODE); DONE = new Set(r.val.done || []);
+    r.val.profile ? micCheck() : profile();
+  };
+}
+/* ---------- 2. hồ sơ: tuổi, giới tính… ---------- */
+function profile() {
+  const v = {};
+  V.innerHTML = `<div class="card"><h2>Vài thông tin về em</h2><p class="mut">Chỉ dùng cho nghiên cứu, không có tên em.</p>${PILOT_PROFILE.map(f => `<label>${esc(f.label)}</label>` +
+    (f.type === "num" ? `<input type="number" inputmode="numeric" data-k="${f.k}" min="${f.min}" max="${f.max}">` : `<div class="opts" data-k="${f.k}">${f.opts.map(([x, t]) => `<button data-v="${x}">${esc(t)}</button>`).join("")}</div>`)).join("")}
+    <button class="btn" id="ok">Tiếp ▶</button><div class="msg" id="msg"></div></div>`;
+  V.querySelectorAll(".opts").forEach(o => o.querySelectorAll("button").forEach(b => b.onclick = () => { v[o.dataset.k] = b.dataset.v; o.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); }));
+  $("ok").onclick = async () => {
+    for (const f of PILOT_PROFILE) {
+      if (f.type === "num") { const x = V.querySelector(`input[data-k="${f.k}"]`).value; if (x === "" || +x < f.min || +x > f.max) { $("msg").textContent = "Em điền: " + f.label; return; } v[f.k] = +x; }
+      else if (!v[f.k]) { $("msg").textContent = "Em chọn: " + f.label; return; }
+    }
+    v.at = new Date().toISOString(); $("ok").disabled = true;
+    const r = await pilotRpc("pilot_profile", { p_code: CODE, p_profile: v }); $("ok").disabled = false;
+    if (!r.ok) { $("msg").textContent = r.msg; return; } micCheck();
+  };
+}
+/* ---------- 3. thử micro ---------- */
+async function getMic() {
+  if (stream) return true;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); } catch (e) { return false; }
+  mime = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"].find(m => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || "";
+  return true;
+}
+function micCheck() {
+  V.innerHTML = `<div class="card"><h2>🎙 Thử micro</h2><p>Bấm nút xanh, nói <b>“One, two, three”</b>, rồi bấm lại để dừng. Sau đó nghe lại xem có rõ không.</p>
+    <button class="mic" id="mic">🎙</button><div class="hint" id="hint">Bấm để nói</div><audio id="play" controls class="hide" style="width:100%;margin-top:8px"></audio>
+    <div class="row hide" id="yn"><button class="btn alt" id="again">🔁 Thử lại</button><button class="btn" id="ok">Nghe rõ ✓</button></div><div class="msg" id="msg"></div></div>`;
+  recBtn($("mic"), $("hint"), blob => { $("play").src = URL.createObjectURL(blob); $("play").classList.remove("hide"); $("yn").classList.remove("hide"); }, () => { $("msg").textContent = "Không mở được micro. Em cho phép trình duyệt dùng micro (biểu tượng 🔒 / ⓘ cạnh địa chỉ web) rồi tải lại trang."; });
+  $("again").onclick = micCheck; $("ok").onclick = () => { seq = buildSeq(); k = 0; while (k < seq.length && seq[k].id && DONE.has(seq[k].id)) k++; show(); };
+}
+/* nút ghi âm: bấm bắt đầu, bấm lại (hoặc hết 12 giây) thì dừng */
+function recBtn(btn, hint, onDone, onFail) {
+  let rec = null, chunks = [], timer = null, t0 = 0;
+  btn.onclick = async () => {
+    if (rec) { rec.stop(); return; }
+    if (!(await getMic()) || !window.MediaRecorder) { onFail && onFail(); return; }
+    chunks = []; rec = new MediaRecorder(stream, mime ? { mimeType: mime, audioBitsPerSecond: 32000 } : undefined);
+    rec.ondataavailable = e => e.data && e.data.size && chunks.push(e.data);
+    rec.onstop = () => { clearInterval(timer); btn.classList.remove("rec"); btn.textContent = "🎙"; hint.textContent = "Bấm để nói"; const b = new Blob(chunks, { type: rec.mimeType || mime || "audio/webm" }); rec = null; onDone(b); };
+    rec.start(); t0 = Date.now(); btn.classList.add("rec"); btn.textContent = "⏹";
+    hint.textContent = "Đang nghe… bấm lại khi nói xong";
+    timer = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); hint.textContent = "Đang nghe… " + (MAXS - s) + " giây · bấm lại khi nói xong"; if (s >= MAXS && rec) rec.stop(); }, 250);
+  };
+}
+/* ---------- 4. làm bài ---------- */
+function buildSeq() { const f = PILOT_TEST.forms[TEST] || 1, out = []; PILOT_TEST.sections.forEach(s => { const its = pilotOrder(s, f); if (its.some(it => !DONE.has(it.id))) out.push({ example: s.id }); its.forEach(it => out.push({ id: it.id })); }); return out; }
+function show() {
+  if (k >= seq.length) return finish();
+  const q = seq[k], n = seq.filter(x => x.id).length, d = seq.slice(0, k).filter(x => x.id).length;
+  const head = `<div class="top"><span>${q.example ? "Phần " + q.example + " · câu mẫu" : "Câu " + (d + 1) + " / " + n}</span><span>${esc(CODE)}</span></div><div class="bar"><i style="width:${d / n * 100}%"></i></div>`;
+  if (q.example) { const E = EX[q.example];
+    V.innerHTML = `<div class="card">${head}<p><b>Phần ${q.example}.</b> ${esc(STU[q.example])}</p><div class="show"><div class="emo">${E.emo}</div>${E.text ? `<div class="sit">${esc(E.text)}</div>` : ""}</div>
+      ${q.example === "A" ? `<div class="ask">🔊 “What is this?”</div>` : ""}<div class="model">Câu mẫu (không tính điểm) – em có thể nói: <b>${esc(E.model)}</b></div>
+      <p class="mut">Câu mẫu không ghi âm. Bấm Bắt đầu khi em sẵn sàng.</p><button class="btn" id="nx">Bắt đầu phần ${q.example} ▶</button></div>`;
+    if (q.example === "A") sayEn("What is this?");
+    $("nx").onclick = () => { k++; show(); }; return; }
+  const it = ITEM[q.id]; let blob = null, tries = 0;
+  V.innerHTML = `<div class="card">${head}<div class="show">${it.sec === "A" ? `<img src="${pilotPhoto(it)}" alt="">` : `<div class="emo">${it.pic || ""}</div><div class="sit">${esc(it.prompt)}</div>`}</div>
+    <div class="ask">${it.sec === "A" ? "🔊 “What is this?”" : it.sec === "B" ? "Em NÓI gì bằng tiếng Anh?" : "Em HỎI thế nào bằng tiếng Anh?"}</div>
+    <button class="mic" id="mic">🎙</button><div class="hint" id="hint">Bấm để nói</div>
+    <audio id="play" controls class="hide" style="width:100%;margin-top:6px"></audio>
+    <div class="row hide" id="after"><button class="btn alt" id="redo">🔁 Nói lại</button><button class="btn" id="send">Gửi ▶</button></div>
+    <button class="btn alt" id="skip">Em không biết ▶</button><div class="msg" id="msg"></div></div>`;
+  if (it.sec === "A") sayEn("What is this?");
+  recBtn($("mic"), $("hint"), b => { blob = b; tries++; $("play").src = URL.createObjectURL(b); $("play").classList.remove("hide"); $("after").classList.remove("hide"); $("mic").classList.add("hide"); $("hint").classList.add("hide"); $("skip").classList.add("hide");
+    if (tries >= 2) $("redo").classList.add("hide"); }, () => { $("msg").textContent = "Không mở được micro – em cho phép dùng micro rồi tải lại trang (bài đã nộp vẫn giữ)."; });
+  $("redo").onclick = () => { $("after").classList.add("hide"); $("play").classList.add("hide"); $("mic").classList.remove("hide"); $("hint").classList.remove("hide"); $("mic").click(); };
+  $("send").onclick = () => { send(q.id, blob); k++; show(); };
+  $("skip").onclick = () => { send(q.id, null); k++; show(); };
+}
+/* gửi nền: không bắt học sinh chờ mạng; lỗi thì thử lại */
+const b64 = blob => new Promise(res => { const f = new FileReader(); f.onload = () => res(String(f.result).split(",")[1] || ""); f.onerror = () => res(""); f.readAsDataURL(blob); });
+function send(item, blob) { queue.push({ item, blob, n: 0 }); pump(); }
+async function pump() {
+  if (sending) return; sending = true;
+  while (queue.length) {
+    const j = queue[0], audio = j.blob ? await b64(j.blob) : "";
+    const r = await pilotRpc("pilot_answer", { p_code: CODE, p_test: TEST, p_item: j.item, p_mime: j.blob ? (j.blob.type || mime) : "none", p_audio: audio });
+    if (r.ok && (r.val === "ok" || r.val === "closed")) { queue.shift(); DONE.add(j.item); continue; }
+    if (++j.n >= 4) { failed++; queue.push(queue.shift()); if (failed > 30) break; }
+    await new Promise(res => setTimeout(res, 2500));
+  }
+  sending = false; if (k >= seq.length) finish();
+}
+async function finish() {
+  if (queue.length) { V.innerHTML = `<div class="card"><h2>⏳ Đang gửi bài…</h2><p>Còn ${queue.length} câu đang gửi. Em giữ trang này mở và có mạng nhé.</p><button class="btn alt" id="retry">Gửi lại</button></div>`;
+    $("retry").onclick = () => { failed = 0; pump(); }; return; }
+  const missing = ALL.filter(i => !DONE.has(i.id));
+  if (missing.length) { DONE = new Set(); const r = await pilotRpc("pilot_take", { p_code: CODE, p_test: TEST, p_ua: navigator.userAgent.slice(0, 200) }); if (r.ok && r.val) DONE = new Set(r.val.done);
+    if (ALL.some(i => !DONE.has(i.id))) { seq = buildSeq(); k = 0; while (k < seq.length && (seq[k].example || DONE.has(seq[k].id))) k++; if (k < seq.length) return show(); } }
+  await pilotRpc("pilot_finish", { p_code: CODE, p_test: TEST });
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  V.innerHTML = `<div class="card" style="text-align:center"><div style="font-size:56px">🎉</div><h2>Xong rồi! Cảm ơn em.</h2><p>Bài đã gửi cho thầy/cô. Em có thể đóng trang này.</p></div>`;
+}
+start();
+</script>
+</body>
+</html>

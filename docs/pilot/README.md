@@ -2,11 +2,14 @@
 
 | File | Dùng để |
 |---|---|
-| `Bo-kit-pilot-Voice-Guard.docx` | Hướng dẫn trọn bộ (Word): thiết kế, 18 + 6 mục, lịch 2 buổi, đề in, đáp án, phiếu chấm giấy, mô tả dữ liệu, mẫu phiếu đồng ý, hạn chế |
-| `test.html` | Trang chấm bài nói 1:1 trên máy tính bảng / điện thoại (Trước / Sau / Trì hoãn), ghi âm tuỳ chọn, xuất CSV, **gộp file game** |
-| `items.js` | Nội dung bài kiểm tra (nguồn chung cho test.html và file Word) |
+| `../setup/pilot.sql` | **Cài máy chủ 1 lần** (Supabase → SQL Editor → dán → đổi mật khẩu giáo viên ở dòng cuối → Run). Gom tiến độ game, dữ liệu, ghi âm bài kiểm tra, điểm, hồ sơ HS về 1 chỗ |
+| `test.html` | **Trang giáo viên**: tạo mã học sinh (nhóm G chơi / C đối chứng chờ), in phiếu mã, mở game cho nhóm C, chấm bài nộp (nghe ghi âm, chấm mù), chấm trực tiếp 1:1, độ tin cậy 2 người chấm, tải CSV |
+| `lam-bai.html?t=pre` | **Trang học sinh tự làm bài nói** (`t=post`, `t=delayed`): nhập mã → tuổi / giới tính… → thử micro → 24 câu ghi âm, tự gửi lên máy chủ, mất mạng làm tiếp được |
+| `Bo-kit-pilot-Voice-Guard.docx` | Hướng dẫn trọn bộ (Word): thiết kế 2 nhóm, 18 + 6 mục, lịch, đề in, đáp án, phiếu chấm giấy, mô tả dữ liệu, mẫu phiếu đồng ý, hạn chế |
+| `items.js` | Nội dung bài kiểm tra (nguồn chung cho 2 trang + file Word) |
+| `api.js` | Kết nối máy chủ + câu hỏi hồ sơ (tuổi, giới tính, lớp…) |
 
-Game ở chế độ pilot: `index.html?pilot=1` (tuỳ chọn `&xp=1.5`). Nội dung nhiệm vụ: `voiceguard.js` · code: `parts/quests/voiceguard.js` · ghi nhận/xuất: `parts/ui/pilot.js`.
+Game: học sinh nhập **mã học sinh** (VG-XXXX-XXXX) vào ô mã mời → chế độ pilot, tiến độ lưu theo mã trên máy chủ (đổi máy / thoát trình duyệt vẫn chơi tiếp). Code: `parts/ui/pilot.js` (+ 1 nhánh trong `parts/ui/invite.js`). Chưa cài máy chủ thì `index.html?pilot=1` chạy kiểu cũ (dữ liệu trên máy, xuất bằng nút 🧪).
 
 **Đổi thẻ trong `voiceguard.js` thì phải sửa `items.js` cho khớp**, rồi dựng lại file Word:
 ```

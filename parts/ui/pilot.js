@@ -1,17 +1,87 @@
-/* EnglishVerse – CHẾ ĐỘ PILOT NGHIÊN CỨU (ghi nhận + xuất dữ liệu). Chỉ chạy khi mở game bằng đường link có ?pilot
-   (vd. https://…/index.html?pilot=1, tuỳ chọn &xp=1.5 để tăng tốc lên cấp cho buổi ngắn). Người chơi thường KHÔNG bị ghi gì.
-   - Không thu tên thật: chỉ MÃ NGƯỜI THAM GIA (vd. HS07) do người nghiên cứu phát.
-   - Dữ liệu chỉ nằm trên máy (localStorage "ev_pilot") cho tới khi người nghiên cứu bấm Xuất. Không gửi lên mạng.
-   - Ghi: mỗi lần nói khi đánh quái (đề, câu đích, máy nghe được gì, Perfect/Good/Weak/Miss), hội thoại NPC (nói hay bấm),
+/* EnglishVerse – CHẾ ĐỘ PILOT NGHIÊN CỨU (ghi nhận + lưu tập trung). Người chơi thường KHÔNG bị ghi gì.
+   BẬT: học sinh nhập MÃ HỌC SINH (vd. VG-K7M2-Q9XP, giáo viên tạo ở docs/pilot/test.html) vào ô mã mời khi mở game,
+   hoặc mở link …/index.html?pilot=1 rồi nhập mã. Mã vừa là "chìa khoá" vào game, vừa là mã người tham gia trong dữ liệu.
+   - MÁY CHỦ (Supabase, cài bằng docs/setup/pilot.sql): tiến độ game + dữ liệu tự gửi lên mỗi ~30 giây và khi thoát.
+     Thoát trình duyệt / xoá dữ liệu / đổi máy: nhập lại mã là chơi tiếp đúng chỗ cũ. Không cần xuất file.
+     Nhóm đối chứng (C) chưa được mở game thì nhập mã sẽ thấy thông báo chờ.
+   - Chưa cài máy chủ: chạy kiểu cũ – dữ liệu nằm trên máy, xuất bằng nút 🧪.
+   - Không thu tên thật. Ghi: mỗi lần nói khi đánh quái (đề, câu đích, máy nghe được gì, Perfect/Good/Weak/Miss), hội thoại NPC (nói hay bấm),
      từng bước nhiệm vụ Voice Guard, thẻ nhận được, mỗi lần thẻ lên ⭐, lên cấp; thời gian chơi THẬT (chỉ tính khi màn hình mở và có thao tác trong 60 giây).
-   - Xuất: JSON đầy đủ + 3 file CSV (sự kiện · tổng hợp 1 dòng · từng mục học). Gộp nhiều người: docs/pilot/test.html (thẻ "Gộp dữ liệu game").
-   API: PILOT.on() · PILOT.log(kind, obj) · PILOT.cast(task, alts, acc, err) · PILOT.xpMul() · PILOT.open() */
+   API: PILOT.on() · PILOT.log(kind, obj) · PILOT.cast(task, alts, acc, err) · PILOT.xpMul() · PILOT.open() · PILOT.login(code) · PILOT.why(r) */
 const PILOT = (function () {
-  const KEY = "ev_pilot", VER = 1, IDLE = 60, BEAT = 5, GAP = 30 * 60;
+  const KEY = "ev_pilot", VER = 1, IDLE = 60, BEAT = 5, GAP = 30 * 60, SYNC = 30;
+  const SKIP = ["ev_pilot", "ev_pcode", "ev_psync", "ev_invite", "ev_qa", "ev_vgtest"];   // khoá KHÔNG đưa vào bản lưu game
   let P = null; try { P = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
   const q = new URLSearchParams(location.search);
   if (!P && q.has("pilot")) P = { v: VER, id: "", group: q.get("group") || "", created: Date.now(), cfg: { xp: Math.max(0.5, Math.min(3, +q.get("xp") || 1)) }, act: 0, sessions: [], ev: [] };
   const on = () => !!(P && P.id);
+  const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  let CODE = lsGet("ev_pcode") || "", ready = false, syncAt = 0, syncMsg = "", lastSnap = "", lastData = "", nextSync = 0;
+
+  /* ---------- máy chủ ---------- */
+  async function rpc(fn, args, keep) {   // → { ok, val } · { err: "noserver" | "offline" }
+    try {
+      const ac = new AbortController(); setTimeout(() => ac.abort(), 12000);
+      const r = await fetch(SUPABASE_URL + "/rest/v1/rpc/" + fn, { method: "POST", keepalive: !!keep, signal: keep ? undefined : ac.signal,
+        headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" }, body: JSON.stringify(args) });
+      if (r.status === 404) return { err: "noserver" };
+      if (!r.ok) return { err: "offline" };
+      return { ok: true, val: await r.json() };
+    } catch (e) { return { err: "offline" }; }
+  }
+  const gameKeys = () => { try { return Object.keys(localStorage).filter(k => /^ev_/.test(k) && SKIP.indexOf(k) < 0); } catch (e) { return []; } };
+  function snapshot() { const o = {}; gameKeys().forEach(k => { const v = lsGet(k); if (v != null && v.length < 300000) o[k] = v; }); return o; }
+  function apply(r) {   // đưa bản lưu trên máy chủ vào máy này (xoá tiến độ của người trước)
+    gameKeys().forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+    if (r.save) Object.keys(r.save).forEach(k => /^ev_/.test(k) && SKIP.indexOf(k) < 0 && lsSet(k, r.save[k]));
+    const d = r.data && r.data.ev ? r.data : null; if (d) { delete d.summary; delete d.items; }
+    P = d || { v: VER, id: r.code, group: r.grp, created: Date.now(), cfg: {}, act: 0, sessions: [], ev: [] };
+    P.id = r.code; P.group = r.grp; P.cfg = Object.assign({}, P.cfg, { xp: Math.max(0.5, Math.min(3, +r.xp || 1)) }); P.srv = 1;
+    lsSet(KEY, JSON.stringify(P)); lsSet("ev_pcode", r.code); lsSet("ev_psync", String(r.save_t || 0)); CODE = r.code;
+  }
+  async function login(code) {   // → { ok } · { err: "unknown" | "locked" | "offline" | "noserver" }
+    code = String(code || "").trim().toUpperCase().replace(/\s+/g, "");
+    const r = await rpc("pilot_login", { p_code: code });
+    if (!r.ok) return r; if (!r.val) return { err: "unknown" }; if (!r.val.play) return { err: "locked" };
+    apply(r.val); return { ok: true, fresh: !r.val.save };
+  }
+  const why = r => ({ unknown: "Mã chưa đúng, em kiểm tra lại nhé. / This code is not right.",
+    locked: "Em thuộc nhóm làm bài kiểm tra trước – game sẽ mở cho em sau buổi kiểm tra cuối. Cảm ơn em! / The game opens for you after the last test.",
+    offline: "Không kết nối được máy chủ. Em kiểm tra wifi / 4G rồi thử lại nhé. / No connection, try again.",
+    noserver: "Máy chủ pilot chưa được cài (docs/setup/pilot.sql). Báo thầy/cô nhé." })[r && r.err] || "Có lỗi, thử lại nhé.";
+  function payload() { return Object.assign({}, P, { summary: summary(), items: items() }); }
+  async function push(keep) {   // gửi bản lưu game (nếu đổi) + dữ liệu nghiên cứu (nếu đổi)
+    if (!ready || !CODE || !on()) return;
+    try { if (typeof saveNow === "function") saveNow(); } catch (e) {}
+    store();
+    const s = JSON.stringify(snapshot()), d = JSON.stringify(payload()), t = Date.now();
+    if (s === lastSnap && d === lastData) return;
+    const args = { p_code: CODE, p_save: s === lastSnap ? null : JSON.parse(s), p_save_t: t, p_data: d === lastData ? null : JSON.parse(d) };
+    const r = await rpc("pilot_sync", args, keep && JSON.stringify(args).length < 60000);
+    if (!r.ok) { syncMsg = "⚠️ Chưa gửi được (mất mạng?) – sẽ thử lại"; return; }
+    if (r.val === "ok") { if (args.p_save) { lastSnap = s; lsSet("ev_psync", String(t)); } if (args.p_data) lastData = d; syncAt = Date.now(); syncMsg = ""; }
+    else if (r.val === "stale") check();   // máy khác vừa lưu bản mới hơn → lấy bản đó về
+    else if (r.val === "locked") lockScreen();
+    else syncMsg = "⚠️ Máy chủ trả lời: " + r.val;
+  }
+  async function check() {   // mỗi lần mở game: lấy nhóm / EXP mới nhất; máy chủ có bản mới hơn (chơi ở máy khác) → dùng bản đó
+    const r = await rpc("pilot_login", { p_code: CODE });
+    if (!r.ok) { if (r.err === "noserver") return; setTimeout(check, 20000); return; }   // mất mạng: chưa gửi gì cho tới khi kiểm tra được
+    if (!r.val) { syncMsg = "⚠️ Mã " + CODE + " không còn trên máy chủ"; return; }
+    if (!r.val.play) return lockScreen();
+    if ((r.val.save_t || 0) > (+lsGet("ev_psync") || 0)) { apply(r.val); location.reload(); return; }
+    P.group = r.val.grp; P.cfg.xp = Math.max(0.5, Math.min(3, +r.val.xp || 1)); P.srv = 1; store();
+    ready = true; push();
+  }
+  function lockScreen() {
+    const o = document.createElement("div"); o.style.cssText = "position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:16px;background:#0b1024;color:#fff;text-align:center;font:16px system-ui";
+    o.innerHTML = "<div style='max-width:360px'><div style='font-size:44px'>⏳</div><p>" + esc(why({ err: "locked" })) + "</p><p style='opacity:.7'>Mã: " + esc(CODE) + "</p><button id='plOut' style='font-size:15px;padding:8px 18px'>Đổi mã khác</button></div>";
+    document.body.appendChild(o); o.querySelector("#plOut").onclick = signOut;
+  }
+  function signOut() {
+    [...gameKeys(), "ev_pilot", "ev_pcode", "ev_psync"].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+    location.href = location.pathname + (q.has("pilot") ? "?pilot=1" : "");
+  }
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   let dirty = false, lastIn = Date.now() / 1000;
@@ -38,9 +108,10 @@ const PILOT = (function () {
     if (!on()) return;
     if (document.visibilityState === "visible" && Date.now() / 1000 - lastIn < IDLE) { P.act += BEAT; sess().a += BEAT; dirty = true; }
     if (dirty) store();
+    if (Date.now() >= nextSync) { nextSync = Date.now() + SYNC * 1000; push(); }   // gửi lên máy chủ ~30 giây / lần
   }, BEAT * 1000);
-  addEventListener("pagehide", () => { if (on()) { log("pause", {}); store(); } });
-  document.addEventListener("visibilitychange", () => { if (on() && document.visibilityState === "hidden") { log("pause", {}); store(); } });
+  addEventListener("pagehide", () => { if (on()) { log("pause", {}); store(); push(true); } });
+  document.addEventListener("visibilitychange", () => { if (on() && document.visibilityState === "hidden") { log("pause", {}); store(); push(true); } });
 
   /* ---------- tổng hợp ---------- */
   const min = s => Math.round(s / 6) / 10;
@@ -110,14 +181,19 @@ const PILOT = (function () {
   }
   function show(html) { initUI(); $("plIn").innerHTML = html; $("plOver").style.display = "flex"; }
   function hide() { const o = $("plOver"); if (o) o.style.display = "none"; }
-  function setup() {   // lần đầu: nhập mã người tham gia (không nhập tên thật)
-    show(`<div class="ev-title">🧪 Pilot · Mã người tham gia</div>
-      <p style="font-size:14px">Nhập mã do giáo viên / người nghiên cứu phát (vd. <b>HS07</b>). <b>Không nhập tên thật.</b></p>
-      <input id="plId" maxlength="12" placeholder="HS07" autocomplete="off"><div class="note" id="plMsg">Chỉ chữ và số, 2–12 ký tự. Dữ liệu chỉ lưu trên máy này cho tới khi xuất.</div>
+  function setup() {   // lần đầu: nhập MÃ HỌC SINH (không nhập tên thật)
+    show(`<div class="ev-title">🧪 Pilot · Mã học sinh</div>
+      <p style="font-size:14px">Nhập mã thầy/cô phát (vd. <b>VG-K7M2-Q9XP</b>). <b>Không nhập tên thật.</b></p>
+      <input id="plId" maxlength="20" placeholder="VG-XXXX-XXXX" autocomplete="off"><div class="note" id="plMsg">Tiến độ tự lưu lên máy chủ: thoát ra, vào lại hay đổi máy chỉ cần nhập lại mã này.</div>
       <div class="row"><button class="ev-btn" id="plOk">Bắt đầu</button></div>`);
-    $("plOk").onclick = () => { const v = ($("plId").value || "").trim().toUpperCase();
-      if (!/^[A-Z0-9_-]{2,12}$/.test(v)) { $("plMsg").textContent = "Mã chưa hợp lệ: chỉ chữ / số, 2–12 ký tự."; return; }
-      P.id = v; P.created = Date.now(); store(); log("start", { ua: navigator.userAgent.slice(0, 160), sr: !!(window.SpeechRecognition || window.webkitSpeechRecognition), xp: P.cfg.xp, url: location.pathname }); hide(); };
+    $("plOk").onclick = async () => { const v = ($("plId").value || "").trim().toUpperCase().replace(/\s+/g, "");
+      if (!/^[A-Z0-9_-]{2,20}$/.test(v)) { $("plMsg").textContent = "Mã chưa hợp lệ: chỉ chữ / số."; return; }
+      $("plOk").disabled = true; $("plMsg").textContent = "Đang kiểm tra…";
+      const r = await login(v);
+      if (r.ok) { location.reload(); return; }
+      if (r.err === "noserver") {   // chưa cài máy chủ: chạy kiểu cũ, dữ liệu chỉ trên máy
+        P.id = v; P.created = Date.now(); store(); log("start", { ua: navigator.userAgent.slice(0, 160), sr: !!(window.SpeechRecognition || window.webkitSpeechRecognition), xp: P.cfg.xp, url: location.pathname, srv: 0 }); hide(); return; }
+      $("plOk").disabled = false; $("plMsg").textContent = why(r); };
   }
   function open() {
     if (!P) return; if (!P.id) return setup();
@@ -130,19 +206,28 @@ const PILOT = (function () {
       ${row("Thẻ mục tiêu / ⭐⭐", s.target_cards + "/18 · " + s.target_2star + " thẻ ⭐⭐")}
       ${row("Lượt nói khi đánh quái", s.speak_total + " (Perfect " + s.perfect + " · Good " + s.good + " · Weak " + s.weak + " · Miss " + s.miss + ")")}
       ${row("Số sự kiện đã ghi", P.ev.length)}
+      ${CODE ? row("☁️ Máy chủ", syncMsg || (syncAt ? "Đã lưu lúc " + new Date(syncAt).toLocaleTimeString().slice(0, 5) : "Đang kết nối…")) : row("💾 Lưu", "Chỉ trên máy này – nhớ xuất")}
       <div class="row"><button class="ev-btn" id="plSh">📤 Xuất dữ liệu</button><button class="ev-btn alt" id="plDl">⬇️ Tải 4 file</button></div>
-      <div class="row"><button class="ev-btn alt" id="plRs">🔄 Người tiếp theo (xoá máy)</button><button class="ev-btn alt" id="plX">Đóng</button></div>
-      <div class="note">📤 Xuất: gửi qua Zalo / Drive / email (máy hỗ trợ chia sẻ), không thì tải file JSON. ⬇️ Tải 4 file: JSON + 3 CSV (mở bằng Excel).<br>🔄 Chỉ bấm SAU KHI đã xuất: xoá toàn bộ tiến độ + dữ liệu trên máy để học sinh khác dùng.</div>`);
+      <div class="row"><button class="ev-btn alt" id="plRs">${CODE ? "🚪 Đăng xuất (máy dùng chung)" : "🔄 Người tiếp theo (xoá máy)"}</button><button class="ev-btn alt" id="plX">Đóng</button></div>
+      <div class="note">${CODE ? "Dữ liệu đã tự gửi về máy chủ – giáo viên tải ở trang giáo viên, KHÔNG cần xuất file. Xuất ở đây chỉ để dự phòng.<br>🚪 Đăng xuất: lưu lần cuối rồi xoá khỏi máy này để bạn khác dùng; nhập lại mã là chơi tiếp." :
+        "📤 Xuất: gửi qua Zalo / Drive / email (máy hỗ trợ chia sẻ), không thì tải file JSON. ⬇️ Tải 4 file: JSON + 3 CSV (mở bằng Excel).<br>🔄 Chỉ bấm SAU KHI đã xuất: xoá toàn bộ tiến độ + dữ liệu trên máy để học sinh khác dùng."}</div>`);
     $("plSh").onclick = shareAll;
     $("plDl").onclick = () => { const F = pack(); [F.json, F.events, F.summary, F.items].forEach((f, i) => setTimeout(() => download(f), i * 700)); log("export", { how: "files" }); };
     $("plX").onclick = hide;
-    $("plRs").onclick = () => {
+    $("plRs").onclick = async () => {
+      if (CODE) { if (!confirm("Đăng xuất mã " + CODE + " khỏi máy này?")) return;
+        $("plRs").disabled = true; lastSnap = lastData = ""; await push();
+        if (syncMsg && !confirm("Chưa gửi được lần cuối (mất mạng?). Vẫn đăng xuất? Phần chơi từ lần lưu trước sẽ mất.")) { $("plRs").disabled = false; return; }
+        return signOut(); }
       const v = prompt("Gõ lại mã " + P.id + " để XOÁ toàn bộ dữ liệu và tiến độ trên máy này (nhớ xuất dữ liệu trước!):");
       if ((v || "").trim().toUpperCase() !== P.id) return;
       try { Object.keys(localStorage).filter(k => /^ev_/.test(k) && k !== "ev_invite" && k !== "ev_qa").forEach(k => localStorage.removeItem(k)); } catch (e) {}
       P = null; location.href = location.pathname + "?pilot=1" + (q.get("xp") ? "&xp=" + q.get("xp") : "");
     };
   }
-  addEventListener("load", () => { if (!P) return; initUI(); if (!P.id) setTimeout(setup, 600); });
-  return { on, log, cast, xpMul: () => on() ? P.cfg.xp || 1 : 1, open, summary: () => on() ? summary() : null, _data: () => P };
+  addEventListener("load", () => {
+    if (!P) return; initUI(); if (!P.id) { setTimeout(setup, 600); return; }
+    if (CODE) { if (!P.ev.some(e => e.k === "start")) log("start", { ua: navigator.userAgent.slice(0, 160), sr: !!(window.SpeechRecognition || window.webkitSpeechRecognition), xp: P.cfg.xp, url: location.pathname, srv: 1 }); check(); }
+  });
+  return { on, log, cast, xpMul: () => on() ? P.cfg.xp || 1 : 1, open, login, why, summary: () => on() ? summary() : null, _data: () => P, _sync: () => push() };
 })();
