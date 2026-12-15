@@ -497,6 +497,7 @@ function normalAttack() {
    - Báo lý do bằng chữ (mạng yếu, micro bị app khác giữ, chưa nghe thấy…) thay cho biểu tượng 🔇 khó hiểu. */
 const SR_ANDROID = /Android/i.test(navigator.userAgent);
 const SR_WHY = { "no-speech": "🎤 Chưa nghe thấy – giữ nút, nói to và rõ hơn nhé", "network": "📶 Mạng yếu nên máy chưa nhận được giọng – thử lại nhé", "audio-capture": "🎤 Micro đang bị app khác dùng (Zalo, ghi âm…) – tắt app đó rồi thử lại", "aborted": "🎤 Micro vừa bị ngắt – giữ nút nói lại nhé" };
+const SR_NOMIC = "🎤 Điện thoại chưa mở được micro nhận giọng (không có tiếng tít).<br>Kiểm tra: Cài đặt → Quyền riêng tư → bật Truy cập micrô; và cấp quyền Micrô cho ứng dụng Google";
 function skillButton(btn, i) {   // GIỮ nút: hiện đề và nói luôn, thả tay là chấm · CHẠM NHANH: chỉ xem đề + nghe đọc mẫu (giữ lại sau để nói)
   let rec = null, downAt = 0, heard = false;
   btn.addEventListener("pointerdown", e => {
@@ -511,10 +512,11 @@ function skillButton(btn, i) {   // GIỮ nút: hiện đề và nói luôn, th�
     downAt = performance.now(); heard = false;
     const r = new SR(); r.lang = "en-US"; r.interimResults = true; r.continuous = !SR_ANDROID; r.maxAlternatives = 3; let alts = [], err = "", done = false;
     r.onresult = ev => { heard = true; alts = [""]; for (const res of ev.results) alts[0] += res[0].transcript; const last = ev.results[ev.results.length - 1]; for (let k = 1; k < last.length; k++) alts.push(last[k].transcript); $("cbCh").textContent = "🎙️ " + alts[0]; };
-    r.onerror = ev => { err = ev.error; };
+    r.onerror = ev => { err = ev.error; }; r.onaudiostart = () => { r.live = true; };   // audiostart = máy đã thật sự mở micro (lúc Android kêu "tít")
     r.finish = () => { if (done) return; done = true; clearTimeout(r.dog); if (rec === r) rec = null; btn.classList.remove("rec"); if (!CB.cast) return;
       if (r.quick) { CB.cast.rec = false; sayTask(CB.cast.task); showCard(); return; }   // chạm nhanh: không chấm, đọc mẫu cho nghe
-      const a2 = alts.filter(Boolean); if (!a2.length && SR_WHY[err]) flash(SR_WHY[err], 2600);
+      const a2 = alts.filter(Boolean);
+      if (!a2.length && !/not-allowed/.test(err)) { const w = SR_WHY[err] || (!r.live ? SR_NOMIC : ""); if (w) flash(w + "<br><small>(mã lỗi: " + (err || "no-audio") + ")</small><!--vi-->", 4000); }
       setTimeout(() => resolveCast(a2, err), 120); };   // chờ hệ thống tắt micro (tiếng "tít") xong rồi mới chấm + vẽ hiệu ứng → không giật
     r.onend = r.finish;
     rec = r; CB.cast.rec = true; btn.classList.add("rec"); try { r.start(); } catch (x) { rec = null; CB.cast.rec = false; btn.classList.remove("rec"); flash("🎤 Micro đang bận – thử lại sau 1 giây nhé", 2000); }
