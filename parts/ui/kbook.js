@@ -40,7 +40,7 @@ const KBOOK = (function () {
     const o = document.createElement("div"); o.id = "kb"; o.innerHTML = '<div class="ev-panel"><div class="ev-in" id="kbIn"></div></div>'; document.body.appendChild(o);
     o.addEventListener("pointerdown", e => { if (e.target === o) close(); }); }
   function open(id) { init(); if (id && QUESTS[id]) { cur = id; tab = QUESTS[id].ch; } else cur = null; draw(); $("kb").style.display = "flex"; }   // không đặt talking: vừa đi vừa đọc sổ được
-  function close() { $("kb").style.display = "none"; if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel(); }
+  function close() { $("kb").style.display = "none"; if (typeof speechSynthesis !== "undefined") { SPEAK_U = null; speechSynthesis.cancel(); } }
   const say = t => { if (typeof speak === "function") speak(t); };
   function draw() { const el = $("kbIn"); el.innerHTML = cur ? pageHtml(cur) : indexHtml(); wire(el); el.scrollTop = 0; }
   function indexHtml() {

@@ -50,13 +50,25 @@ const PILOT = (function () {
     offline: "Không kết nối được máy chủ. Em kiểm tra wifi / 4G rồi thử lại nhé. / No connection, try again.",
     noserver: "Máy chủ pilot chưa được cài (docs/setup/pilot.sql). Báo thầy/cô nhé." })[r && r.err] || "Có lỗi, thử lại nhé.";
   function payload() { return Object.assign({}, P, { summary: summary(), items: items() }); }
-  async function push(keep) {   // gửi bản lưu game (nếu đổi) + dữ liệu nghiên cứu (nếu đổi)
+  /* 15/12 sửa lỗi "đang chơi tự tải lại trang, về quảng trường": trước đây 2 lần gửi có thể chạy chồng nhau (đồng hồ 30 giây + lúc ẩn app),
+     lần gửi cũ tới máy chủ sau bị báo "stale" (cũ hơn) → game tưởng MÁY KHÁC vừa lưu → tải lại trang. Nay: mỗi lúc chỉ 1 lần gửi,
+     và nhớ các mốc thời gian chính máy này đã gửi: bản trên máy chủ là của mình thì không tải lại. */
+  const mine = [];   // mốc save_t máy này đã gửi (20 mốc gần nhất)
+  let pushing = null, pushAgain = false;
+  function push(keep) {
+    if (keep) return pushNow(true);   // trang sắp đóng: gửi ngay, không chờ
+    if (pushing) { pushAgain = true; return pushing; }
+    pushing = pushNow(false).finally(() => { pushing = null; if (pushAgain) { pushAgain = false; push(); } });
+    return pushing;
+  }
+  async function pushNow(keep) {   // gửi bản lưu game (nếu đổi) + dữ liệu nghiên cứu (nếu đổi)
     if (!ready || !CODE || !on()) return;
     try { if (typeof saveNow === "function") saveNow(); } catch (e) {}
     store();
     const s = JSON.stringify(snapshot()), d = JSON.stringify(payload()), t = Date.now();
     if (s === lastSnap && d === lastData) return;
     const args = { p_code: CODE, p_save: s === lastSnap ? null : JSON.parse(s), p_save_t: t, p_data: d === lastData ? null : JSON.parse(d) };
+    if (args.p_save) { mine.push(t); if (mine.length > 20) mine.shift(); }
     const r = await rpc("pilot_sync", args, keep && JSON.stringify(args).length < 60000);
     if (!r.ok) { syncMsg = "⚠️ Chưa gửi được (mất mạng?) – sẽ thử lại"; return; }
     if (r.val === "ok") { if (args.p_save) { lastSnap = s; lsSet("ev_psync", String(t)); } if (args.p_data) lastData = d; syncAt = Date.now(); syncMsg = ""; }
@@ -69,7 +81,10 @@ const PILOT = (function () {
     if (!r.ok) { if (r.err === "noserver") return; setTimeout(check, 20000); return; }   // mất mạng: chưa gửi gì cho tới khi kiểm tra được
     if (!r.val) { syncMsg = "⚠️ Mã " + CODE + " không còn trên máy chủ"; return; }
     if (!r.val.play) return lockScreen();
-    if ((r.val.save_t || 0) > (+lsGet("ev_psync") || 0)) { apply(r.val); location.reload(); return; }
+    const st = +r.val.save_t || 0;
+    if (st > (+lsGet("ev_psync") || 0)) {
+      if (mine.indexOf(st) >= 0) { lsSet("ev_psync", String(st)); lastSnap = ""; }   // bản mới nhất trên máy chủ do chính máy này gửi: không tải lại, gửi lại bản hiện tại
+      else { apply(r.val); location.reload(); return; } }   // máy khác (đổi máy) vừa lưu → dùng bản đó
     P.group = r.val.grp; P.cfg.xp = Math.max(0.5, Math.min(3, +r.val.xp || 1)); P.srv = 1; store();
     ready = true; push();
   }

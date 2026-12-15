@@ -86,7 +86,7 @@ async function radioTry() {
   if (RADIO.floor && RADIO.floor.id !== myId) { RADIO.queue = true; radioLabel("⏳ next · " + (RADIO.floor.name || nameOf(RADIO.floor.id)) + " is talking…"); return; }
   if (!SR) { flash("🎤 Team Talk needs Chrome or Safari"); return; }
   if (typeof CB !== "undefined" && CB.cast && CB.cast.rec) return;   // đang nói chiêu
-  try { if (speechSynthesis.speaking) speechSynthesis.cancel(); } catch (e) {}
+  SPEAK_U = null; try { if (speechSynthesis.speaking) speechSynthesis.cancel(); } catch (e) {}
   const R = RADIO.rec = { alts: [], conf: 0, chunks: [], stream: null, mr: null, sr: null, start: performance.now(), done: 0, peak: -1 };
   try { const A = window.AudioContext || window.webkitAudioContext; R.ac = new A(); R.ac.resume(); } catch (e) { R.ac = null; }   // tạo ngay trong lúc bấm (trình duyệt mới cho chạy)
   RADIO.floor = { id: myId, at: performance.now() }; radioSend("rfloor", { on: 1, name: myName });

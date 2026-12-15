@@ -490,26 +490,38 @@ function normalAttack() {
   if (typeof SKILL_VFX !== "undefined" && SKILL_VFX) SKILL_VFX.hit(M.g.position.clone(), "#ffffff");
   dealDamage(M, Math.round(4 + (save.level || 1) * 0.6), false);
 }
+/* 15/12 (giáo viên báo: "micro cho phép rồi mà nói không nhận", "nhận được một lúc rồi thôi hẳn"):
+   - Android: chế độ nghe liên tục (continuous) hay kẹt / không trả chữ → trên Android dùng chế độ thường (nói xong là tự chấm).
+   - Có máy không bao giờ báo "đã tắt micro" (onend) → nút bị khoá mãi. Nay có đồng hồ canh: thả tay 2,5 giây chưa tắt → tự huỷ và chấm;
+     bấm lại mà phiên cũ còn treo → huỷ phiên cũ rồi nghe tiếp.
+   - Báo lý do bằng chữ (mạng yếu, micro bị app khác giữ, chưa nghe thấy…) thay cho biểu tượng 🔇 khó hiểu. */
+const SR_ANDROID = /Android/i.test(navigator.userAgent);
+const SR_WHY = { "no-speech": "🎤 Chưa nghe thấy – giữ nút, nói to và rõ hơn nhé", "network": "📶 Mạng yếu nên máy chưa nhận được giọng – thử lại nhé", "audio-capture": "🎤 Micro đang bị app khác dùng (Zalo, ghi âm…) – tắt app đó rồi thử lại", "aborted": "🎤 Micro vừa bị ngắt – giữ nút nói lại nhé" };
 function skillButton(btn, i) {   // GIỮ nút: hiện đề và nói luôn, thả tay là chấm · CHẠM NHANH: chỉ xem đề + nghe đọc mẫu (giữ lại sau để nói)
   let rec = null, downAt = 0, heard = false;
   btn.addEventListener("pointerdown", e => {
     e.preventDefault(); const id = save.combat.slots[i], S = SKILLS[id]; if (!S || !CB.on || CB.ko) return;
+    if (rec && rec.stale && performance.now() - rec.stale > 1500) { const o = rec; rec = null; try { o.abort(); } catch (x) {} o.finish(); }   // phiên cũ treo (không báo tắt) → bỏ
     if (!CB.cast) { startCast(id, btn, true); if (!CB.cast) return;
-      if (CB.cast.task.listen) { speak(CB.cast.task.speak); return; } }   // LISTEN: lần bấm đầu chỉ để nghe; giữ lần sau để nói
+      if (CB.cast.task.listen) { sayTask(CB.cast.task); return; } }   // LISTEN: lần bấm đầu chỉ để nghe; giữ lần sau để nói
     else if (CB.cast.id !== id || rec) return;
     if (!SR) { flash("🎤 A microphone is needed (Chrome / Safari)"); return; }
     try { btn.setPointerCapture(e.pointerId); } catch (x) {}
-    try { if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); } catch (x) {}
+    SPEAK_U = null; try { if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); } catch (x) {}
     downAt = performance.now(); heard = false;
-    const r = new SR(); r.lang = "en-US"; r.interimResults = true; r.continuous = true; r.maxAlternatives = 3; let alts = [], err = "";
+    const r = new SR(); r.lang = "en-US"; r.interimResults = true; r.continuous = !SR_ANDROID; r.maxAlternatives = 3; let alts = [], err = "", done = false;
     r.onresult = ev => { heard = true; alts = [""]; for (const res of ev.results) alts[0] += res[0].transcript; const last = ev.results[ev.results.length - 1]; for (let k = 1; k < last.length; k++) alts.push(last[k].transcript); $("cbCh").textContent = "🎙️ " + alts[0]; };
     r.onerror = ev => { err = ev.error; };
-    r.onend = () => { rec = null; btn.classList.remove("rec"); if (!CB.cast) return;
-      if (r.quick) { CB.cast.rec = false; speak(CB.cast.task.speak); showCard(); return; }   // chạm nhanh: không chấm, đọc mẫu cho nghe
-      const a2 = alts.filter(Boolean); setTimeout(() => resolveCast(a2, err), 120); };   // chờ hệ thống tắt micro (tiếng "tít") xong rồi mới chấm + vẽ hiệu ứng → không giật
-    rec = r; CB.cast.rec = true; btn.classList.add("rec"); try { r.start(); } catch (x) { rec = null; CB.cast.rec = false; btn.classList.remove("rec"); }
+    r.finish = () => { if (done) return; done = true; clearTimeout(r.dog); if (rec === r) rec = null; btn.classList.remove("rec"); if (!CB.cast) return;
+      if (r.quick) { CB.cast.rec = false; sayTask(CB.cast.task); showCard(); return; }   // chạm nhanh: không chấm, đọc mẫu cho nghe
+      const a2 = alts.filter(Boolean); if (!a2.length && SR_WHY[err]) flash(SR_WHY[err], 2600);
+      setTimeout(() => resolveCast(a2, err), 120); };   // chờ hệ thống tắt micro (tiếng "tít") xong rồi mới chấm + vẽ hiệu ứng → không giật
+    r.onend = r.finish;
+    rec = r; CB.cast.rec = true; btn.classList.add("rec"); try { r.start(); } catch (x) { rec = null; CB.cast.rec = false; btn.classList.remove("rec"); flash("🎤 Micro đang bận – thử lại sau 1 giây nhé", 2000); }
   });
-  ["pointerup", "pointercancel"].forEach(ev => btn.addEventListener(ev, () => { if (!rec) return; if (performance.now() - downAt < 350 && !heard) rec.quick = true; try { rec.stop(); } catch (x) {} }));
+  ["pointerup", "pointercancel"].forEach(ev => btn.addEventListener(ev, () => { if (!rec || rec.stale) return; const r = rec;
+    if (performance.now() - downAt < 350 && !heard) r.quick = true; r.stale = performance.now(); try { r.stop(); } catch (x) {}
+    r.dog = setTimeout(() => { try { r.abort(); } catch (x) {} setTimeout(r.finish, 400); }, 2500); }));   // đồng hồ canh: máy không báo tắt micro thì tự kết thúc
   btn.addEventListener("contextmenu", e => e.preventDefault());
 }
 function startCast(id, btn, silent) {   // silent: đang giữ nút để nói → không đọc mẫu
@@ -521,7 +533,10 @@ function startCast(id, btn, silent) {   // silent: đang giữ nút để nói �
   CB.mp -= S.mana;
   const kt = knowTask(id), task = kt || drawTask(Math.min(5, Math.ceil(skillRank(id) / 2))), lim = kt ? 15 : 10;
   CB.cast = { id, S, task, target, limit: lim, left: lim, rec: false };
-  showCard(); if (!silent) speak(task.speak);
+  showCard(); if (!silent) sayTask(task);
+}
+function sayTask(k) {   // đọc đề; bài LISTEN mà máy không phát được tiếng (15/12) → hiện chữ để học sinh vẫn nói được, không bị kẹt
+  speak(k.speak, k.listen ? () => { if (!CB.cast || CB.cast.task !== k || k.shown) return; k.shown = true; k.show = "🎧 “" + k.target + "”"; k.hint = "🔇 No sound – read and say it / Máy không phát tiếng: đọc to câu này"; if (!CB.cast.rec) showCard(); } : null);
 }
 const TASK_COL = { repeat: "#3fa3ff", answer: "#3fd68c", build: "#ff8a2a", name: "#ff5a5f", ask: "#b07cff", listen: "#22b8cf", fill: "#e64980", sounds: "#f59f00", reply: "#20c997", mistake: "#fa5252", grammar: "#4c6ef5", describe: "#fab005" };
 function showCard() {
@@ -538,7 +553,7 @@ function showCard() {
 const VI_SHOW = 2;
 function viLine(k) {
   const el = $("cbVi"); if (!el) return; el.innerHTML = "";
-  if (k.listen) { const b = document.createElement("button"); b.className = "ev-btn alt"; b.style.cssText = "font-size:12px;padding:2px 10px"; b.textContent = "🔊 Again"; b.onpointerdown = e => { e.stopPropagation(); speak(k.speak); }; el.appendChild(b); return; }
+  if (k.listen) { const b = document.createElement("button"); b.className = "ev-btn alt"; b.style.cssText = "font-size:12px;padding:2px 10px"; b.textContent = "🔊 Again"; b.onpointerdown = e => { e.stopPropagation(); sayTask(k); }; el.appendChild(b); return; }
   if (!k.vi) return;
   const seen = save.combat.viSeen = save.combat.viSeen || {}, key = k.target, n = seen[key] || 0;
   if (n < VI_SHOW) { if (!k.viCounted) { seen[key] = n + 1; k.viCounted = true; } el.textContent = k.vi; return; }
@@ -564,7 +579,7 @@ function knowDone(id) {   // nói xong 1 lần câu kiến thức; lần thứ K
   owned.push(cid); saveCards(); updateCardCount(); CARDS = null;
   setTimeout(() => flash("🎴 NEW KNOWLEDGE CARD!<div style='font-size:15px;font-weight:600;margin-top:4px'>" + K.text + "</div><div style='font-size:12px;font-weight:400'>" + K.who + " · Thẻ kiến thức đã vào Sổ thẻ – luyện để lên ⭐</div>", 3600), 700);
 }
-function reroll() { if (!CB.cast || CB.cast.task.know || performance.now() < CB.rerollAt || CB.mp < 10) return; CB.mp -= 10; CB.rerollAt = performance.now() + 20000; CB.cast.task = drawTask(Math.min(5, Math.ceil(skillRank(CB.cast.id) / 2)), CB.cast.task.type); CB.cast.left = CB.cast.limit; showCard(); speak(CB.cast.task.speak); }
+function reroll() { if (!CB.cast || CB.cast.task.know || performance.now() < CB.rerollAt || CB.mp < 10) return; CB.mp -= 10; CB.rerollAt = performance.now() + 20000; CB.cast.task = drawTask(Math.min(5, Math.ceil(skillRank(CB.cast.id) / 2)), CB.cast.task.type); CB.cast.left = CB.cast.limit; showCard(); sayTask(CB.cast.task); }
 function endCast(silent) { CB.cast = null; $("cbCard") && ($("cbCard").style.display = "none"); }
 function resoOn(type) { const w = curWeapon(); return !!(w && w.weapon.reso === type); }
 

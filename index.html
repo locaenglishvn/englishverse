@@ -933,13 +933,26 @@ try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } catch (e) {}
   ["pointerdown", "touchend", "keydown"].forEach(t => removeEventListener(t, unlock, true)); };
   ["pointerdown", "touchend", "keydown"].forEach(t => addEventListener(t, unlock, true)); })();
 let SPEAK_U = null;   // giữ câu đang đọc (Chrome hay "dọn" mất câu chưa đọc xong → câm)
-function speak(t) {   // 02/12: đang đọc dở mà huỷ rồi đọc ngay thì Safari / Chrome Android hay nuốt mất câu mới → huỷ, chờ 1 nhịp rồi mới đọc
+/* 15/12 (giáo viên báo bài LISTEN "hiện ô mà không nghe gì"): có máy nhận lệnh đọc mà không phát tiếng (giọng online mất mạng,
+   bộ đọc Android bị kẹt). Nay: sau 1,6 giây chưa bắt đầu đọc → huỷ, đọc lại bằng giọng mặc định của máy; vẫn câm → gọi fail()
+   (bài LISTEN sẽ hiện chữ để học sinh vẫn làm được) và nhắc kiểm tra âm lượng / chế độ im lặng. */
+let SPEAK_HINTED = false;
+function speak(t, fail) {   // 02/12: đang đọc dở mà huỷ rồi đọc ngay thì Safari / Chrome Android hay nuốt mất câu mới → huỷ, chờ 1 nhịp rồi mới đọc
   try {
     const busy = speechSynthesis.speaking || speechSynthesis.pending; speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(t); u.lang = VOICE ? VOICE.lang : "en-US"; if (VOICE) u.voice = VOICE; u.rate = 0.95; SPEAK_U = u;
-    const go = () => { try { if (SPEAK_U !== u) return; speechSynthesis.resume(); speechSynthesis.speak(u); } catch (e) {} };
-    if (busy) setTimeout(go, 120); else go();
-  } catch (e) {}
+    const make = plain => { const u = new SpeechSynthesisUtterance(t); u.lang = !plain && VOICE ? VOICE.lang : "en-US"; if (!plain && VOICE) u.voice = VOICE; u.rate = 0.95; u.volume = 1;
+      u.onstart = () => { u.ok = true; }; u.onerror = ev => { if (ev && /interrupted|canceled/.test(ev.error)) return; u.bad = true; }; return u; };
+    const play = (u, wait) => { SPEAK_U = u; const go = () => { try { if (SPEAK_U !== u) return; speechSynthesis.resume(); speechSynthesis.speak(u); } catch (e) { u.bad = true; } };
+      if (wait) setTimeout(go, 120); else go(); };
+    const silent = u => SPEAK_U === u && !u.ok && (u.bad || !speechSynthesis.speaking);
+    const u = make(false); play(u, busy);
+    setTimeout(() => { if (!silent(u)) return;
+      try { speechSynthesis.cancel(); } catch (e) {} const u2 = make(true); play(u2, true);   // thử lại bằng giọng mặc định
+      setTimeout(() => { if (!silent(u2)) return;
+        if (fail) try { fail(); } catch (e) {}
+        if (!SPEAK_HINTED && typeof flash === "function") { SPEAK_HINTED = true; flash("🔇 Máy chưa phát được tiếng đọc.<br>Tăng âm lượng, tắt chế độ im lặng, hoặc mở bằng Chrome / Safari nhé.<!--vi-->", 3500); } }, 1800);
+    }, 1600);
+  } catch (e) { if (fail) try { fail(); } catch (x) {} }
 }
 function showStep() {
   const s = NPC.steps[step];
@@ -1020,9 +1033,9 @@ function holdMic(btn, live, done) {   // nút "giữ để nói" dùng chung: gi
   btn.addEventListener("pointerdown", e => {
     e.preventDefault();
     if (!SR || rec || btn.disabled) return;
-    try { speechSynthesis.cancel(); } catch (x) {}
-    const r = new SR(); r.lang = "en-US"; r.interimResults = true; r.continuous = true; r.maxAlternatives = 3;
-    let alts = [], conf = 1, err = "";
+    SPEAK_U = null; try { speechSynthesis.cancel(); } catch (x) {}
+    const r = new SR(); r.lang = "en-US"; r.interimResults = true; r.continuous = !/Android/i.test(navigator.userAgent); r.maxAlternatives = 3;   // 15/12: Android nghe liên tục hay kẹt
+    let alts = [], conf = 1, err = "", fin = false;
     r.onresult = ev => {
       alts = [""];
       for (const res of ev.results) { alts[0] += res[0].transcript; if (res.isFinal && res[0].confidence > 0) conf = Math.min(conf, res[0].confidence); }
@@ -1030,11 +1043,12 @@ function holdMic(btn, live, done) {   // nút "giữ để nói" dùng chung: gi
       if (live) live(alts[0]);
     };
     r.onerror = ev => { err = ev.error; };
-    r.onend = () => { rec = null; btn.classList.remove("rec"); done(alts.filter(Boolean), conf, err); };
+    r.onend = () => { if (fin) return; fin = true; clearTimeout(r.dog); if (rec === r) rec = null; btn.classList.remove("rec"); done(alts.filter(Boolean), conf, err); };
     rec = r; btn.classList.add("rec");
     try { r.start(); } catch (x) { rec = null; btn.classList.remove("rec"); }
   });
-  ["pointerup", "pointercancel", "pointerleave"].forEach(ev => btn.addEventListener(ev, () => { if (rec) try { rec.stop(); } catch (x) {} }));
+  ["pointerup", "pointercancel", "pointerleave"].forEach(ev => btn.addEventListener(ev, () => { if (!rec || rec.dog) return; const r = rec; try { r.stop(); } catch (x) {}
+    r.dog = setTimeout(() => { try { r.abort(); } catch (x) {} setTimeout(() => r.onend(), 400); }, 2500); }));   // máy không báo tắt micro → tự kết thúc, nút không bị khoá
   btn.addEventListener("contextmenu", e => e.preventDefault());
 }
 const MIC_DENIED = e => e === "not-allowed" || e === "service-not-allowed";
@@ -1463,7 +1477,7 @@ let holdRec = null;
 function holdStart(e) {
   e.preventDefault();
   if (!SR || holdRec || !maze) return;
-  try { speechSynthesis.cancel(); } catch (err) {}
+  SPEAK_U = null; try { speechSynthesis.cancel(); } catch (err) {}
   const r = new SR(); r.lang = "en-US"; r.interimResults = true; r.continuous = true;
   let heard = "", conf = 1;
   r.onresult = ev => {
@@ -1579,7 +1593,12 @@ if (myName) startWithName(); else { $("namep").style.display = "flex"; creating 
 /* ===== 4g. KINH TẾ: xu 🪙, năng lượng ⚡, trúng độc ☠️, túi đồ 🎒 =====
    Lưu trên máy (localStorage). Khi có tài khoản sẽ lưu lên server. Vật phẩm định nghĩa trong places.js. */
 score = save.xp || 0;   // (save được nạp ở mục 2, trước khi tạo nhân vật)
-function saveNow() { save.xp = score; try { localStorage.setItem("ev_save", JSON.stringify(save)); } catch (e) {} }
+let POS_READY = false;   // chưa khôi phục chỗ cũ thì chưa ghi đè (lúc mở game có lưu sớm)
+function savePos() {   // 15/12: nhớ chỗ đang đứng ngoài trời (thành phố / vùng hoang dã) → điện thoại tự tải lại trang (thiếu RAM, chuyển app) thì quay lại đúng chỗ, không bị về quảng trường
+  if (!POS_READY || room || maze || typeof player === "undefined" || !player.visible) return;
+  save.pos = { x: Math.round(player.position.x * 10) / 10, z: Math.round(player.position.z * 10) / 10, t: Date.now() };
+}
+function saveNow() { savePos(); save.xp = score; try { localStorage.setItem("ev_save", JSON.stringify(save)); } catch (e) {} }
 function addCoins(n) { save.coins += n; saveNow(); renderHud(); }
 function useEnergy(n) { save.energy = Math.max(0, save.energy - n); saveNow(); renderHud(); }
 const isPoisoned = () => Date.now() < save.poisonUntil;
@@ -1964,7 +1983,7 @@ function freeGhost(G) {   // ma được giải thoát → hóa thành Word Spir
 function fightStart(e) {
   e.preventDefault();
   if (!fight || fight.muted || fightRec || !SR) return;
-  try { speechSynthesis.cancel(); } catch (err) {}
+  SPEAK_U = null; try { speechSynthesis.cancel(); } catch (err) {}
   const r = new SR(); r.lang = "en-US"; r.interimResults = true; r.continuous = true; r.maxAlternatives = 3;
   let alts = [];
   r.onresult = ev => {
@@ -3357,7 +3376,7 @@ $("shopBtn").onclick = () => { talking = true; $("shopBtn").style.display = "non
 $("shopClose").onclick = () => { $("shopp").style.display = "none"; talking = false; };
 function shopStart(e) {
   e.preventDefault(); if (!SR || shopRec || !room) return;
-  try { speechSynthesis.cancel(); } catch (err) {}
+  SPEAK_U = null; try { speechSynthesis.cancel(); } catch (err) {}
   const r = new SR(); r.lang = "en-US"; r.interimResults = true; r.continuous = true;
   let heard = "";
   r.onresult = ev => { heard = ""; for (const res of ev.results) heard += res[0].transcript; $("shopFb").textContent = "🎙️ " + heard; $("shopFb").style.color = "var(--ink)"; };
@@ -3748,6 +3767,14 @@ if (typeof buildQuestSpots === "function") buildQuestSpots();   // điểm nhi�
 if (typeof initCombat === "function") initCombat();   // chiến đấu thời gian thực (parts/combat/engine.js)
 if (typeof TESTER_INIT === "function") TESTER_INIT();   // nhân vật thử "Go go": mở khoá toàn bộ (parts/ui/tester.js)
 shade(scene); bakeWorld(); renderHud();
+(function () {   // về lại chỗ cũ nếu trang vừa bị tải lại trong vòng 3 giờ (savePos)
+  POS_READY = true; const P = save.pos; if (!P || Date.now() - P.t > 3 * 3600e3 || !isFinite(P.x) || !isFinite(P.z)) return;
+  if (typeof RIFTS !== "undefined" && RIFTS.blocked(P.x, P.z) !== undefined) return;   // khu văn hoá (bản đồ riêng): về quảng trường như cũ
+  if (blocked(P.x, P.z)) return;
+  player.position.set(P.x, 0, P.z); camSnap = true;
+})();
+addEventListener("pagehide", () => { try { saveNow(); } catch (e) {} });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") try { saveNow(); } catch (e) {} });
 loop();
 addEventListener("resize", () => {
   camera.aspect = innerWidth / innerHeight;
