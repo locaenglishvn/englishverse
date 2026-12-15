@@ -1043,9 +1043,9 @@ function holdMic(btn, live, done) {   // nút "giữ để nói" dùng chung: gi
       if (live) live(alts[0]);
     };
     r.onerror = ev => { err = ev.error; };
-    r.onend = () => { if (fin) return; fin = true; clearTimeout(r.dog); if (rec === r) rec = null; btn.classList.remove("rec"); done(alts.filter(Boolean), conf, err); };
-    rec = r; btn.classList.add("rec");
-    try { r.start(); } catch (x) { rec = null; btn.classList.remove("rec"); }
+    r.onend = () => { if (fin) return; fin = true; clearTimeout(r.dog); if (rec === r) rec = null; btn.classList.remove("rec"); if (window.MUSIC_HUSH) window.MUSIC_HUSH(false); done(alts.filter(Boolean), conf, err); };
+    rec = r; btn.classList.add("rec"); if (window.MUSIC_HUSH) window.MUSIC_HUSH(true);   // iPhone: tạm dừng nhạc khi thu micro
+    try { r.start(); } catch (x) { rec = null; btn.classList.remove("rec"); if (window.MUSIC_HUSH) window.MUSIC_HUSH(false); }
   });
   ["pointerup", "pointercancel", "pointerleave"].forEach(ev => btn.addEventListener(ev, () => { if (!rec || rec.dog) return; const r = rec; try { r.stop(); } catch (x) {}
     r.dog = setTimeout(() => { try { r.abort(); } catch (x) {} setTimeout(() => r.onend(), 400); }, 2500); }));   // máy không báo tắt micro → tự kết thúc, nút không bị khoá

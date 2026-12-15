@@ -45,8 +45,12 @@
     if (window.EV_AUDIO_BUSY) return true;   // bộ đàm đang thu / đang phát
     return !!document.querySelector(".rec");
   }
+  /* 15/12: iPhone cắt micro nhận giọng ("aborted") khi trang đang phát Web Audio → lúc thu micro TẠM DỪNG hẳn nhạc (không chỉ hạ nhỏ) */
+  let hush = false;
+  window.MUSIC_HUSH = v => { hush = !!v; if (!ctx) return; try { if (v) ctx.suspend(); else if (on && ctx.state === "suspended") ctx.resume(); } catch (e) {} };
+  addEventListener("pointerdown", () => { if (ctx && on && !hush && ctx.state === "suspended") try { ctx.resume(); } catch (e) {} }, true);
   function tick() {
-    if (!ctx) return;
+    if (!ctx || hush) return;
     const m = typeof CB !== "undefined" && CB.on ? "wild" : "city"; if (m !== mood) { mood = m; step = 0; }
     const want = on && !document.hidden ? VOL * (busy() ? DUCK : 1) : 0;
     master.gain.setTargetAtTime(want, ctx.currentTime, busy() ? 0.05 : 0.6);

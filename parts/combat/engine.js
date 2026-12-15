@@ -497,31 +497,46 @@ function normalAttack() {
    - Báo lý do bằng chữ (mạng yếu, micro bị app khác giữ, chưa nghe thấy…) thay cho biểu tượng 🔇 khó hiểu. */
 const SR_ANDROID = /Android/i.test(navigator.userAgent);
 const SR_WHY = { "no-speech": "🎤 Chưa nghe thấy – giữ nút, nói to và rõ hơn nhé", "network": "📶 Mạng yếu nên máy chưa nhận được giọng – thử lại nhé", "audio-capture": "🎤 Micro đang bị app khác dùng (Zalo, ghi âm…) – tắt app đó rồi thử lại", "aborted": "🎤 Micro vừa bị ngắt – giữ nút nói lại nhé" };
-const SR_NOMIC = "🎤 Điện thoại chưa mở được micro nhận giọng (không có tiếng tít).<br>Kiểm tra: Cài đặt → Quyền riêng tư → bật Truy cập micrô; và cấp quyền Micrô cho ứng dụng Google";
+const SR_IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const SR_NOMIC = SR_IOS ? "🎤 iPhone chưa mở được micro nhận giọng.<br>Kiểm tra: Cài đặt → Cài đặt chung → Bàn phím → bật <b>Đọc chính tả</b>; Cài đặt → Quyền riêng tư → <b>Nhận dạng lời nói</b> và <b>Micrô</b> → bật Safari"
+  : "🎤 Điện thoại chưa mở được micro nhận giọng.<br>Kiểm tra: Cài đặt → Quyền riêng tư → bật Truy cập micrô; và cấp quyền Micrô cho ứng dụng Google";
+/* 15/12 (iPhone): máy hay cắt micro ngay khi vừa mở ("aborted" / "audio-capture") nếu trang vừa đọc câu hoặc đang phát nhạc.
+   Nay: tạm dừng nhạc + chờ bộ đọc tắt hẳn rồi mới mở micro; bị cắt sớm mà em vẫn đang giữ nút → tự mở lại (tối đa 2 lần). */
 function skillButton(btn, i) {   // GIỮ nút: hiện đề và nói luôn, thả tay là chấm · CHẠM NHANH: chỉ xem đề + nghe đọc mẫu (giữ lại sau để nói)
-  let rec = null, downAt = 0, heard = false;
+  let rec = null, downAt = 0, heard = false, held = false, waiting = false;
+  const hush = v => { if (window.MUSIC_HUSH) window.MUSIC_HUSH(v); };
+  function begin(tries) {
+    waiting = false; if (!CB.cast) { btn.classList.remove("rec"); hush(false); return; }
+    if (!held) { btn.classList.remove("rec"); hush(false); CB.cast.rec = false; sayTask(CB.cast.task); showCard(); return; }   // thả tay trước khi kịp mở micro = chạm nhanh
+    const r = new SR(); r.lang = "en-US"; r.interimResults = true; r.continuous = !SR_ANDROID; r.maxAlternatives = 3; let alts = [], err = "", done = false; r.t0 = performance.now();
+    r.onresult = ev => { heard = true; alts = [""]; for (const res of ev.results) alts[0] += res[0].transcript; const last = ev.results[ev.results.length - 1]; for (let k = 1; k < last.length; k++) alts.push(last[k].transcript); $("cbCh").textContent = "🎙️ " + alts[0]; };
+    r.onerror = ev => { err = ev.error; }; r.onaudiostart = () => { r.live = true; };   // audiostart = máy đã thật sự mở micro
+    r.finish = () => { if (done) return; done = true; clearTimeout(r.dog); if (rec === r) rec = null; if (!CB.cast) { btn.classList.remove("rec"); hush(false); return; }
+      const a2 = alts.filter(Boolean);
+      if (!a2.length && !r.quick && held && tries < 2 && /aborted|audio-capture/.test(err) && performance.now() - r.t0 < 2000) {   // bị cắt sớm, em vẫn giữ nút → mở lại
+        waiting = true; setTimeout(() => { if (held && CB.cast) begin(tries + 1); else { waiting = false; btn.classList.remove("rec"); hush(false); CB.cast && resolveCast([], err); } }, 350); return; }
+      btn.classList.remove("rec"); hush(false);
+      if (r.quick) { CB.cast.rec = false; sayTask(CB.cast.task); showCard(); return; }   // chạm nhanh: không chấm, đọc mẫu cho nghe
+      if (!a2.length && !/not-allowed/.test(err)) { const w = SR_WHY[err] || (!r.live ? SR_NOMIC : ""); if (w) flash(w + "<br><small>(mã lỗi: " + (err || "no-audio") + (tries ? ", đã thử " + (tries + 1) + " lần" : "") + ")</small><!--vi-->", 4500); }
+      setTimeout(() => resolveCast(a2, err), 120); };   // chờ hệ thống tắt micro xong rồi mới chấm + vẽ hiệu ứng → không giật
+    r.onend = r.finish;
+    rec = r; CB.cast.rec = true; btn.classList.add("rec");
+    try { r.start(); } catch (x) { rec = null; CB.cast.rec = false; btn.classList.remove("rec"); hush(false); flash("🎤 Micro đang bận – thử lại sau 1 giây nhé", 2000); }
+  }
   btn.addEventListener("pointerdown", e => {
     e.preventDefault(); const id = save.combat.slots[i], S = SKILLS[id]; if (!S || !CB.on || CB.ko) return;
     if (rec && rec.stale && performance.now() - rec.stale > 1500) { const o = rec; rec = null; try { o.abort(); } catch (x) {} o.finish(); }   // phiên cũ treo (không báo tắt) → bỏ
     if (!CB.cast) { startCast(id, btn, true); if (!CB.cast) return;
       if (CB.cast.task.listen) { sayTask(CB.cast.task); return; } }   // LISTEN: lần bấm đầu chỉ để nghe; giữ lần sau để nói
-    else if (CB.cast.id !== id || rec) return;
+    else if (CB.cast.id !== id || rec || waiting) return;
     if (!SR) { flash("🎤 A microphone is needed (Chrome / Safari)"); return; }
     try { btn.setPointerCapture(e.pointerId); } catch (x) {}
-    SPEAK_U = null; try { if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); } catch (x) {}
-    downAt = performance.now(); heard = false;
-    const r = new SR(); r.lang = "en-US"; r.interimResults = true; r.continuous = !SR_ANDROID; r.maxAlternatives = 3; let alts = [], err = "", done = false;
-    r.onresult = ev => { heard = true; alts = [""]; for (const res of ev.results) alts[0] += res[0].transcript; const last = ev.results[ev.results.length - 1]; for (let k = 1; k < last.length; k++) alts.push(last[k].transcript); $("cbCh").textContent = "🎙️ " + alts[0]; };
-    r.onerror = ev => { err = ev.error; }; r.onaudiostart = () => { r.live = true; };   // audiostart = máy đã thật sự mở micro (lúc Android kêu "tít")
-    r.finish = () => { if (done) return; done = true; clearTimeout(r.dog); if (rec === r) rec = null; btn.classList.remove("rec"); if (!CB.cast) return;
-      if (r.quick) { CB.cast.rec = false; sayTask(CB.cast.task); showCard(); return; }   // chạm nhanh: không chấm, đọc mẫu cho nghe
-      const a2 = alts.filter(Boolean);
-      if (!a2.length && !/not-allowed/.test(err)) { const w = SR_WHY[err] || (!r.live ? SR_NOMIC : ""); if (w) flash(w + "<br><small>(mã lỗi: " + (err || "no-audio") + ")</small><!--vi-->", 4000); }
-      setTimeout(() => resolveCast(a2, err), 120); };   // chờ hệ thống tắt micro (tiếng "tít") xong rồi mới chấm + vẽ hiệu ứng → không giật
-    r.onend = r.finish;
-    rec = r; CB.cast.rec = true; btn.classList.add("rec"); try { r.start(); } catch (x) { rec = null; CB.cast.rec = false; btn.classList.remove("rec"); flash("🎤 Micro đang bận – thử lại sau 1 giây nhé", 2000); }
+    downAt = performance.now(); heard = false; held = true; hush(true);
+    let talking = false; SPEAK_U = null; try { talking = speechSynthesis.speaking || speechSynthesis.pending; if (talking) speechSynthesis.cancel(); } catch (x) {}
+    CB.cast.rec = true; btn.classList.add("rec");
+    if (talking || SR_IOS) { waiting = true; setTimeout(() => begin(0), talking ? 300 : 80); } else begin(0);   // iPhone: chờ bộ đọc / nhạc nhả loa rồi mới mở micro
   });
-  ["pointerup", "pointercancel"].forEach(ev => btn.addEventListener(ev, () => { if (!rec || rec.stale) return; const r = rec;
+  ["pointerup", "pointercancel"].forEach(ev => btn.addEventListener(ev, () => { held = false; if (!rec || rec.stale) return; const r = rec;
     if (performance.now() - downAt < 350 && !heard) r.quick = true; r.stale = performance.now(); try { r.stop(); } catch (x) {}
     r.dog = setTimeout(() => { try { r.abort(); } catch (x) {} setTimeout(r.finish, 400); }, 2500); }));   // đồng hồ canh: máy không báo tắt micro thì tự kết thúc
   btn.addEventListener("contextmenu", e => e.preventDefault());
