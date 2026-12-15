@@ -104,6 +104,12 @@ A.push(...steps([`Gửi link ${L.pre} (Zalo / mã QR / viết lên bảng). Nên
   "Học sinh: nhập mã → điền tuổi, giới tính, lớp, số năm học tiếng Anh… → thử micro → 24 câu (khoảng 8 phút).",
   "Theo dõi ở tab **Học sinh**, cột **Trước**: 🎙 18/24 … = đã nộp 18 câu; ✓ = đã xong. Bấm 🔄 để cập nhật.",
   "Em nào vắng: hẹn làm bù trước buổi chơi 1. **Không cho em nào chơi game trước khi làm pretest.**"]));
+A.push(box("🏠 Không tập trung được cả lớp? Cho làm TỪ XA (ở nhà) – được", [
+  "Gửi link qua Zalo kèm lời dặn (mẫu trong file hướng dẫn giáo viên, mục 4), hạn **24–48 giờ**. Ai có thể thì gọi video nhóm 5–8 em cùng làm.",
+  "Trước khi làm, học sinh chọn **làm ở đâu** (🏫 lớp / 💻 video / 🏠 nhà) và **tick cam kết tự làm**. Trang tự ghi **thời gian từng câu** và **số lần rời trang** (chuyển sang app khác, ví dụ Google Dịch).",
+  "Câu bị đánh dấu ⚠️ = rời trang, hoặc nghĩ quá 30 giây trước khi nói. Tab Học sinh hiện ⚠️ + số câu; khi chấm, mỗi câu có dòng ⏱.",
+  "**Quan trọng:** dùng **cùng một cách** cho cả 2 nhóm và cả pretest lẫn posttest (ví dụ: tất cả làm ở nhà). Ghi cách làm vào phần Phương pháp; nêu trong Hạn chế là không có người trông.",
+  "Khi phân tích: chạy kết quả chính với mọi câu, rồi chạy lại **bỏ các câu ⚠️** (cột flag trong test_scores.csv) – gọi là phân tích độ nhạy. Hai kết quả giống nhau → kết luận vững."], "E6FCF5"));
 
 A.push(H1("Bước 4 · 2 buổi chơi (chỉ nhóm G, mỗi buổi 35–40 phút)"));
 A.push(...steps([`Học sinh mở ${L.game} → ô **“invite code”** nhập mã của em → cho phép micro.`,
@@ -130,9 +136,9 @@ A.push(P("Sau bài kiểm tra **cuối cùng**: tab **Học sinh** → **▶ M�
 
 A.push(H1("Bước 9 · Tải dữ liệu để phân tích"));
 A.push(table([28, 72], [["File (tab Kết quả & dữ liệu)", "Dùng để"],
-  ["participants.csv", "1 dòng / học sinh: nhóm, tuổi, giới tính, lớp, số năm học tiếng Anh…, điểm trước / sau / trì hoãn, mức tăng, thời gian chơi, cấp, số lượt nói → **phân tích chính (ANCOVA)**"],
+  ["participants.csv", "1 dòng / học sinh: nhóm, tuổi, giới tính, lớp, số năm học tiếng Anh…, điểm trước / sau / trì hoãn, mức tăng, nơi làm bài, cam kết, số câu ⚠️, thời gian chơi, cấp, số lượt nói → **phân tích chính (ANCOVA)**"],
   ["items_prepost.csv", "Học sinh × 24 mục: điểm từng mục + số ⭐, số lần luyện trong game → H3"],
-  ["test_scores.csv", "Mọi điểm, mỗi người chấm 1 cột → độ tin cậy trong SPSS / R"],
+  ["test_scores.csv", "Mọi điểm, mỗi người chấm 1 cột → độ tin cậy trong SPSS / R. Kèm nơi làm (place), thời gian nghĩ / tổng mỗi câu (think_s, total_s), số lần rời trang (left_app), câu bị đánh dấu (flag = 1)"],
   ["game_events.csv", "Mọi lượt nói, thẻ, cấp trong game → mô tả quá trình học"]]));
 A.push(sp());
 A.push(P("Ô **Tổng quan** trên trang cho xem nhanh điểm trung bình từng nhóm. Phân tích chính thức làm trong SPSS / JASP / R (xem mục 2 file Bo-kit)."));
@@ -178,6 +184,7 @@ G.push(H2("Lời dặn đọc cho học sinh"));
 G.push(box("Đọc to:", ["“Hôm nay các em làm một bài nói tiếng Anh ngắn trên điện thoại, khoảng 8 phút. Bài này **không tính điểm** học tập. Các em mở link trên bảng, nhập mã trên phiếu của mình – **không nhập tên**. Mỗi câu, các em bấm nút micro màu xanh, nói tiếng Anh, rồi bấm lại để dừng. Được nghe lại và nói lại 1 lần. Không biết thì bấm ‘Em không biết’. Các em tự làm, không hỏi bạn, không tra từ. Gặp lỗi máy thì giơ tay, thầy/cô đến giúp.”"], "F1F3F9"));
 G.push(H2("Học sinh sẽ thấy lần lượt"));
 G.push(...steps(["**Nhập mã** → Bắt đầu.",
+  "**Trước khi bắt đầu**: chọn đang làm ở đâu (🏫 lớp / 💻 video / 🏠 nhà) và tick **“Em hứa”** tự làm, không tra từ.",
   "(Chỉ bài đầu tiên) **Vài thông tin về em**: tuổi, giới tính, lớp, số năm học tiếng Anh, có học thêm không, chơi game bao lâu. Nhắc các em điền đúng.",
   "**Thử micro**: bấm 🎙, nói “One, two, three”, bấm lại, nghe lại. Không nghe thấy → xem mục 4.",
   "**Phần A** (14 hình): máy đọc “What is this?”, em nói tên đồ vật.",
@@ -187,7 +194,21 @@ G.push(...steps(["**Nhập mã** → Bắt đầu.",
   "Màn hình **🎉 Xong rồi!** → em giơ tay, thầy/cô xác nhận rồi em mới đóng trang."]));
 G.push(P("Nếu màn hình báo **“Đang gửi bài…”**: giữ trang mở, có mạng là tự gửi; vẫn kẹt thì bấm **Gửi lại**."));
 
-G.push(H1("4. Xử lý sự cố"));
+G.push(H1("4. Làm bài từ xa (học sinh ở nhà)"));
+G.push(P("Dùng khi không tập trung được cả lớp. Kỹ thuật chạy y như ở lớp; chỉ khác là không có người trông, nên cần dặn kỹ và theo dõi."));
+G.push(...steps(["Thống nhất với người nghiên cứu: **mọi em, mọi lần** đều làm theo cùng một cách (ví dụ: tất cả làm ở nhà). Không trộn lần trước ở lớp, lần sau ở nhà.",
+  "Gửi tin nhắn mẫu bên dưới qua Zalo nhóm lớp / phụ huynh, kèm link và hạn làm (**24–48 giờ**). Mã của từng em gửi riêng (tin nhắn riêng hoặc phiếu mã).",
+  "Nếu được: hẹn gọi **video nhóm 5–8 em** (Zoom / Google Meet / Zalo), bật camera, cùng làm trong 10–15 phút – gần bằng làm ở lớp. Khi đó các em chọn “💻 Gọi video với thầy/cô”.",
+  "Theo dõi trên trang giáo viên, tab **Học sinh**, cột Trước / Sau: 🎙 số câu đã nộp, ✓ đã xong, 🏠 / 💻 / 🏫 nơi làm, ⚠️ số câu bị đánh dấu.",
+  "Gần hết hạn: nhắn riêng các em chưa có ✓. Em làm dở chỉ cần mở lại link, nhập mã là làm tiếp."]));
+G.push(box("Tin nhắn mẫu gửi học sinh / phụ huynh", [
+  "“Chào các em và quý phụ huynh. Các em làm một bài nói tiếng Anh ngắn (khoảng 8 phút) trên điện thoại **trước [giờ, ngày]**. Bài **không tính điểm** học tập.",
+  "Link: [dán link]. Mã của em: [mã riêng]. Không nhập tên.",
+  "Nhờ phụ huynh cho con ngồi **chỗ yên tĩnh, một mình**. Con **tự làm, không tra từ điển / Google Dịch, không ai nhắc**, không chuyển sang app khác khi đang làm. Con không biết câu nào thì bấm ‘Em không biết’ – không sao cả. Cần cho phép trình duyệt dùng micro. Gặp lỗi thì nhắn thầy/cô. Cảm ơn!”"], "F1F3F9"));
+G.push(sp());
+G.push(P("Trang tự ghi lại cho mỗi câu: **thời gian nghĩ** trước khi bấm nói, **tổng thời gian**, **số lần rời trang** (em chuyển sang app khác, ví dụ Google Dịch). Câu bị đánh dấu **⚠️** khi em rời trang hoặc nghĩ quá 30 giây. Đánh dấu **không** tự trừ điểm – người nghiên cứu dùng nó khi phân tích."));
+
+G.push(H1("5. Xử lý sự cố"));
 G.push(table([36, 64], [["Gặp", "Làm"],
   ["“Mã chưa đúng”", "Kiểm tra lại phiếu (dễ nhầm chữ / số). Mã có dạng VG-XXXX-XXXX, không có chữ O, I, S, số 0, 1, 2, 5, 8."],
   ["“Không mở được micro” (Android, Chrome)", "Chạm biểu tượng ổ khoá / ⓘ cạnh địa chỉ web → Quyền (Permissions) → Micrô → Cho phép → tải lại trang."],
@@ -199,7 +220,7 @@ G.push(table([36, 64], [["Gặp", "Làm"],
   ["“Em đã nộp bài này rồi”", "Bài đã xong – không cần làm nữa."],
   ["“Bài này thầy/cô đã chấm trực tiếp với em rồi”", "Em đã làm 1:1 với giáo viên ở lần này; không làm lại qua link."]]));
 
-G.push(H1("5. Cách B: kiểm tra 1:1 (chỉ khi người nghiên cứu chọn cách này)"));
+G.push(H1("6. Cách B: kiểm tra 1:1 (chỉ khi người nghiên cứu chọn cách này)"));
 G.push(...steps([`Thầy/cô mở ${L.teacher} → nhập mật khẩu + tên người chấm → Kết nối → tab **📝 Chấm trực tiếp**.`,
   "Nhập mã học sinh, chọn lần kiểm tra (Trước / Sau). Nếu hiện ô thông tin, hỏi em tuổi, giới tính… và điền.",
   "Đưa màn hình cho em nhìn hình / tình huống. Hỏi theo câu hiện trên màn hình (“What is this?” / “Em nói gì bằng tiếng Anh?”).",
@@ -208,7 +229,7 @@ G.push(...steps([`Thầy/cô mở ${L.teacher} → nhập mật khẩu + tên ng
 G.push(P("Một nghiên cứu chỉ dùng **một cách** (tự làm qua link **hoặc** 1:1) cho mọi em, mọi lần."));
 
 G.push(pb());
-G.push(H1("6. Chấm bài (nghe ghi âm)"));
+G.push(H1("7. Chấm bài (nghe ghi âm)"));
 G.push(H2("Đăng nhập"));
 G.push(...steps([`Mở ${L.teacher} (nên dùng **máy tính + Chrome**, có loa / tai nghe).`,
   "Ô **Mật khẩu giáo viên**: mật khẩu chung người nghiên cứu đưa. Ô **Người chấm**: tên viết tắt **riêng của bạn** (vd. GV1 hoặc GV2) – **luôn dùng đúng tên này** mỗi lần chấm.",
@@ -218,6 +239,7 @@ G.push(...steps(["Giữ bật **Chấm mù** (không thấy mã học sinh, khô
   "Bấm **🎧 Chấm** ở một bài → nghe từng câu (▶) → bấm **0 / 1 / 2**. Điểm lưu ngay, ô chuyển màu xanh.",
   "Muốn ghi lại em nói gì thì gõ vào ô dưới (không bắt buộc, có ích khi 2 người chấm cần đối chiếu).",
   "Câu em bấm “Em không biết” được tự chấm 0.",
+  "Dưới mỗi bản ghi có dòng **⏱** (thời gian nghĩ, rời trang). Dòng đỏ ⚠️ = đáng ngờ. **Vẫn chấm theo những gì nghe được**; nếu nghe thấy em **đọc theo chữ** (giọng đều đều như đọc), **có người nhắc**, hoặc tiếng máy đọc (Google Dịch), gõ ghi chú vào ô “em nói gì” (vd. “có người nhắc”).",
   "Bấm **✓ Xong – về danh sách**. Đánh dấu “Chỉ bài tôi chưa chấm xong” để danh sách chỉ còn bài cần chấm.",
   "**Người chấm 2** chỉ chấm khoảng 25% số bài (theo danh sách người nghiên cứu đưa), và **không xem điểm của người 1** trước khi chấm."]));
 G.push(H2("Quy tắc chung"));
@@ -230,7 +252,7 @@ G.push(H2("Quy tắc chung"));
 G.push(H2("Thang chấm từng phần"));
 G.push(table([16, 28, 28, 28], [["Phần", "2 điểm", "1 điểm", "0 điểm"]].concat(PILOT_TEST.sections.map(s => [s.id + " · " + s.name, s.rule2, s.rule1, s.rule0]))));
 
-G.push(H1("7. Đáp án 24 câu"));
+G.push(H1("8. Đáp án 24 câu"));
 G.push(P("Thứ tự câu trên điện thoại khác nhau giữa trước / sau – tra theo **tên mục**. MT = mục tiêu (có trong game), ĐC = đối chứng (không có trong game) – chấm như nhau."));
 PILOT_TEST.sections.forEach(s => {
   G.push(H2("Phần " + s.id + " · " + s.name));
@@ -239,7 +261,7 @@ PILOT_TEST.sections.forEach(s => {
   G.push(table([7, s.id === "A" ? 20 : 40, s.id === "A" ? 33 : 26, s.id === "A" ? 40 : 27], rows));
 });
 
-G.push(H1("8. Bảo mật"));
+G.push(H1("9. Bảo mật"));
 ["Không chia sẻ mật khẩu giáo viên; không đăng nhập trên máy công cộng (nếu có, không tick “Nhớ mật khẩu”).",
  "Không tải ghi âm ra ngoài, không gửi ghi âm qua mạng xã hội.",
  "Không ghi tên học sinh vào ô ghi chú hay ô “em nói gì”.",

@@ -179,6 +179,7 @@ td .btn{padding:4px 9px;font-size:13px}
         <li><b>Buổi chơi</b>: học sinh nhóm G mở game <code id="lnkGame"></code>, nhập mã vào ô mã mời. Tiến độ tự lưu lên máy chủ – thoát ra / đổi máy nhập lại mã là chơi tiếp. Không cần xuất file.</li>
         <li><b>Posttest / delayed</b>: link <code id="lnkPost"></code> (đổi <code>t=post</code> → <code>t=delayed</code> cho bài trì hoãn).</li>
         <li><b>Chấm</b>: tab “Chấm bài nộp” – nghe từng câu, bấm 0 / 1 / 2. Người chấm 2 chấm lại ~25% số bài.</li>
+        <li><b>Làm từ xa (ở nhà)</b>: học sinh chọn nơi làm + tick cam kết tự làm; trang ghi thời gian từng câu và số lần rời trang. Câu <span class="warn">⚠️</span> = rời trang (chuyển app) hoặc nghĩ quá 30 giây trước khi nói – có thể đã tra từ. Xem cột flag / left_app / place trong CSV để phân tích độ nhạy (loại câu ⚠️ ra rồi chạy lại).</li>
         <li><b>Tải dữ liệu</b>: tab “Kết quả & dữ liệu”.</li>
       </ol>
       <h3>Thang chấm 0 / 1 / 2</h3><div id="rubric"></div>
@@ -230,6 +231,18 @@ $("login").onclick = async () => {
   if (await refresh()) { const cur = document.querySelector("nav button.on").dataset.tab; tab(cur === "help" ? "roster" : cur); }
 };
 
+/* ---------- làm bài từ xa: cam kết, nơi làm, thời gian từng câu, rời trang ---------- */
+const PLACES = { class: "🏫 lớp", video: "💻 video", home: "🏠 nhà" }, THINK_MAX = 30;
+const tInfo = (code, test) => { const t = DB && DB.takes.find(x => x.code === code && x.test === test); return (t && t.info) || {}; };
+const tm = (code, test, item) => tInfo(code, test)["tm:" + item] || null;
+const isFlag = m => !!m && (m.away > 0 || (m.think != null && m.think > THINK_MAX));
+function takeMeta(code, test) {   // tổng hợp 1 lượt: nơi làm, cam kết, số câu bị đánh dấu, rời trang, số phút
+  const I = tInfo(code, test), T = DB && DB.takes.find(x => x.code === code && x.test === test), ms = ALL.map(it => I["tm:" + it.id]).filter(Boolean);
+  return { place: I.place || "", pledge: I.pledge ? 1 : (T && T.mode === "self" ? 0 : ""), flags: ms.filter(isFlag).length, left_app: ms.reduce((a, m) => a + (m.away || 0), 0),
+    minutes: T && T.finished_at ? Math.round((new Date(T.finished_at) - new Date(T.started_at)) / 6000) / 10 : "", timed: ms.length };
+}
+const tmTxt = m => !m ? "" : [m.think != null ? "nghĩ " + m.think + "s" : (m.skip ? "bỏ qua" : ""), "tổng " + m.total + "s", m.redo ? "nói lại " + m.redo : "", m.away ? "⚠️ rời trang " + m.away + " lần (" + m.away_s + "s)" : ""].filter(Boolean).join(" · ");
+
 /* ---------- tab HỌC SINH ---------- */
 const ABC = "ACDEFGHJKMNPQRTUVWXY34679";
 const newCode = () => { const r = crypto.getRandomValues(new Uint32Array(8)); let s = ""; r.forEach((x, i) => { s += ABC[x % ABC.length]; if (i === 3) s += "-"; }); return "VG-" + s; };
@@ -254,8 +267,8 @@ function drawRoster() {
   $("roster").innerHTML = `<table><tr><th>Mã</th><th>Nhóm</th><th>Ghi chú</th><th>Hồ sơ</th><th>Game</th>${Object.keys(TESTS).map(t => `<th>${TESTS[t]}</th>`).join("")}<th></th></tr>${DB.codes.map(c => {
     const g = gameOf(c.code), s = g && g.data.summary;
     const game = !c.play ? "🔒 khoá" : s ? `Lv.${s.final_level} · ${s.active_min}′ · VG ${s.vg_done ? "✅" : (g.data.ev ? "" : "") + "…"}<br><span class="mut">${new Date(g.updated_at).toLocaleString().slice(0, 17)}</span>` : "chưa vào";
-    const tc = t => { const i = takeInfo(c.code, t); if (!i) return "—"; const m = i.t.mode === "live" ? "1:1" : "🎙" + i.ans + "/24";
-      return `${m}${i.t.finished_at ? " ✓" : " …"}<br><span class="mut">chấm ${i.sc}/24</span> <button class="btn alt" data-reopen="${esc(c.code)}|${t}" title="Cho làm lại">↺</button>`; };
+    const tc = t => { const i = takeInfo(c.code, t); if (!i) return "—"; const m = i.t.mode === "live" ? "1:1" : "🎙" + i.ans + "/24", mm = takeMeta(c.code, t);
+      return `${m}${i.t.finished_at ? " ✓" : " …"}${mm.place ? " " + PLACES[mm.place].split(" ")[0] : ""}${mm.flags ? ` <span class="warn" title="câu bị đánh dấu: rời trang hoặc nghĩ > ${THINK_MAX}s">⚠️${mm.flags}</span>` : ""}<br><span class="mut">chấm ${i.sc}/24</span> <button class="btn alt" data-reopen="${esc(c.code)}|${t}" title="Cho làm lại">↺</button>`; };
     return `<tr><td><b>${esc(c.code)}</b></td><td>${esc(c.grp)}${+c.xp !== 1 ? " ×" + c.xp : ""}</td><td>${esc(c.note)}</td><td>${esc(profTxt(c.profile))}</td><td>${game}</td>${Object.keys(TESTS).map(t => `<td>${tc(t)}</td>`).join("")}<td><button class="btn alt" data-edit="${esc(c.code)}">✏️</button></td></tr>`; }).join("")}</table>`;
   $("roster").querySelectorAll("[data-edit]").forEach(b => b.onclick = () => editCode(b.dataset.edit));
   $("roster").querySelectorAll("[data-reopen]").forEach(b => b.onclick = async () => { const [code, t] = b.dataset.reopen.split("|");
@@ -322,10 +335,12 @@ async function gradeOne(code, test, no) {
   if (auto.length) await saveScore(auto);   // câu HS bấm “Em không biết” → 0 điểm tự động
   const mine = id => { const s = DB.scores.find(s => s.code === code && s.test === test && s.item === id && s.rater === R); return s ? s : null; };
   const head = () => `<div class="row" style="justify-content:space-between"><h2 style="margin:0">🎧 Bài #${no}${blind ? "" : " · " + esc(code) + " · " + TESTS[test]}</h2><button class="btn alt" id="gBack">◀ Danh sách</button></div>
-    <p class="mut">Người chấm: <b>${esc(R)}</b> · đã chấm <b id="gCount"></b> · bấm 0 / 1 / 2 là lưu ngay. Rubric: tab Hướng dẫn.</p>`;
+    <p class="mut">Người chấm: <b>${esc(R)}</b> · đã chấm <b id="gCount"></b> · bấm 0 / 1 / 2 là lưu ngay. Rubric: tab Hướng dẫn.</p>
+    ${(mm => `<p class="mut">Làm ở: <b>${esc(PLACES[mm.place] || "—")}</b> · cam kết tự làm: <b>${mm.pledge === 1 ? "có" : "—"}</b> · ${mm.minutes ? mm.minutes + " phút · " : ""}<span class="${mm.flags ? "warn" : ""}">${mm.flags} câu bị đánh dấu ⚠️</span> (rời trang, hoặc nghĩ quá ${THINK_MAX} giây – có thể đã tra từ / được nhắc). Vẫn chấm theo bản ghi; nghe thấy em <b>đọc theo chữ</b> hay <b>có người nhắc</b> thì ghi vào ô “em nói gì”.</p>`)(takeMeta(code, test))}`;
   box.innerHTML = head() + PILOT_TEST.sections.map(S => `<h3>Phần ${S.id} · ${esc(S.name)}</h3>` + S.items.map(it0 => { const it = ITEM[it0.id], a = A[it.id];
     return `<div class="gi" data-i="${esc(it.id)}"><div class="gq">${it.sec === "A" ? `<img src="${pilotPhoto(it)}" alt="">` : `<span class="emo">${it.pic || ""}</span>`}<div class="t">${it.sec === "A" ? "<b>What is this?</b>" : esc(it.prompt)}</div></div>
       ${!a ? '<div class="warn">— chưa nộp câu này —</div>' : a.audio ? `<audio controls preload="none" src="data:${esc((a.mime || "audio/webm").split(";")[0])};base64,${a.audio}"></audio>` : '<div class="mut">— Em không biết (bỏ qua) —</div>'}
+      ${(m => m ? `<div class="${isFlag(m) ? "warn" : "mut"}" style="font-size:13px">⏱ ${esc(tmTxt(m))}</div>` : "")(tm(code, test, it.id))}
       <div class="scores"><button data-s="0" class="s0">0</button><button data-s="1" class="s1">1</button><button data-s="2" class="s2">2</button></div>
       <input type="text" class="gsaid" placeholder="Ghi lại em nói gì (không bắt buộc)" style="margin-top:6px;font-size:14px">
       <details><summary>Đáp án</summary><b>2:</b> ${esc(it.answer)}<br><b>1 (ví dụ):</b> ${esc(it.one || "")}<br>2 = ${esc(S.rule2)}<br>1 = ${esc(S.rule1)}</details></div>`; }).join("")).join("") +
@@ -463,20 +478,25 @@ $("expLong").onclick = () => {
   if (!DB) return dl("test_scores.csv", csv(load().flatMap(r => ALL.map(it => ({ participant: r.pid, test: r.test, rater1: r.exam, score1: r.scores[it.id] == null ? "" : r.scores[it.id], section: it.sec, item: it.id, kind: it.kind, said: (r.said || {})[it.id] || "" })))));
   const by = {}; DB.scores.forEach(s => (by[s.code + "|" + s.test + "|" + s.item] = by[s.code + "|" + s.test + "|" + s.item] || []).push(s));
   dl("test_scores.csv", csv(Object.values(by).map(a => { a.sort((x, y) => x.rater.localeCompare(y.rater)); const s = a[0], it = ITEM[s.item] || {}, t = DB.takes.find(x => x.code === s.code && x.test === s.test) || {};
-    const o = { participant: s.code, group: grpOf(s.code), test: s.test, mode: t.mode || s.mode, section: it.sec || "", item: s.item, kind: it.kind || "", answer: it.answer || "", score_final: mean(a.map(x => x.score)) };
+    const m = tm(s.code, s.test, s.item) || {}, mm = takeMeta(s.code, s.test);
+    const o = { participant: s.code, group: grpOf(s.code), test: s.test, mode: t.mode || s.mode, place: mm.place, section: it.sec || "", item: s.item, kind: it.kind || "", answer: it.answer || "", score_final: mean(a.map(x => x.score)),
+      think_s: m.think == null ? "" : m.think, total_s: m.total == null ? "" : m.total, rec_s: m.rec == null ? "" : m.rec, redo: m.redo == null ? "" : m.redo, left_app: m.away == null ? "" : m.away, left_app_s: m.away_s == null ? "" : m.away_s, skipped: m.skip == null ? "" : m.skip, flag: tm(s.code, s.test, s.item) ? (isFlag(m) ? 1 : 0) : "" };
     a.forEach((x, i) => { o["rater" + (i + 1)] = x.rater; o["score" + (i + 1)] = x.score; o["said" + (i + 1)] = x.said; }); return o; })));
 };
 $("mP").onclick = () => { const W = Object.fromEntries(wideRows(recs()).map(o => [o.participant, o])), G = gameList();
   const ids = new Set(G.map(d => d.id).concat(Object.keys(W)).concat(DB ? DB.codes.map(c => c.code) : []));
   dl("participants.csv", csv([...ids].sort().map(id => { const g = G.find(d => d.id === id), s = (g && g.summary) || {}, c = DB && DB.codes.find(x => x.code === id), p = (c && c.profile) || {};
     return Object.assign({ participant: id, group: c ? c.grp : (g && g.group) || "", class_note: c ? c.note : "", age: p.age == null ? "" : p.age, gender: p.gender || "", grade: p.grade == null ? "" : p.grade, years_english: p.years == null ? "" : p.years, extra_class: p.extra || "", phone_games: p.games || "" },
-      W[id] || {}, Object.fromEntries(Object.entries(s).filter(([k]) => k !== "participant" && k !== "group").map(([k, v]) => ["game_" + k, v]))); }))); };
+      W[id] || {}, DB ? Object.fromEntries(Object.keys(TESTS).flatMap(tt => { const mm = takeMeta(id, tt); if (!DB.takes.some(x => x.code === id && x.test === tt)) return [];
+        return [[tt + "_place", mm.place], [tt + "_pledge", mm.pledge], [tt + "_minutes", mm.minutes], [tt + "_flagged_items", mm.timed ? mm.flags : ""], [tt + "_left_app", mm.timed ? mm.left_app : ""]]; })) : {},
+      Object.fromEntries(Object.entries(s).filter(([k]) => k !== "participant" && k !== "group").map(([k, v]) => ["game_" + k, v]))); }))); };
 $("mI").onclick = () => { const R = recs(), rows = [], G = gameList();
   const ids = new Set(G.map(d => d.id).concat(R.map(r => r.pid)));
   [...ids].sort().forEach(id => { const g = G.find(d => d.id === id), its = Object.fromEntries(((g && g.items) || []).map(i => [i.item, i]));
     ALL.forEach(it => { const sc = t => { const r = R.find(x => x.pid === id && x.test === t); return r && r.scores[it.id] != null ? r.scores[it.id] : ""; };
       const gi = its[it.id] || {}, pre = sc("pre"), post = sc("post");
-      rows.push({ participant: id, group: grpOf(id) || (g && g.group) || "", item: it.id, section: it.sec, kind: it.kind, pre, post, delayed: sc("delayed"), gain: pre !== "" && post !== "" ? Math.round((post - pre) * 100) / 100 : "",
+      const fl = t => { const m = tm(id, t, it.id); return m ? (isFlag(m) ? 1 : 0) : ""; };
+      rows.push({ participant: id, group: grpOf(id) || (g && g.group) || "", item: it.id, section: it.sec, kind: it.kind, pre, post, delayed: sc("delayed"), gain: pre !== "" && post !== "" ? Math.round((post - pre) * 100) / 100 : "", pre_flag: fl("pre"), post_flag: fl("post"), delayed_flag: fl("delayed"),
         lesson: gi.lesson || "", got_min: gi.got_min == null ? "" : gi.got_min, stars: gi.stars == null ? "" : gi.stars, cast_n: gi.cast_n == null ? "" : gi.cast_n, cast_good: gi.cast_good == null ? "" : gi.cast_good, cast_mean_acc: gi.cast_mean_acc == null ? "" : gi.cast_mean_acc }); }); });
   dl("items_prepost.csv", csv(rows)); };
 $("mE").onclick = async () => {

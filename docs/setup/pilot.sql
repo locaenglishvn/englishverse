@@ -9,7 +9,8 @@
 --   2. Dán TOÀN BỘ file này. Kéo xuống CUỐI FILE, đổi DOI-MAT-KHAU-NAY thành mật khẩu giáo viên của bạn
 --      (ít nhất 10 ký tự, ví dụ: VoiceGuard-2026-Lop7A). Bấm "Run". Thấy "Success" là xong.
 --   3. Mở trang giáo viên docs/pilot/test.html → nhập mật khẩu → tạo mã học sinh.
---   Đổi mật khẩu sau này: chỉ chạy lại câu cuối cùng (update … ) với mật khẩu mới.
+--   Đổi mật khẩu sau này: chạy lại 2 dòng cuối (insert … on conflict … where …) với mật khẩu mới. Chạy lại cả file không mất dữ liệu.
+--   Đã cài bản trước 16/12: chỉ cần chạy thêm docs/setup/pilot-update-1.sql (làm bài từ xa).
 --
 -- AN TOÀN: các bảng bật RLS và KHÔNG có quyền đọc trực tiếp. Học sinh chỉ đọc / ghi được dữ liệu của chính MÃ mình qua các hàm bên dưới.
 -- Mọi hàm xem / chấm / tải dữ liệu đều đòi mật khẩu giáo viên; sai 10 lần liền → khoá 15 phút.
@@ -266,6 +267,20 @@ begin
   return jsonb_build_object('ok', true);
 end $$;
 
+/* ================= CẬP NHẬT 1 (16/12): làm bài từ xa ================= */
+-- Ghi thêm cho mỗi lượt tự làm: cam kết tự làm, làm ở đâu (lớp / nhà / video call), thời gian từng câu, số lần rời trang.
+alter table public.pilot_takes add column if not exists info jsonb not null default '{}'::jsonb;
+create or replace function public.pilot_meta(p_code text, p_test text, p_info jsonb)
+returns boolean language plpgsql security definer set search_path = public as $$
+begin
+  if p_info is null or jsonb_typeof(p_info) <> 'object' or octet_length(p_info::text) > 4000 then return false; end if;
+  update pilot_takes set info = info || p_info
+  where code = upper(trim(coalesce(p_code, ''))) and test = p_test and mode = 'self' and finished_at is null and octet_length(info::text) < 60000;
+  return found;
+end $$;
+revoke all on function public.pilot_meta(text, text, jsonb) from public;
+grant execute on function public.pilot_meta(text, text, jsonb) to anon;
+
 do $$ declare f text; begin
   foreach f in array array['pilot_is_admin(text)', 'pilot_login(text)', 'pilot_sync(text,jsonb,bigint,jsonb)', 'pilot_profile(text,jsonb)',
     'pilot_take(text,text,text)', 'pilot_answer(text,text,text,text,text)', 'pilot_finish(text,text)', 'pilot_admin_ok(text)',
@@ -279,4 +294,5 @@ revoke execute on function public.pilot_is_admin(text) from anon;   -- chỉ dù
 
 -- ↓↓↓ ĐỔI DOI-MAT-KHAU-NAY THÀNH MẬT KHẨU GIÁO VIÊN (≥ 10 ký tự) TRƯỚC KHI BẤM RUN ↓↓↓
 insert into public.pilot_admin (id, key_hash) values (1, encode(extensions.digest('DOI-MAT-KHAU-NAY', 'sha256'), 'hex'))
-on conflict (id) do update set key_hash = excluded.key_hash, fails = 0, locked_until = null;
+on conflict (id) do update set key_hash = excluded.key_hash, fails = 0, locked_until = null
+  where excluded.key_hash <> encode(extensions.digest('DOI-MAT-KHAU-NAY', 'sha256'), 'hex');   -- chạy lại file mà quên đổi chữ mẫu: giữ mật khẩu cũ

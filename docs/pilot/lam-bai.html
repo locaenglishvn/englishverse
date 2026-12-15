@@ -76,9 +76,30 @@ function start() {
     if (r.val.mode !== "self") { $("msg").textContent = "Bài này thầy/cô đã chấm trực tiếp với em rồi."; return; }
     if (r.val.finished) { V.innerHTML = `<div class="card"><h2>✅ Em đã nộp bài này rồi</h2><p>Cảm ơn em! Nếu cần làm lại, em báo thầy/cô nhé.</p></div>`; return; }
     CODE = r.val.code; localStorage.setItem("evpt_code", CODE); DONE = new Set(r.val.done || []);
-    r.val.profile ? micCheck() : profile();
+    pledge(() => r.val.profile ? micCheck() : profile());
   };
 }
+/* ---------- 1b. cam kết + làm ở đâu (cho bài làm từ xa) ---------- */
+let PLACE = "";
+function pledge(next) {
+  V.innerHTML = `<div class="card"><h2>Trước khi bắt đầu</h2>
+    <label>Em đang làm bài ở đâu?</label><div class="opts" id="place"><button data-v="class">🏫 Ở lớp, có thầy/cô trông</button><button data-v="video">💻 Gọi video với thầy/cô</button><button data-v="home">🏠 Ở nhà</button></div>
+    <label style="display:flex;gap:10px;align-items:flex-start;font-weight:500;margin-top:16px;line-height:1.4"><input type="checkbox" id="pl" style="width:26px;height:26px;flex:0 0 26px;margin:0">
+    <span>Em hứa: <b>tự làm một mình</b>, không hỏi ai; <b>không tra từ điển, Google Dịch</b> hay app nào; không rời khỏi trang này khi đang làm; không biết thì bấm “Em không biết”.</span></label>
+    <p class="mut">Bài này không tính điểm học tập – thầy/cô chỉ cần biết em đang ở đâu để giúp em học tốt hơn.</p>
+    <button class="btn" id="ok" disabled>Em đồng ý ▶</button></div>`;
+  const chk = () => $("ok").disabled = !(PLACE && $("pl").checked);
+  $("place").querySelectorAll("button").forEach(b => b.onclick = () => { PLACE = b.dataset.v; $("place").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); chk(); });
+  $("pl").onchange = chk;
+  $("ok").onclick = () => { meta({ pledge: true, place: PLACE, ["start_" + Date.now()]: PLACE }); next(); };
+}
+function meta(o) { pilotRpc("pilot_meta", { p_code: CODE, p_test: TEST, p_info: o }); }   // máy chủ cũ chưa có hàm này: bỏ qua, không lỗi
+/* rời khỏi trang (chuyển app, mở Google Dịch…) trong lúc làm câu */
+let away = { n: 0, ms: 0, at: 0 }, awayAll = { n: 0, ms: 0 };
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") { away.at = Date.now(); away.n++; awayAll.n++; }
+  else if (away.at) { const d = Date.now() - away.at; away.ms += d; awayAll.ms += d; away.at = 0; }
+});
 /* ---------- 2. hồ sơ: tuổi, giới tính… ---------- */
 function profile() {
   const v = {};
@@ -118,7 +139,7 @@ function recBtn(btn, hint, onDone, onFail) {
     if (!(await getMic()) || !window.MediaRecorder) { onFail && onFail(); return; }
     chunks = []; rec = new MediaRecorder(stream, mime ? { mimeType: mime, audioBitsPerSecond: 32000 } : undefined);
     rec.ondataavailable = e => e.data && e.data.size && chunks.push(e.data);
-    rec.onstop = () => { clearInterval(timer); btn.classList.remove("rec"); btn.textContent = "🎙"; hint.textContent = "Bấm để nói"; const b = new Blob(chunks, { type: rec.mimeType || mime || "audio/webm" }); rec = null; onDone(b); };
+    rec.onstop = () => { clearInterval(timer); btn.classList.remove("rec"); btn.textContent = "🎙"; hint.textContent = "Bấm để nói"; const b = new Blob(chunks, { type: rec.mimeType || mime || "audio/webm" }); rec = null; onDone(b, (Date.now() - t0) / 1000); };
     rec.start(); t0 = Date.now(); btn.classList.add("rec"); btn.textContent = "⏹";
     hint.textContent = "Đang nghe… bấm lại khi nói xong";
     timer = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); hint.textContent = "Đang nghe… " + (MAXS - s) + " giây · bấm lại khi nói xong"; if (s >= MAXS && rec) rec.stop(); }, 250);
@@ -136,7 +157,9 @@ function show() {
       <p class="mut">Câu mẫu không ghi âm. Bấm Bắt đầu khi em sẵn sàng.</p><button class="btn" id="nx">Bắt đầu phần ${q.example} ▶</button></div>`;
     if (q.example === "A") sayEn("What is this?");
     $("nx").onclick = () => { k++; show(); }; return; }
-  const it = ITEM[q.id]; let blob = null, tries = 0;
+  const it = ITEM[q.id]; let blob = null, tries = 0; const T = { show: Date.now(), mic: 0, rec: 0 };
+  away = { n: 0, ms: 0, at: 0 };
+  const timing = skip => ({ ["tm:" + q.id]: { think: T.mic ? Math.round((T.mic - T.show) / 1000) : null, total: Math.round((Date.now() - T.show) / 1000), rec: Math.round(T.rec * 10) / 10, redo: Math.max(0, tries - 1), away: away.n, away_s: Math.round(away.ms / 1000), skip: skip ? 1 : 0 } });
   V.innerHTML = `<div class="card">${head}<div class="show">${it.sec === "A" ? `<img src="${pilotPhoto(it)}" alt="">` : `<div class="emo">${it.pic || ""}</div><div class="sit">${esc(it.prompt)}</div>`}</div>
     <div class="ask">${it.sec === "A" ? "🔊 “What is this?”" : it.sec === "B" ? "Em NÓI gì bằng tiếng Anh?" : "Em HỎI thế nào bằng tiếng Anh?"}</div>
     <button class="mic" id="mic">🎙</button><div class="hint" id="hint">Bấm để nói</div>
@@ -144,21 +167,22 @@ function show() {
     <div class="row hide" id="after"><button class="btn alt" id="redo">🔁 Nói lại</button><button class="btn" id="send">Gửi ▶</button></div>
     <button class="btn alt" id="skip">Em không biết ▶</button><div class="msg" id="msg"></div></div>`;
   if (it.sec === "A") sayEn("What is this?");
-  recBtn($("mic"), $("hint"), b => { blob = b; tries++; $("play").src = URL.createObjectURL(b); $("play").classList.remove("hide"); $("after").classList.remove("hide"); $("mic").classList.add("hide"); $("hint").classList.add("hide"); $("skip").classList.add("hide");
+  $("mic").addEventListener("click", () => { if (!T.mic) T.mic = Date.now(); }, true);
+  recBtn($("mic"), $("hint"), (b, sec) => { blob = b; tries++; T.rec += sec || 0; $("play").src = URL.createObjectURL(b); $("play").classList.remove("hide"); $("after").classList.remove("hide"); $("mic").classList.add("hide"); $("hint").classList.add("hide"); $("skip").classList.add("hide");
     if (tries >= 2) $("redo").classList.add("hide"); }, () => { $("msg").textContent = "Không mở được micro – em cho phép dùng micro rồi tải lại trang (bài đã nộp vẫn giữ)."; });
   $("redo").onclick = () => { $("after").classList.add("hide"); $("play").classList.add("hide"); $("mic").classList.remove("hide"); $("hint").classList.remove("hide"); $("mic").click(); };
-  $("send").onclick = () => { send(q.id, blob); k++; show(); };
-  $("skip").onclick = () => { send(q.id, null); k++; show(); };
+  $("send").onclick = () => { send(q.id, blob, timing(false)); k++; show(); };
+  $("skip").onclick = () => { send(q.id, null, timing(true)); k++; show(); };
 }
 /* gửi nền: không bắt học sinh chờ mạng; lỗi thì thử lại */
 const b64 = blob => new Promise(res => { const f = new FileReader(); f.onload = () => res(String(f.result).split(",")[1] || ""); f.onerror = () => res(""); f.readAsDataURL(blob); });
-function send(item, blob) { queue.push({ item, blob, n: 0 }); pump(); }
+function send(item, blob, tm) { queue.push({ item, blob, tm, n: 0 }); pump(); }
 async function pump() {
   if (sending) return; sending = true;
   while (queue.length) {
     const j = queue[0], audio = j.blob ? await b64(j.blob) : "";
     const r = await pilotRpc("pilot_answer", { p_code: CODE, p_test: TEST, p_item: j.item, p_mime: j.blob ? (j.blob.type || mime) : "none", p_audio: audio });
-    if (r.ok && (r.val === "ok" || r.val === "closed")) { queue.shift(); DONE.add(j.item); continue; }
+    if (r.ok && (r.val === "ok" || r.val === "closed")) { queue.shift(); DONE.add(j.item); if (j.tm && r.val === "ok") await pilotRpc("pilot_meta", { p_code: CODE, p_test: TEST, p_info: j.tm }); continue; }
     if (++j.n >= 4) { failed++; queue.push(queue.shift()); if (failed > 30) break; }
     await new Promise(res => setTimeout(res, 2500));
   }
@@ -170,6 +194,7 @@ async function finish() {
   const missing = ALL.filter(i => !DONE.has(i.id));
   if (missing.length) { DONE = new Set(); const r = await pilotRpc("pilot_take", { p_code: CODE, p_test: TEST, p_ua: navigator.userAgent.slice(0, 200) }); if (r.ok && r.val) DONE = new Set(r.val.done);
     if (ALL.some(i => !DONE.has(i.id))) { seq = buildSeq(); k = 0; while (k < seq.length && (seq[k].example || DONE.has(seq[k].id))) k++; if (k < seq.length) return show(); } }
+  await pilotRpc("pilot_meta", { p_code: CODE, p_test: TEST, p_info: { ["end_" + Date.now()]: { away: awayAll.n, away_s: Math.round(awayAll.ms / 1000) } } });
   await pilotRpc("pilot_finish", { p_code: CODE, p_test: TEST });
   if (stream) stream.getTracks().forEach(t => t.stop());
   V.innerHTML = `<div class="card" style="text-align:center"><div style="font-size:56px">🎉</div><h2>Xong rồi! Cảm ơn em.</h2><p>Bài đã gửi cho thầy/cô. Em có thể đóng trang này.</p></div>`;
