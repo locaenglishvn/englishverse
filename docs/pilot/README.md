@@ -8,6 +8,7 @@
 | `Bo-kit-pilot-Voice-Guard.docx` | Hướng dẫn trọn bộ (Word): thiết kế 2 nhóm, 18 + 6 mục, lịch, đề in, đáp án, phiếu chấm giấy, mô tả dữ liệu, mẫu phiếu đồng ý, hạn chế |
 | `Huong-dan-chay-pilot.docx` | Hướng dẫn từng bước cho người nghiên cứu (cài máy chủ, mật khẩu, tạo mã, lịch, chấm, tải dữ liệu) |
 | `Huong-dan-giao-vien-kiem-tra.docx` | Cho giáo viên hỗ trợ: tổ chức pretest / posttest, lời dặn học sinh, xử lý sự cố, chấm 0/1/2, đáp án 24 câu |
+| `Huong-dan-GV-cong-tac.docx` | Cho **giáo viên cộng tác** (triển khai từ xa với lớp của họ + chấm): bốc thăm chia nhóm trong lớp, lịch 10 ngày, 7 tin nhắn Zalo mẫu, hỗ trợ lỗi (Zalo / im lặng / micro), **chấm chéo**: mỗi GV chấm toàn bộ bài 2 lớp kia (mỗi bài 2 người chấm, không chấm lớp mình), thang chấm + đáp án. Dựng: `node tools/pilot/build-partner.js` |
 | `Phieu-hoi-pilot.docx` | Bản giấy phiếu hỏi trải nghiệm game (hứng thú IMI + dễ dùng SUS, nhóm G, lần Sau) + cách tính điểm, bản gốc tiếng Anh. Bản điện thoại nằm sẵn trong `lam-bai.html` |
 | `survey.js` | Nội dung phiếu hỏi + cách tính điểm (nguồn chung cho trang học sinh, trang giáo viên, bản giấy) |
 | `items.js` | Nội dung bài kiểm tra (nguồn chung cho 2 trang + file Word) |
@@ -21,4 +22,5 @@ python3 tools/pilot/img.py
 node tools/pilot/build-kit.js docs/pilot/Bo-kit-pilot-Voice-Guard.docx
 node tools/pilot/build-guides.js
 node tools/pilot/build-survey.js      # sửa câu hỏi ở survey.js
+node tools/pilot/build-partner.js     # hướng dẫn GV cộng tác
 ```

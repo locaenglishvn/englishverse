@@ -97,6 +97,7 @@ td .btn{padding:4px 9px;font-size:13px}
       <h2>Bài học sinh tự làm (ghi âm)</h2>
       <div class="row">
         <select id="gTest" style="flex:1 1 160px"><option value="">Mọi lần kiểm tra</option><option value="pre">Trước</option><option value="post">Sau</option><option value="delayed">Trì hoãn</option></select>
+        <select id="gNote" style="flex:1 1 160px" title="Lọc theo ghi chú lúc tạo mã (vd. tên GV – lớp). Ghi chú giống nhau cho nhóm G và C nên lọc theo lớp vẫn chấm mù."><option value="">Mọi lớp (ghi chú)</option></select>
         <label style="display:flex;gap:6px;align-items:center;font-weight:500;margin:0"><input type="checkbox" id="gMine" checked> Chỉ bài tôi chưa chấm xong</label>
         <label style="display:flex;gap:6px;align-items:center;font-weight:500;margin:0"><input type="checkbox" id="gBlind" checked> Chấm mù (ẩn mã + lần kiểm tra)</label>
       </div>
@@ -314,12 +315,18 @@ function subs() {   // các lượt HS tự làm, đánh số mù cố định
     all: new Set(DB.scores.filter(s => s.code === t.code && s.test === t.test).map(s => s.rater)) }));
   L.sort((a, b) => hash(a.code + a.test) - hash(b.code + b.test)); L.forEach((s, i) => s.no = i + 1); return L;
 }
-$("gTest").onchange = $("gMine").onchange = $("gBlind").onchange = () => drawGrade();
+$("gTest").onchange = $("gNote").onchange = $("gMine").onchange = $("gBlind").onchange = () => drawGrade();
+const noteOf = code => ((DB.codes.find(c => c.code === code) || {}).note || "").trim();
+function fillNotes() {   // 16/12: 3 GV cộng tác chấm chéo lớp của nhau → lọc theo ghi chú (lớp), giữ chấm mù nhóm + lần
+  const el = $("gNote"), cur = el.value, N = [...new Set(DB.codes.map(c => (c.note || "").trim()).filter(Boolean))].sort();
+  el.innerHTML = '<option value="">Mọi lớp (ghi chú)</option>' + N.map(n => `<option${n === cur ? " selected" : ""}>${esc(n)}</option>`).join("");
+}
 function drawGrade() {
   $("gOne").classList.add("hide"); $("gList").classList.remove("hide");
   if (!DB) { $("gRows").innerHTML = '<span class="mut">Kết nối máy chủ để xem bài nộp.</span>'; return; }
   if (!rater()) { $("gRows").innerHTML = '<span class="warn">Điền ô “Người chấm” (vd. GV1) ở trên trước khi chấm.</span>'; return; }
-  const blind = $("gBlind").checked, L = subs().filter(s => (!$("gTest").value || s.test === $("gTest").value) && (!$("gMine").checked || s.mine < s.ans || !s.fin));
+  fillNotes();
+  const blind = $("gBlind").checked, L = subs().filter(s => (!$("gTest").value || s.test === $("gTest").value) && (!$("gNote").value || noteOf(s.code) === $("gNote").value) && (!$("gMine").checked || s.mine < s.ans || !s.fin));
   if (!L.length) { $("gRows").innerHTML = '<span class="mut">Không còn bài nào cần chấm 🎉</span>'; return; }
   $("gRows").innerHTML = `<table><tr><th>Bài</th>${blind ? "" : "<th>Mã</th><th>Lần</th>"}<th>Đã nộp</th><th>Tôi đã chấm</th><th>Người chấm</th><th></th></tr>${L.map(s =>
     `<tr><td><b>#${s.no}</b></td>${blind ? "" : `<td>${esc(s.code)}</td><td>${TESTS[s.test]}</td>`}<td>${s.ans}/24 ${s.fin ? "✓" : "<span class='mut'>(đang làm)</span>"}</td><td>${s.mine}/${s.ans}</td><td>${esc([...s.all].join(", "))}</td>
