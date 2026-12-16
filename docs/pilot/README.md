@@ -8,6 +8,7 @@
 | `Bo-kit-pilot-Voice-Guard.docx` | Hướng dẫn trọn bộ (Word): thiết kế 2 nhóm, 18 + 6 mục, lịch, đề in, đáp án, phiếu chấm giấy, mô tả dữ liệu, mẫu phiếu đồng ý, hạn chế |
 | `Huong-dan-chay-pilot.docx` | Hướng dẫn từng bước cho người nghiên cứu (cài máy chủ, mật khẩu, tạo mã, lịch, chấm, tải dữ liệu) |
 | `Huong-dan-giao-vien-kiem-tra.docx` | Cho giáo viên hỗ trợ: tổ chức pretest / posttest, lời dặn học sinh, xử lý sự cố, chấm 0/1/2, đáp án 24 câu |
+| `Phieu-dong-y-phu-huynh.docx` | Phiếu đồng ý **1 trang, bản làm từ xa** (bài nói 8 phút ở nhà, nhóm chơi trước / chơi sau, ghi âm, rút lúc nào cũng được) – GV cộng tác gửi phụ huynh, ký rồi chụp ảnh gửi lại. Điền tên người nghiên cứu, trường, GV, liên hệ, ngày xoá ghi âm. Dựng: `node tools/pilot/build-consent.js` |
 | `Huong-dan-GV-cong-tac.docx` | **2 trang** cho giáo viên cộng tác (làm từ xa với học sinh của họ – không cần cùng lớp – và chấm): bốc thăm G/C trong số học sinh của từng GV (ghi chú mã = tên GV), lịch, tin nhắn mẫu, xử lý lỗi, **chấm chéo**: mỗi GV chấm toàn bộ bài học sinh của 2 GV kia, không chấm học sinh mình. Dựng: `node tools/pilot/build-partner.js` |
 | `Phieu-hoi-pilot.docx` | Bản giấy phiếu hỏi trải nghiệm game (hứng thú IMI + dễ dùng SUS, nhóm G, lần Sau) + cách tính điểm, bản gốc tiếng Anh. Bản điện thoại nằm sẵn trong `lam-bai.html` |
 | `survey.js` | Nội dung phiếu hỏi + cách tính điểm (nguồn chung cho trang học sinh, trang giáo viên, bản giấy) |
