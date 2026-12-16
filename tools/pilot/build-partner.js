@@ -48,7 +48,8 @@ D.push(P("Em chưa làm bài TRƯỚC thì chưa chơi. Không ôn riêng các t
 
 D.push(H("3. Tin nhắn mẫu (copy, sửa phần [ ])"));
 D.push(box("💬 Bài nói (lần TRƯỚC / SAU)", [
-  "“Các em làm **bài nói tiếng Anh 8 phút** trên điện thoại trước **[giờ, ngày]**, không tính điểm. Link: [link]. Nhập mã riêng của em, không nhập tên. Ngồi chỗ yên tĩnh, **tự làm**, không tra Google Dịch, không chuyển app khác. Câu nào không biết bấm “Em không biết”.”"]));
+  "“Các em làm **bài nói tiếng Anh 8 phút** trên điện thoại trước **[giờ, ngày]**, không tính điểm. Link: [link]. Nhập mã riêng của em, không nhập tên. Ngồi chỗ yên tĩnh, **tự làm**, không tra Google Dịch, không chuyển app khác. Câu nào không biết bấm “Em không biết”.”",
+  "Lần SAU, gửi riêng nhóm G thêm câu: “Nói xong, trang **tự hiện phiếu hỏi về game khoảng 4 phút** – các em trả lời hết rồi mới tới màn hình Xong nhé.” (Không cần gửi phiếu riêng. Lỡ thoát giữa chừng: mở lại link, nhập mã là phiếu hiện lại. Em làm xong phiếu có dấu 📝 ở tab Học sinh.)"]));
 D.push(gap());
 D.push(box("💬 Chơi game (chỉ nhóm G)", [
   "“Nhóm Voice Guard chơi game **35–40 phút** trước **[ngày]**: " + L.game + " → nhập mã → Start. Làm theo Commander Vy, **giữ nút chiêu và nói tiếng Anh** để đánh quái. Game tự lưu, vào lại nhập mã là chơi tiếp.”"]));
