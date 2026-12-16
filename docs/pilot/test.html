@@ -97,7 +97,7 @@ td .btn{padding:4px 9px;font-size:13px}
       <h2>Bài học sinh tự làm (ghi âm)</h2>
       <div class="row">
         <select id="gTest" style="flex:1 1 160px"><option value="">Mọi lần kiểm tra</option><option value="pre">Trước</option><option value="post">Sau</option><option value="delayed">Trì hoãn</option></select>
-        <select id="gNote" style="flex:1 1 160px" title="Lọc theo ghi chú lúc tạo mã (vd. tên GV – lớp). Ghi chú giống nhau cho nhóm G và C nên lọc theo lớp vẫn chấm mù."><option value="">Mọi lớp (ghi chú)</option></select>
+        <select id="gNote" style="flex:1 1 160px" title="Lọc theo ghi chú lúc tạo mã = tên giáo viên có học sinh đó (vd. CoLan). Ghi chú giống nhau cho nhóm G và C nên lọc vẫn chấm mù."><option value="">Học sinh của mọi GV (ghi chú)</option></select>
         <label style="display:flex;gap:6px;align-items:center;font-weight:500;margin:0"><input type="checkbox" id="gMine" checked> Chỉ bài tôi chưa chấm xong</label>
         <label style="display:flex;gap:6px;align-items:center;font-weight:500;margin:0"><input type="checkbox" id="gBlind" checked> Chấm mù (ẩn mã + lần kiểm tra)</label>
       </div>
@@ -317,9 +317,9 @@ function subs() {   // các lượt HS tự làm, đánh số mù cố định
 }
 $("gTest").onchange = $("gNote").onchange = $("gMine").onchange = $("gBlind").onchange = () => drawGrade();
 const noteOf = code => ((DB.codes.find(c => c.code === code) || {}).note || "").trim();
-function fillNotes() {   // 16/12: 3 GV cộng tác chấm chéo lớp của nhau → lọc theo ghi chú (lớp), giữ chấm mù nhóm + lần
+function fillNotes() {   // 16/12: 3 GV cộng tác chấm chéo học sinh của nhau → lọc theo ghi chú (= tên GV có học sinh đó), giữ chấm mù nhóm + lần
   const el = $("gNote"), cur = el.value, N = [...new Set(DB.codes.map(c => (c.note || "").trim()).filter(Boolean))].sort();
-  el.innerHTML = '<option value="">Mọi lớp (ghi chú)</option>' + N.map(n => `<option${n === cur ? " selected" : ""}>${esc(n)}</option>`).join("");
+  el.innerHTML = '<option value="">Học sinh của mọi GV (ghi chú)</option>' + N.map(n => `<option${n === cur ? " selected" : ""}>${esc(n)}</option>`).join("");
 }
 function drawGrade() {
   $("gOne").classList.add("hide"); $("gList").classList.remove("hide");
