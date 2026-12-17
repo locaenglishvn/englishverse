@@ -92,7 +92,7 @@ async function radioTry() {
   RADIO.floor = { id: myId, at: performance.now() }; radioSend("rfloor", { on: 1, name: myName });
   document.getElementById("radioBtn").classList.add("rec"); radioLabel("🔴 Talking… let go to send"); window.EV_AUDIO_BUSY = true;
   // 1) nhận dạng giọng (để kiểm duyệt + phụ đề)
-  const r = R.sr = new SR(); r.lang = "en-US"; r.interimResults = true; r.continuous = true; r.maxAlternatives = 1;
+  const r = R.sr = new SR(); r.lang = "en-US"; r.interimResults = true; r.continuous = typeof SR_CONT !== "undefined" ? SR_CONT : true; r.maxAlternatives = 1;
   r.onresult = ev => { let t = "", c = 0, n = 0; for (const x of ev.results) { t += x[0].transcript; if (x.isFinal && x[0].confidence) { c += x[0].confidence; n++; } } R.alts = [t.trim()]; if (n) R.conf = c / n; radioLabel("🔴 " + t.trim().slice(-26)); };
   r.onerror = () => {}; r.onend = () => { R.srEnded = true; radioMaybeFinish(R); };
   try { r.start(); } catch (e) { R.srEnded = true; }

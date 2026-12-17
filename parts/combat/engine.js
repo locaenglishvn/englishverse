@@ -508,7 +508,7 @@ function skillButton(btn, i) {   // GIỮ nút: hiện đề và nói luôn, th�
   function begin(tries) {
     waiting = false; if (!CB.cast) { btn.classList.remove("rec"); hush(false); return; }
     if (!held) { btn.classList.remove("rec"); hush(false); CB.cast.rec = false; sayTask(CB.cast.task); showCard(); return; }   // thả tay trước khi kịp mở micro = chạm nhanh
-    const r = new SR(); r.lang = "en-US"; r.interimResults = true; r.continuous = !SR_ANDROID; r.maxAlternatives = 3; let alts = [], err = "", done = false; r.t0 = performance.now();
+    const r = new SR(); r.lang = "en-US"; r.interimResults = true; r.continuous = !SR_ANDROID && !SR_IOS; r.maxAlternatives = 3;   // 17/12: iPhone nghe liên tục hay chết sau vài lần (trang kiểm tra: kiểu D) let alts = [], err = "", done = false; r.t0 = performance.now();
     r.onresult = ev => { heard = true; alts = [""]; for (const res of ev.results) alts[0] += res[0].transcript; const last = ev.results[ev.results.length - 1]; for (let k = 1; k < last.length; k++) alts.push(last[k].transcript); $("cbCh").textContent = "🎙️ " + alts[0]; };
     r.onerror = ev => { err = ev.error; }; r.onaudiostart = () => { r.live = true; };   // audiostart = máy đã thật sự mở micro
     r.finish = () => { if (done) return; done = true; clearTimeout(r.dog); if (rec === r) rec = null; if (!CB.cast) { btn.classList.remove("rec"); hush(false); return; }

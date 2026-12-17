@@ -176,6 +176,7 @@ function playable(el, blob, ok, bad) {
   try { el.load(); } catch (e) {} setTimeout(() => fin(ok), 2500);   // máy không báo gì: cho qua (đã kiểm tra kích thước file)
 }
 function micCheck() {
+  preloadImgs();
   V.innerHTML = `<div class="card"><h2>🎙 Thử micro</h2><p>Bấm nút xanh, nói <b>“One, two, three”</b>, rồi bấm lại để dừng. Sau đó nghe lại xem có rõ không.</p>${/iPhone|iPad|iPod/i.test(navigator.userAgent) ? `<p style="font-size:14px">📱 iPhone: tắt <b>chế độ im lặng</b> (🔕) trước khi làm – bật im lặng thì máy không đọc được câu hỏi.</p>` : ""}
     <button class="mic" id="mic">🎙</button><div class="hint" id="hint">Bấm để nói</div><audio id="play" controls class="hide" style="width:100%;margin-top:8px"></audio>
     <div class="row hide" id="yn"><button class="btn alt" id="again">🔁 Thử lại</button><button class="btn" id="ok">Nghe rõ ✓</button></div><div class="msg" id="msg"></div></div>`;
@@ -207,6 +208,20 @@ function recBtn(btn, hint, onDone, onFail, onBad) {
   };
 }
 /* ---------- 4. làm bài ---------- */
+/* 17/12 (chủ dự án thử trên iPhone): phần A có câu không hiện hình, câu khác hiện khung trắng ~2 giây rồi mới ra hình.
+   Ảnh chỉ bắt đầu tải khi tới câu đó → mạng chậm / lỗi là mất hình. Nay tải sẵn cả 14 ảnh từ lúc thử micro, lỗi tự tải lại (tối đa 3 lần);
+   câu chỉ hiện (và bắt đầu tính giờ nghĩ) khi ảnh đã sẵn sàng; tải hẳn không được thì hiện hình vẽ thay thế. */
+const IMG = {};
+function loadImg(it, n) {
+  n = n || 0; const old = IMG[it.id]; if (old && (old.ok || (!old.fail && !n))) return old;
+  const e = IMG[it.id] = { im: new Image(), ok: false, fail: false, cbs: old ? old.cbs : [] };
+  e.im.alt = ""; e.im.decoding = "async";
+  e.im.onload = () => { e.ok = true; e.cbs.splice(0).forEach(f => f()); };
+  e.im.onerror = () => { if (n < 2) setTimeout(() => loadImg(it, n + 1), 700 * (n + 1)); else { e.fail = true; e.cbs.splice(0).forEach(f => f()); } };
+  e.im.src = pilotPhoto(it) + (n ? (pilotPhoto(it).includes("?") ? "&" : "?") + "r=" + n : ""); return e;
+}
+function whenImg(it, f) { const e = loadImg(it); if (e.ok || e.fail) f(e); else e.cbs.push(() => f(IMG[it.id])); }
+const preloadImgs = () => ALL.filter(i => i.sec === "A").forEach(i => loadImg(i));
 function buildSeq() { const f = PILOT_TEST.forms[TEST] || 1, out = []; PILOT_TEST.sections.forEach(s => { const its = pilotOrder(s, f); if (its.some(it => !DONE.has(it.id))) out.push({ example: s.id }); its.forEach(it => out.push({ id: it.id })); }); return out; }
 function show() {
   if (k >= seq.length) return finish();
@@ -221,13 +236,18 @@ function show() {
   const it = ITEM[q.id]; let blob = null, tries = 0; const T = { show: Date.now(), mic: 0, rec: 0 };
   away = { n: 0, ms: 0, at: 0 };
   const timing = skip => ({ ["tm:" + q.id]: { think: T.mic ? Math.round((T.mic - T.show) / 1000) : null, total: Math.round((Date.now() - T.show) / 1000), rec: Math.round(T.rec * 10) / 10, redo: Math.max(0, tries - 1), away: away.n, away_s: Math.round(away.ms / 1000), skip: skip ? 1 : 0 } });
-  V.innerHTML = `<div class="card">${head}<div class="show">${it.sec === "A" ? `<img src="${pilotPhoto(it)}" alt="">` : `<div class="emo">${it.pic || ""}</div><div class="sit">${esc(it.prompt)}</div>`}</div>
+  V.innerHTML = `<div class="card">${head}<div class="show" id="pic">${it.sec === "A" ? `<div style="height:min(70vw,280px);display:flex;align-items:center;justify-content:center" class="mut">⏳ Đang tải hình…</div>` : `<div class="emo">${it.pic || ""}</div><div class="sit">${esc(it.prompt)}</div>`}</div>
     <div class="ask">${it.sec === "A" ? "🔊 “What is this?”" : it.sec === "B" ? "Em NÓI gì bằng tiếng Anh?" : "Em HỎI thế nào bằng tiếng Anh?"}</div>
     <button class="mic" id="mic">🎙</button><div class="hint" id="hint">Bấm để nói</div>
     <audio id="play" controls class="hide" style="width:100%;margin-top:6px"></audio>
     <div class="row hide" id="after"><button class="btn alt" id="redo">🔁 Nói lại</button><button class="btn" id="send">Gửi ▶</button></div>
     <button class="btn alt" id="skip">Em không biết ▶</button><div class="msg" id="msg"></div></div>`;
-  if (it.sec === "A") sayEn("What is this?");
+  if (it.sec === "A") { $("mic").classList.add("hide"); $("skip").classList.add("hide");   // chờ ảnh sẵn sàng mới cho nói + bắt đầu tính giờ
+    whenImg(it, e => { if (!$("pic") || seq[k] !== q) return;
+      $("pic").innerHTML = ""; if (e.ok) $("pic").appendChild(e.im);
+      else { meta({ ["imgfail:" + q.id]: 1 }); $("pic").innerHTML = `<p class="mut">⚠️ Chưa tải được hình (mạng yếu?).</p><button class="btn alt" id="reimg">🔄 Tải lại hình</button>`; $("skip").classList.remove("hide");
+        $("reimg").onclick = () => { $("pic").innerHTML = `<p class="mut">⏳ Đang tải hình…</p>`; delete IMG[it.id]; show(); }; return; }
+      T.show = Date.now(); $("mic").classList.remove("hide"); $("skip").classList.remove("hide"); sayEn("What is this?"); }); }
   $("mic").addEventListener("click", () => { if (!T.mic) T.mic = Date.now(); }, true);
   recBtn($("mic"), $("hint"), (b, sec) => playable($("play"), b, () => { blob = b; tries++; T.rec += sec || 0; $("msg").textContent = ""; $("play").classList.remove("hide"); $("after").classList.remove("hide"); $("mic").classList.add("hide"); $("hint").classList.add("hide"); $("skip").classList.add("hide");
     if (tries >= 2) $("redo").classList.add("hide"); }, () => { dropMic(); $("msg").textContent = "⚠️ Bản ghi bị lỗi – em bấm 🎙 nói lại nhé."; }),

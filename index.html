@@ -250,6 +250,7 @@ button{font:inherit;cursor:pointer}
 <script src="lib/three.min.js"></script>
 <script src="lib/GLTFLoader.js"></script>
 <script src="lib/SkeletonUtils.js"></script>
+<script src="parts/ui/gpudiet.js"></script><!-- 17/12: dùng chung ảnh trùng + điện thoại thu ảnh về 1024 px → iPhone không còn hết bộ nhớ, tự tải lại -->
 <script src="lib/supabase.js"></script>
 <script src="lessons.js"></script>
 <script src="quests.js"></script>
@@ -1037,9 +1038,13 @@ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
    (Android dùng chung micro sẽ xung đột). Ẩn app thì nhả micro, lần nói sau mở lại. Góc màn hình iPhone hiện chấm cam = micro đang mở. */
 const MIC_IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 let MIC_STREAM = null;
+/* 17/12 (chủ dự án: nói với Commander Vy 2–3 lần đầu được, sau đó "I didn't hear you" mãi): máy đọc câu làm luồng micro đang giữ bị câm (muted)
+   → luồng câm / đã tắt thì mở luồng mới. Và iPhone nhận giọng kiểu "nói xong tự dừng" (continuous = false) như kiểu D đã thử 3/3, không nghe liên tục. */
+const SR_CONT = !MIC_IOS && !/Android/i.test(navigator.userAgent);   // nghe liên tục chỉ trên máy tính
 function micKeep() {   // trả về Promise; luôn xong (lỗi thì bỏ qua, vẫn nhận giọng kiểu cũ)
   if (!MIC_IOS || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.resolve();
-  if (MIC_STREAM && MIC_STREAM.getTracks().some(t => t.readyState === "live")) return Promise.resolve();
+  if (MIC_STREAM && MIC_STREAM.getAudioTracks().some(t => t.readyState === "live" && !t.muted)) return Promise.resolve();
+  if (MIC_STREAM) try { MIC_STREAM.getTracks().forEach(t => t.stop()); } catch (e) {} MIC_STREAM = null;
   return navigator.mediaDevices.getUserMedia({ audio: true }).then(s => { MIC_STREAM = s; }).catch(() => {});
 }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && MIC_STREAM) { try { MIC_STREAM.getTracks().forEach(t => t.stop()); } catch (e) {} MIC_STREAM = null; } });
@@ -1061,8 +1066,8 @@ function holdMic(btn, live, done) {   // nút "giữ để nói" dùng chung: gi
   btn.addEventListener("pointerdown", e => {
     e.preventDefault();
     if (!SR || rec || btn.disabled) return;
-    SPEAK_U = null; try { speechSynthesis.cancel(); } catch (x) {}
-    const r = new SR(); r.lang = "en-US"; r.interimResults = true; r.continuous = !/Android/i.test(navigator.userAgent); r.maxAlternatives = 3;   // 15/12: Android nghe liên tục hay kẹt
+    let wasTalking = false; SPEAK_U = null; try { wasTalking = speechSynthesis.speaking || speechSynthesis.pending; speechSynthesis.cancel(); } catch (x) {}
+    const r = new SR(); r.lang = "en-US"; r.interimResults = true; r.continuous = SR_CONT; r.maxAlternatives = 3;   // 15/12: Android nghe liên tục hay kẹt · 17/12: iPhone cũng không
     let alts = [], conf = 1, err = "", fin = false;
     r.onresult = ev => {
       alts = [""];
@@ -1073,7 +1078,9 @@ function holdMic(btn, live, done) {   // nút "giữ để nói" dùng chung: gi
     r.onerror = ev => { err = ev.error; };
     r.onend = () => { if (fin) return; fin = true; clearTimeout(r.dog); if (rec === r) rec = null; btn.classList.remove("rec"); done(alts.filter(Boolean), conf, err); };
     rec = r; btn.classList.add("rec");
-    micKeep().then(() => { if (rec !== r) return; if (r.dog) { clearTimeout(r.dog); r.onend(); return; } try { r.start(); } catch (x) { rec = null; btn.classList.remove("rec"); } });   // iPhone: giữ micro mở rồi mới nhận giọng
+    const t0 = performance.now();
+    micKeep().then(() => setTimeout(() => { if (rec !== r) return; if (r.dog) { clearTimeout(r.dog); r.onend(); return; } try { r.start(); } catch (x) { rec = null; btn.classList.remove("rec"); } },
+      Math.max(0, (wasTalking ? 300 : 0) - (performance.now() - t0))));   // iPhone: giữ micro mở rồi mới nhận giọng; máy vừa đọc → chờ nhả loa
   });
   ["pointerup", "pointercancel", "pointerleave"].forEach(ev => btn.addEventListener(ev, () => { if (!rec || rec.dog) return; const r = rec; try { r.stop(); } catch (x) {}
     r.dog = setTimeout(() => { try { r.abort(); } catch (x) {} setTimeout(() => r.onend(), 400); }, 2500); }));   // máy không báo tắt micro → tự kết thúc, nút không bị khoá
@@ -1506,7 +1513,7 @@ function holdStart(e) {
   e.preventDefault();
   if (!SR || holdRec || !maze) return;
   SPEAK_U = null; try { speechSynthesis.cancel(); } catch (err) {}
-  const r = new SR(); r.lang = "en-US"; r.interimResults = true; r.continuous = true;
+  const r = new SR(); r.lang = "en-US"; r.interimResults = true; r.continuous = SR_CONT;
   let heard = "", conf = 1;
   r.onresult = ev => {
     heard = ""; for (const res of ev.results) { heard += res[0].transcript; if (res.isFinal && res[0].confidence > 0) conf = Math.min(conf, res[0].confidence); }
@@ -2018,7 +2025,7 @@ function fightStart(e) {
   e.preventDefault();
   if (!fight || fight.muted || fightRec || !SR) return;
   SPEAK_U = null; try { speechSynthesis.cancel(); } catch (err) {}
-  const r = new SR(); r.lang = "en-US"; r.interimResults = true; r.continuous = true; r.maxAlternatives = 3;
+  const r = new SR(); r.lang = "en-US"; r.interimResults = true; r.continuous = SR_CONT; r.maxAlternatives = 3;
   let alts = [];
   r.onresult = ev => {
     alts = [""]; for (const res of ev.results) alts[0] += res[0].transcript;
@@ -3412,7 +3419,7 @@ $("shopClose").onclick = () => { $("shopp").style.display = "none"; talking = fa
 function shopStart(e) {
   e.preventDefault(); if (!SR || shopRec || !room) return;
   SPEAK_U = null; try { speechSynthesis.cancel(); } catch (err) {}
-  const r = new SR(); r.lang = "en-US"; r.interimResults = true; r.continuous = true;
+  const r = new SR(); r.lang = "en-US"; r.interimResults = true; r.continuous = SR_CONT;
   let heard = "";
   r.onresult = ev => { heard = ""; for (const res of ev.results) heard += res[0].transcript; $("shopFb").textContent = "🎙️ " + heard; $("shopFb").style.color = "var(--ink)"; };
   r.onend = () => {

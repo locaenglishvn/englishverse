@@ -185,7 +185,7 @@ const VG = (function () {
       if (alts.length) keep(alts[0]);
       if (alts.length && ok(alts)) { if (typeof spokeOk === "function") spokeOk(); pass(); return; }
       n++; setTries(n);
-      $("vgFb").innerHTML = alts.length ? "🙂 I heard “" + esc(alts[0]) + "”. Listen 🔊 and try again." : "I didn't hear you. Speak louder.";
+      $("vgFb").innerHTML = alts.length ? "🙂 I heard “" + esc(alts[0]) + "”. Listen 🔊 and try again." : "I didn't hear you. Speak louder." + (err ? " <span style='opacity:.5;font-size:11px'>(" + esc(err) + ")</span>" : "");   // 17/12: mã lỗi nhỏ để chẩn đoán từ ảnh chụp
       if (n >= 2) { ci.remove(); choose(); }
     });
   }
