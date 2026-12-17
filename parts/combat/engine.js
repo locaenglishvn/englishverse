@@ -248,6 +248,7 @@ function buildCombatUi() {
 #cbCard .q{font:700 20px var(--ev-font);margin:8px 0 2px}#cbCard .vi{font-size:13px;color:var(--ev-mut)}#cbCard .h{font-size:12px;color:var(--ev-gold);margin-top:4px;min-height:0}
 #cbCard .bar{height:4px;background:rgba(255,255,255,.15);border-radius:2px;margin-top:8px}#cbCard .bar div{height:100%;background:var(--ev-gold);border-radius:2px}
 #cbCard #cbReroll{padding:3px 10px;font-size:12px}
+#cbMic{display:none;width:100%;margin-top:8px;padding:12px 0;font-size:17px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#cbMic.off{opacity:.45;filter:grayscale(1)}#cbMic.rec{background:#e03131;box-shadow:0 0 0 3px #fff,0 0 16px 6px rgba(224,49,49,.7)}#cbMic.nudge{animation:cbNudge .5s 2}@keyframes cbNudge{50%{transform:scale(1.08)}}
 #cbKo{position:fixed;inset:0;background:rgba(80,80,80,.7);display:none;align-items:center;justify-content:center;color:#fff;font:800 24px system-ui;z-index:20;text-align:center}
 #cbFood{position:fixed;right:14px;bottom:calc(222px + env(safe-area-inset-bottom,0px));display:none;flex-direction:row;gap:6px;z-index:5}
 #cbFood button{width:48px;height:48px;font-size:22px}#cbFood button.empty{opacity:.4;filter:grayscale(.6)}
@@ -258,11 +259,11 @@ body.cbOn #sayBtn{bottom:calc(270px + env(safe-area-inset-bottom,0px))!important
 <div id="cbHud"><div id="cbZone" style="font:700 12px system-ui;color:#fff;text-shadow:0 1px 3px #000"></div></div>
 <div id="cbBtns"><button id="cbAtk" class="ev-round">⚔️</button></div>
 <div id="cbFood"><button id="cbF0" class="ev-slot"></button><button id="cbF1" class="ev-slot"></button><button id="cbF2" class="ev-slot"></button></div>
-<div id="cbCard" class="ev-panel"><div class="ev-in"><div class="t"><span id="cbCt"></span><button class="ev-btn alt" id="cbReroll">🔄 New card</button></div><div class="q" id="cbCq"></div><div class="vi" id="cbVi"></div><div class="h" id="cbCh"></div><div class="bar"><div id="cbCbar"></div></div></div></div>
+<div id="cbCard" class="ev-panel"><div class="ev-in"><div class="t"><span id="cbCt"></span><button class="ev-btn alt" id="cbReroll">🔄 New card</button></div><div class="q" id="cbCq"></div><div class="vi" id="cbVi"></div><div class="h" id="cbCh"></div><button class="ev-btn" id="cbMic">🎤 Hold to speak</button><div class="bar"><div id="cbCbar"></div></div></div></div>
 <div id="cbKo"><div>🤐 You lost your voice…<div style="font:500 14px system-ui;margin-top:8px">Mất giọng! Về cổng vùng sau 2 giây</div></div></div>`;
   document.body.appendChild(d);
   const B = $("cbBtns");
-  [0, 1, 2, 3].forEach(i => { const a = i * Math.PI / 5.6, r = 116, e = document.createElement("button"); e.className = "cbSk ev-round"; e.id = "cbS" + i; e.style.right = Math.round(52 + r * Math.cos(a) - 29) + "px"; e.style.bottom = Math.round(52 + r * Math.sin(a) - 29) + "px"; B.appendChild(e); skillButton(e, i); });
+  [0, 1, 2, 3].forEach(i => { const a = i * Math.PI / 5.6, r = 116, e = document.createElement("button"); e.className = "cbSk ev-round"; e.id = "cbS" + i; e.style.right = Math.round(52 + r * Math.cos(a) - 29) + "px"; e.style.bottom = Math.round(52 + r * Math.sin(a) - 29) + "px"; B.appendChild(e); skillButton(e, i); }); cardMic();
   $("cbAtk").addEventListener("pointerdown", e => { e.preventDefault(); normalAttack(); });
   [0, 1, 2].forEach(i => $("cbF" + i).onclick = () => { const id = $("cbF" + i).dataset.id, kind = FOOD_KINDS[i].k; if (!id) { flash("Mua ở Shop 24h / Buy at Shop 24h"); return; }
     if (kind === "mana") { const it = ITEMS[id], M = typeof mpMax === "function" ? mpMax() : 100; if (CB.mp >= M) { flash("💧 Mana đầy / Mana is full"); return; } if (!save.items[id]) return; takeItem(save.items, id); CB.mp = Math.min(M, CB.mp + it.mana); saveNow(); popText("💧+" + it.mana, player.position, "#3fa3ff"); }
@@ -322,7 +323,7 @@ function updateCombat(dt, t) {
   CB.mons.forEach(M => monTick(M, mdt, t));
   CB.mons = CB.mons.filter(M => !M.gone);
   dropTick(dt, t);
-  if (CB.cast) { if (!CB.cast.task.hear || CB.cast.task.heard) CB.cast.left -= dt; $("cbCbar").style.width = Math.max(0, CB.cast.left / CB.cast.limit * 100) + "%"; if (CB.cast.left <= 0 && !CB.cast.rec) resolveCast([], "timeout"); }
+  if (CB.cast) { if (!CB.cast.task.hear || CB.cast.task.heard) CB.cast.left -= dt; $("cbCbar").style.width = Math.max(0, CB.cast.left / CB.cast.limit * 100) + "%"; if (CB.cast.left <= 0 && !CB.cast.rec) resolveCast([], "timeout"); else if (CB.cast.left <= -4 && CB.cast.kill && !CB.cast.killed) { CB.cast.killed = true; CB.cast.kill(); } else if (CB.cast.left <= -8) resolveCast([], "timeout"); }   // 18/12: micro treo → không kẹt hộp đề
   if (CB.on) hudTick();
 }
 /* Chống giật khi ra chiêu: lần đầu một hiệu ứng xuất hiện, card đồ hoạ phải biên dịch shader (~0,3–0,6 giây đứng hình).
@@ -502,13 +503,35 @@ const SR_NOMIC = SR_IOS ? "🎤 iPhone chưa mở được micro nhận giọng.
   : "🎤 Điện thoại chưa mở được micro nhận giọng.<br>Kiểm tra: Cài đặt → Quyền riêng tư → bật Truy cập micrô; và cấp quyền Micrô cho ứng dụng Google";
 /* 15/12 (iPhone): máy hay cắt micro ngay khi vừa mở ("aborted" / "audio-capture") nếu trang vừa đọc câu hoặc đang phát nhạc.
    Nay: tạm dừng nhạc + chờ bộ đọc tắt hẳn rồi mới mở micro; bị cắt sớm mà em vẫn đang giữ nút → tự mở lại (tối đa 2 lần). */
+/* 18/12 (chủ dự án): bài phải NGHE TRƯỚC (REPEAT, LISTEN) không nói bằng nút chiêu nữa mà bằng nút 🎤 riêng trên hộp đề
+   (bấm chiêu → mở đề + nghe → giữ 🎤 trên hộp để nói). Bài nói ngay (READ, NAME…) vẫn giữ nút chiêu để nói như cũ.
+   castRec = lõi giữ-để-nói dùng chung; gate(e) quyết định lần bấm này có mở micro không. */
 function skillButton(btn, i) {   // GIỮ nút: hiện đề và nói luôn, thả tay là chấm · CHẠM NHANH: chỉ xem đề + nghe đọc mẫu (giữ lại sau để nói)
+  castRec(btn, () => {
+    const id = save.combat.slots[i], S = SKILLS[id]; if (!S || !CB.on || CB.ko) return false;
+    if (!CB.cast) { startCast(id, btn, true); if (!CB.cast) return false;
+      if (CB.cast.task.hear) { sayTask(CB.cast.task); return false; } }   // REPEAT / LISTEN: nút chiêu chỉ mở đề + đọc câu; nói bằng 🎤 trên hộp
+    else if (CB.cast.id !== id) return false;
+    if (CB.cast.task.hear) { micNudge(); return false; }
+    return true;
+  });
+}
+function micNudge() { const m = $("cbMic"); if (!m) return; m.classList.remove("nudge"); void m.offsetWidth; m.classList.add("nudge"); }
+function cardMic() {   // nút 🎤 trên hộp đề (chỉ hiện với bài nghe trước)
+  castRec($("cbMic"), () => {
+    if (!CB.on || CB.ko || !CB.cast || !CB.cast.task.hear) return false;
+    if (!CB.cast.task.heard) { popText("🔊", player.position, "#3fa3ff"); return false; }   // chưa nghe hết câu
+    return true;
+  });
+}
+function castRec(btn, gate) {
   let rec = null, downAt = 0, heard = false, held = false, waiting = false;
   const hush = v => { if (window.MUSIC_HUSH) window.MUSIC_HUSH(v); };
   function begin(tries) {
     waiting = false; if (!CB.cast) { btn.classList.remove("rec"); hush(false); return; }
     if (!held) { btn.classList.remove("rec"); hush(false); CB.cast.rec = false; sayTask(CB.cast.task); showCard(); return; }   // thả tay trước khi kịp mở micro = chạm nhanh
-    const r = new SR(); r.lang = "en-US"; r.interimResults = true; r.continuous = !SR_ANDROID && !SR_IOS; r.maxAlternatives = 3;   // 17/12: iPhone nghe liên tục hay chết sau vài lần (trang kiểm tra: kiểu D) let alts = [], err = "", done = false; r.t0 = performance.now();
+    const r = new SR(); r.lang = "en-US"; r.interimResults = true; r.continuous = !SR_ANDROID && !SR_IOS; r.maxAlternatives = 3;   // 17/12: iPhone nghe liên tục hay chết sau vài lần (trang kiểm tra: kiểu D)
+    let alts = [], err = "", done = false; r.t0 = performance.now();
     r.onresult = ev => { heard = true; alts = [""]; for (const res of ev.results) alts[0] += res[0].transcript; const last = ev.results[ev.results.length - 1]; for (let k = 1; k < last.length; k++) alts.push(last[k].transcript); $("cbCh").textContent = "🎙️ " + alts[0]; };
     r.onerror = ev => { err = ev.error; }; r.onaudiostart = () => { r.live = true; };   // audiostart = máy đã thật sự mở micro
     r.finish = () => { if (done) return; done = true; clearTimeout(r.dog); if (rec === r) rec = null; if (!CB.cast) { btn.classList.remove("rec"); hush(false); return; }
@@ -520,16 +543,14 @@ function skillButton(btn, i) {   // GIỮ nút: hiện đề và nói luôn, th�
       if (!a2.length && !/not-allowed/.test(err)) { const w = SR_WHY[err] || (!r.live ? SR_NOMIC : ""); if (w) flash(w + "<br><small>(mã lỗi: " + (err || "no-audio") + (tries ? ", đã thử " + (tries + 1) + " lần" : "") + ")</small><!--vi-->", 4500); }
       setTimeout(() => resolveCast(a2, err), 120); };   // chờ hệ thống tắt micro xong rồi mới chấm + vẽ hiệu ứng → không giật
     r.onend = r.finish;
-    rec = r; CB.cast.rec = true; btn.classList.add("rec");
+    rec = r; CB.cast.rec = true; btn.classList.add("rec"); CB.cast.kill = () => { try { r.abort(); } catch (x) {} setTimeout(r.finish, 300); };
     try { r.start(); } catch (x) { rec = null; CB.cast.rec = false; btn.classList.remove("rec"); hush(false); flash("🎤 Micro đang bận – thử lại sau 1 giây nhé", 2000); }
   }
   btn.addEventListener("pointerdown", e => {
-    e.preventDefault(); const id = save.combat.slots[i], S = SKILLS[id]; if (!S || !CB.on || CB.ko) return;
+    e.preventDefault(); e.stopPropagation();
     if (rec && rec.stale && performance.now() - rec.stale > 1500) { const o = rec; rec = null; try { o.abort(); } catch (x) {} o.finish(); }   // phiên cũ treo (không báo tắt) → bỏ
-    if (!CB.cast) { startCast(id, btn, true); if (!CB.cast) return;
-      if (CB.cast.task.hear) { sayTask(CB.cast.task); return; } }   // REPEAT / LISTEN: lần bấm đầu chỉ để nghe; nghe hết rồi giữ lần sau để nói
-    else if (CB.cast.id !== id || rec || waiting) return;
-    if (CB.cast.task.hear && !CB.cast.task.heard) { popText("🔊", player.position, "#3fa3ff"); return; }   // chưa nghe hết câu: chưa cho nói
+    if (rec || waiting || (CB.cast && CB.cast.rec)) return;
+    if (!gate(e) || !CB.cast) return;
     if (!SR) { flash("🎤 A microphone is needed (Chrome / Safari)"); return; }
     try { btn.setPointerCapture(e.pointerId); } catch (x) {}
     downAt = performance.now(); heard = false; held = true; hush(true);
@@ -583,7 +604,8 @@ function showCard() {
   $("cbCt").innerHTML = '<span class="ev-tag" style="--c:' + TASK_COL[ty] + '">' + TASK_ICON[ty] + " " + nm + "</span><small>" + c.S.name + (resoOn(k.type) ? " · 🎵 Resonance!" : "") + "</small>";
   $("cbCq").textContent = k.show; if (k.picW && typeof PIC !== "undefined" && PIC.src(k.picW)) $("cbCq").innerHTML = PIC.html(k.picW) + " What is this?"; viLine(k);   // từ vựng có ảnh thật / icon vẽ riêng (parts/ui/icons.js)
   const tip = (save.level || 1) <= 2 ? "🎤 Hold " + c.S.icon + " and speak" : "";
-  $("cbCh").textContent = k.hear && !k.shown ? (k.heard ? "🎤 Now hold " + c.S.icon + " and say it! / Giờ giữ nút và nói lại" : "🔊 Listen to the end… / Nghe hết câu rồi mới nói") : tip + (k.hint ? (tip ? " · " : "") + k.hint : "");
+  $("cbCh").textContent = k.hear && !k.shown ? (k.heard ? "🎤 Hold the mic below and say it! / Giữ nút 🎤 bên dưới và nói lại" : "🔊 Listen to the end… / Nghe hết câu rồi mới nói") : tip + (k.hint ? (tip ? " · " : "") + k.hint : "");
+  const m = $("cbMic"); if (m) { m.style.display = k.hear ? "block" : "none"; if (!c.rec) { m.classList.toggle("off", !k.heard); m.textContent = k.heard ? "🎤 Hold to speak · Giữ để nói" : "🔊 Listening… · Đang nghe…"; } }
   $("cbReroll").style.visibility = performance.now() > CB.rerollAt ? "visible" : "hidden";
   $("cbCard").style.display = "block";
 }
