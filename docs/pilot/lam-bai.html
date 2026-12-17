@@ -67,7 +67,7 @@ function start() {
     ${TEST ? `<p class="mut" style="margin-top:10px">Bài: <b>${PILOT_TESTS[TEST]}</b></p>` : `<label>Bài kiểm tra</label><select id="test">${Object.entries(PILOT_TESTS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select>`}
     <button class="btn" id="go">Bắt đầu ▶</button><div class="msg" id="msg"></div></div>
     <div class="card mut">Cần: chỗ yên tĩnh, tai nghe có micro (nếu có), mạng wifi / 4G. Khoảng 6–8 phút. Làm một mình, không tra từ điển, không hỏi bạn – không biết thì bấm “Em không biết” để sang câu sau.</div>`;
-  $("code").value = localStorage.getItem("evpt_code") || "";
+  $("code").value = (Q.get("c") || localStorage.getItem("evpt_code") || "").toUpperCase();
   $("go").onclick = async () => {
     const c = $("code").value.trim().toUpperCase().replace(/\s+/g, ""); if (!c) return;
     if (!TEST) TEST = $("test").value;
@@ -76,8 +76,11 @@ function start() {
     $("go").disabled = false;
     if (!r.ok) { $("msg").textContent = r.msg; return; }
     if (!r.val) { $("msg").textContent = "Mã chưa đúng, em kiểm tra lại nhé."; return; }
+    if (r.val.blocked) { localStorage.setItem("evpt_code", r.val.code);   // 17/12: làm đúng thứ tự TRƯỚC → game → SAU (docs/setup/pilot-update-3.sql)
+      const W = { pre: "Em cần làm <b>bài nói TRƯỚC</b> trước đã.", game: "Em cần <b>chơi game tới Lv.5</b> và nhận huy hiệu Voice Guard trước đã.", post: "Em cần làm <b>bài nói SAU</b> trước đã." };
+      V.innerHTML = `<div class="card"><h2>🔒 Chưa tới bài này</h2><p>${W[r.val.blocked] || ""}</p><a class="btn" style="text-align:center;text-decoration:none" href="hoc-sinh.html?c=${encodeURIComponent(r.val.code)}">▶ Xem em cần làm gì</a></div>`; return; }
     if (r.val.mode !== "self") { $("msg").textContent = "Bài này thầy/cô đã chấm trực tiếp với em rồi."; return; }
-    if (r.val.finished) { V.innerHTML = `<div class="card"><h2>✅ Em đã nộp bài này rồi</h2><p>Cảm ơn em! Nếu cần làm lại, em báo thầy/cô nhé.</p></div>`; return; }
+    if (r.val.finished) { V.innerHTML = `<div class="card"><h2>✅ Em đã nộp bài này rồi</h2><p>Cảm ơn em! Nếu cần làm lại, em báo thầy/cô nhé.</p><a class="btn" style="display:block;text-align:center;text-decoration:none" href="hoc-sinh.html?c=${encodeURIComponent(r.val.code)}">▶ Bước tiếp theo</a></div>`; return; }
     CODE = r.val.code; GRP = r.val.grp || ""; localStorage.setItem("evpt_code", CODE); DONE = new Set(r.val.done || []);
     pledge(() => r.val.profile ? beforeTest() : profile());
   };
@@ -152,28 +155,52 @@ function survey(key, next) {
   page();
 }
 /* ---------- 3. thử micro ---------- */
-async function getMic() {
-  if (stream) return true;
+/* 17/12 (chủ dự án thử với học sinh trên iPhone): thử micro "One, two, three" nghe lại được, nhưng vào bài thật mọi câu đều là file lỗi 0 giây.
+   Nguyên nhân: câu phần A máy ĐỌC "What is this?" → iPhone chuyển loa sang chế độ phát, luồng micro mở từ lúc thử micro bị câm / chết
+   → ghi âm ra file rỗng. Nay: iPhone mở luồng micro MỚI cho từng lần ghi (máy chỉ hỏi quyền lần đầu), dừng máy đọc trước khi ghi;
+   máy khác mở lại khi luồng cũ đã chết. File ghi quá nhỏ / không phát được → báo em nói lại, KHÔNG cho gửi file hỏng. */
+const IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const liveMic = () => !!stream && stream.getAudioTracks().some(t => t.readyState === "live" && !t.muted);
+function dropMic() { if (stream) try { stream.getTracks().forEach(t => t.stop()); } catch (e) {} stream = null; }
+async function getMic(fresh) {
+  if (stream && !fresh && liveMic()) return true;
+  dropMic();
   try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); } catch (e) { return false; }
   mime = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"].find(m => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || "";
   return true;
+}
+/* nghe lại được không: file không phát được → coi như hỏng */
+function playable(el, blob, ok, bad) {
+  let done = false; const fin = f => { if (done) return; done = true; f(); };
+  el.onerror = () => fin(bad); el.onloadedmetadata = () => fin(ok); el.src = URL.createObjectURL(blob);
+  try { el.load(); } catch (e) {} setTimeout(() => fin(ok), 2500);   // máy không báo gì: cho qua (đã kiểm tra kích thước file)
 }
 function micCheck() {
   V.innerHTML = `<div class="card"><h2>🎙 Thử micro</h2><p>Bấm nút xanh, nói <b>“One, two, three”</b>, rồi bấm lại để dừng. Sau đó nghe lại xem có rõ không.</p>${/iPhone|iPad|iPod/i.test(navigator.userAgent) ? `<p style="font-size:14px">📱 iPhone: tắt <b>chế độ im lặng</b> (🔕) trước khi làm – bật im lặng thì máy không đọc được câu hỏi.</p>` : ""}
     <button class="mic" id="mic">🎙</button><div class="hint" id="hint">Bấm để nói</div><audio id="play" controls class="hide" style="width:100%;margin-top:8px"></audio>
     <div class="row hide" id="yn"><button class="btn alt" id="again">🔁 Thử lại</button><button class="btn" id="ok">Nghe rõ ✓</button></div><div class="msg" id="msg"></div></div>`;
-  recBtn($("mic"), $("hint"), blob => { $("play").src = URL.createObjectURL(blob); $("play").classList.remove("hide"); $("yn").classList.remove("hide"); }, () => { $("msg").textContent = "Không mở được micro. Em cho phép trình duyệt dùng micro (biểu tượng 🔒 / ⓘ cạnh địa chỉ web) rồi tải lại trang."; });
+  recBtn($("mic"), $("hint"), blob => playable($("play"), blob, () => { $("msg").textContent = ""; $("play").classList.remove("hide"); $("yn").classList.remove("hide"); },
+    () => { dropMic(); $("msg").textContent = "⚠️ Bản ghi bị lỗi – em bấm 🎙 thử lại nhé."; }),
+    () => { $("msg").textContent = "Không mở được micro. Em cho phép trình duyệt dùng micro (biểu tượng 🔒 / ⓘ cạnh địa chỉ web) rồi tải lại trang."; },
+    () => { $("msg").textContent = "⚠️ Chưa thu được tiếng. Em kiểm tra micro không bị che, rồi bấm 🎙 thử lại."; });
   $("again").onclick = micCheck; $("ok").onclick = () => { seq = buildSeq(); k = 0; while (k < seq.length && seq[k].id && DONE.has(seq[k].id)) k++; show(); };
 }
 /* nút ghi âm: bấm bắt đầu, bấm lại (hoặc hết 12 giây) thì dừng */
-function recBtn(btn, hint, onDone, onFail) {
+function recBtn(btn, hint, onDone, onFail, onBad) {
   let rec = null, chunks = [], timer = null, t0 = 0;
   btn.onclick = async () => {
-    if (rec) { rec.stop(); return; }
-    if (!(await getMic()) || !window.MediaRecorder) { onFail && onFail(); return; }
-    chunks = []; rec = new MediaRecorder(stream, mime ? { mimeType: mime, audioBitsPerSecond: 32000 } : undefined);
+    if (rec) { if (Date.now() - t0 > 600) rec.stop(); return; }   // bấm dừng quá nhanh (< 0,6 giây) thì bỏ qua
+    if (btn.busy) return; btn.busy = true;
+    let talking = false; try { talking = speechSynthesis.speaking || speechSynthesis.pending; speechSynthesis.cancel(); } catch (e) {}
+    if (talking) await new Promise(r => setTimeout(r, 350));   // chờ máy đọc nhả loa
+    const okMic = await getMic(IOS); btn.busy = false;
+    if (!okMic || !window.MediaRecorder) { onFail && onFail(); return; }
+    chunks = []; try { rec = new MediaRecorder(stream, mime ? { mimeType: mime, audioBitsPerSecond: 32000 } : undefined); } catch (e) { rec = new MediaRecorder(stream); }
     rec.ondataavailable = e => e.data && e.data.size && chunks.push(e.data);
-    rec.onstop = () => { clearInterval(timer); btn.classList.remove("rec"); btn.textContent = "🎙"; hint.textContent = "Bấm để nói"; const b = new Blob(chunks, { type: rec.mimeType || mime || "audio/webm" }); rec = null; onDone(b, (Date.now() - t0) / 1000); };
+    rec.onstop = () => { clearInterval(timer); btn.classList.remove("rec"); btn.textContent = "🎙"; hint.textContent = "Bấm để nói"; const b = new Blob(chunks, { type: rec.mimeType || mime || "audio/webm" }); rec = null;
+      const sec = (Date.now() - t0) / 1000;
+      if (b.size < 1500) { dropMic(); hint.textContent = "⚠️ Chưa thu được tiếng – em bấm 🎙 nói lại nhé"; if (onBad) onBad("empty"); return; }   // file rỗng: không đưa ra nghe / gửi
+      onDone(b, sec); };
     rec.start(); t0 = Date.now(); btn.classList.add("rec"); btn.textContent = "⏹";
     hint.textContent = "Đang nghe… bấm lại khi nói xong";
     timer = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); hint.textContent = "Đang nghe… " + (MAXS - s) + " giây · bấm lại khi nói xong"; if (s >= MAXS && rec) rec.stop(); }, 250);
@@ -202,10 +229,12 @@ function show() {
     <button class="btn alt" id="skip">Em không biết ▶</button><div class="msg" id="msg"></div></div>`;
   if (it.sec === "A") sayEn("What is this?");
   $("mic").addEventListener("click", () => { if (!T.mic) T.mic = Date.now(); }, true);
-  recBtn($("mic"), $("hint"), (b, sec) => { blob = b; tries++; T.rec += sec || 0; $("play").src = URL.createObjectURL(b); $("play").classList.remove("hide"); $("after").classList.remove("hide"); $("mic").classList.add("hide"); $("hint").classList.add("hide"); $("skip").classList.add("hide");
-    if (tries >= 2) $("redo").classList.add("hide"); }, () => { $("msg").textContent = "Không mở được micro – em cho phép dùng micro rồi tải lại trang (bài đã nộp vẫn giữ)."; });
+  recBtn($("mic"), $("hint"), (b, sec) => playable($("play"), b, () => { blob = b; tries++; T.rec += sec || 0; $("msg").textContent = ""; $("play").classList.remove("hide"); $("after").classList.remove("hide"); $("mic").classList.add("hide"); $("hint").classList.add("hide"); $("skip").classList.add("hide");
+    if (tries >= 2) $("redo").classList.add("hide"); }, () => { dropMic(); $("msg").textContent = "⚠️ Bản ghi bị lỗi – em bấm 🎙 nói lại nhé."; }),
+    () => { $("msg").textContent = "Không mở được micro – em cho phép dùng micro rồi tải lại trang (bài đã nộp vẫn giữ)."; },
+    () => { $("msg").textContent = "⚠️ Chưa thu được tiếng – em bấm 🎙 nói lại nhé."; });
   $("redo").onclick = () => { $("after").classList.add("hide"); $("play").classList.add("hide"); $("mic").classList.remove("hide"); $("hint").classList.remove("hide"); $("mic").click(); };
-  $("send").onclick = () => { send(q.id, blob, timing(false)); k++; show(); };
+  $("send").onclick = () => { if (!blob || blob.size < 1500) { $("msg").textContent = "⚠️ Chưa có bản ghi – em bấm 🎙 nói lại nhé."; return; } send(q.id, blob, timing(false)); k++; show(); };
   $("skip").onclick = () => { send(q.id, null, timing(true)); k++; show(); };
 }
 /* gửi nền: không bắt học sinh chờ mạng; lỗi thì thử lại */
@@ -232,7 +261,7 @@ async function finish() {
   await pilotRpc("pilot_meta", { p_code: CODE, p_test: TEST, p_info: { ["end_" + Date.now()]: { away: awayAll.n, away_s: Math.round(awayAll.ms / 1000) } } });
   await pilotRpc("pilot_finish", { p_code: CODE, p_test: TEST });
   if (stream) stream.getTracks().forEach(t => t.stop());
-  V.innerHTML = `<div class="card" style="text-align:center"><div style="font-size:56px">🎉</div><h2>Xong rồi! Cảm ơn em.</h2><p>Bài đã gửi cho thầy/cô. Em có thể đóng trang này.</p></div>`;
+  V.innerHTML = `<div class="card" style="text-align:center"><div style="font-size:56px">🎉</div><h2>Xong rồi! Cảm ơn em.</h2><p>Bài đã gửi cho thầy/cô.</p><a class="btn" style="display:block;text-decoration:none" href="hoc-sinh.html?c=${encodeURIComponent(CODE)}">▶ Bước tiếp theo</a></div>`;
 }
 start();
 </script>

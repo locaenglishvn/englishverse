@@ -8,7 +8,7 @@ const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthT
 
 const FONT = "Times New Roman", SZ = 22, MARGIN = 1080, W = 11906 - 2 * MARGIN, OUT = "Huong-dan-GV-cong-tac.docx", TITLE = "Hướng dẫn giáo viên cộng tác";
 const SITE = "https://locaenglishvn.github.io/englishverse/";
-const L = { teacher: SITE + "docs/pilot/test.html", pre: SITE + "docs/pilot/lam-bai.html?t=pre", post: SITE + "docs/pilot/lam-bai.html?t=post", game: SITE, check: SITE + "docs/pilot/kiem-tra-am-thanh.html" };
+const L = { hub: SITE + "docs/pilot/hoc-sinh.html", teacher: SITE + "docs/pilot/test.html", pre: SITE + "docs/pilot/lam-bai.html?t=pre", post: SITE + "docs/pilot/lam-bai.html?t=post", game: SITE, check: SITE + "docs/pilot/kiem-tra-am-thanh.html" };
 const t = (s, o = {}) => new TextRun(Object.assign({ text: s, font: FONT, size: SZ }, o));
 const rich = s => s.split(/(\*\*[^*]+\*\*)/).filter(Boolean).map(x => x.startsWith("**") ? t(x.slice(2, -2), { bold: true }) : t(x));
 const P = s => new Paragraph({ children: rich(s), spacing: { after: 60 } });
@@ -37,22 +37,22 @@ D.push(...steps([
   "Gửi phụ huynh **phiếu đồng ý** (người nghiên cứu gửi mẫu); chụp ảnh phiếu đã ký gửi lại qua Zalo là được.",
   "**Bốc thăm** các em đã đồng ý: rút lần lượt, lá 1 vào G, lá 2 vào C, cứ xen kẽ (2 nhóm lệch tối đa 1 em). Không tự chọn.",
   "Báo người nghiên cứu số em G, số em C → nhận **danh sách mã** (cột group = G / C, cột note = tên thầy/cô). Tự điền tên cạnh mã, **giữ riêng**, không ghi tên lên web.",
-  "**Nhắn riêng mã cho từng em** (VG-XXXX-XXXX), không đăng cả danh sách vào nhóm."]));
+  "**Nhắn riêng mã cho từng em** (VG-XXXX-XXXX), không đăng cả danh sách vào nhóm. Học sinh chỉ cần **1 link** cho cả đợt: " + L.hub + " – nhập mã 1 lần, trang dẫn em làm đúng thứ tự."]));
 
 D.push(H("2. Lịch – cả 3 thầy/cô làm cùng ngày, cùng tin nhắn, cùng hạn 48 giờ"));
 D.push(table([14, 48, 38], [["Ngày", "Nhóm G", "Nhóm C"],
-  ["1–2", "**Bài nói TRƯỚC**: " + L.pre, "Bài nói TRƯỚC"],
-  ["3–7", "**Chơi game 2 buổi**, mỗi buổi 35–40 phút, tới Lv.5: " + L.game + " (nhập mã vào ô invite code)", "Học bình thường"],
-  ["8–9", "**Bài nói SAU** + phiếu hỏi 4 phút: " + L.post, "Bài nói SAU, rồi **được mở game**"]]));
-D.push(P("Em chưa làm bài TRƯỚC thì chưa chơi. Không ôn riêng các từ trong game trong thời gian này."));
+  ["1–2", "Bước 1: **Bài nói TRƯỚC**", "Bước 1: Bài nói TRƯỚC"],
+  ["3–7", "Bước 2: **Chơi game 2 buổi**, mỗi buổi 35–40 phút, tới Lv.5", "Học bình thường"],
+  ["8–9", "Bước 3: **Bài nói SAU** + phiếu hỏi 4 phút", "Bước 3: Bài nói SAU, rồi **được mở game**"]]));
+D.push(P("Trang học sinh **tự khoá**: chưa xong bài TRƯỚC thì chưa vào game; nhóm G chưa nhận huy hiệu Voice Guard (Lv.5) thì chưa làm bài SAU. Không ôn riêng các từ trong game trong thời gian này."));
 
 D.push(H("3. Tin nhắn mẫu (copy, sửa phần [ ])"));
 D.push(box("💬 Bài nói (lần TRƯỚC / SAU)", [
-  "“Các em làm **bài nói tiếng Anh 8 phút** trên điện thoại trước **[giờ, ngày]**, không tính điểm. Link: [link]. Nhập mã riêng của em, không nhập tên. Ngồi chỗ yên tĩnh, **tự làm**, không tra Google Dịch, không chuyển app khác. Câu nào không biết bấm “Em không biết”.”",
+  "“Các em làm **bài nói tiếng Anh 8 phút** trên điện thoại trước **[giờ, ngày]**, không tính điểm. Link: " + L.hub + " → nhập mã riêng của em (không nhập tên) → bấm **[Bước 1 – TRƯỚC / Bước 3 – SAU]**. Ngồi chỗ yên tĩnh, **tự làm**, không tra Google Dịch, không chuyển app khác. Câu nào không biết bấm “Em không biết”.”",
   "Lần SAU, gửi riêng nhóm G thêm câu: “Nói xong, trang **tự hiện phiếu hỏi về game khoảng 4 phút** – các em trả lời hết rồi mới tới màn hình Xong nhé.” (Không cần gửi phiếu riêng. Lỡ thoát giữa chừng: mở lại link, nhập mã là phiếu hiện lại. Em làm xong phiếu có dấu 📝 ở tab Học sinh.)"]));
 D.push(gap());
 D.push(box("💬 Chơi game (chỉ nhóm G)", [
-  "“Nhóm Voice Guard chơi game **35–40 phút** trước **[ngày]**: " + L.game + " → nhập mã → Start. Làm theo Commander Vy, **giữ nút chiêu và nói tiếng Anh** để đánh quái. Game tự lưu, vào lại nhập mã là chơi tiếp.”"]));
+  "“Nhóm Voice Guard chơi game **35–40 phút** trước **[ngày]**: " + L.hub + " → bấm **Bước 2 – Vào game**. Làm theo Commander Vy, **giữ nút chiêu và nói tiếng Anh** để đánh quái. Game tự lưu, vào lại nhập mã là chơi tiếp.”"]));
 D.push(gap());
 D.push(box("📌 Dán thêm vào mọi tin (để micro và loa chạy)", [
   "“(1) Bấm link trong Zalo sẽ hiện nút **Mở bằng Safari / Chrome** – bấm nút đó. (2) **Tắt chế độ im lặng** của điện thoại. (3) Máy hỏi micro thì bấm **Cho phép**.”"], "FFF8E6"));

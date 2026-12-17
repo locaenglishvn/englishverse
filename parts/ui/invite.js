@@ -18,6 +18,12 @@ window.EV_LOCKED = false;
   let ls = {}; try { ls = window.localStorage; } catch (e) {}
   const get = k => { try { return ls.getItem(k); } catch (e) { return null; } }, set = (k, v) => { try { ls.setItem(k, v); } catch (e) {} };
   if (get("ev_qa") === "1") return;
+  /* 17/12: vào từ trang học sinh pilot (docs/pilot/hoc-sinh.html) bằng link …/index.html?c=VG-…: tự điền mã + tự bấm Start.
+     Máy đang giữ MÃ PILOT KHÁC → xoá khỏi máy (tiến độ mã đó đã lưu trên máy chủ). Máy đang có tiến độ game THƯỜNG (mã mời cũ) → hỏi trước khi thay. */
+  const urlC = (new URLSearchParams(location.search).get("c") || "").trim().toUpperCase().replace(/\s+/g, "");
+  let wantC = /^VG-[A-Z0-9-]{4,16}$/.test(urlC) && get("ev_pcode") !== urlC;
+  if (wantC && !get("ev_pcode") && get("ev_save") && !confirm("Máy này đang có tiến độ game cũ (không phải mã " + urlC + ").\nVào bằng mã " + urlC + " sẽ THAY tiến độ cũ trên máy này. Tiếp tục?\n\n(Bấm Huỷ rồi mở link trong tab ẩn danh nếu muốn giữ tiến độ cũ.)")) wantC = false;
+  if (wantC) try { Object.keys(ls).filter(k => /^ev_/.test(k) && k !== "ev_qa").forEach(k => ls.removeItem(k)); } catch (e) {}
   if (INVITE_HASHES[get("ev_invite")]) return;   // máy này đã được cấp mã
   if (get("ev_pcode")) return;                   // đã đăng nhập bằng mã học sinh pilot (máy chủ kiểm lại trong pilot.js)
   window.EV_LOCKED = true;
@@ -55,13 +61,16 @@ window.EV_LOCKED = false;
       const h = await sha(code); if (!dev) dev = "fp-" + (await sha(fingerprint())).slice(0, 32);
       if (!INVITE_HASHES[h] && /^VG-/.test(code) && typeof PILOT !== "undefined") {   // mã học sinh pilot
         const r = await PILOT.login(code); if (r.ok) { msg.textContent = "OK ✓"; location.reload(); return; }
-        go.disabled = false; msg.style.color = "var(--ev-bad)"; msg.textContent = PILOT.why(r); return; }
+        go.disabled = false; msg.style.color = "var(--ev-bad)"; msg.textContent = PILOT.why(r);
+        if (r.err === "pre") msg.innerHTML += ' <a href="' + PILOT.hub + '?c=' + encodeURIComponent(code) + '" style="color:var(--ev-gold);font-weight:700">▶ Làm bài nói trước</a>';   // 17/12: bắt làm bài TRƯỚC (pilot.js)
+        return; }
       if (!INVITE_HASHES[h]) { go.disabled = false; msg.style.color = "var(--ev-bad)"; msg.innerHTML = "This code is not right. / Mã chưa đúng, em kiểm tra lại nhé."; return; }
       const r = INVITE_HASHES[h] === OWNER ? "ok" : await claim(h);
       if (r === "taken" || r === "unknown") { go.disabled = false; msg.style.color = "var(--ev-bad)"; msg.innerHTML = "This code is already used on another device. / Mã này đã dùng trên máy khác. Em nhờ thầy/cô hỗ trợ nhé."; return; }
       set("ev_invite", h); window.EV_LOCKED = false; o.remove();
     };
     inp.addEventListener("keydown", e => { if (e.key === "Enter") go.onclick(); });
+    if (wantC) { inp.value = urlC; go.onclick(); }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", show); else show();
 })();

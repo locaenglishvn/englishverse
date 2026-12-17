@@ -946,12 +946,13 @@ function silentTip() {
   try { if (sessionStorage.getItem("ev_silent_tip")) return; sessionStorage.setItem("ev_silent_tip", "1"); } catch (e) {}
   setTimeout(() => { if (typeof flash === "function") flash("🔕 Không nghe máy đọc? Tắt <b>chế độ im lặng</b> của iPhone (nút bên hông hoặc biểu tượng 🔕 trong Trung tâm điều khiển).<!--vi-->", 5000); }, 400);
 }
-function speak(t, fail) {
+function speak(t, fail, end) {   // end (17/12): gọi khi đọc xong câu (bài REPEAT / LISTEN chờ nghe hết mới cho nói)
   silentTip();   // 02/12: đang đọc dở mà huỷ rồi đọc ngay thì Safari / Chrome Android hay nuốt mất câu mới → huỷ, chờ 1 nhịp rồi mới đọc
   try {
     const busy = speechSynthesis.speaking || speechSynthesis.pending; speechSynthesis.cancel();
     const make = plain => { const u = new SpeechSynthesisUtterance(t); u.lang = !plain && VOICE ? VOICE.lang : "en-US"; if (!plain && VOICE) u.voice = VOICE; u.rate = 0.95; u.volume = 1;
-      u.onstart = () => { u.ok = true; }; u.onerror = ev => { if (ev && /interrupted|canceled/.test(ev.error)) return; u.bad = true; }; return u; };
+      u.onstart = () => { u.ok = true; }; u.onerror = ev => { if (ev && /interrupted|canceled/.test(ev.error)) return; u.bad = true; };
+      u.onend = () => { if (end && u.ok && SPEAK_U === u) try { end(); } catch (e) {} }; return u; };
     const play = (u, wait) => { SPEAK_U = u; const go = () => { try { if (SPEAK_U !== u) return; speechSynthesis.resume(); speechSynthesis.speak(u); } catch (e) { u.bad = true; } };
       if (wait) setTimeout(go, 120); else go(); };
     const silent = u => SPEAK_U === u && !u.ok && (u.bad || !speechSynthesis.speaking);
@@ -983,7 +984,7 @@ function showStep() {
       b.classList.add(c.ok ? "ok" : "bad");
       $("fb").textContent = c.fb;
       $("fb").style.color = c.ok ? "var(--ok)" : "var(--bad)";
-      if (c.ok) { score += 10; gained += 10; $("score").textContent = score; addCoins(2); if (s.card) gainCard(s.card, "p"); if (s.q) setTimeout(() => gainCard(s.q, "q"), s.card ? 1900 : 0); }
+      if (c.ok) { freeXp(10); gained += 10; addCoins(2); if (s.card) gainCard(s.card, "p"); if (s.q) setTimeout(() => gainCard(s.q, "q"), s.card ? 1900 : 0); }
       $("mic").style.display = "none";
       $("next").style.display = "inline-block";
     };
@@ -1008,6 +1009,12 @@ $("next").onclick = () => {
 };
 $("talk").onclick = () => {
   NPC = near; talking = true; step = 0; gained = 0;
+  if (questLock()) {   // pilot: đang làm nhiệm vụ Voice Guard → NPC bận (xem questLock)
+    $("who").textContent = NPC.name; $("say").textContent = "Sorry, I'm busy now. Commander Vy is waiting for you!";
+    $("choices").innerHTML = ""; $("fb").textContent = "🎖️ Hãy làm nhiệm vụ của Commander Vy và đánh quái để lên Lv.5 trước nhé. Xong nhiệm vụ rồi quay lại nói chuyện với " + npcInfo(NPC.name).short + "."; $("fb").style.color = "var(--ink)";
+    $("mic").style.display = "none"; $("heard").textContent = ""; $("next").textContent = "Close ✕"; $("next").style.display = "inline-block";
+    $("talk").style.display = "none"; $("dlg").style.display = "block"; speak($("say").textContent); if (typeof PILOT !== "undefined") PILOT.log("npc_busy", { npc: NPC.name }); return;
+  }
   if (NPC.minLv && playerLevel() < NPC.minLv) {   // NPC khó hơn: chỉ tiếp người chơi đủ cấp
     $("who").textContent = NPC.name; $("say").textContent = "Sorry, I'm busy right now. Come back when you're Lv." + NPC.minLv + "!";
     $("choices").innerHTML = ""; $("fb").textContent = "🔒 Cần Lv." + NPC.minLv + " để nói chuyện với " + npcInfo(NPC.name).short + ". Đánh quái, luyện thẻ để lên cấp nhé!"; $("fb").style.color = "var(--ink)";
@@ -1467,7 +1474,7 @@ function endMaze(winTeam) {
   const talk = maze.m.players.map(p => ({ id: p.id, n: p.n, k: maze.voice[p.id] || 0 })).sort((a, b) => b.k - a.k);
   const best = talk[0].k > 0 ? talk[0] : null;   // người tự nói nhiều câu nhất
   if (best && best.id === myId) pts += 10;
-  score += pts; $("score").textContent = score; addCoins(Math.round(pts / 2));
+  freeXp(pts); addCoins(Math.round(pts / 2));
   speak(title.replace(/[^\w\s!’'.]/g, "") + (best ? " Best speaker: " + best.n + "!" : ""));
   $("matchp").innerHTML = '<b style="font-size:22px">' + title + '</b><div style="margin-top:6px">+' + pts + ' ⭐</div>' +
     '<div style="margin-top:8px">🎤 <b>Sentences spoken:</b> ' + talk.map(x => x.n + " " + x.k).join(" · ") + "</div>" +
@@ -1509,7 +1516,7 @@ function holdStart(e) {
   r.onend = () => {
     holdRec = null; $("talkBtn").classList.remove("rec");
     const t = heard.trim();
-    if (t && conf >= 0.4) { score += 2; $("score").textContent = score; spokeOk(); sendChat(t.charAt(0).toUpperCase() + t.slice(1), true); $("liveText").style.display = "none"; }
+    if (t && conf >= 0.4) { freeXp(2); spokeOk(); sendChat(t.charAt(0).toUpperCase() + t.slice(1), true); $("liveText").style.display = "none"; }
     else { $("liveText").textContent = t ? "“" + t + "” – chưa rõ, nói lại nhé!" : "Không nghe thấy, giữ nút và nói to hơn nhé!"; $("liveText").style.display = "block"; }
   };
   holdRec = r; $("talkBtn").classList.add("rec");
@@ -1571,7 +1578,7 @@ holdMic($("chatMic"), t => $("chatHeard").textContent = "🎙️ " + t, (alts, c
   if (conf < 0.5) { $("chatHeard").textContent = "Heard: “" + t + "” – chưa rõ, thử nói lại nhé!"; return; }
   const ok = typeof safeChat === "function" ? safeChat(t) : t;   // chat an toàn: chỉ câu có sẵn / khung câu (parts/social/safechat.js)
   if (!ok) { $("chatHeard").innerHTML = "🔒 “" + cleanChat(t) + "” – chỉ nói được câu có sẵn hoặc khung câu an toàn, vd: “Where is the bakery?”, “Let’s team up!”, “I need some water.”"; return; }
-  score += 2; $("score").textContent = score; spokeOk(); if (typeof addHeart === "function") addHeart(2);
+  freeXp(2); spokeOk(); if (typeof addHeart === "function") addHeart(2);
   sendChat(ok.charAt(0).toUpperCase() + ok.slice(1), true);
 });
 
@@ -1798,7 +1805,7 @@ holdMic($("askMic"), t => $("askHeard").textContent = "🎙️ " + t, (alts, con
   const low = alts.map(a => a.toLowerCase());
   $("askHeard").textContent = "Heard: “" + alts[0] + "”";
   const t = targets().find(T => T.keys.some(k => low.some(h => (" " + h.replace(/[^a-z ]/g, " ") + " ").indexOf(" " + k + " ") >= 0)));   // khớp nguyên từ (để "Tan" không khớp "station")
-  if (t) { score += 5; $("score").textContent = score; spokeOk(); guideTo(t); }
+  if (t) { freeXp(5); spokeOk(); guideTo(t); }
   else { $("askHeard").textContent += " – Sorry, who or where? Thử: “Where is Mia?”"; speak("Sorry, who or where?"); $("askList").style.display = "flex"; }
 });
 $("askHint").onclick = () => $("askList").style.display = "flex";
@@ -1858,6 +1865,11 @@ function spawnGhost(G) {
 [1, 1, 2].forEach(makeGhost);
 /* CẤP ĐỘ: theo ⭐ điểm (60 điểm / cấp). Từ cấp 5 trở lên, muốn lên cấp còn phải THUỘC thẻ: ≥ 70% thẻ đã có đạt 2 ⭐ trở lên. */
 function playerLevel() { return save.level || 1; }
+/* 17/12 (chủ dự án, sau buổi thử pilot): học sinh nói chuyện lặp lại với NPC để cày EXP → trong PILOT, lúc đang làm nhiệm vụ Voice Guard (Lv.1–5)
+   chỉ có 2 đường lên cấp: học với Commander Vy + đánh quái. NPC thường từ chối nói chuyện; chat / hỏi đường / thẻ từ vựng trong nhà không cộng EXP.
+   Cửa hàng vẫn mua bán bình thường. Hết nhiệm vụ (nhận huy hiệu) hoặc không phải pilot → như cũ. */
+function questLock() { return typeof PILOT !== "undefined" && PILOT.on() && typeof VG !== "undefined" && VG.active(); }
+function freeXp(n) { if (questLock()) return; score += n; $("score").textContent = score; }
 let lvBlockedShown = false;
 function checkLevel() {
   if (!save.level) save.level = 1;
@@ -2935,7 +2947,7 @@ function revealVocab(voice) {
   const v = vocabCur; if (!v) return;
   $("vocabWord").innerHTML = "<b>" + v.w + "</b> <span style='font-size:12px;opacity:.7'>(" + v.pos + ")</span>"; $("vocabEx").textContent = v.ex;
   speak(v.say + " " + v.ex);
-  if (voice) { score += 3; spokeOk(); renderHud(); }
+  if (voice) { freeXp(3); spokeOk(); renderHud(); }
   const P = room && room.P; setTimeout(() => { gainCard(v, "v"); if (P) refreshVocab(P); $("vocabHint").textContent = "🔊 " + v.say; }, 1200);
 }
 /* NHÀ RIÊNG 🏠: giường, rương 🧰 cất đồ, gương 🪞 thay đồ, phòng trưng bày 🖼️ (thẻ, tinh linh, trang phục, cúp), đồ nội thất đã mua */
@@ -3351,7 +3363,7 @@ function buy(id, voice, polite) {
     save.decor.push(id);
   } else if (!addItem(save.items, BAG_SIZE, id)) { $("shopFb").textContent = bagFullMsg(id) + ". Store things in your chest at home."; $("shopFb").style.color = "var(--bad)"; speak("Your bag is full."); return; }
   save.coins -= cost;
-  if (voice) score += polite ? 4 : 2;
+  if (voice) freeXp(polite ? 4 : 2);
   charAct(room.P.keeperMesh, "Interact");
   saveNow(); renderHud();
   $("shopFb").innerHTML = "✅ " + it.icon + " " + it.name + " – " + cost + " 🪙" + (voice ? " (−10%" + (polite ? ", polite +4 ⭐)" : ", +2 ⭐)") : "") +
@@ -3461,14 +3473,14 @@ holdMic($("vocabMic"), t => $("vocabFb").textContent = "🎙️ " + t, (alts, co
   const v = vocabCur; if (!v) return;
   const h = alts.join(" ").toLowerCase(); if (typeof PILOT !== "undefined") PILOT.log("vocab_say", { w: v.w, heard: alts[0], has: hasCard("v:" + v.w) });
   if (hasCard("v:" + v.w)) {   // đã có thẻ: nói lại từ để luyện
-    if (alts.some(a => match(v.say, a) >= 0.6 || a.toLowerCase().indexOf(v.w) >= 0)) { $("vocabFb").textContent = "👍 Great! +1 ⭐"; $("vocabFb").style.color = "var(--ok)"; practice("v:" + v.w); spokeOk(); score += 1; renderHud(); refreshVocab(room.P); }
+    if (alts.some(a => match(v.say, a) >= 0.6 || a.toLowerCase().indexOf(v.w) >= 0)) { $("vocabFb").textContent = "👍 Great! +1 ⭐"; $("vocabFb").style.color = "var(--ok)"; practice("v:" + v.w); spokeOk(); freeXp(1); renderHud(); refreshVocab(room.P); }
     else { $("vocabFb").textContent = "“" + alts[0] + "” – try: “" + v.say + "”"; $("vocabFb").style.color = "var(--bad)"; }
     return;
   }
   if (/\bwhat/.test(h) && /\b(this|that|it)\b/.test(h)) {   // “What is this?” / “What's this?” / (Lv.20) “What is this drink?”
     const full = v.kind && h.indexOf(v.kind) >= 0;
     $("vocabFb").textContent = "👍 “" + alts[0] + "”" + (full ? " – full question! +2 ⭐" : ""); $("vocabFb").style.color = "var(--ok)";
-    if (full) score += 2; revealVocab(true); }
+    if (full) freeXp(2); revealVocab(true); }
   else { $("vocabFb").textContent = "“" + alts[0] + "” – try: “What is this?”"; $("vocabFb").style.color = "var(--bad)"; speak("Sorry? You can ask: what is this?"); }
 });
 /* ===== 8b. BẢN ĐỒ NHỎ (góc phải) + BẢN ĐỒ LỚN (chạm vào bản đồ nhỏ) =====

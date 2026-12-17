@@ -2,8 +2,9 @@
 
 | File | Dùng để |
 |---|---|
-| `../setup/pilot.sql` | **Cài máy chủ 1 lần** (đã cài bản cũ: chỉ chạy thêm `pilot-update-1.sql` rồi `pilot-update-2.sql`) (Supabase → SQL Editor → dán → đổi mật khẩu giáo viên ở dòng cuối → Run). Gom tiến độ game, dữ liệu, ghi âm bài kiểm tra, điểm, hồ sơ HS về 1 chỗ |
+| `../setup/pilot.sql` | **Cài máy chủ 1 lần** (đã cài bản cũ: chỉ chạy thêm `pilot-update-1.sql` rồi `pilot-update-2.sql`, `pilot-update-3.sql`) (Supabase → SQL Editor → dán → đổi mật khẩu giáo viên ở dòng cuối → Run). Gom tiến độ game, dữ liệu, ghi âm bài kiểm tra, điểm, hồ sơ HS về 1 chỗ |
 | `test.html` | **Trang giáo viên**: tạo mã học sinh (nhóm G chơi / C đối chứng chờ), in phiếu mã, mở game cho nhóm C, chấm bài nộp (nghe ghi âm, chấm mù), chấm trực tiếp 1:1, độ tin cậy 2 người chấm, tải CSV |
+| `hoc-sinh.html` | **1 link cho học sinh (17/12)**: nhập mã 1 lần → 3 bước bài nói TRƯỚC → chơi game tới Lv.5 → bài nói SAU, bước chưa tới bị khoá (cần `../setup/pilot-update-3.sql`). Link riêng kèm mã: `hoc-sinh.html?c=VG-…` (nút 🔗 ở trang giáo viên). Giáo viên mở khoá 1 mã: ✏️ → Thứ tự làm bài |
 | `lam-bai.html?t=pre` | **Trang học sinh tự làm bài nói** (`t=post`, `t=delayed`): nhập mã → tuổi / giới tính… → thử micro → 24 câu ghi âm, tự gửi lên máy chủ, mất mạng làm tiếp được |
 | `Bo-kit-pilot-Voice-Guard.docx` | Hướng dẫn trọn bộ (Word): thiết kế 2 nhóm, 18 + 6 mục, lịch, đề in, đáp án, phiếu chấm giấy, mô tả dữ liệu, mẫu phiếu đồng ý, hạn chế |
 | `Huong-dan-chay-pilot.docx` | Hướng dẫn từng bước cho người nghiên cứu (cài máy chủ, mật khẩu, tạo mã, lịch, chấm, tải dữ liệu) |

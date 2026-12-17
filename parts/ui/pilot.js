@@ -43,9 +43,15 @@ const PILOT = (function () {
     code = String(code || "").trim().toUpperCase().replace(/\s+/g, "");
     const r = await rpc("pilot_login", { p_code: code });
     if (!r.ok) return r; if (!r.val) return { err: "unknown" }; if (!r.val.play) return { err: "locked" };
+    if (needPre(r.val)) return { err: "pre" };
     apply(r.val); return { ok: true, fresh: !r.val.save };
   }
-  const why = r => ({ unknown: "Mã chưa đúng, em kiểm tra lại nhé. / This code is not right.",
+  /* 17/12: máy chủ đã chạy CẬP NHẬT 3 (docs/setup/pilot-update-3.sql) → chưa nộp bài nói TRƯỚC thì chưa vào game (giáo viên tắt "gate" để mở ngoại lệ).
+     Máy chủ cũ không có pre_done → không khoá. */
+  const needPre = v => v && v.gate !== false && v.pre_done === false;
+  const HUB = "docs/pilot/hoc-sinh.html";
+  const why = r => ({ pre: "Em làm BÀI NÓI TRƯỚC rồi mới vào game nhé. / Do the speaking test first.",
+    unknown: "Mã chưa đúng, em kiểm tra lại nhé. / This code is not right.",
     locked: "Em thuộc nhóm làm bài kiểm tra trước – game sẽ mở cho em sau buổi kiểm tra cuối. Cảm ơn em! / The game opens for you after the last test.",
     offline: "Không kết nối được máy chủ. Em kiểm tra wifi / 4G rồi thử lại nhé. / No connection, try again.",
     noserver: "Máy chủ pilot chưa được cài (docs/setup/pilot.sql). Báo thầy/cô nhé." })[r && r.err] || "Có lỗi, thử lại nhé.";
@@ -81,6 +87,7 @@ const PILOT = (function () {
     if (!r.ok) { if (r.err === "noserver") return; setTimeout(check, 20000); return; }   // mất mạng: chưa gửi gì cho tới khi kiểm tra được
     if (!r.val) { syncMsg = "⚠️ Mã " + CODE + " không còn trên máy chủ"; return; }
     if (!r.val.play) return lockScreen();
+    if (needPre(r.val)) return lockScreen("pre");
     const st = +r.val.save_t || 0;
     if (st > (+lsGet("ev_psync") || 0)) {
       if (mine.indexOf(st) >= 0) { lsSet("ev_psync", String(st)); lastSnap = ""; }   // bản mới nhất trên máy chủ do chính máy này gửi: không tải lại, gửi lại bản hiện tại
@@ -88,9 +95,11 @@ const PILOT = (function () {
     P.group = r.val.grp; P.cfg.xp = Math.max(0.5, Math.min(3, +r.val.xp || 1)); P.srv = 1; store();
     ready = true; push();
   }
-  function lockScreen() {
+  function lockScreen(k) {
     const o = document.createElement("div"); o.style.cssText = "position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:16px;background:#0b1024;color:#fff;text-align:center;font:16px system-ui";
-    o.innerHTML = "<div style='max-width:360px'><div style='font-size:44px'>⏳</div><p>" + esc(why({ err: "locked" })) + "</p><p style='opacity:.7'>Mã: " + esc(CODE) + "</p><button id='plOut' style='font-size:15px;padding:8px 18px'>Đổi mã khác</button></div>";
+    o.innerHTML = k === "pre" ? "<div style='max-width:360px'><div style='font-size:44px'>🎙️</div><p><b>Em làm BÀI NÓI TRƯỚC đã nhé!</b><br>Làm xong bài nói, em quay lại đây là vào game được.</p>" +
+        "<p><a href='" + HUB + "?c=" + encodeURIComponent(CODE) + "' style='display:inline-block;background:#0ca678;color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;text-decoration:none'>▶ Làm bài nói trước</a></p><p style='opacity:.7'>Mã: " + esc(CODE) + "</p><button id='plOut' style='font-size:15px;padding:8px 18px'>Đổi mã khác</button></div>"
+      : "<div style='max-width:360px'><div style='font-size:44px'>⏳</div><p>" + esc(why({ err: "locked" })) + "</p><p style='opacity:.7'>Mã: " + esc(CODE) + "</p><button id='plOut' style='font-size:15px;padding:8px 18px'>Đổi mã khác</button></div>";
     document.body.appendChild(o); o.querySelector("#plOut").onclick = signOut;
   }
   function signOut() {
@@ -115,7 +124,7 @@ const PILOT = (function () {
   function cast(task, alts, acc, err) {
     if (!on() || !task) return;
     log("cast", { task: task.type, target: task.target || "", card: task.card || "", heard: (alts && alts[0]) || "", alt2: (alts && alts[1]) || "", acc: acc == null ? null : acc,
-      grade: acc == null ? "silent" : acc === 1 ? "perfect" : acc >= 0.7 ? "good" : acc > 0 ? "weak" : "miss", err: err || "", know: task.know ? 1 : 0 });
+      grade: acc == null ? "silent" : acc === 1 ? "perfect" : acc >= 0.7 ? "good" : acc > 0 ? "weak" : "miss", err: err || "", know: task.know ? 1 : 0, read: task.read ? 1 : 0 });
   }
   /* thời gian chơi thật: cộng 5 giây mỗi nhịp nếu tab đang mở + có chạm / phím trong 60 giây gần nhất */
   ["pointerdown", "keydown", "touchstart"].forEach(e => addEventListener(e, () => { lastIn = Date.now() / 1000; }, true));
@@ -212,6 +221,17 @@ const PILOT = (function () {
   }
   function open() {
     if (!P) return; if (!P.id) return setup();
+    if (CODE) {   // 17/12: có máy chủ → dữ liệu tự gửi về, học sinh dùng máy riêng → chỉ còn mã + Đăng xuất (khi nhập nhầm mã); số liệu xem ở trang giáo viên
+      show(`<div class="ev-title">🧪 ${esc(P.id)}</div><div class="note">${esc(syncMsg || (syncAt ? "☁️ Đã lưu lúc " + new Date(syncAt).toLocaleTimeString().slice(0, 5) : "☁️ Đang kết nối…"))}</div>
+        <div class="row"><button class="ev-btn alt" id="plRs">🚪 Đăng xuất</button><button class="ev-btn" id="plX">Đóng</button></div>
+        <div class="note">Chỉ đăng xuất khi em nhập nhầm mã. Tiến độ đã lưu trên máy chủ: nhập lại mã là chơi tiếp.</div>`);
+      $("plX").onclick = hide;
+      $("plRs").onclick = async () => { if (!confirm("Đăng xuất mã " + CODE + " khỏi máy này?")) return;
+        $("plRs").disabled = true; lastSnap = lastData = ""; await push();
+        if (syncMsg && !confirm("Chưa gửi được lần cuối (mất mạng?). Vẫn đăng xuất? Phần chơi từ lần lưu trước sẽ mất.")) { $("plRs").disabled = false; return; }
+        signOut(); };
+      return;
+    }
     const s = summary(), vg = typeof save !== "undefined" && save.vg;
     const row = (k, v) => `<div class="k"><span>${k}</span><b>${esc(v)}</b></div>`;
     show(`<div class="ev-title">🧪 Pilot · ${esc(P.id)}</div>
@@ -244,5 +264,5 @@ const PILOT = (function () {
     if (!P) return; initUI(); if (!P.id) { setTimeout(setup, 600); return; }
     if (CODE) { if (!P.ev.some(e => e.k === "start")) log("start", { ua: navigator.userAgent.slice(0, 160), sr: !!(window.SpeechRecognition || window.webkitSpeechRecognition), xp: P.cfg.xp, url: location.pathname, srv: 1 }); check(); }
   });
-  return { on, log, cast, xpMul: () => on() ? P.cfg.xp || 1 : 1, open, login, why, summary: () => on() ? summary() : null, _data: () => P, _sync: () => push() };
+  return { hub: HUB, on, log, cast, xpMul: () => on() ? P.cfg.xp || 1 : 1, open, login, why, summary: () => on() ? summary() : null, _data: () => P, _sync: () => push() };
 })();

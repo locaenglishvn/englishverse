@@ -178,6 +178,7 @@ td .btn{padding:4px 9px;font-size:13px}
       <ol>
         <li><b>Cài máy chủ 1 lần</b>: chạy <code>docs/setup/pilot.sql</code> trong Supabase (đổi mật khẩu ở dòng cuối). Rồi nhập mật khẩu ở ô 🔑 phía trên.</li>
         <li><b>Tạo mã</b> (tab Học sinh): nhóm G = chơi game, nhóm C = đối chứng (game khoá tới khi bạn bấm “Mở game cho nhóm C” sau posttest). In phiếu mã phát cho học sinh.</li>
+        <li><b>Gửi học sinh 1 link duy nhất</b>: <code id="lnkHub"></code> + mã (hoặc bấm 🔗 cạnh mỗi mã để chép link riêng đã kèm mã). Trang này dẫn em làm đúng thứ tự: bài nói TRƯỚC → chơi game tới Lv.5 → bài nói SAU; bước chưa tới bị khoá (cần chạy <code>docs/setup/pilot-update-3.sql</code> 1 lần). Ngoại lệ: ✏️ → Thứ tự làm bài → Mở khoá. Các link riêng bên dưới vẫn dùng được.</li>
         <li><b>Pretest</b>: gửi link <code id="lnkPre"></code> (học sinh tự làm, ghi âm từng câu – tập trung tại lớp hoặc ở nhà) <i>hoặc</i> kiểm tra 1:1 ở tab “Chấm trực tiếp”. Học sinh tự điền tuổi, giới tính, lớp, số năm học tiếng Anh ở bài đầu.</li>
         <li><b>Buổi chơi</b>: học sinh nhóm G mở game <code id="lnkGame"></code>, nhập mã vào ô mã mời. Tiến độ tự lưu lên máy chủ – thoát ra / đổi máy nhập lại mã là chơi tiếp. Không cần xuất file.</li>
         <li><b>Posttest / delayed</b>: link <code id="lnkPost"></code> (đổi <code>t=post</code> → <code>t=delayed</code> cho bài trì hoãn).</li>
@@ -207,8 +208,8 @@ function tab(t) { document.querySelectorAll("nav button").forEach(x => x.classLi
   if (t === "res") drawRes(); if (t === "grade") drawGrade(); if (t === "roster") drawRoster(); }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => tab(b.dataset.tab));
 $("rubric").innerHTML = PILOT_TEST.sections.map(s => `<p><b>Phần ${s.id} · ${esc(s.name)}</b><br>2 = ${esc(s.rule2)}<br>1 = ${esc(s.rule1)}<br>0 = ${esc(s.rule0)}</p>`).join("");
-const BASE = location.href.replace(/[?#].*$/, "").replace(/[^/]*$/, ""), GAME_URL = new URL("../../index.html", BASE).href, TAKE_URL = BASE + "lam-bai.html";
-$("lnkPre").textContent = TAKE_URL + "?t=pre"; $("lnkPost").textContent = TAKE_URL + "?t=post"; $("lnkGame").textContent = GAME_URL;
+const BASE = location.href.replace(/[?#].*$/, "").replace(/[^/]*$/, ""), GAME_URL = new URL("../../index.html", BASE).href, TAKE_URL = BASE + "lam-bai.html", HUB_URL = BASE + "hoc-sinh.html";
+$("lnkHub").textContent = HUB_URL; $("lnkPre").textContent = TAKE_URL + "?t=pre"; $("lnkPost").textContent = TAKE_URL + "?t=post"; $("lnkGame").textContent = GAME_URL;
 
 /* ---------- kết nối máy chủ ---------- */
 let KP = sessionStorage.getItem("evpt_key") || localStorage.getItem("evpt_key") || "", DB = null;
@@ -273,8 +274,10 @@ function drawRoster() {
     const game = !c.play ? "🔒 khoá" : s ? `Lv.${s.final_level} · ${s.active_min}′ · VG ${s.vg_done ? "✅" : (g.data.ev ? "" : "") + "…"}<br><span class="mut">${new Date(g.updated_at).toLocaleString().slice(0, 17)}</span>` : "chưa vào";
     const tc = t => { const i = takeInfo(c.code, t); if (!i) return "—"; const m = i.t.mode === "live" ? "1:1" : "🎙" + i.ans + "/24", mm = takeMeta(c.code, t);
       return `${m}${i.t.finished_at ? " ✓" : " …"}${mm.place ? " " + PLACES[mm.place].split(" ")[0] : ""}${tInfo(c.code, t).s1 ? ` <span title="đã làm phiếu hỏi trải nghiệm">📝</span>` : ""}${mm.flags ? ` <span class="warn" title="câu bị đánh dấu: rời trang hoặc nghĩ > ${THINK_MAX}s">⚠️${mm.flags}</span>` : ""}<br><span class="mut">chấm ${i.sc}/24</span> <button class="btn alt" data-reopen="${esc(c.code)}|${t}" title="Cho làm lại">↺</button>`; };
-    return `<tr><td><b>${esc(c.code)}</b></td><td>${esc(c.grp)}${+c.xp !== 1 ? " ×" + c.xp : ""}</td><td>${esc(c.note)}</td><td>${esc(profTxt(c.profile))}</td><td>${game}</td>${Object.keys(TESTS).map(t => `<td>${tc(t)}</td>`).join("")}<td><button class="btn alt" data-edit="${esc(c.code)}">✏️</button></td></tr>`; }).join("")}</table>`;
+    return `<tr><td><b>${esc(c.code)}</b></td><td>${esc(c.grp)}${+c.xp !== 1 ? " ×" + c.xp : ""}${c.gate === false ? ` <span title="đã mở khoá thứ tự làm bài">🔓</span>` : ""}</td><td>${esc(c.note)}</td><td>${esc(profTxt(c.profile))}</td><td>${game}</td>${Object.keys(TESTS).map(t => `<td>${tc(t)}</td>`).join("")}<td style="white-space:nowrap"><button class="btn alt" data-link="${esc(c.code)}" title="Chép link riêng của học sinh (đã kèm mã)">🔗</button> <button class="btn alt" data-edit="${esc(c.code)}">✏️</button></td></tr>`; }).join("")}</table>`;
   $("roster").querySelectorAll("[data-edit]").forEach(b => b.onclick = () => editCode(b.dataset.edit));
+  $("roster").querySelectorAll("[data-link]").forEach(b => b.onclick = async () => { const u = HUB_URL + "?c=" + encodeURIComponent(b.dataset.link);
+    try { await navigator.clipboard.writeText(u); b.textContent = "✅"; setTimeout(() => b.textContent = "🔗", 1500); } catch (e) { prompt("Chép link này gửi học sinh:", u); } });
   $("roster").querySelectorAll("[data-reopen]").forEach(b => b.onclick = async () => { const [code, t] = b.dataset.reopen.split("|");
     if (prompt(`Cho ${code} làm lại bài “${TESTS[t]}”: XOÁ ghi âm + điểm của lượt này. Gõ LAM LAI để xác nhận:`) !== "LAM LAI") return;
     await admin("pilot_admin_reopen", { p_code: code, p_test: t }); await refresh(); drawRoster(); });
@@ -285,14 +288,15 @@ function editCode(code) {
     <div style="flex:1 1 120px"><label>Nhóm</label><select id="eG"><option ${c.grp === "G" ? "selected" : ""}>G</option><option ${c.grp === "C" ? "selected" : ""}>C</option></select></div>
     <div style="flex:1 1 120px"><label>Ghi chú</label><input type="text" id="eN" value="${esc(c.note)}"></div>
     <div style="flex:1 1 90px"><label>EXP ×</label><input type="text" id="eX" value="${esc(c.xp)}"></div>
-    <div style="flex:1 1 120px"><label>Vào game</label><select id="eP"><option value="true" ${c.play ? "selected" : ""}>Được</option><option value="false" ${!c.play ? "selected" : ""}>Khoá</option></select></div></div>
+    <div style="flex:1 1 120px"><label>Vào game</label><select id="eP"><option value="true" ${c.play ? "selected" : ""}>Được</option><option value="false" ${!c.play ? "selected" : ""}>Khoá</option></select></div>
+    <div style="flex:1 1 170px"><label title="Bắt làm bài TRƯỚC → game → bài SAU (cần docs/setup/pilot-update-3.sql)">Thứ tự làm bài</label><select id="eO"><option value="true" ${c.gate !== false ? "selected" : ""}>Bắt đúng thứ tự</option><option value="false" ${c.gate === false ? "selected" : ""}>Mở khoá (ngoại lệ)</option></select></div></div>
     <div class="row">${PILOT_PROFILE.map(f => `<div style="flex:1 1 130px"><label>${esc(f.label.replace(/^Em /, "").replace(/\?$/, ""))}</label>${f.type === "num" ? `<input type="text" data-p="${f.k}" value="${esc(p[f.k] == null ? "" : p[f.k])}">` :
       `<select data-p="${f.k}"><option value="">—</option>${f.opts.map(([v, t]) => `<option value="${v}" ${p[f.k] === v ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>`}</div>`).join("")}</div>
     <div class="row" style="margin-top:10px"><button class="btn" id="eSave">Lưu</button><button class="btn alt" id="eX2">Đóng</button><button class="btn red" id="eDel">Xoá mã</button></div></div>`;
   $("eX2").onclick = () => $("edit").innerHTML = "";
   $("eSave").onclick = async () => {
     PILOT_PROFILE.forEach(f => { const v = $("edit").querySelector(`[data-p="${f.k}"]`).value.trim(); if (v === "") delete p[f.k]; else p[f.k] = f.type === "num" ? +v : v; });
-    const r = await admin("pilot_admin_set", { p_code: code, p_patch: { grp: $("eG").value, note: $("eN").value.trim(), xp: +$("eX").value || 1, play: $("eP").value === "true", profile: p } });
+    const r = await admin("pilot_admin_set", { p_code: code, p_patch: { grp: $("eG").value, note: $("eN").value.trim(), xp: +$("eX").value || 1, play: $("eP").value === "true", gate: $("eO").value === "true", profile: p } });
     if (!r.ok || r.err) return alert(r.msg); $("edit").innerHTML = ""; await refresh(); drawRoster(); };
   $("eDel").onclick = async () => { if (prompt("XOÁ mã " + code + " cùng MỌI dữ liệu game, bài làm, điểm của mã này. Gõ lại mã để xác nhận:") !== code) return;
     await admin("pilot_admin_set", { p_code: code, p_patch: { delete: true } }); $("edit").innerHTML = ""; await refresh(); drawRoster(); };
@@ -304,7 +308,7 @@ $("reload").onclick = async () => { await refresh(); drawRoster(); };
 $("slips").onclick = () => { if (!DB) return;
   const w = window.open("", "_blank"); w.document.write(`<meta charset="utf-8"><title>Phiếu mã</title><body style="font:14px system-ui">${DB.codes.map(c => `<div class="slip" style="display:inline-block;width:48%;border:1px dashed #999;padding:8px;margin:4px 0;vertical-align:top">
     <b>EnglishVerse · Voice Guard</b> <span style="float:right">${esc(c.note)}</span><br>Mã của em: <b style="font-size:20px;letter-spacing:.06em">${esc(c.code)}</b><br>
-    🎮 Chơi game: ${esc(GAME_URL)}<br>🎙 Làm bài: ${esc(TAKE_URL)}<br><small>Nhập mã vào ô “invite code”. Không chia sẻ mã cho bạn.</small></div>`).join("")}<script>print()<\/script>`); w.document.close(); };
+    👉 Mở trang: ${esc(HUB_URL)}<br><small>Nhập mã, làm theo thứ tự: bài nói trước → chơi game → bài nói sau. Không chia sẻ mã cho bạn.</small></div>`).join("")}<script>print()<\/script>`); w.document.close(); };
 $("codesCsv").onclick = () => DB && dl("pilot_codes.csv", csv(DB.codes.map(c => Object.assign({ code: c.code, group: c.grp, note: c.note, xp: c.xp, play: c.play, name_ghi_tay: "" }, c.profile))));
 
 /* ---------- tab CHẤM BÀI NỘP ---------- */

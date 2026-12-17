@@ -33,8 +33,8 @@ const MON = {
 };
 const SEASON_MON2 = { spring: ["owl", "slime", "bug"], tropic: ["parrot", "crab", "turtle"], desert: ["turtle", "bat", "owl"], autumn: ["owl", "parrot", "slime"], winter: ["turtle", "slime", "ghost"] };
 const SEASON_MON = { spring: ["ghost", "bug", "bug"], tropic: ["crab", "worm", "bug"], desert: ["bat", "worm", "crab"], autumn: ["bug", "bat", "ghost"], winter: ["ghost", "bat", "crab"] };
-const TASK_ICON = { repeat: "📢", answer: "🎺", build: "🎸", name: "🥁", ask: "💬", listen: "🎧", fill: "🧩", sounds: "👄", reply: "🗨️", mistake: "🔁", grammar: "📐", describe: "🖼️" };
-const TASK_NAME = { repeat: "REPEAT · nói lại", answer: "ANSWER · trả lời", build: "BUILD · xếp câu", name: "NAME · gọi tên", ask: "ASK · đặt câu hỏi", listen: "LISTEN · nghe rồi nói", fill: "FILL · điền từ", sounds: "SOUNDS · âm khó", reply: "REPLY · đáp lời", mistake: "MY MISTAKES · lỗi của mình", grammar: "GRAMMAR · ngữ pháp", describe: "DESCRIBE · tả tranh" };
+const TASK_ICON = { repeat: "📢", read: "📖", answer: "🎺", build: "🎸", name: "🥁", ask: "💬", listen: "🎧", fill: "🧩", sounds: "👄", reply: "🗨️", mistake: "🔁", grammar: "📐", describe: "🖼️" };
+const TASK_NAME = { repeat: "REPEAT · nghe rồi nói lại", read: "READ · đọc to", answer: "ANSWER · trả lời", build: "BUILD · xếp câu", name: "NAME · gọi tên", ask: "ASK · đặt câu hỏi", listen: "LISTEN · nghe rồi nói", fill: "FILL · điền từ", sounds: "SOUNDS · âm khó", reply: "REPLY · đáp lời", mistake: "MY MISTAKES · lỗi của mình", grammar: "GRAMMAR · ngữ pháp", describe: "DESCRIBE · tả tranh" };
 /* DẠNG BÀI (chủ dự án chốt 17/11): mở dần theo cấp. Bảng xem ở 🌟 Skills → "📚 Challenges" (parts/ui/progress.js).
    why = lý do sư phạm (ghi cho đội, không hiện cho trẻ). need: "v" = cần ít nhất 1 thẻ từ vựng. */
 const CHALLENGES = [
@@ -322,7 +322,7 @@ function updateCombat(dt, t) {
   CB.mons.forEach(M => monTick(M, mdt, t));
   CB.mons = CB.mons.filter(M => !M.gone);
   dropTick(dt, t);
-  if (CB.cast) { CB.cast.left -= dt; $("cbCbar").style.width = Math.max(0, CB.cast.left / CB.cast.limit * 100) + "%"; if (CB.cast.left <= 0 && !CB.cast.rec) resolveCast([], "timeout"); }
+  if (CB.cast) { if (!CB.cast.task.hear || CB.cast.task.heard) CB.cast.left -= dt; $("cbCbar").style.width = Math.max(0, CB.cast.left / CB.cast.limit * 100) + "%"; if (CB.cast.left <= 0 && !CB.cast.rec) resolveCast([], "timeout"); }
   if (CB.on) hudTick();
 }
 /* Chống giật khi ra chiêu: lần đầu một hiệu ứng xuất hiện, card đồ hoạ phải biên dịch shader (~0,3–0,6 giây đứng hình).
@@ -527,8 +527,9 @@ function skillButton(btn, i) {   // GIỮ nút: hiện đề và nói luôn, th�
     e.preventDefault(); const id = save.combat.slots[i], S = SKILLS[id]; if (!S || !CB.on || CB.ko) return;
     if (rec && rec.stale && performance.now() - rec.stale > 1500) { const o = rec; rec = null; try { o.abort(); } catch (x) {} o.finish(); }   // phiên cũ treo (không báo tắt) → bỏ
     if (!CB.cast) { startCast(id, btn, true); if (!CB.cast) return;
-      if (CB.cast.task.listen) { sayTask(CB.cast.task); return; } }   // LISTEN: lần bấm đầu chỉ để nghe; giữ lần sau để nói
+      if (CB.cast.task.hear) { sayTask(CB.cast.task); return; } }   // REPEAT / LISTEN: lần bấm đầu chỉ để nghe; nghe hết rồi giữ lần sau để nói
     else if (CB.cast.id !== id || rec || waiting) return;
+    if (CB.cast.task.hear && !CB.cast.task.heard) { popText("🔊", player.position, "#3fa3ff"); return; }   // chưa nghe hết câu: chưa cho nói
     if (!SR) { flash("🎤 A microphone is needed (Chrome / Safari)"); return; }
     try { btn.setPointerCapture(e.pointerId); } catch (x) {}
     downAt = performance.now(); heard = false; held = true; hush(true);
@@ -553,15 +554,36 @@ function startCast(id, btn, silent) {   // silent: đang giữ nút để nói �
   showCard(); if (!silent) sayTask(task);
 }
 function sayTask(k) {   // đọc đề; bài LISTEN mà máy không phát được tiếng (15/12) → hiện chữ để học sinh vẫn nói được, không bị kẹt
-  speak(k.speak, k.listen ? () => { if (!CB.cast || CB.cast.task !== k || k.shown) return; k.shown = true; k.show = "🎧 “" + k.target + "”"; k.hint = "🔇 No sound – read and say it / Máy không phát tiếng: đọc to câu này"; if (!CB.cast.rec) showCard(); } : null);
+  const heard = () => { clearTimeout(k.hT); if (k.heard) return; k.heard = true; if (CB.cast && CB.cast.task === k && !CB.cast.rec) showCard(); };   // REPEAT / LISTEN: nghe hết câu mới được giữ nút nói
+  if (k.hear && !k.heard) { clearTimeout(k.hT); k.hT = setTimeout(heard, 2500 + wc(k.speak) * 650); }   // máy không báo "đọc xong" → tự mở sau thời gian ước lượng
+  speak(k.speak, () => { if (k.hear) heard(); if (!k.listen || !CB.cast || CB.cast.task !== k || k.shown) return; k.shown = true; k.show = "🎧 “" + k.target + "”"; k.hint = "🔇 No sound – read and say it / Máy không phát tiếng: đọc to câu này"; if (!CB.cast.rec) showCard(); },
+    k.hear ? heard : null);
 }
-const TASK_COL = { repeat: "#3fa3ff", answer: "#3fd68c", build: "#ff8a2a", name: "#ff5a5f", ask: "#b07cff", listen: "#22b8cf", fill: "#e64980", sounds: "#f59f00", reply: "#20c997", mistake: "#fa5252", grammar: "#4c6ef5", describe: "#fab005" };
+/* 17/12 (chủ dự án, sau buổi thử): REPEAT cũ cho nói ngay không cần nghe → thành đọc to; em quên nghe từ mới (vd. "binoculars") là nói sai mãi.
+   Nay tách 2 dạng cho cùng 1 thẻ / câu:
+   - REPEAT 📢: máy đọc câu trước, phải NGHE HẾT mới giữ nút nói được (như LISTEN nhưng có chữ). Mặc định cho thẻ / câu mới.
+   - READ 📖: giữ nút nói ngay như REPEAT cũ. Chỉ ra khi 2 lần REPEAT gần nhất của thẻ / câu đó đều đúng;
+     2 lần READ gần nhất đều sai → quay lại REPEAT. Lưu ở save.combat.rr = { thẻ hoặc câu: { m: "r" | "d", h: [đúng/sai…] } }.
+   READ vẫn là loại "repeat" bên trong (quái yếu REPEAT, cộng hưởng vũ khí, thống kê Voice Deck tính chung). */
+const rrKey = k => k.card || k.target;
+function rrSet(k) {
+  const e = (save.combat.rr || {})[rrKey(k)]; k.read = !!(e && e.m === "d"); k.hear = !k.read;
+  k.hint = k.read ? "📖 Read it aloud. / Đọc to câu này." : "🔊 Listen, then say it. / Nghe rồi nói lại."; return k;
+}
+function rrNote(k, ok) {
+  const R = save.combat.rr = save.combat.rr || {}, key = rrKey(k), e = R[key] = R[key] || { m: "r", h: [] }, m = k.read ? "d" : "r";
+  if (e.m !== m) { e.m = m; e.h = []; }
+  e.h = e.h.concat(ok ? 1 : 0).slice(-2);
+  if (e.h.length === 2 && m === "r" && e.h[0] && e.h[1]) { e.m = "d"; e.h = []; }
+  else if (e.h.length === 2 && m === "d" && !e.h[0] && !e.h[1]) { e.m = "r"; e.h = []; }
+}
+const TASK_COL = { repeat: "#3fa3ff", read: "#5c7cfa", answer: "#3fd68c", build: "#ff8a2a", name: "#ff5a5f", ask: "#b07cff", listen: "#22b8cf", fill: "#e64980", sounds: "#f59f00", reply: "#20c997", mistake: "#fa5252", grammar: "#4c6ef5", describe: "#fab005" };
 function showCard() {
-  const c = CB.cast, k = c.task, nm = TASK_NAME[k.type].split(" · ")[0];
-  $("cbCt").innerHTML = '<span class="ev-tag" style="--c:' + TASK_COL[k.type] + '">' + TASK_ICON[k.type] + " " + nm + "</span><small>" + c.S.name + (resoOn(k.type) ? " · 🎵 Resonance!" : "") + "</small>";
+  const c = CB.cast, k = c.task, ty = k.read ? "read" : k.type, nm = TASK_NAME[ty].split(" · ")[0];
+  $("cbCt").innerHTML = '<span class="ev-tag" style="--c:' + TASK_COL[ty] + '">' + TASK_ICON[ty] + " " + nm + "</span><small>" + c.S.name + (resoOn(k.type) ? " · 🎵 Resonance!" : "") + "</small>";
   $("cbCq").textContent = k.show; if (k.picW && typeof PIC !== "undefined" && PIC.src(k.picW)) $("cbCq").innerHTML = PIC.html(k.picW) + " What is this?"; viLine(k);   // từ vựng có ảnh thật / icon vẽ riêng (parts/ui/icons.js)
   const tip = (save.level || 1) <= 2 ? "🎤 Hold " + c.S.icon + " and speak" : "";
-  $("cbCh").textContent = tip + (k.hint ? (tip ? " · " : "") + k.hint : "");
+  $("cbCh").textContent = k.hear && !k.shown ? (k.heard ? "🎤 Now hold " + c.S.icon + " and say it! / Giờ giữ nút và nói lại" : "🔊 Listen to the end… / Nghe hết câu rồi mới nói") : tip + (k.hint ? (tip ? " · " : "") + k.hint : "");
   $("cbReroll").style.visibility = performance.now() > CB.rerollAt ? "visible" : "hidden";
   $("cbCard").style.display = "block";
 }
@@ -570,12 +592,12 @@ function showCard() {
 const VI_SHOW = 2;
 function viLine(k) {
   const el = $("cbVi"); if (!el) return; el.innerHTML = "";
-  if (k.listen) { const b = document.createElement("button"); b.className = "ev-btn alt"; b.style.cssText = "font-size:12px;padding:2px 10px"; b.textContent = "🔊 Again"; b.onpointerdown = e => { e.stopPropagation(); sayTask(k); }; el.appendChild(b); return; }
+  if (k.listen || k.hear) { const b = document.createElement("button"); b.className = "ev-btn alt"; b.style.cssText = "font-size:12px;padding:2px 10px;margin-right:6px"; b.textContent = "🔊 Again"; b.onpointerdown = e => { e.stopPropagation(); sayTask(k); }; el.appendChild(b); if (k.listen) return; }
   if (!k.vi) return;
   const seen = save.combat.viSeen = save.combat.viSeen || {}, key = k.target, n = seen[key] || 0;
-  if (n < VI_SHOW) { if (!k.viCounted) { seen[key] = n + 1; k.viCounted = true; } el.textContent = k.vi; return; }
+  if (n < VI_SHOW) { if (!k.viCounted) { seen[key] = n + 1; k.viCounted = true; } el.appendChild(document.createTextNode(k.vi)); return; }
   const b = document.createElement("button"); b.className = "ev-btn alt"; b.style.cssText = "font-size:11px;padding:1px 8px"; b.textContent = "VI";
-  b.onpointerdown = e => { e.stopPropagation(); el.textContent = k.vi; }; el.appendChild(b);
+  b.onpointerdown = e => { e.stopPropagation(); b.replaceWith(document.createTextNode(k.vi)); }; el.appendChild(b);
 }
 /* CÂU KIẾN THỨC DANH NHÂN (chủ dự án chốt 30/11): mỗi chiêu danh nhân có 1 câu kiến thức (card trong quests.js).
    KNOW_N lần đầu dùng chiêu: bắt buộc nói đúng câu đó (không tính sao, không đổi đề). Đủ KNOW_N lần → câu thành 1 THẺ CÂU NÓI thường
@@ -588,7 +610,7 @@ function knowOf(id) {
 }
 function knowTask(id) {
   const K = knowOf(id), n = (save.combat.know || {})[id] || 0; if (!K || n >= KNOW_N) return null;
-  return { type: "repeat", know: true, show: K.pic + " “" + K.text + "”", speak: K.text, target: K.text, card: null, hint: "🎴 Knowledge " + (n + 1) + "/" + KNOW_N + " · " + K.who };
+  const t = rrSet({ type: "repeat", know: true, show: K.pic + " “" + K.text + "”", speak: K.text, target: K.text, card: null }); t.hint = "🎴 Knowledge " + (n + 1) + "/" + KNOW_N + " · " + K.who + " · " + t.hint; return t;
 }
 function knowDone(id) {   // nói xong 1 lần câu kiến thức; lần thứ KNOW_N → nhận thẻ
   const C = save.combat, n = C.know[id] = (C.know[id] || 0) + 1; if (n !== KNOW_N) return;
@@ -636,10 +658,10 @@ function makeTask(type, band) {
   if (type === "repeat") {
     const newbie = (save.level || 1) <= NEWBIE_LV, have = allCards().filter(c => hasCard(c.id) && c.ex);
     const line = have.length && Math.random() < 0.8 ? pickByStars(have, c => bandOk(c.ex, band) ? 1.5 : 1) : null;   // 80% từ thẻ của mình: thẻ 0 ⭐ ra nhiều nhất, 3 ⭐ hiếm
-    if (line) { const text = newbie && line.type === "p" && Math.random() < 0.5 ? line.w : line.ex; return { type, show: "“" + text + "”", speak: text, target: text, card: line.id, hint: "Say it again." }; }
+    if (line) { const text = newbie && line.type === "p" && Math.random() < 0.5 ? line.w : line.ex; return rrSet({ type, show: "“" + text + "”", speak: text, target: text, card: line.id }); }
     const st = typeof STARTER_DECK !== "undefined" && (newbie || Math.random() < 0.3) ? cbPick(STARTER_DECK) : null;   // câu mới luôn có nghĩa tiếng Việt
     const b = st || cbPick((VOICE_DECK.build || []).filter(b => b.band === band)) || { say: cbPick(ECHO_LINES)[1] };
-    return { type, show: "“" + b.say + "”", speak: b.say, target: b.say, vi: b.vi, card: null, hint: "Say it again." };
+    return rrSet({ type, show: "“" + b.say + "”", speak: b.say, target: b.say, vi: b.vi, card: null });
   }
   if (type === "build") {
     const pool = (VOICE_DECK.build || []).filter(b => b.band === band && (b.topic === season || b.topic === "city" || Math.random() < 0.3)); const b = cbPick(pool.length ? pool : (VOICE_DECK.build || [])); if (!b) return null;
@@ -656,7 +678,7 @@ function makeTask(type, band) {
   }
   if (type === "listen") {   // không có chữ: nghe máy đọc rồi nói lại. Chỉ dùng câu đã học → nghe được, hiểu được (i+1)
     const L = ownLine(listenMax()), n = wc(L.text);
-    return { type, show: "🎧 " + "▁ ".repeat(n).trim() + "  (" + n + " words)", speak: L.text, target: L.text, card: L.card, listen: true, hint: "Listen. Tap 🔊 to hear again." };
+    return { type, show: "🎧 " + "▁ ".repeat(n).trim() + "  (" + n + " words)", speak: L.text, target: L.text, card: L.card, listen: true, hear: true, hint: "Listen. Tap 🔊 to hear again." };
   }
   if (type === "fill") {   // che 1 từ trong câu của thẻ đã có → nhớ lại chủ động (retrieval practice)
     const have = allCards().filter(c => hasCard(c.id) && c.ex && wc(c.ex) >= 3); if (!have.length) return null;
@@ -700,7 +722,9 @@ function resolveCast(alts, err) {
   if (!alts.length && err !== "timeout") { CB.mp += c.S.mana; popText("🔇", player.position, "#868e96"); if (typeof PILOT !== "undefined") PILOT.cast(c.task, alts, null, err); return; }   // không nghe thấy gì: không phạt
   const acc = grade(c.task, alts); if (typeof PILOT !== "undefined") PILOT.cast(c.task, alts, acc, err);
   const st = c.task.know ? { n: 0, good: 0 } : (save.combat.deck[c.task.type] = save.combat.deck[c.task.type] || { n: 0, good: 0 }); st.n++;   // câu kiến thức: không tính vào thống kê loại bài
-  if (c.task.listen || c.task.type === "fill") setTimeout(() => flash("📝 " + c.task.target, 2200), 300);   // cho thấy câu đúng sau khi nói (noticing) if (acc >= 0.7) st.good++;
+  if (c.task.listen || c.task.type === "fill") setTimeout(() => flash("📝 " + c.task.target, 2200), 300);   // cho thấy câu đúng sau khi nói (noticing)
+  if (acc >= 0.7) st.good++;   // (17/12: dòng này trước bị dính vào chú thích nên không chạy)
+  if (c.task.type === "repeat") rrNote(c.task, acc >= 0.7);   // REPEAT ↔ READ theo 2 lần gần nhất
   if (acc === 0) { CB.mp += c.S.mana / 2; popText("Miss", player.position, "#868e96"); CB.cd[c.id] = 1; return; }
   popText(acc === 1 ? "Perfect!" : acc >= 0.7 ? "Good!" : "Weak", player.position, acc === 1 ? "#f08c00" : acc >= 0.7 ? "#2f9e44" : "#868e96");
   if (c.task.know) knowDone(c.id);   // câu kiến thức: đếm lần (không tính sao)
