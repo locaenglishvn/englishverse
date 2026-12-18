@@ -554,7 +554,7 @@ const HAIR = [0x3b2a1a, 0x5c3d2e, 0x111111, 0xa0522d, 0xe0b04f];
    vì mọi nhân vật KayKit dùng chung một bộ xương → lấy áo của Knight, giày của Mage, mũ của Viking… ghép vào một người. */
 const AVATARS = { Mage: "Wizard", Knight: "Knight", Rogue: "Explorer", Barbarian: "Viking", Rogue_Hooded: "Ninja" };   // tên file → tên hiển thị (tiếng Anh)
 const AV_KEYS = Object.keys(AVATARS);
-const NPC_GLB = { collector: 1 };   // NPC cốt lõi dựng riêng bằng Tripo (assets/characters/<tên>.glb, có xương + động tác idle) – dùng: model: "<tên>" trong lessons.js
+const NPC_GLB = { collector: 1, commander: { yaw: -Math.PI / 2 }, huy: { yaw: -Math.PI / 2 } };   // { yaw }: mô hình TĨNH chưa gắn xương (18/12) – xoay mặt về +Z, đứng thở bằng code   // NPC cốt lõi dựng riêng bằng Tripo (assets/characters/<tên>.glb, có xương + động tác idle) – dùng: model: "<tên>" trong lessons.js
 const FACES = { Rogue: "Alex", Knight: "Sam", Mage: "Robin", Barbarian: "Max" };   // khuôn mặt + kiểu tóc (đầu của từng bộ)
 /* Nhân vật chính mới (Tripo, 25/11): mô hình liền khối có xương riêng + 5 động tác (idle, walk, run, slash, hurt).
    save.head = "hero_m" | "hero_f". Tạm thời chưa mặc được đồ rời (áo/quần/mũ) – chỉ chỉ số trang bị có tác dụng. */
@@ -630,6 +630,11 @@ function loadModel(name) {   // tải 1 lần, dùng chung cho mọi nhân vật
     if (/^voice-guard/.test(name)) gltf.animations.forEach(heroInPlace);
     if (NPC_GLB[name]) gltf.animations.forEach(c => { if (/idle/i.test(c.name)) c.name = "Idle"; });   // NPC Tripo: tên động tác "idle" → "Idle" như KayKit
     if (((/^voice-guard|^hair\//).test(name) || NPC_GLB[name]) && typeof ASSEMBLE !== "undefined") gltf.scene.traverse(o => { if (o.isMesh && o.material && o.material.map) o.material.map = ASSEMBLE.warmSkin(o.material.map); });   // da hồng hào
+    const ST = NPC_GLB[name] && NPC_GLB[name].yaw != null ? NPC_GLB[name] : null;
+    if (ST) {   // NPC tĩnh: bọc lại cho chân ở y = 0, giữa ở (0, 0), mặt hướng +Z
+      const inner = gltf.scene, w = new THREE.Group(); inner.rotation.y = ST.yaw; w.add(inner); w.updateMatrixWorld(true);
+      const b = new THREE.Box3().setFromObject(w), c = b.getCenter(new THREE.Vector3()); inner.position.set(-c.x, -b.min.y, -c.z); w.updateMatrixWorld(true);
+      box.setFromObject(w); gltf.scene = w; w.userData.still = true; }
     const H = Object.values(HERO).find(h => h.file === name), extra = H ? H.extra.slice() : [];
     const done = () => { modelTpl[name] = { scene: gltf.scene, clips: gltf.animations, scale: 1.9 / (box.max.y - box.min.y) }; const w = modelWait[name]; modelWait[name] = null; w.forEach(attachModel); };
     const finish = () => {   // nhân vật chính: thay bàn tay mở bằng bàn tay nắm (nam: 2 tay, nữ: tay phải cầm vũ khí) – parts/characters/assemble.js
@@ -747,6 +752,7 @@ function attachModel(g) {
     g.userData.heroKind = look.head; g.userData.heroBones = heroBonesOf(m); }
   else g.userData.heroBones = null;
   g.userData.mixer = mixer; g.userData.acts = acts; g.userData.cur = null;
+  g.userData.still = !isHero(look) && typeof look !== "object" && modelTpl[files[0]].scene.userData.still ? m.scale.y : 0;   // NPC tĩnh (chưa có xương): thở bằng code trong animateChars
   playLoop(g, "Idle");
 }
 function playLoop(g, name) {   // hoạt ảnh lặp: đứng / đi / chạy
@@ -825,7 +831,8 @@ function animateChars(dt) {   // vung tay chân theo tốc độ di chuyển
     if (u.mixer) {   // mô hình 3D: chọn hoạt ảnh theo tốc độ
       if (u.busy > 0) u.busy -= dt;
       else playLoop(g, sp > 3.3 ? "Running_A" : sp > 0.4 ? "Walking_A" : "Idle");
-      if (g.visible) { u.mixer.update(dt); if (u.heroBones) heroPose(u, dt); }
+      if (g.visible) { u.mixer.update(dt); if (u.heroBones) heroPose(u, dt);
+        if (u.still && u.mesh) { const t = performance.now() / 1000 + (u.phase || (u.phase = Math.random() * 6)); u.mesh.scale.y = u.still * (1 + Math.sin(t * 2.2) * 0.012); u.mesh.rotation.z = Math.sin(t * 0.9) * 0.015; } }   // thở nhẹ + lắc rất nhẹ
       continue;
     }
     const amp = Math.min(1, sp / 3) * 0.7;

@@ -51,7 +51,8 @@ const VG = (function () {
   let vy = null, mark = null;
   function build() {
     if (vy || typeof makeChar !== "function") return;
-    vy = makeChar(D.giver.color); vy.position.set(D.giver.x, 0, D.giver.z); vy.rotation.y = Math.atan2(0 - D.giver.x, 34 - D.giver.z);
+    vy = makeChar(D.giver.color, "commander");   // mô hình Tripo riêng (assets/characters/commander.glb)
+     vy.position.set(D.giver.x, 0, D.giver.z); vy.rotation.y = Math.atan2(0 - D.giver.x, 34 - D.giver.z);
     vy.add(nameTag(D.giver.name, D.giver.job)); scene.add(vy); solid(D.giver.x, D.giver.z, 0.4, 0.4);
     const cv = document.createElement("canvas"); cv.width = cv.height = 64; const x = cv.getContext("2d"); x.fillStyle = "#ffd43b"; x.strokeStyle = "#7a4a00"; x.lineWidth = 5;
     x.font = "bold 54px system-ui"; x.textAlign = "center"; x.textBaseline = "middle"; x.strokeText("!", 32, 34); x.fillText("!", 32, 34);

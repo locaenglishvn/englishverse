@@ -43,3 +43,9 @@ Việc chủ dự án cần tự làm (nếu chưa): chạy `docs/setup/pilot-up
 - **Ra khỏi phòng trả bộ nhớ đồ hoạ của phòng** (`roomFree`): vào lại thì three.js tự nạp lại. Đo: vào ra 5 nhà lớn, ảnh trên GPU về lại ~190–250 thay vì cộng dồn.
 - **Việc tiếp (nếu iPhone còn tắt):** dựng cả *đồ nội thất* khi vào phòng lần đầu (còn ~6.000 vật thể, ~73 MB hình khối, phần lớn ảnh). Cần làm cẩn thận vì nội thất đặt sẵn `P.anchors`, `STATIONS`, `P.room.spots`, `TICKS` mà nhiệm vụ dùng khi ở ngoài → chạy lại `node tools/qa/quests.js`.
 - Tripo: số dư 18/12 = 460 credit (~3 nhân vật đủ xương + 5 động tác, 125 credit/nhân vật). Trang nạp: platform.tripo3d.ai (nay chuyển về developers.tripo3d.ai).
+
+## 6. Nhân vật + quái 3D (18/12, Tripo, chưa gắn xương)
+- **NPC tĩnh:** Commander Vy (`assets/characters/commander.glb`, parts/quests/voiceguard.js) và Mr. Huy (`huy.glb`, lessons.js `model: "huy"`). `NPC_GLB` nhận `{ yaw }` = mô hình tĩnh; đứng thở bằng code (`u.still` trong animateChars). Oracle chưa dựng (chưa có trong game).
+- **7 quái Việt vòng 1** (`assets/monsters/`, `GLB` trong models.js, cử động bằng code): tropic:crab Hermit Crab · desert:crab Shrimp-Tail Rooster · desert:worm Elephant-Head Mousetail · autumn:bug Mud Buffalo · autumn:bat Bu Nhin · winter:ghost Roi Nuoc · winter:crab Swan-Craving Toad (+ To He, Tacke Gecko có từ trước). Còn quái khối cũ: tropic:worm, tropic:bug, desert:bat, autumn:ghost, winter:bat (ứng viên: mudskipper, puffer-pop, lucky-dog / market-mouse, well-frog, tempted-cat).
+- Quái 3D giờ chỉ tải khi bước vào vùng hoang dã của mùa đó (`MONSTER_MODELS.preload(season)`), không tải hết lúc mở game.
+- Tripo còn **10 credit** – cần nạp để làm tiếp (5 quái còn lại = 250 credit; gắn xương + động tác thêm 75 credit/con).
