@@ -796,7 +796,7 @@ const LESSONS = [
 /* ===== NPC Ở CÁC ĐỊA ĐIỂM MỚI (mỗi nơi một người, dạy mẫu câu dùng ở nơi đó) =====
    Có place: "id" → đứng trong nhà đó (x, z tính từ giữa phòng). Không có place → đứng ngoài trời tại x, z. */
 ,{
-  name: "Mr. Huy – Teacher", color: 0x1971c2, place: "school", x: -3, z: -13,
+  name: "Mr. Huy – Teacher", color: 0x1971c2, place: "school", x: -3, z: -13, model: "huy",
   steps: [
     { say: "Good morning, class! Please open your books to page ten.",
       card: { w: "page", pic: "📖", ex: "Open your book to page ten." },

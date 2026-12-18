@@ -217,7 +217,15 @@ const MONSTER_MODELS = (function () {
      yaw = xoay cho mặt hướng +z · h = chiều cao (m). Chưa tải xong thì dùng quái khối, con sinh sau sẽ là mô hình mới. ----- */
   const GLB = {
     "spring:ghost": { file: "to-he", name: "To He", yaw: -Math.PI / 2, h: 1.25, sway: 0.05, wave: 0.07, waveK: 7 },   // thân mềm: uốn lượn như sên
-    "spring:bug": { file: "tacke-gecko", name: "Tacke Gecko", yaw: 0, h: 1.7, sway: 0.11, wave: 0.0, step: 0.12 }   // chim 2 chân: lắc đầu, nhún theo bước
+    "spring:bug": { file: "tacke-gecko", name: "Tacke Gecko", yaw: 0, h: 1.7, sway: 0.11, wave: 0.0, step: 0.12 },   // chim 2 chân: lắc đầu, nhún theo bước
+    /* 18/12: quái Việt vòng 1 (ảnh concept sổ tay → Tripo image_to_model P1, 50 credit/con, chưa gắn xương – cử động bằng code) */
+    "tropic:crab": { file: "hermit-crab", name: "Hermit Crab", yaw: -Math.PI / 2, h: 1.5, sway: 0.07, step: 0.08 },   // bạch tuộc trong vỏ: xúc tu lắc
+    "desert:crab": { file: "rooster-shrimp", name: "Shrimp-Tail Rooster", yaw: -Math.PI, h: 1.35, sway: 0.08, step: 0.1 },   // ảnh vẽ nghiêng → xoay thêm 90°
+    "desert:worm": { file: "elephant-mouse", name: "Elephant-Head Mousetail", yaw: -Math.PI / 2, h: 1.5, sway: 0.05, wave: 0.05, waveK: 5 },
+    "autumn:bug": { file: "mud-buffalo", name: "Mud Buffalo", yaw: -Math.PI / 2, h: 1.35, sway: 0.04, step: 0.1 },   // bọ hung sừng: nặng, nhún mạnh
+    "autumn:bat": { file: "bu-nhin", name: "Bu Nhin", yaw: -Math.PI / 2, h: 1.6, sway: 0.09, step: 0.06 },   // bù nhìn chân nhện
+    "winter:ghost": { file: "roi-nuoc", name: "Roi Nuoc", yaw: -Math.PI / 2, h: 1.5, sway: 0.08, step: 0.06 },   // rối nước chân nhện nước
+    "winter:crab": { file: "swan-toad", name: "Swan-Craving Toad", yaw: -Math.PI / 2, h: 1.5, sway: 0.04, step: 0.16 }   // cóc: nhảy cao
   };
   /* Cử động không cần xương: đẩy đỉnh trong shader. hN = độ cao tương đối (0 chân → 1 đỉnh) nên chân đứng yên, phần trên lắc;
      sóng chạy dọc thân (trục dài) cho quái thân mềm. uSp = tốc độ (đứng 1, đi 2,6). */
@@ -244,7 +252,7 @@ const MONSTER_MODELS = (function () {
       wrap.updateMatrixWorld(true); const fb = new THREE.Box3().setFromObject(wrap); wrap.userData.foot = Math.max(fb.max.x - fb.min.x, fb.max.z - fb.min.z) * 0.42;
     }, undefined, () => { GW[file] = 0; });
   }
-  function preload() { Object.values(GLB).forEach(o => loadGlb(o.file)); }
+  function preload(season) { Object.keys(GLB).forEach(k => { if (!season || k.indexOf(season + ":") === 0) loadGlb(GLB[k].file); }); }   // season: chỉ tải quái của vùng đang đứng (nhẹ máy)
   function make(type, season, lv) {
     init();
     const G = GLB[season + ":" + type]; if (G) loadGlb(G.file);
@@ -323,6 +331,6 @@ const MONSTER_MODELS = (function () {
     }
     return { g, update, name: G.name, id: G.file };   // id = mã quái thiết kế (nhiệm vụ danh nhân: quests.js QUEST_MON)
   }
-  if (typeof setTimeout === "function") setTimeout(preload, 4000);   // tải sẵn sau khi game đã lên hình
+  /* 18/12: bỏ tải sẵn mọi quái lúc mở game – engine.js gọi preload(mùa) khi bước vào một vùng hoang dã */
   return { make, preload, ids: () => Object.values(GLB).map(G => G.file) };   // mã các quái thiết kế đã có mô hình
 })();

@@ -314,6 +314,7 @@ function updateCombat(dt, t) {
   dayTick(dt);
   const sec = (!room && !maze) ? WILDS.sectorAt(player.position.x, player.position.z) : null;
   if (!!sec !== CB.on || (sec && CB.sec && (sec.dir !== CB.sec.dir || sec.ring !== CB.sec.ring))) setCombatOn(!!sec, sec);
+  if (sec && sec.season !== CB.preS && typeof MONSTER_MODELS !== "undefined" && MONSTER_MODELS.preload) { CB.preS = sec.season; MONSTER_MODELS.preload(sec.season); }   // tải mô hình quái 3D của vùng này
   CB.mp = Math.min(typeof mpMax === "function" ? mpMax() : 100, CB.mp + dt * 12.5 * (1 + ((typeof gear === "function" && gear().mpRegen) || 0) / 100));   // mana đầy lại ~8 giây; thắt lưng (mpRegen) hồi nhanh hơn. Máu KHÔNG tự hồi.
   for (const k in CB.cd) CB.cd[k] = Math.max(0, CB.cd[k] - dt);
   CB.atkCd = Math.max(0, CB.atkCd - dt);

@@ -22,3 +22,8 @@ Lưu ý: Tripo đang chuyển sang API v3 (`openapi.tripo3d.ai`); khi v2 tắt c
 - Mô hình Tripo đã gắn xương tự chia gọn theo xương chi phối mỗi đỉnh: **đầu** (Head, NeckTwist – gồm tóc, tai nghe), **bàn tay** (L_Hand/R_Hand), **bàn chân + giày** (L_Foot/L_ToeBase, R_…), **thân** (còn lại).
 - Ẩn vùng: lọc tam giác theo vùng (`hideRegion`). Ghép vùng của mô hình khác: chuyển đỉnh về không gian xương (`boneInverses × bindMatrix`) rồi gắn **khối cứng** vào xương cùng tên của mô hình đích (`rigidPart`) – đầu, giày, mũ khớp liền mạch vì mọi nhân vật cùng tỉ lệ 3,9 đầu và cùng tên xương Tripo.
 - Nắm tay: Tripo không có xương ngón (cả chuẩn tripo lẫn mixamo, đã thử – 25 credit) → uốn sẵn đỉnh phía trên khớp ngón quanh trục ngang lòng bàn tay (`makeFist`) – còn thô, cần tinh chỉnh.
+
+## Mô hình tĩnh từ ảnh sổ tay (18/12)
+`python3 tools/tripo/image_to_model.py <ảnh.webp> <ra.glb>`: tự cắt ảnh vuông, xoá dấu ✦ góc ảnh Gemini, gọi `image_to_model` P1 (**50 credit**, ~5.000 mặt), tải GLB về. Nén: `shrink_glb.py … 1024 82` (~250–390 KB).
+Mặt mô hình Tripo hướng +X → xoay `-π/2` (ảnh vẽ nghiêng: `-π`). Quái: thêm 1 dòng vào `GLB` trong `parts/combat/models.js`; NPC: `NPC_GLB = { tên: { yaw } }` trong index.html + `model: "tên"` trong lessons.js.
+Tripo từ chối khi chạy nhiều việc cùng lúc ("exceeded the limit of generation", không mất credit) → chạy lần lượt.
