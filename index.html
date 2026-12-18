@@ -725,7 +725,8 @@ function buildHero(look) {   // nhân vật chính Tripo: nhân bản cả bộ 
 }
 function lookFiles(look) { return isHero(look) ? [HERO[look.head].file].concat((hairOf(look) || {}).file ? [hairOf(look).file] : []) : typeof look === "object" ? ["Rogue"].concat(lookParts(look).map(p => p.file)) : [look]; }
 function attachModel(g) {
-  const look = g.userData.model, files = lookFiles(look).filter((f, i, a) => a.indexOf(f) === i);
+  const look = g.userData.model; if (look == null) return;   // NPC đã "ngủ" trong lúc chờ tải mô hình
+  const files = lookFiles(look).filter((f, i, a) => a.indexOf(f) === i);
   for (const f of files) {   // còn bộ nào chưa tải xong: chờ
     if (!modelTpl[f]) { loadModel(f); if (modelWait[f] && modelWait[f].indexOf(g) < 0) modelWait[f].push(g); return; }
   }
@@ -768,8 +769,26 @@ function setAvatar(g, look) {   // look: tên bộ nhân vật (NPC) hoặc { he
 }
 function sameLook(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
 const BLOB_GEO = new THREE.CircleGeometry(0.42, 20), BLOB_MAT = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.22, depthWrite: false });
-function makeChar(bodyColor, avatar) {   // nhân vật: tạo khung chibi ngay, rồi thay bằng mô hình 3D khi tải xong
-  const g = new THREE.Group(), M = c => new THREE.MeshLambertMaterial({ color: c });
+function makeChar(bodyColor, avatar, lazy) {   // nhân vật: tạo khung chibi ngay, rồi thay bằng mô hình 3D khi tải xong
+  const g = new THREE.Group();
+  if (lazy) { g.userData = { lazy: true, color: bodyColor, avatar, last: new THREE.Vector3() }; scene.add(g); return g; }   // 18/12 NPC trong nhà: chỉ là chỗ đứng, dựng thân khi vào phòng (charWake) – nhẹ máy điện thoại
+  charBody(g, bodyColor, avatar); return g;
+}
+function charWake(g) {   // dựng thân cho NPC "ngủ" (lúc vào phòng)
+  const u = g.userData; if (!u.lazy || u.awake) return;
+  const { color, avatar } = u; charBody(g, color, avatar); Object.assign(g.userData, { lazy: true, color, avatar, awake: true });
+}
+function charSleep(g) {   // ra khỏi phòng: bỏ thân 3D, chỉ giữ chỗ đứng + bảng tên → trả bộ nhớ
+  const u = g.userData; if (!u.lazy || !u.awake) return;
+  if (u.mixer) { u.mixer.stopAllAction(); if (u.mesh) u.mixer.uncacheRoot(u.mesh); }
+  (u.chibi || []).forEach(o => { g.remove(o); o.traverse(m => { if (m.geometry && m.geometry !== BLOB_GEO) m.geometry.dispose(); }); });
+  if (u.mesh) { g.remove(u.mesh); u.mesh.traverse(o => { if (o.isSkinnedMesh && o.skeleton) o.skeleton.dispose(); }); }   // bộ xương có ảnh ma trận riêng (boneTexture) – phải trả
+  if (u.blob) g.remove(u.blob);
+  const i = chars.indexOf(g); if (i >= 0) chars.splice(i, 1);
+  g.userData = { lazy: true, color: u.color, avatar: u.avatar, last: new THREE.Vector3() };
+}
+function charBody(g, bodyColor, avatar) {
+  const M = c => new THREE.MeshLambertMaterial({ color: c }), pre = g.children.length;   // pre: bảng tên đã gắn sẵn (NPC ngủ) – không tính vào khung chibi
   const skin = M(0xffd8b5), dark = new THREE.MeshBasicMaterial({ color: 0x1f1f1f }), white = new THREE.MeshBasicMaterial({ color: 0xffffff });
   const body = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.34, 0.55, 16), M(bodyColor));   // children[0] = áo (đổi màu được)
   body.position.y = 0.66; g.add(body);
@@ -791,12 +810,11 @@ function makeChar(bodyColor, avatar) {   // nhân vật: tạo khung chibi ngay,
     const blush = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffa8a8 })); blush.scale.set(1.2, 0.6, 0.4); blush.position.set(x * 1.65, 1.17, 0.36); g.add(blush);
   });
   const mouth = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.015, 6, 12, Math.PI), dark); mouth.position.set(0, 1.15, 0.43); mouth.rotation.z = Math.PI; g.add(mouth);
-  g.userData = { arms, legs, last: new THREE.Vector3(), phase: 0, chibi: g.children.slice() };
+  g.userData = { arms, legs, last: new THREE.Vector3(), phase: 0, chibi: g.children.slice(pre) };
   const blob = new THREE.Mesh(BLOB_GEO, BLOB_MAT); blob.rotation.x = -Math.PI / 2; blob.position.y = 0.03; blob.userData.flat = true; g.add(blob); g.userData.blob = blob;   // bóng tròn mềm dưới chân
-  scene.add(g); chars.push(g); shade(g);
-  g.traverse(m => { if (m.isMesh) m.receiveShadow = false; });   // nhân vật không nhận bóng (tránh vệt lạ trên mặt/tóc)
+  if (!g.parent) scene.add(g); chars.push(g); g.userData.chibi.forEach(c => shade(c));
+  g.userData.chibi.forEach(c => c.traverse(m => { if (m.isMesh) m.receiveShadow = false; }));   // nhân vật không nhận bóng (tránh vệt lạ trên mặt/tóc)
   setAvatar(g, typeof avatar === "object" && avatar ? avatar : AVATARS[avatar] || NPC_GLB[avatar] ? avatar : AV_KEYS[bodyColor % AV_KEYS.length]);
-  return g;
 }
 function animateChars(dt) {   // vung tay chân theo tốc độ di chuyển
   for (let i = chars.length - 1; i >= 0; i--) {
@@ -841,7 +859,7 @@ function myLook() { const E = save.equip; return { head: save.head, hair: save.h
 const player = makeChar(0x3b82f6, myLook());
 player.position.set(0, 0, 34);   // xuất hiện trên quảng trường, nhìn về Town Hall
 LESSONS.forEach(L => {
-  L.mesh = makeChar(L.color, L.model);
+  L.mesh = makeChar(L.color, L.model, !!L.place);   // NPC trong nhà: dựng thân khi vào phòng
   L.mesh.position.set(L.x, 0, L.z);
   { const I = npcInfo(L.name); L.tag = nameTag(I.short, I.job + (L.minLv ? " · Lv." + L.minLv : "")); L.mesh.add(L.tag); }   // tên + nghề nghiệp trên đầu
   L.mark = new THREE.Mesh(new THREE.SphereGeometry(0.15, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffd43b }));
@@ -3298,8 +3316,13 @@ function autoExpose() {   // đo độ sáng phòng (2 lượt, lượt 2 sửa 
   expo.want = k; indoorLights(expo.cur);
 }
 function expoTick(dt) { if (!room) return; expo.cur += (expo.want - expo.cur) * Math.min(1, dt * 7); indoorLights(expo.cur); }
+function roomFree(P) {   // ra khỏi phòng: trả bộ nhớ đồ hoạ (GPU) của phòng; lần vào sau three.js tự nạp lại – điện thoại không bị dồn bộ nhớ khi đi nhiều nhà
+  const seen = new Set(); P.int.traverse(o => { if (o.geometry && !seen.has(o.geometry)) { seen.add(o.geometry); o.geometry.dispose(); }
+    [].concat(o.material || []).forEach(m => { for (const k in m) { const t = m[k]; if (t && t.isTexture && !seen.has(t)) { seen.add(t); t.dispose(); } } }); });
+}
+function roomNPCs(P, on) { LESSONS.forEach(L => { if (L.inPlace === P) (on ? charWake : charSleep)(L.mesh); }); }   // NPC trong phòng: vào thì dựng, ra thì cất
 function enterRoom(P) {
-  room = P.room; P.int.visible = true; lodT = 1;   // cập nhật ngay NPC nào hiện
+  room = P.room; P.int.visible = true; lodT = 1; roomNPCs(P, true);   // cập nhật ngay NPC nào hiện
   player.position.set(room.exit.x, 0, room.exit.z - (P.size ? 3.5 : 0.6)); camAngle = 0; camPitch = 0.25; camSnap = true;   // phòng lớn: đứng lùi vào trong để camera có chỗ phía sau
   camera.fov = Math.min(80, 2 * Math.atan(Math.tan(38 * Math.PI / 180) / camera.aspect) * 180 / Math.PI); camera.updateProjectionMatrix();   // trong nhà: góc nhìn rộng để thấy cả phòng
   sky.visible = false; clouds.forEach(c => c.visible = false); scene.background = indoorBg; scene.fog = null; expo.base = 0.22; expo.cur = expo.want = 0.8; indoorLook(true);
@@ -3312,14 +3335,14 @@ function enterRoom(P) {
 }
 function exitRoom() {
   if (room.P.inside) return goRoom(CITY.find(c => c.id === room.P.inside), "down");   // phòng tầng trên: ra cửa = xuống cầu thang về nhà chính
-  const P = room.P; P.int.visible = false; room = null; lodT = 1;
+  const P = room.P; P.int.visible = false; room = null; lodT = 1; roomNPCs(P, false); roomFree(P);
   player.position.set(P.doorPos.x, 0, P.doorPos.z); camAngle = ROT[P.door]; camPitch = 0.75; camSnap = true;
   camera.fov = 55; camera.updateProjectionMatrix();
   indoorLook(false); sky.visible = true; clouds.forEach(c => c.visible = true); scene.background = new THREE.Color(0xcfe8ff); scene.fog = outdoorFog();
   $("askBtn").style.display = "block";
 }
 function goRoom(Q, how) {   // đi cầu thang giữa 2 phòng trong cùng toà nhà (Grand Archive ⇄ Codebreak); how = "down": đứng ở chân cầu thang (Q.room.stairs)
-  room.P.int.visible = false; enterRoom(Q);
+  room.P.int.visible = false; roomNPCs(room.P, false); roomFree(room.P); enterRoom(Q);
   if (how === "down" && Q.room.stairs) { player.position.set(Q.room.stairs.x, 0, Q.room.stairs.z); camAngle = Math.PI; camSnap = true; }
 }
 $("actBtn").onclick = () => { if (nearSpot) nearSpot.fn(); };
