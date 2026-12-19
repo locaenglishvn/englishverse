@@ -1,4 +1,4 @@
-# EnglishVerse – Prompt poster quảng bá (bản 2, 19/12/2026 – chỉ dùng quái TRÙM)
+# EnglishVerse – Prompt poster quảng bá (bản 3, 19/12/2026 – trùm: Tứ Linh, Sính Lễ, trùm cuối 8 khu văn hoá)
 
 **Khổ:** 4:5 dọc (1080 × 1350), dùng cho Facebook / Instagram / Zalo.
 **Công cụ:** Gemini (hoặc AI vẽ khác). Dán nguyên khối **STYLE** + **TAIL** vào cuối mỗi prompt.
@@ -31,7 +31,7 @@ Riêng mẫu có chữ cái phát sáng (Word Spirits): AI có thể vẽ chữ 
 | Silentium | ash-grey cloak, body of static void, mouthless stone mask, finger on lips "shh", crown of flattened sound waves | [silentium](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/silentium.webp) |
 | 4 tướng The Mute | Distortia, Oblivia, Vorax, Tremora | [distortia](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/distortia.webp), [vorax](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/vorax.webp), [tremora](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/tremora.webp) |
 | Thần ngôn ngữ | Thoth, Odin, Hermes, Nabu, Ogma, Itzamna, Thương Hiệt | xem mục "Kho ảnh mẫu" bên dưới |
-| Trùm Việt | Ông Kẹ, Chằn Tinh, Đại Bàng Tinh, Thuồng Luồng, Cáo Chín Đuôi, Tứ Linh, Thần thú Sính Lễ (poster chỉ dùng trùm, không dùng quái thường) | xem mục "Kho ảnh mẫu" bên dưới |
+| Trùm | Thần thú Tứ Linh, Thần thú Sính Lễ + trùm cuối 8 khu văn hoá (Oni Chuông Chùa, Nhân Sư Câm, Fenrir, Balor, Kukulkan, Cerberus, Niên, Tiamat…). Poster chỉ dùng trùm, không dùng quái thường | xem mục "Kho ảnh mẫu" bên dưới |
 
 Gemini nhận khoảng 3–5 ảnh một lần → mỗi mẫu chỉ đính kèm những ảnh quan trọng nhất (ghi ở từng mẫu).
 
@@ -42,7 +42,7 @@ Bấm link → ảnh mở thẳng trên trình duyệt → bấm giữ (điện 
 
 **Thần & The Mute:** [vocara](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/vocara.webp) · [silentium](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/silentium.webp) · [distortia](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/distortia.webp) · [vorax](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/vorax.webp) · [tremora](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/tremora.webp) · [thoth](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/thoth.webp) · [odin](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/odin.webp) · [hermes](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/hermes.webp) · [nabu](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/nabu.webp) · [ogma](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/ogma.webp) · [itzamna](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/itzamna.webp) · [thuong-hiet](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/thuong-hiet.webp) · [kotodama](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/kotodama.webp)
 
-**Trùm Việt (dùng cho poster):** [ong-ba-bi](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/ong-ba-bi.webp) · [chan-tinh](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/chan-tinh.webp) · [dai-bang-tinh](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/dai-bang-tinh.webp) · [thuong-luong](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/thuong-luong.webp) · [nine-tailed-fox](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/nine-tailed-fox.webp) · [four-sacred](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/four-sacred.webp) · [ninefold](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/ninefold.webp)
+**Trùm cho poster (thần thú + trùm cuối 8 khu):** [four-sacred](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/four-sacred.webp) · [ninefold](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/ninefold.webp) · [bell-oni](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/bell-oni.webp) · [hollow-samurai](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/hollow-samurai.webp) · [silent-sphinx](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/silent-sphinx.webp) · [apep](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/apep.webp) · [fenrir](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/fenrir.webp) · [surtr](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/surtr.webp) · [balor](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/balor.webp) · [banshee](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/banshee.webp) · [kukulkan](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/kukulkan.webp) · [vucub-caquix](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/vucub-caquix.webp) · [cerberus](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/cerberus.webp) · [siren](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/siren.webp) · [nian](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/nian.webp) · [jiuying](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/jiuying.webp) · [tiamat](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/tiamat.webp) · [lamassu](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/lamassu.webp)
 
 ---
 
@@ -62,10 +62,10 @@ Night scene. A glowing golden dome protects a small bright city full of lights. 
 ```
 Chữ gợi ý: **ENGLISHVERSE** · *Speak up. The world is listening.*
 
-### A3 – Ranh giới vòm: Đại Bàng Tinh đập cánh vào vòm
-Đính kèm: [voice-guard-v2-m](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/characters/voice-guard-v2-m.webp) · [dai-bang-tinh](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/dai-bang-tinh.webp)
+### A3 – Ranh giới vòm: Thần thú Sính Lễ húc vào vòm
+Đính kèm: [voice-guard-v2-m](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/characters/voice-guard-v2-m.webp) · [ninefold](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/ninefold.webp)
 ```
-Ground-level view exactly at the edge of the golden Resonance Dome. The dome wall cuts vertically through the picture. Left side, inside the dome: green tropical park, colourful flowers, people chatting and laughing, warm sunlight. Right side, outside: grey silent wasteland, withered rice fields, purple storm clouds, and a GIANT demon eagle boss (Dai Bang Tinh, from the Vietnamese fairy tale of Thach Sanh) diving from the sky, wings spanning half the picture, claws slamming into the dome and making cracks of grey light, its shadow spreading fear over the land. A boy Voice Guard in a teal uniform steps through the dome wall from inside to outside, one foot in colour, one foot in grey, raising a rounded cartoon weapon glowing gold, ready to speak. Huge scale difference, epic boss-fight mood.
+Ground-level view exactly at the edge of the golden Resonance Dome. The dome wall cuts vertically through the picture. Left side, inside the dome: green tropical park, colourful flowers, people chatting and laughing, warm sunlight. Right side, outside: grey silent wasteland under purple storm clouds, where a GIANT world boss, The Ninefold, charges at the dome: an upright fighting rooster with wings spread like a royal cape, an elephant face with nine tusks, and a burning mane of nine red horse hairs, bound by nine purple chains made of glowing letters; its tusks crack the dome with grey light. A boy Voice Guard in a teal uniform steps through the dome wall from inside to outside, one foot in colour, one foot in grey, raising a rounded cartoon weapon glowing gold, ready to speak. Huge scale difference, epic boss-fight mood.
 ```
 Chữ gợi ý: **ENGLISHVERSE** · *Step out. Speak out.*
 
@@ -81,9 +81,9 @@ Split composition, diagonal divide. Left half (cold, grey-blue, desaturated): a 
 Chữ gợi ý: *Sai cũng được. Nói ra mới là sức mạnh.* · **ENGLISHVERSE** – *Learn English by speaking.*
 
 ### B2 – Tấm gương
-Đính kèm: [voice-guard-v2-m](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/characters/voice-guard-v2-m.webp) · [ong-ba-bi](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/ong-ba-bi.webp)
+Đính kèm: [voice-guard-v2-m](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/characters/voice-guard-v2-m.webp) · [bell-oni](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/bell-oni.webp)
 ```
-A Vietnamese boy around 13 in a plain school uniform looks into a tall standing mirror in a quiet bedroom at night, holding a phone. In the reflection he is a heroic Voice Guard in a teal uniform with a glowing golden headset of sound waves, standing in a bright fantasy city full of floating glowing letters, a giant twelve-eyed old ogre carrying a huge bulging sack (Ong Ke, the Vietnamese bogeyman boss) behind him, his sack bursting open and releasing hundreds of glowing letter spirits. The real room is dim and blue, the reflection is warm, golden and full of energy. Hopeful, inspiring mood, focus on the reflection.
+A Vietnamese boy around 13 in a plain school uniform looks into a tall standing mirror in a quiet bedroom at night, holding a phone. In the reflection he is a heroic Voice Guard in a teal uniform with a glowing golden headset of sound waves, standing in a bright fantasy city full of floating glowing letters, a giant red-skinned Oni boss with horns and a rounded iron club, hugging a huge silent bronze temple bell, behind him; the bell starts ringing again in golden waves as the Oni is defeated into sparkling letter spirits. The real room is dim and blue, the reflection is warm, golden and full of energy. Hopeful, inspiring mood, focus on the reflection.
 ```
 Chữ gợi ý: *Mỗi câu tiếng Anh bạn nói là một chiêu thức.* · **ENGLISHVERSE**
 
@@ -103,7 +103,7 @@ Chữ gợi ý: **ENGLISHVERSE** · *Gods can't fight. Monsters can't speak. Onl
 ### C2 – Hai đội hình
 Đính kèm: [odin](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/odin.webp) · [thoth](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/thoth.webp) · [vorax](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/vorax.webp) · [distortia](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/distortia.webp)
 ```
-Two armies face each other on opposite sides of a glowing city at dusk, like a movie poster for a great battle. Left side, glowing gold: ghostly translucent giant figures of the gods of language standing in the clouds (Odin with a spear and one eye, Thoth with an ibis head holding a reed pen, Hermes with a winged helmet and staff, Thuong Hiet with four eyes holding a brush), and below them the Voice Guard: Commander Vy with teal cape and gold winged headset leading young heroes in teal uniforms. Right side, purple and grey: the four generals of the Mute (Distortia with a broken-mirror double face holding a twisted tuning fork, Oblivia in white paper robes with a smooth blank face holding a giant eraser, Vorax an elegant figure in a red mask holding a jar that sucks in letters, Tremora a tall trembling shadow with a spotlight), and below them the giant Vietnamese folklore bosses: a twelve-eyed old ogre with a bulging sack (Ong Ke), a huge red sandstone python demon (Chan Tinh), a nine-tailed fox on ice, and a translucent water serpent (Thuong Luong) rising from a flood. Between the two sides a bright river of golden sound waves. Epic, balanced, colourful, kid-friendly.
+Two armies face each other on opposite sides of a glowing city at dusk, like a movie poster for a great battle. Left side, glowing gold: ghostly translucent giant figures of the gods of language standing in the clouds (Odin with a spear and one eye, Thoth with an ibis head holding a reed pen, Hermes with a winged helmet and staff, Thuong Hiet with four eyes holding a brush), and below them the Voice Guard: Commander Vy with teal cape and gold winged headset leading young heroes in teal uniforms. Right side, purple and grey: the four generals of the Mute (Distortia with a broken-mirror double face holding a twisted tuning fork, Oblivia in white paper robes with a smooth blank face holding a giant eraser, Vorax an elegant figure in a red mask holding a jar that sucks in letters, Tremora a tall trembling shadow with a spotlight), and below them the giant boss monsters from mythologies around the world, all captured by the Mute and glowing with purple chains: the giant wolf Fenrir, the chaos serpent Apep, the nine-headed serpent Jiuying, and Tiamat the primordial sea dragon with five heads rising from a dark sea. Between the two sides a bright river of golden sound waves. Epic, balanced, colourful, kid-friendly.
 ```
 Chữ gợi ý: **ENGLISHVERSE** · *Choose your side? No. Raise your voice.*
 
@@ -141,49 +141,93 @@ Chữ gợi ý: **ENGLISHVERSE** · *The gods chose this land. Now it's your tur
 
 ---
 
-## E. TRÙM VIỆT (hút người mê game – chỉ dùng trùm, không dùng quái thường)
+## E. TRÙM LỚN – Tứ Linh, Sính Lễ & trùm cuối 8 khu văn hoá (hút người mê game)
+> Poster chỉ dùng **trùm thế giới** (Tứ Linh, Sính Lễ) và **trùm cuối các khu văn hoá**. Không dùng quái thường, không dùng trùm vòng hoang dã.
+> Trong truyện: các trùm này bị The Mute **xích và điều khiển** (xích tím bằng chữ). Thắng thì giải thoát, không giết – nên prompt luôn có cảnh xích vỡ / chữ bay ra.
 
-### E1 – Ông Kẹ (Ông Ba Bị), trùm đầu tiên
-Đính kèm: [voice-guard-v2-m](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/characters/voice-guard-v2-m.webp) · [voice-guard-v2-f](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/characters/voice-guard-v2-f.webp) · [ong-ba-bi](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/ong-ba-bi.webp)
-```
-Epic boss fight in a moonlit Vietnamese village square with a banyan tree and paper lanterns. Towering over the rooftops is Ong Ke (the Vietnamese bogeyman, Ong Ba Bi): a giant old man with twelve glowing eyes, carrying a huge sack with nine handles on his back; the sack bulges and wriggles with hundreds of trapped glowing letter spirits trying to escape. A boy and a girl Voice Guard in teal uniforms, tiny in comparison, stand firm on the ground and shout; golden sound-wave beams hit the sack and rip it open, letter spirits burst out like fireworks. Low camera angle looking up at the boss, dramatic, kid-friendly spooky, not scary-gory.
-```
-Chữ gợi ý: **ENGLISHVERSE** · *Speak up. Nobody takes your voice.*
-
-### E2 – Chằn Tinh trên đồi cát đỏ
-Đính kèm: [voice-guard-v2-f](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/characters/voice-guard-v2-f.webp) · [chan-tinh](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/chan-tinh.webp)
-```
-Red sand dunes at sunset (Vietnamese coastal sand hills). A colossal python demon boss made of red sandstone (Chan Tinh, from the fairy tale of Thach Sanh) coils around a ruined temple, its head rising high into the orange sky, eyes glowing purple, sand pouring off its scales. A girl Voice Guard in a teal uniform stands on top of a dune facing it, hair and cape blowing, her shout creating a golden shockwave that cracks the stone scales. Epic scale, heat haze, flying sand, cinematic.
-```
-Chữ gợi ý: **ENGLISHVERSE** · *One voice. One giant.*
-
-### E3 – Thuồng Luồng cửa sông
-Đính kèm: [commander](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/npcs/commander.webp) · [thuong-luong](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/thuong-luong.webp)
-```
-Stormy river mouth with huge waves and rain. A gigantic translucent water serpent boss (Thuong Luong, warrior of the Water God from the legend of Son Tinh and Thuy Tinh) bursts out of the flood, its body made of swirling water with distorted sound ripples inside. Commander Vy (short teal cape with gold trim, gold winged headset, high black ponytail) stands on a bamboo raft at the front, pointing forward and commanding; behind her young Voice Guards in teal uniforms raise rounded weapons glowing gold. Lightning, spray, powerful and heroic.
-```
-Chữ gợi ý: **ENGLISHVERSE** · *Hold the line. Hold your voice.*
-
-### E4 – Cáo Chín Đuôi trên hồ băng
-Đính kèm: [voice-guard-v2-m](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/characters/voice-guard-v2-m.webp) · [nine-tailed-fox](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/nine-tailed-fox.webp)
-```
-A frozen lake at night under the aurora, an ancient stone cave on the shore. A huge elegant nine-tailed fox boss with glowing purple eyes stands on the ice, nine flowing tails spread like a fan of pale fire, whispering illusions that look like ghostly human faces. A boy Voice Guard in a teal uniform kneels on the ice, sliding to a stop, about to shout; the ice under him glows gold with sound-wave rings. Cold blue and violet palette with warm gold hero light, mysterious and epic.
-```
-Chữ gợi ý: **ENGLISHVERSE** · *Don't be fooled. Speak the truth.*
-
-### E5 – Thần thú Tứ Linh (trùm thế giới)
+### E1 – Thần thú Tứ Linh (trùm thế giới)
 Đính kèm: [voice-guard-v2-m](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/characters/voice-guard-v2-m.webp) · [voice-guard-v2-f](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/characters/voice-guard-v2-f.webp) · [commander](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/npcs/commander.webp) · [four-sacred](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/four-sacred.webp)
 ```
 World boss raid. A mountain-sized chimera of the Four Sacred Creatures of Vietnam chained together by Silentium: a turtle shell rising like a mossy temple mountain, a horned dragon head, red-gold phoenix wings, four lion-dog (Lan) legs with fiery manes. Purple chains made of glowing letters wrap around it; each of the four spirits struggles to break free. In front, a whole team of Voice Guards in teal uniforms led by Commander Vy (teal cape, gold winged headset, black ponytail) shout together, their golden sound beams combining into one giant beam that breaks the first chain. Majestic, sacred, epic raid atmosphere.
 ```
 Chữ gợi ý: **ENGLISHVERSE** · *Together, our voice is unstoppable.*
 
-### E6 – Thần thú Sính Lễ (voi chín ngà, gà chín cựa, ngựa chín hồng mao)
+### E2 – Thần thú Sính Lễ (voi chín ngà, gà chín cựa, ngựa chín hồng mao)
 Đính kèm: [voice-guard-v2-f](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/characters/voice-guard-v2-f.webp) · [ninefold](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/ninefold.webp)
 ```
 World boss in the courtyard of an ancient Vietnamese citadel at dusk. The Ninefold: a giant upright fighting rooster with wings spread like a royal cape, an elephant face with nine tusks, and a burning mane of nine red horse hairs, bound by nine purple chains made of glowing letters (fused from the three wedding gifts of the legend of Son Tinh and Thuy Tinh). A girl Voice Guard in a teal uniform leaps high toward it, shouting; a golden sound wave snaps one chain into sparkling letters. Rich red, gold and purple, grand and dramatic.
 ```
 Chữ gợi ý: **ENGLISHVERSE** · *Break the chains of silence.*
+
+### E3 – Hai thần thú đối đầu cả đội (Tứ Linh + Sính Lễ)
+Đính kèm: [commander](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/npcs/commander.webp) · [four-sacred](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/four-sacred.webp) · [ninefold](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/ninefold.webp)
+```
+Ultimate raid poster. On the left, the Four Sacred chimera (mossy turtle-shell mountain back, horned dragon head, phoenix wings, fiery lion-dog legs); on the right, The Ninefold (giant upright fighting rooster, elephant face with nine tusks, burning mane of nine red horse hairs). Both are bound by glowing purple letter chains and roar toward the centre. Between them, on the steps of the glowing Babel Tower, Commander Vy (teal cape, gold winged headset, high black ponytail) raises her arm and a crowd of young Voice Guards in teal uniforms shout together, a pillar of golden sound light rising to the sky. Symmetrical, colossal, legendary.
+```
+Chữ gợi ý: **ENGLISHVERSE** · *Two legends. One voice.*
+
+### E4 – Khu Nhật: Oni Chuông Chùa
+Đính kèm: [voice-guard-v2-m](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/characters/voice-guard-v2-m.webp) · [bell-oni](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/bell-oni.webp) · [hollow-samurai](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/hollow-samurai.webp)
+```
+A five-storey Japanese pagoda in a sakura forest at night, petals swirling. A giant red-skinned Oni boss with horns and a rounded iron club hugs a huge bronze temple bell that makes no sound; behind it, an empty ancient samurai armour with glowing purple eyes stands guard. Purple letter chains around both. A boy Voice Guard in a teal uniform jumps onto the temple roof and shouts; golden sound waves hit the bell and it rings again, sending pink-gold rings across the sky. Beautiful, dramatic, respectful to Japanese culture.
+```
+Chữ gợi ý: **ENGLISHVERSE** · *Ring the silent bell.*
+
+### E5 – Khu Bắc Âu: Sói Fenrir & khổng lồ lửa Surtr
+Đính kèm: [voice-guard-v2-f](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/characters/voice-guard-v2-f.webp) · [fenrir](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/fenrir.webp) · [surtr](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/surtr.webp)
+```
+A frozen Norse landscape under a green aurora, a giant world tree in the distance. A colossal wolf (Fenrir) bound by a glowing purple ribbon made of silence howls at the sky; far behind it, a fire giant (Surtr) with a blazing sword melts the snow and the heat warps the air. A girl Voice Guard in a teal uniform stands on a rocky cliff in front of the wolf, braids flying in the wind, shouting; her golden voice cuts the purple ribbon. Ravens circle above. Epic, cold blue and fiery orange contrast.
+```
+Chữ gợi ý: **ENGLISHVERSE** · *Louder than the howl.*
+
+### E6 – Khu Ai Cập: Nhân Sư Câm & rắn Apep
+Đính kèm: [voice-guard-v2-m](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/characters/voice-guard-v2-m.webp) · [silent-sphinx](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/silent-sphinx.webp) · [apep](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/apep.webp)
+```
+Golden desert at sunset, pyramids and the Nile. A gigantic sphinx boss blocks the road, half of its stone face erased smooth and blank, purple chains of letters around its paws. Above the pyramids, a huge dark chaos serpent (Apep) coils through the sky, swallowing glowing hieroglyphs. A boy Voice Guard in a teal uniform stands on the sand facing the sphinx, speaking; golden hieroglyphs and English sound waves spiral from his voice, restoring the sphinx's face. Grand, mysterious, warm gold and deep purple.
+```
+Chữ gợi ý: **ENGLISHVERSE** · *Answer the riddle. Win your voice.*
+
+### E7 – Khu Maya: Rắn lông vũ Kukulkan
+Đính kèm: [voice-guard-v2-f](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/characters/voice-guard-v2-f.webp) · [kukulkan](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/kukulkan.webp)
+```
+The Chichen Itza step pyramid in a deep jungle at the spring equinox, golden light on the stairs. A gigantic feathered serpent boss (Kukulkan) with emerald and gold feathers coils around the whole pyramid, its open beak roaring silently, purple chains of glyphs around its body. A girl Voice Guard in a teal uniform climbs the stairs toward its head, shouting; golden sound waves bring back the echo of birdsong, tropical birds bursting out of the jungle. Lush, colourful, majestic.
+```
+Chữ gợi ý: **ENGLISHVERSE** · *Bring back the echo.*
+
+### E8 – Khu Hy Lạp: Chó ba đầu Cerberus
+Đính kèm: [voice-guard-v2-m](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/characters/voice-guard-v2-m.webp) · [cerberus](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/cerberus.webp)
+```
+The gates of the Greek underworld: white marble columns, glowing river, dark sky. A huge three-headed dog boss (Cerberus) guards the gate, each head swallowing words that fly past, purple letter chains on its collar. A boy Voice Guard in a teal uniform stands before it holding a glowing golden lyre-shaped rounded weapon, singing; golden music notes and sound waves make one head fall asleep. Dramatic, classic Greek atmosphere, kid-friendly.
+```
+Chữ gợi ý: **ENGLISHVERSE** · *Only a true voice can pass.*
+
+### E9 – Khu Trung Hoa: Quái thú Niên & rắn chín đầu
+Đính kèm: [voice-guard-v2-f](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/characters/voice-guard-v2-f.webp) · [nian](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/nian.webp) · [jiuying](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/jiuying.webp)
+```
+A Chinese ink-painting mountain landscape at New Year's Eve night, red lanterns and couplets. A giant horned Nian beast boss with a lion-like mane stomps into a silent town; behind the misty mountains rises a nine-headed serpent (Jiuying), one head spitting water, one spitting fire. A girl Voice Guard in a teal uniform leads the townspeople in shouting together; golden sound waves and red firecracker sparks push the Nian back. Ink-wash brush style background with 3D characters, red, gold and black.
+```
+Chữ gợi ý: **ENGLISHVERSE** · *Make some noise!*
+
+### E10 – Khu Celt: Vua mắt tà Balor
+Đính kèm: [voice-guard-v2-m](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/characters/voice-guard-v2-m.webp) · [balor](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/balor.webp)
+```
+Misty green Irish hills with an ancient stone castle on a rock. A colossal one-eyed giant king (Balor) towers above the clouds, his heavy eyelid lifted by chains, a cold purple gaze sweeping the land and making the grass wither. A boy Voice Guard in a teal uniform stands on a stone wall holding up a glowing golden shield of sound waves that reflects the gaze back. Celtic knot patterns glowing gold in the air. Moody, heroic, emerald green and violet.
+```
+Chữ gợi ý: **ENGLISHVERSE** · *Stand tall. Speak up.*
+
+### E11 – Khu Lưỡng Hà: Tiamat dưới chân tháp Babel
+Đính kèm: [voice-guard-v2-f](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/characters/voice-guard-v2-f.webp) · [tiamat](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/tiamat.webp) · [lamassu](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/lamassu.webp)
+```
+The ruined base of the ancient Tower of Babel at night, giant winged human-headed bull statues (Lamassu) at the gate. From a dark primordial sea, Tiamat rises: a gigantic five-headed sea dragon boss, waves erasing every cuneiform letter they touch. A girl Voice Guard in a teal uniform stands on the tower stairs, shouting; golden cuneiform symbols turn into English sound waves and push the dark sea back. Final-battle atmosphere, deep blue, purple and gold.
+```
+Chữ gợi ý: **ENGLISHVERSE** · *Where it all began.*
+
+### E12 – Tám vết rách: đội hình trùm cuối 8 khu văn hoá
+Đính kèm: [commander](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/npcs/commander.webp) · [bell-oni](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/bell-oni.webp) · [fenrir](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/fenrir.webp) · [kukulkan](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/kukulkan.webp) · [tiamat](https://raw.githubusercontent.com/locaenglishvn/englishverse/main/assets/concept/tiamat.webp)
+```
+A giant poster lineup. In the centre, the golden Resonance Dome and Babel Tower of Verse City; around it, eight glowing purple rifts torn in the sky, and through each rift looms a colossal boss from a different culture: a red Oni hugging a bronze bell (Japan), a sphinx with a half-erased face (Egypt), the giant wolf Fenrir (Norse), the one-eyed giant Balor (Celtic), the feathered serpent Kukulkan (Maya), the three-headed dog Cerberus (Greek), the Nian beast (Chinese), and the five-headed sea dragon Tiamat (Mesopotamia). In the foreground, Commander Vy (teal cape, gold winged headset, black ponytail) and a boy and a girl Voice Guard in teal uniforms stand on the city wall, ready. Epic world-tour adventure poster.
+```
+Chữ gợi ý: **ENGLISHVERSE** · *Eight worlds. One voice.*
 
 ---
 
