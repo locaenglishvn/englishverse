@@ -55,11 +55,14 @@ td .btn{padding:4px 9px;font-size:13px}
 .gi.done{background:linear-gradient(90deg,#e6fcf5,transparent 40%)}
 .stat td,.stat th{text-align:center}
 .slip{display:inline-block;width:48%;border:1px dashed #999;padding:8px;margin:4px 0;font-size:13px;vertical-align:top}
+/* 23/12: phần của CHỦ DỰ ÁN (tạo mã, sửa mã, mở game nhóm C, tải dữ liệu) chỉ hiện khi mở trang bằng …/test.html?admin=1 (máy đó nhớ luôn). Giáo viên chỉ thấy chấm bài + theo dõi. */
+body:not(.admin) .adm{display:none!important}
+.msg{white-space:pre-wrap;background:#f8f9fc;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px}
 </style>
 </head>
 <body>
 <header><b>🎖️ EnglishVerse Pilot · Trang giáo viên</b><small>“Trở thành Voice Guard” · <span id="ver"></span></small></header>
-<nav><button data-tab="roster" class="on">👥 Học sinh</button><button data-tab="grade">🎧 Chấm bài nộp</button><button data-tab="test">📝 Chấm trực tiếp</button><button data-tab="res">📊 Kết quả & dữ liệu</button><button data-tab="help">ℹ️ Hướng dẫn</button></nav>
+<nav><button data-tab="roster" class="on">👥 Học sinh</button><button data-tab="grade">🎧 Chấm bài nộp</button><button data-tab="res" class="adm">📊 Kết quả & dữ liệu</button><button data-tab="help">ℹ️ Hướng dẫn</button></nav>
 <main>
   <div class="card noprint" id="loginCard">
     <div class="login">
@@ -73,19 +76,19 @@ td .btn{padding:4px 9px;font-size:13px}
 
   <!-- ========== HỌC SINH ========== -->
   <section id="tab-roster">
-    <div class="card">
-      <h2>Tạo mã học sinh</h2>
-      <p class="mut">Mỗi em 1 mã: dùng để vào game <b>và</b> làm bài kiểm tra; trong dữ liệu chỉ có mã, không có tên. Giữ riêng 1 danh sách “mã ↔ tên” trên giấy / file của bạn.</p>
+    <div class="card adm">
+      <h2>Tạo mã cho 1 giáo viên <span class="pill">chủ dự án</span></h2>
+      <p class="mut">Nhập tên giáo viên + số học sinh giáo viên đó gửi → tạo đúng bấy nhiêu mã, <b>chia ngẫu nhiên nửa nhóm G (chơi game) – nửa nhóm C (đối chứng)</b>, rồi tải file Excel: mỗi em 1 dòng có mã, link riêng, tin nhắn Zalo soạn sẵn và cột trống để giáo viên điền tên.</p>
       <div class="row">
-        <div style="flex:1 1 90px"><label>Số mã</label><input type="text" id="nNew" value="10" inputmode="numeric"></div>
-        <div style="flex:2 1 170px"><label>Nhóm</label><select id="gNew"><option value="G">G – chơi game (thực nghiệm)</option><option value="C">C – đối chứng (chơi sau posttest)</option></select></div>
-        <div style="flex:1 1 90px"><label>Ghi chú (tên GV có học sinh này)</label><input type="text" id="noteNew" placeholder="CoLan"></div>
+        <div style="flex:2 1 170px"><label>Tên giáo viên (không dấu, viết liền)</label><input type="text" id="noteNew" placeholder="CoLan"></div>
+        <div style="flex:1 1 90px"><label>Số học sinh</label><input type="text" id="nNew" value="20" inputmode="numeric"></div>
         <div style="flex:1 1 90px"><label>EXP ×</label><select id="xpNew"><option>1</option><option>1.25</option><option>1.5</option><option>1.75</option><option>2</option><option>2.5</option><option>3</option></select></div>
       </div>
-      <div class="row" style="margin-top:10px"><button class="btn" id="mkCodes">➕ Tạo mã</button><button class="btn alt" id="slips">🖨️ In phiếu mã</button><button class="btn alt" id="codesCsv">⬇️ Danh sách mã (CSV)</button></div>
+      <div class="row" style="margin-top:10px"><button class="btn" id="mkCodes">➕ Tạo mã + tải Excel</button></div>
+      <div class="row" style="margin-top:12px"><select id="xlsT" style="flex:1 1 200px"><option value="">Tải lại Excel của giáo viên…</option></select><button class="btn alt" id="xlsGo">⬇️ Tải Excel</button></div>
     </div>
     <div class="card">
-      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Danh sách</h2><div class="row"><button class="btn alt" id="openC">▶ Mở game cho nhóm C</button><button class="btn alt" id="closeC">⏸ Khoá game nhóm C</button><button class="btn alt" id="reload">🔄</button></div></div>
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Danh sách</h2><div class="row"><select id="rT" style="width:auto"><option value="">Mọi giáo viên</option></select><button class="btn alt adm" id="openC">▶ Mở game cho nhóm C</button><button class="btn alt adm" id="closeC">⏸ Khoá game nhóm C</button><button class="btn alt" id="reload">🔄</button></div></div>
       <div id="edit"></div>
       <div class="tbl" id="roster" style="margin-top:8px"><span class="mut">Kết nối máy chủ để xem.</span></div>
     </div>
@@ -174,26 +177,35 @@ td .btn{padding:4px 9px;font-size:13px}
   <!-- ========== HƯỚNG DẪN ========== -->
   <section id="tab-help" class="hide">
     <div class="card">
-      <h2>Cách dùng nhanh</h2>
+      <h2>Giáo viên làm 3 việc</h2>
       <ol>
-        <li><b>Cài máy chủ 1 lần</b>: chạy <code>docs/setup/pilot.sql</code> trong Supabase (đổi mật khẩu ở dòng cuối). Rồi nhập mật khẩu ở ô 🔑 phía trên.</li>
-        <li><b>Tạo mã</b> (tab Học sinh): nhóm G = chơi game, nhóm C = đối chứng (game khoá tới khi bạn bấm “Mở game cho nhóm C” sau posttest). In phiếu mã phát cho học sinh.</li>
-        <li><b>Gửi học sinh 1 link duy nhất</b>: <code id="lnkHub"></code> + mã (hoặc bấm 🔗 cạnh mỗi mã để chép link riêng đã kèm mã). Trang này dẫn em làm đúng thứ tự: bài nói TRƯỚC → chơi game tới Lv.5 → bài nói SAU; bước chưa tới bị khoá (cần chạy <code>docs/setup/pilot-update-3.sql</code> 1 lần). Ngoại lệ: ✏️ → Thứ tự làm bài → Mở khoá. Các link riêng bên dưới vẫn dùng được.</li>
-        <li><b>Pretest</b>: gửi link <code id="lnkPre"></code> (học sinh tự làm, ghi âm từng câu – tập trung tại lớp hoặc ở nhà) <i>hoặc</i> kiểm tra 1:1 ở tab “Chấm trực tiếp”. Học sinh tự điền tuổi, giới tính, lớp, số năm học tiếng Anh ở bài đầu.</li>
-        <li><b>Buổi chơi</b>: học sinh nhóm G mở game <code id="lnkGame"></code>, nhập mã vào ô mã mời. Tiến độ tự lưu lên máy chủ – thoát ra / đổi máy nhập lại mã là chơi tiếp. Không cần xuất file.</li>
-        <li><b>Posttest / delayed</b>: link <code id="lnkPost"></code> (đổi <code>t=post</code> → <code>t=delayed</code> cho bài trì hoãn).</li>
-        <li><b>Chấm</b>: tab “Chấm bài nộp” – nghe từng câu, bấm 0 / 1 / 2. Người chấm 2 chấm lại ~25% số bài.</li>
-        <li><b>Làm từ xa (ở nhà)</b>: học sinh chọn nơi làm + tick cam kết tự làm; trang ghi thời gian từng câu và số lần rời trang. Câu <span class="warn">⚠️</span> = rời trang (chuyển app) hoặc nghĩ quá 30 giây trước khi nói – có thể đã tra từ. Xem cột flag / left_app / place trong CSV để phân tích độ nhạy (loại câu ⚠️ ra rồi chạy lại).</li>
-        <li><b>Tải dữ liệu</b>: tab “Kết quả & dữ liệu”.</li>
+        <li><b>Gửi mã cho học sinh.</b> Mở file Excel ban dự án gửi. Mỗi em 1 dòng: chép ô <b>“Tin nhắn Zalo”</b> của em đó, dán vào Zalo gửi riêng em (tin nhắn đã kèm link + mã của em).</li>
+        <li><b>Điền tên.</b> Gửi mã cho em nào thì điền tên em đó vào cột <b>“Tên học sinh”</b> cùng dòng. Xong thì gửi lại file cho ban dự án.</li>
+        <li><b>Chấm bài.</b> Tab 🎧 <b>Chấm bài nộp</b>: nghe từng câu học sinh nói, bấm 0 / 1 / 2 (thang chấm ở dưới). Bấm là lưu ngay.</li>
       </ol>
+      <p>Học sinh tự làm theo thứ tự trên trang của em: <b>bài nói TRƯỚC → chơi game tới Lv.5 → bài nói SAU</b> (bước chưa tới bị khoá). Thầy/cô chỉ cần dặn: <b>“Chơi tới Lv.5 trong 2 ngày”</b>. Em nào xong nhanh hơn hay chậm hơn cũng được, mọi thứ đều tự lưu theo mã.</p>
+      <p>Theo dõi ai đã làm tới đâu: tab 👥 <b>Học sinh</b> (chọn tên thầy/cô ở ô lọc). Em mất tin nhắn: gửi lại ô “Tin nhắn Zalo” trong Excel.</p>
       <h3>Thang chấm 0 / 1 / 2</h3><div id="rubric"></div>
-      <p class="mut">Mỗi phần có 1 câu mẫu không tính điểm. Chấm trực tiếp: được nhắc lại câu hỏi / tình huống 1 lần, chờ tối đa ~8 giây; im lặng thì cho 0. Không sửa lỗi, không gợi ý từ.</p>
+      <p class="mut">Câu đầu mỗi phần là câu mẫu, không tính điểm. Chấm mù (mặc định): không hiện mã, không biết bài trước hay sau, để chấm công bằng.</p>
+    </div>
+    <div class="card adm">
+      <h2>Chủ dự án <span class="pill">chỉ hiện với ?admin=1</span></h2>
+      <ol>
+        <li>Hỏi mỗi giáo viên gửi bao nhiêu em → tab 👥 Học sinh → <b>Tạo mã + tải Excel</b> → gửi file Excel + đoạn hướng dẫn dưới đây cho giáo viên.</li>
+        <li>Nhóm C: sau khi các em làm xong bài nói SAU, bấm <b>▶ Mở game cho nhóm C</b>.</li>
+        <li>Xong hết: gửi giáo viên link trang này (không kèm <code>?admin=1</code>) + mật khẩu để vào chấm bài.</li>
+        <li>Tải dữ liệu phân tích: tab 📊 Kết quả & dữ liệu.</li>
+      </ol>
+      <h3>Đoạn gửi giáo viên (kèm file Excel)</h3>
+      <div class="msg" id="gvMsg"></div>
+      <p class="mut">Link học sinh: <code id="lnkHub"></code></p>
     </div>
   </section>
 </main>
 <script src="items.js"></script>
 <script src="api.js"></script>
 <script src="survey.js"></script>
+<script src="xlsx.js"></script>
 <script>
 const $ = id => document.getElementById(id), KEY = "evpt_results";
 $("ver").textContent = PILOT_TEST.version;
@@ -209,7 +221,9 @@ function tab(t) { document.querySelectorAll("nav button").forEach(x => x.classLi
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => tab(b.dataset.tab));
 $("rubric").innerHTML = PILOT_TEST.sections.map(s => `<p><b>Phần ${s.id} · ${esc(s.name)}</b><br>2 = ${esc(s.rule2)}<br>1 = ${esc(s.rule1)}<br>0 = ${esc(s.rule0)}</p>`).join("");
 const BASE = location.href.replace(/[?#].*$/, "").replace(/[^/]*$/, ""), GAME_URL = new URL("../../index.html", BASE).href, TAKE_URL = BASE + "lam-bai.html", HUB_URL = BASE + "hoc-sinh.html";
-$("lnkHub").textContent = HUB_URL; $("lnkPre").textContent = TAKE_URL + "?t=pre"; $("lnkPost").textContent = TAKE_URL + "?t=post"; $("lnkGame").textContent = GAME_URL;
+$("lnkHub").textContent = HUB_URL;
+const ADMIN = (() => { const q = new URLSearchParams(location.search).get("admin"); if (q === "1") localStorage.setItem("evpt_admin", "1"); if (q === "0") localStorage.removeItem("evpt_admin"); return localStorage.getItem("evpt_admin") === "1"; })();
+document.body.classList.toggle("admin", ADMIN);
 
 /* ---------- kết nối máy chủ ---------- */
 let KP = sessionStorage.getItem("evpt_key") || localStorage.getItem("evpt_key") || "", DB = null;
@@ -227,6 +241,9 @@ async function refresh(events) {
   if (!r.ok) { $("conn").innerHTML = `<span class="warn">${esc(r.msg)}</span>`; return false; }
   DB = r.val; DB.events = !!events;
   $("conn").innerHTML = `<span class="ok">✅ Đã kết nối</span> · ${DB.codes.length} mã · ${DB.takes.length} lượt kiểm tra · ${DB.scores.length} điểm · cập nhật ${new Date().toLocaleTimeString().slice(0, 5)}`;
+  const T = teachers(), keep = [$("xlsT").value, $("rT").value];
+  $("xlsT").innerHTML = '<option value="">Tải lại Excel của giáo viên…</option>' + T.map(t => `<option>${esc(t)}</option>`).join("");
+  $("rT").innerHTML = '<option value="">Mọi giáo viên</option>' + T.map(t => `<option>${esc(t)}</option>`).join(""); $("xlsT").value = keep[0]; $("rT").value = keep[1];
   $("codeList").innerHTML = DB.codes.map(c => `<option value="${esc(c.code)}">${esc(c.grp + " · " + c.note)}</option>`).join("");
   return true;
 }
@@ -251,14 +268,46 @@ const tmTxt = m => !m ? "" : [m.think != null ? "nghĩ " + m.think + "s" : (m.sk
 /* ---------- tab HỌC SINH ---------- */
 const ABC = "ACDEFGHJKMNPQRTUVWXY34679";
 const newCode = () => { const r = crypto.getRandomValues(new Uint32Array(8)); let s = ""; r.forEach((x, i) => { s += ABC[x % ABC.length]; if (i === 3) s += "-"; }); return "VG-" + s; };
+/* 23/12: chủ dự án tạo mã THEO GIÁO VIÊN: n mã, nửa G nửa C (xáo ngẫu nhiên; số lẻ thì em dư vào nhóm ngẫu nhiên), ghi chú = "TênGV #số" → tải Excel cho GV đó */
+const tName = note => String(note || "").replace(/\s*#\d+$/, "").trim();
+const teachers = () => DB ? [...new Set(DB.codes.map(c => tName(c.note)).filter(Boolean))].sort() : [];
 $("mkCodes").onclick = async () => {
   if (!DB) return alert("Kết nối máy chủ trước (ô 🔑).");
-  const n = Math.max(1, Math.min(200, parseInt($("nNew").value) || 0)), g = $("gNew").value, note = $("noteNew").value.trim(), xp = +$("xpNew").value;
-  const have = DB.codes.filter(c => c.note.startsWith(note ? note + " #" : "#")).length;
-  const rows = Array.from({ length: n }, (_, i) => ({ code: newCode(), grp: g, note: (note ? note + " " : "") + "#" + (have + i + 1), xp }));
+  const n = Math.max(1, Math.min(200, parseInt($("nNew").value) || 0)), note = $("noteNew").value.trim().replace(/\s+/g, ""), xp = +$("xpNew").value;
+  if (!note) return alert("Điền tên giáo viên.");
+  const have = DB.codes.filter(c => tName(c.note) === note).length;
+  if (have && !confirm(`Giáo viên “${note}” đã có ${have} mã. Tạo THÊM ${n} mã nữa?`)) return;
+  const g = Array.from({ length: n }, (_, i) => i < Math.floor(n / 2) ? "G" : i < 2 * Math.floor(n / 2) ? "C" : (crypto.getRandomValues(new Uint8Array(1))[0] & 1 ? "G" : "C"));
+  for (let i = g.length - 1; i > 0; i--) { const j = crypto.getRandomValues(new Uint32Array(1))[0] % (i + 1); [g[i], g[j]] = [g[j], g[i]]; }
+  const rows = g.map((grp, i) => ({ code: newCode(), grp, note: note + " #" + (have + i + 1), xp }));
   const r = await admin("pilot_admin_add", { p_rows: rows }); if (!r.ok || r.err) return alert(r.msg);
-  await refresh(); drawRoster(); alert("Đã tạo " + r.val.added + " mã nhóm " + g + ".");
+  await refresh(); drawRoster(); $("xlsT").value = note;
+  await excelFor(note); alert(`Đã tạo ${r.val.added} mã cho ${note} (G ${g.filter(x => x === "G").length} · C ${g.filter(x => x === "C").length}) và tải file Excel.`);
 };
+$("xlsGo").onclick = () => $("xlsT").value ? excelFor($("xlsT").value) : alert("Chọn giáo viên.");
+const linkOf = code => HUB_URL + "?c=" + encodeURIComponent(code);
+function zalo(c) {   // tin nhắn GV gửi riêng từng em qua Zalo
+  const head = `Chào em! Đây là bài học tiếng Anh EnglishVerse của em.\n👉 Bấm link (mở bằng Safari hoặc Chrome): ${linkOf(c.code)}\n🔑 Mã của em: ${c.code} (giữ riêng, không gửi bạn)\nEm làm lần lượt theo các bước trên trang:\n`;
+  const tail = `\nGame và bài làm tự lưu theo mã: thoát ra, vào lại hay đổi máy đều làm tiếp được. Có gì khó em nhắn thầy/cô nhé!`;
+  return head + (c.grp === "G"
+    ? `1️⃣ Bài nói TRƯỚC (khoảng 8 phút, chỗ yên tĩnh).\n2️⃣ Chơi game tới Lv.5, nhận huy hiệu Voice Guard. Em cố gắng xong trong 2 ngày.\n3️⃣ Bài nói SAU.`
+    : `1️⃣ Bài nói TRƯỚC ngay hôm nay (khoảng 8 phút, chỗ yên tĩnh).\n2️⃣ Bài nói SAU: làm sau 2 ngày, thầy/cô sẽ nhắc em.\n3️⃣ Sau đó game sẽ mở cho em chơi.`) + tail;
+}
+const GV_MSG = `Chào thầy/cô, em gửi file danh sách mã học sinh cho chương trình thử nghiệm EnglishVerse ạ.
+1. Mỗi em 1 dòng. Thầy/cô chép ô “Tin nhắn Zalo” của dòng đó, gửi riêng cho 1 em (tin nhắn đã có link + mã của em).
+2. Gửi cho em nào thì điền tên em đó vào cột “Tên học sinh” cùng dòng.
+3. Gửi xong hết, thầy/cô gửi lại file đã điền tên cho em.
+Thầy/cô chỉ cần dặn các em: làm theo thứ tự trên trang, chơi game tới Lv.5 trong 2 ngày. Mấy hôm sau em sẽ gửi link trang chấm bài.`;
+if ($("gvMsg")) $("gvMsg").textContent = GV_MSG;
+async function excelFor(t) {
+  const L = DB.codes.filter(c => tName(c.note) === t).sort((a, b) => (+String(a.note).split("#")[1] || 0) - (+String(b.note).split("#")[1] || 0));
+  const head = ["STT", "Tên học sinh (thầy/cô điền)", "Mã học sinh", "Nhóm", "Link riêng của em", "Tin nhắn Zalo (chép cả ô gửi em)"];
+  const rows = L.map((c, i) => [i + 1, "", c.code, c.grp === "G" ? "G – chơi game" : "C – chơi sau", linkOf(c.code), zalo(c)]);
+  const file = "EnglishVerse_ma_" + t + ".xlsx";
+  const blob = xlsxBlob([{ name: "Hoc sinh", rows: [head, ...rows], cols: [5, 26, 15, 14, 42, 70], wrap: [5] },
+    { name: "Huong dan", rows: [["Hướng dẫn cho thầy/cô"], ...GV_MSG.split("\n").map(l => [l])], cols: [110] }]);   // docs/pilot/xlsx.js
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
 function gameOf(code) { const g = DB && DB.game.find(x => x.code === code); return g && g.data ? g : null; }
 function takeInfo(code, test) {
   const t = DB.takes.find(x => x.code === code && x.test === test); if (!t) return null;
@@ -269,12 +318,13 @@ const profTxt = p => !p || !Object.keys(p).length ? "—" : [p.age ? p.age + "t"
 function drawRoster() {
   if (!DB) return;
   if (!DB.codes.length) { $("roster").innerHTML = '<span class="mut">Chưa có mã nào – tạo ở trên.</span>'; return; }
-  $("roster").innerHTML = `<table><tr><th>Mã</th><th>Nhóm</th><th>Ghi chú</th><th>Hồ sơ</th><th>Game</th>${Object.keys(TESTS).map(t => `<th>${TESTS[t]}</th>`).join("")}<th></th></tr>${DB.codes.map(c => {
+  const want = $("rT").value, CS = DB.codes.filter(c => !want || tName(c.note) === want);
+  $("roster").innerHTML = `<table><tr><th>Mã</th><th>Nhóm</th><th>Ghi chú</th><th>Hồ sơ</th><th>Game</th>${Object.keys(TESTS).map(t => `<th>${TESTS[t]}</th>`).join("")}<th></th></tr>${CS.map(c => {
     const g = gameOf(c.code), s = g && g.data.summary;
     const game = !c.play ? "🔒 khoá" : s ? `Lv.${s.final_level} · ${s.active_min}′ · VG ${s.vg_done ? "✅" : (g.data.ev ? "" : "") + "…"}<br><span class="mut">${new Date(g.updated_at).toLocaleString().slice(0, 17)}</span>` : "chưa vào";
     const tc = t => { const i = takeInfo(c.code, t); if (!i) return "—"; const m = i.t.mode === "live" ? "1:1" : "🎙" + i.ans + "/24", mm = takeMeta(c.code, t);
-      return `${m}${i.t.finished_at ? " ✓" : " …"}${mm.place ? " " + PLACES[mm.place].split(" ")[0] : ""}${tInfo(c.code, t).s1 ? ` <span title="đã làm phiếu hỏi trải nghiệm">📝</span>` : ""}${mm.flags ? ` <span class="warn" title="câu bị đánh dấu: rời trang hoặc nghĩ > ${THINK_MAX}s">⚠️${mm.flags}</span>` : ""}<br><span class="mut">chấm ${i.sc}/24</span> <button class="btn alt" data-reopen="${esc(c.code)}|${t}" title="Cho làm lại">↺</button>`; };
-    return `<tr><td><b>${esc(c.code)}</b></td><td>${esc(c.grp)}${+c.xp !== 1 ? " ×" + c.xp : ""}${c.gate === false ? ` <span title="đã mở khoá thứ tự làm bài">🔓</span>` : ""}</td><td>${esc(c.note)}</td><td>${esc(profTxt(c.profile))}</td><td>${game}</td>${Object.keys(TESTS).map(t => `<td>${tc(t)}</td>`).join("")}<td style="white-space:nowrap"><button class="btn alt" data-link="${esc(c.code)}" title="Chép link riêng của học sinh (đã kèm mã)">🔗</button> <button class="btn alt" data-edit="${esc(c.code)}">✏️</button></td></tr>`; }).join("")}</table>`;
+      return `${m}${i.t.finished_at ? " ✓" : " …"}${mm.place ? " " + PLACES[mm.place].split(" ")[0] : ""}${tInfo(c.code, t).s1 ? ` <span title="đã làm phiếu hỏi trải nghiệm">📝</span>` : ""}${mm.flags ? ` <span class="warn" title="câu bị đánh dấu: rời trang hoặc nghĩ > ${THINK_MAX}s">⚠️${mm.flags}</span>` : ""}<br><span class="mut">chấm ${i.sc}/24</span> <button class="btn alt adm" data-reopen="${esc(c.code)}|${t}" title="Cho làm lại">↺</button>`; };
+    return `<tr><td><b>${esc(c.code)}</b></td><td>${esc(c.grp)}${+c.xp !== 1 ? " ×" + c.xp : ""}${c.gate === false ? ` <span title="đã mở khoá thứ tự làm bài">🔓</span>` : ""}</td><td>${esc(c.note)}</td><td>${esc(profTxt(c.profile))}</td><td>${game}</td>${Object.keys(TESTS).map(t => `<td>${tc(t)}</td>`).join("")}<td style="white-space:nowrap"><button class="btn alt" data-link="${esc(c.code)}" title="Chép link riêng của học sinh (đã kèm mã)">🔗</button> <button class="btn alt adm" data-edit="${esc(c.code)}">✏️</button></td></tr>`; }).join("")}</table>`;
   $("roster").querySelectorAll("[data-edit]").forEach(b => b.onclick = () => editCode(b.dataset.edit));
   $("roster").querySelectorAll("[data-link]").forEach(b => b.onclick = async () => { const u = HUB_URL + "?c=" + encodeURIComponent(b.dataset.link);
     try { await navigator.clipboard.writeText(u); b.textContent = "✅"; setTimeout(() => b.textContent = "🔗", 1500); } catch (e) { prompt("Chép link này gửi học sinh:", u); } });
@@ -305,11 +355,7 @@ async function playC(on) { if (!DB) return; if (!confirm((on ? "MỞ" : "KHOÁ")
   const r = await admin("pilot_admin_play", { p_grp: "C", p_play: on }); if (r.ok && !r.err) alert("Đã cập nhật " + r.val.updated + " mã."); await refresh(); drawRoster(); }
 $("openC").onclick = () => playC(true); $("closeC").onclick = () => playC(false);
 $("reload").onclick = async () => { await refresh(); drawRoster(); };
-$("slips").onclick = () => { if (!DB) return;
-  const w = window.open("", "_blank"); w.document.write(`<meta charset="utf-8"><title>Phiếu mã</title><body style="font:14px system-ui">${DB.codes.map(c => `<div class="slip" style="display:inline-block;width:48%;border:1px dashed #999;padding:8px;margin:4px 0;vertical-align:top">
-    <b>EnglishVerse · Voice Guard</b> <span style="float:right">${esc(c.note)}</span><br>Mã của em: <b style="font-size:20px;letter-spacing:.06em">${esc(c.code)}</b><br>
-    👉 Mở trang: ${esc(HUB_URL)}<br><small>Nhập mã, làm theo thứ tự: bài nói trước → chơi game → bài nói sau. Không chia sẻ mã cho bạn.</small></div>`).join("")}<script>print()<\/script>`); w.document.close(); };
-$("codesCsv").onclick = () => DB && dl("pilot_codes.csv", csv(DB.codes.map(c => Object.assign({ code: c.code, group: c.grp, note: c.note, xp: c.xp, play: c.play, name_ghi_tay: "" }, c.profile))));
+$("rT").onchange = drawRoster;
 
 /* ---------- tab CHẤM BÀI NỘP ---------- */
 const hash = s => { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };

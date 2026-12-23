@@ -74,7 +74,7 @@ function draw(s) {
   const lv = s.lv ? "Lv." + s.lv + (s.min !== "" && s.min != null ? " · " + s.min + " phút" : "") : "";
   if (G || s.play) {
     const gDone = !!s.vg_done, st = !gameOpen ? (G ? "Làm xong bài nói TRƯỚC thì game mở." : "Game mở cho em sau bài nói SAU.")
-      : gDone ? "🎖️ Em đã là Voice Guard! (" + lv + ")" + (G ? "" : "") : (lv ? "Đang chơi: " + lv + ". " : "") + "Làm theo Commander Vy tới Lv.5, nhận huy hiệu Voice Guard. Nên chơi 2 buổi, mỗi buổi 35–40 phút.";
+      : gDone ? "🎖️ Em đã là Voice Guard! (" + lv + ")" + (G ? "" : "") : (lv ? "Đang chơi: " + lv + ". " : "") + "Làm theo Commander Vy tới Lv.5, nhận huy hiệu Voice Guard. Cố gắng xong trong 2 ngày (chơi mấy lần cũng được, game tự lưu).";
     steps.push(row(2, !gameOpen ? "lock" : gDone ? "done" : "now", "🎮 Chơi game EnglishVerse", st, gameOpen ? go("../../index.html?c=" + c, gDone ? "▶ Vào game chơi tiếp" : "▶ Vào game", gDone) : ""));
   } else steps.push(row(2, "lock", "🎮 Chơi game EnglishVerse", "Game mở cho em sau bài nói SAU. Thầy/cô sẽ báo em.", ""));
   // ③ bài nói SAU

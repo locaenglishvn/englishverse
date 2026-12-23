@@ -10,7 +10,7 @@
    API: PILOT.on() · PILOT.log(kind, obj) · PILOT.cast(task, alts, acc, err) · PILOT.xpMul() · PILOT.open() · PILOT.login(code) · PILOT.why(r) */
 const PILOT = (function () {
   const KEY = "ev_pilot", VER = 1, IDLE = 60, BEAT = 5, GAP = 30 * 60, SYNC = 30;
-  const SKIP = ["ev_pilot", "ev_pcode", "ev_psync", "ev_invite", "ev_qa", "ev_vgtest"];   // khoá KHÔNG đưa vào bản lưu game
+  const SKIP = ["ev_pilot", "ev_pcode", "ev_psync", "ev_pbest", "ev_invite", "ev_qa", "ev_vgtest"];   // khoá KHÔNG đưa vào bản lưu game
   let P = null; try { P = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
   const q = new URLSearchParams(location.search);
   if (!P && q.has("pilot")) P = { v: VER, id: "", group: q.get("group") || "", created: Date.now(), cfg: { xp: Math.max(0.5, Math.min(3, +q.get("xp") || 1)) }, act: 0, sessions: [], ev: [] };
@@ -31,6 +31,18 @@ const PILOT = (function () {
   }
   const gameKeys = () => { try { return Object.keys(localStorage).filter(k => /^ev_/.test(k) && SKIP.indexOf(k) < 0); } catch (e) { return []; } };
   function snapshot() { const o = {}; gameKeys().forEach(k => { const v = lsGet(k); if (v != null && v.length < 300000) o[k] = v; }); return o; }
+  /* 23/12 SỬA LỖI "vào lại bị về Lv.1": nạp bản lưu máy chủ xong thì trang tự tải lại; lúc trang đóng, game lưu lần cuối (pagehide → saveNow)
+     → ghi đè bản TRỐNG trong bộ nhớ lên bản vừa nạp, rồi lần mở sau gửi bản trống đó lên máy chủ. Nay:
+     ① freeze(): sau khi nạp, chặn mọi lần ghi ev_… cho tới khi trang tải lại;
+     ② lưới an toàn: nhớ mức tiến độ cao nhất (cấp + bài Voice Guard + số thẻ). Bản sắp gửi THẤP hơn → không gửi, lấy lại bản máy chủ. */
+  function freeze() { window.EV_NOSAVE = true; const o = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (k, v) { if (/^ev_/.test(k)) return; return o.call(this, k, v); }; }
+  function prog(o) {   // mức tiến độ của 1 bản lưu: cấp ×1000 + bài Voice Guard ×100 + bước + số thẻ (chỉ tăng, không giảm)
+    let s = null, c = []; try { s = JSON.parse((o && o.ev_save) || "null"); c = JSON.parse((o && o.ev_cards) || "[]"); } catch (e) {}
+    if (!s) return 0; const v = s.vg || {};
+    return (s.level || 1) * 1000 + (v.done ? 500 : (v.l || 0) * 100 + (v.s || 0) * 10) + Math.min(9, (c.length || 0) >> 2);
+  }
+  const best = () => +lsGet("ev_pbest") || 0;
   function apply(r) {   // đưa bản lưu trên máy chủ vào máy này (xoá tiến độ của người trước)
     gameKeys().forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
     if (r.save) Object.keys(r.save).forEach(k => /^ev_/.test(k) && SKIP.indexOf(k) < 0 && lsSet(k, r.save[k]));
@@ -38,6 +50,7 @@ const PILOT = (function () {
     P = d || { v: VER, id: r.code, group: r.grp, created: Date.now(), cfg: {}, act: 0, sessions: [], ev: [] };
     P.id = r.code; P.group = r.grp; P.cfg = Object.assign({}, P.cfg, { xp: Math.max(0.5, Math.min(3, +r.xp || 1)) }); P.srv = 1;
     lsSet(KEY, JSON.stringify(P)); lsSet("ev_pcode", r.code); lsSet("ev_psync", String(r.save_t || 0)); CODE = r.code;
+    lsSet("ev_pbest", String(prog(r.save))); freeze();   // sau đây trang sẽ tải lại: không để game ghi đè
   }
   async function login(code) {   // → { ok } · { err: "unknown" | "locked" | "offline" | "noserver" }
     code = String(code || "").trim().toUpperCase().replace(/\s+/g, "");
@@ -73,6 +86,9 @@ const PILOT = (function () {
     store();
     const s = JSON.stringify(snapshot()), d = JSON.stringify(payload()), t = Date.now();
     if (s === lastSnap && d === lastData) return;
+    if (s !== lastSnap) { const pg = prog(JSON.parse(s));
+      if (pg < best()) { log("save_guard", { local: pg, best: best() }); syncMsg = "⚠️ Đang lấy lại tiến độ đã lưu…"; return restore(); }
+      if (pg > best()) lsSet("ev_pbest", String(pg)); }
     const args = { p_code: CODE, p_save: s === lastSnap ? null : JSON.parse(s), p_save_t: t, p_data: d === lastData ? null : JSON.parse(d) };
     if (args.p_save) { mine.push(t); if (mine.length > 20) mine.shift(); }
     const r = await rpc("pilot_sync", args, keep && JSON.stringify(args).length < 60000);
@@ -81,6 +97,13 @@ const PILOT = (function () {
     else if (r.val === "stale") check();   // máy khác vừa lưu bản mới hơn → lấy bản đó về
     else if (r.val === "locked") lockScreen();
     else syncMsg = "⚠️ Máy chủ trả lời: " + r.val;
+  }
+  let restoring = false;
+  async function restore() {   // bản trên máy thấp hơn tiến độ đã lưu → nạp lại bản máy chủ (1 lần mỗi trang)
+    if (restoring) return; restoring = true;
+    const r = await rpc("pilot_login", { p_code: CODE });
+    if (r.ok && r.val && r.val.save && prog(r.val.save) >= best()) { apply(r.val); location.reload(); return; }
+    lsSet("ev_pbest", "0"); restoring = false;   // máy chủ cũng không có bản cao hơn: thôi chặn
   }
   async function check() {   // mỗi lần mở game: lấy nhóm / EXP mới nhất; máy chủ có bản mới hơn (chơi ở máy khác) → dùng bản đó
     const r = await rpc("pilot_login", { p_code: CODE });
@@ -92,6 +115,7 @@ const PILOT = (function () {
     if (st > (+lsGet("ev_psync") || 0)) {
       if (mine.indexOf(st) >= 0) { lsSet("ev_psync", String(st)); lastSnap = ""; }   // bản mới nhất trên máy chủ do chính máy này gửi: không tải lại, gửi lại bản hiện tại
       else { apply(r.val); location.reload(); return; } }   // máy khác (đổi máy) vừa lưu → dùng bản đó
+    if (!best() && r.val.save) lsSet("ev_pbest", String(prog(r.val.save)));   // máy đã đăng nhập từ trước bản sửa 23/12
     P.group = r.val.grp; P.cfg.xp = Math.max(0.5, Math.min(3, +r.val.xp || 1)); P.srv = 1; store();
     ready = true; push();
   }
@@ -103,7 +127,8 @@ const PILOT = (function () {
     document.body.appendChild(o); o.querySelector("#plOut").onclick = signOut;
   }
   function signOut() {
-    [...gameKeys(), "ev_pilot", "ev_pcode", "ev_psync"].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+    window.EV_NOSAVE = true;
+    [...gameKeys(), "ev_pilot", "ev_pcode", "ev_psync", "ev_pbest"].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
     location.href = location.pathname + (q.has("pilot") ? "?pilot=1" : "");
   }
   const $ = id => document.getElementById(id);

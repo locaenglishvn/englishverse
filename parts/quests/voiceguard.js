@@ -135,13 +135,13 @@ const VG = (function () {
     const to = L ? L.lv : D.final.lv;
     const say = ["You need level " + to + " for the next lesson.", "Go out of the city gate and fight Echo monsters. Hold a skill and say your cards!"];
     open(`<div class="kick">🎖️ Voice Guard training</div><h2>${esc(D.giver.name)}</h2>${lines(say, "Cần Lv." + to + " cho bài tiếp theo. Ra cổng thành đánh quái, giữ nút chiêu và nói các thẻ đã học.")}
-      <div class="row">${btn("vgGd", "🧭 Show me the gate")}${btn("vgX", "OK", 1)}</div>`);
-    speak(say.join(" ")); $("vgGd").onclick = guide; $("vgX").onclick = close;
+      <div class="row">${btn("vgGd", "🧭 Show me the gate ▶")}</div>`);
+    speak(say.join(" ")); $("vgGd").onclick = guide;
   }
   function intro() {
     const s = S(), L = LS[s.l];
-    open(`<div class="kick">🎖️ Lesson ${s.l + 1}/${LS.length} · Lv.${L.lv}</div><h2>${esc(L.title)}</h2>${lines(L.intro, L.vi)}<div class="row">${btn("vgGo", "I'm ready! ▶")}${btn("vgX", "Later", 1)}</div>`);
-    speak(L.intro.join(" ")); $("vgGo").onclick = step; $("vgX").onclick = close;
+    open(`<div class="kick">🎖️ Lesson ${s.l + 1}/${LS.length} · Lv.${L.lv}</div><h2>${esc(L.title)}</h2>${lines(L.intro, L.vi)}<div class="row">${btn("vgGo", "I'm ready! ▶")}</div>`);   // 23/12: bỏ "Later" – luồng bắt buộc, không để lạc
+    speak(L.intro.join(" ")); $("vgGo").onclick = step;
     log("vg_lesson", { l: s.l + 1, lv: lvl() });
   }
   function step() {
@@ -179,7 +179,6 @@ const VG = (function () {
   function micFor(c, ok, pass, choose, setTries, keep) {
     let n = 0; const row = $("vgRow");
     const ci = document.createElement("button"); ci.className = "ev-btn alt"; ci.textContent = "⌨️ Choose instead"; ci.onclick = () => { ci.remove(); log("vg_choose", { id: idOf(c) }); choose(); }; row.appendChild(ci);
-    const x = document.createElement("button"); x.className = "ev-btn alt"; x.textContent = "Later"; x.onclick = close; row.appendChild(x);
     if (typeof SR === "undefined" || !SR) { $("vgMic").style.display = "none"; $("vgFb").textContent = "No microphone here."; ci.remove(); choose(); return; }
     holdMic($("vgMic"), t => $("vgFb").textContent = "🎙️ " + t, (alts, conf, err) => {
       if (typeof MIC_DENIED === "function" && MIC_DENIED(err)) { $("vgFb").textContent = "Chưa có quyền micro."; ci.remove(); choose(); return; }
@@ -193,8 +192,8 @@ const VG = (function () {
   function outro() {
     const s = S(), L = LS[s.l];
     s.l++; s.s = 0; saveNow(); log("vg_lesson_done", { l: s.l, lv: lvl() });
-    open(`<div class="kick">🎖️ Lesson ${s.l}/${LS.length} done</div><h2>${esc(D.giver.name)}</h2>${lines(L.outro, L.outroVi)}<div class="row">${btn("vgGd", "🧭 Show me the gate")}${btn("vgX", "OK", 1)}</div>`);
-    speak(L.outro.join(" ")); $("vgGd").onclick = guide; $("vgX").onclick = close;
+    open(`<div class="kick">🎖️ Lesson ${s.l}/${LS.length} done</div><h2>${esc(D.giver.name)}</h2>${lines(L.outro, L.outroVi)}<div class="row">${btn("vgGd", "🧭 Show me the gate ▶")}</div>`);
+    speak(L.outro.join(" ")); $("vgGd").onclick = guide;
   }
   function finale() {
     const s = S(), F = D.final;
