@@ -27,6 +27,11 @@ input{width:100%;font:700 20px system-ui;padding:11px;border-radius:10px;border:
 .step .b{flex:1;min-width:0} .st{font-size:14px;color:var(--mut)} .step.done .st{color:#63e6be} .step.now .st{color:var(--gold)}
 .top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mut)}
 .top button{background:none;border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:5px 10px;font:600 13px system-ui}
+/* 24/12: trang đồng ý tham gia */
+.ck{display:flex;gap:10px;align-items:flex-start;margin:12px 0;line-height:1.4;cursor:pointer} .ck input{width:26px;height:26px;flex:0 0 26px;margin:0;accent-color:var(--pri)}
+.who{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0} .who button{flex:1 1 140px;border:2px solid var(--line);background:#0b1024;color:var(--ink);border-radius:12px;padding:12px;font:600 15px system-ui;cursor:pointer} .who button.on{border-color:var(--gold);background:#2b2a12}
+.cs h3{font-size:15px;margin:10px 0 2px;color:var(--gold)} .cs p{font-size:15px;margin:0 0 4px}
+input.name{text-transform:none;letter-spacing:0;font:500 17px system-ui;border-color:var(--line);text-align:left}
 </style>
 </head>
 <body>
@@ -36,6 +41,7 @@ input{width:100%;font:700 20px system-ui;padding:11px;border-radius:10px;border:
 </main>
 <script src="../../parts/ui/inapp.js"></script>
 <script src="api.js"></script>
+<script src="consent.js"></script>
 <script>
 const $ = id => document.getElementById(id), V = $("view");
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -59,8 +65,46 @@ async function load(code) {
   if (!r.val) return ask("Mã chưa đúng, em kiểm tra lại nhé.");
   draw(r.val);
 }
+/* 24/12 ĐỒNG Ý THAM GIA: mở link lần đầu (đã kèm mã) → trang này hiện trước bài nói TRƯỚC. Nội dung: consent.js.
+   Người lớn (≥ 18): 1 tick. Dưới 18: phụ huynh tick + ghi tên, con tick đồng ý. Lưu lên máy chủ (pilot_consent, docs/setup/pilot-update-4.sql);
+   máy chủ chưa cập nhật → nhớ trên máy này để không hỏi lại. Không đồng ý → dừng, không làm bài. */
+const okLocal = c => localStorage.getItem("evpt_ok_" + c) === "1";
+const needConsent = s => !s.old && !("consent" in s ? s.consent : okLocal(s.code));
+function consent(s) {
+  const C = PILOT_CONSENT, fill = (t, you) => t.replace(/\{You\}/g, you[0].toUpperCase() + you.slice(1)).replace(/\{you\}/g, you).replace(/ \(dự kiến \{deleteBy\}\)/, /^\[/.test(C.deleteBy) ? "" : " (dự kiến " + C.deleteBy + ")");   // chưa điền [ ... ] trong consent.js thì ẩn
+  let who = "";
+  const body = () => {
+    const you = who === "minor" ? "con" : "bạn";
+    return `<div class="cs">${C.intro.map(([h, t]) => `<h3>${esc(fill(h, you))}</h3><p>${esc(fill(t, you))}</p>`).join("")}${/^\[/.test(C.who) ? "" : `<p class="mut">Người nghiên cứu: ${esc(C.who)}</p>`}${/^\[/.test(C.contact) ? "" : `<p class="mut">Liên hệ: ${esc(C.contact)}</p>`}</div>` +
+      (who === "adult" ? `<label class="ck"><input type="checkbox" id="c1"><span><b>${esc(C.adultOk)}</b></span></label>`
+      : `<label class="ck"><input type="checkbox" id="c1"><span><b>${esc(C.parentOk)}</b></span></label>
+         <input class="name" id="gName" maxlength="60" placeholder="Họ tên bố / mẹ / người giám hộ" autocomplete="name">
+         <p class="mut" style="margin-top:12px">${esc(C.childAsk)}</p><label class="ck"><input type="checkbox" id="c2"><span><b>${esc(C.childOk)}</b></span></label>`) +
+      `<button class="btn" id="cOk" disabled>Đồng ý, bắt đầu ▶</button><button class="btn alt" id="cNo">Không đồng ý</button><div class="msg" id="cMsg"></div>`;
+  };
+  const render = () => {
+    V.innerHTML = `<div class="top"><span>Mã: <b style="color:var(--ink)">${esc(s.code)}</b></span></div><div style="height:10px"></div><div class="card"><h2>📝 Đồng ý tham gia</h2>
+      <p class="mut">Đọc kỹ trước khi bắt đầu. Ai đang làm bài?</p><div class="who"><button data-w="adult" class="${who === "adult" ? "on" : ""}">🧑 Người lớn (từ 18 tuổi)</button><button data-w="minor" class="${who === "minor" ? "on" : ""}">🧒 Học sinh dưới 18 tuổi</button></div>
+      ${who ? body() : ""}</div>`;
+    V.querySelectorAll(".who button").forEach(b => b.onclick = () => { who = b.dataset.w; render(); });
+    if (!who) return;
+    const chk = () => $("cOk").disabled = !($("c1").checked && (who === "adult" || ($("c2").checked && $("gName").value.trim().length >= 3)));
+    V.querySelectorAll("input").forEach(i => i.oninput = i.onchange = chk);
+    const send = async ok => {
+      $("cOk").disabled = $("cNo").disabled = true; $("cMsg").textContent = "";
+      const r = await pilotRpc("pilot_consent", { p_code: s.code, p_consent: { v: C.v, who, ok, guardian: who === "minor" ? $("gName").value.trim() : "", child: who === "minor" ? !!$("c2").checked : null, ua: navigator.userAgent.slice(0, 120) } });
+      if (!r.ok && r.err !== "noserver") { $("cMsg").textContent = r.msg; $("cNo").disabled = false; chk(); return; }
+      if (!ok) { V.innerHTML = `<div class="card"><h2>Cảm ơn bạn!</h2><p>Bạn đã chọn không tham gia. Không có bài nào cần làm. Nếu đổi ý, mở lại link này.</p></div>`; return; }
+      localStorage.setItem("evpt_ok_" + s.code, "1"); load(s.code);
+    };
+    $("cOk").onclick = () => send(true);
+    $("cNo").onclick = () => { if (confirm("Không tham gia nghiên cứu này?")) send(false); };
+  };
+  render();
+}
 function draw(s) {
   const code = s.code; localStorage.setItem("evpt_code", code);
+  if (needConsent(s)) return consent(s);
   const c = encodeURIComponent(code), free = s.old || s.gate === false, G = s.grp !== "C";
   const preDone = s.pre === "done", postDone = s.post === "done";
   const gameOpen = free || (s.play && preDone), postOpen = free || (preDone && (G ? s.vg_done : true));
