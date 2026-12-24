@@ -3,9 +3,9 @@
    Lấy từ docs/pilot/Phieu-dong-y-phu-huynh.docx, rút gọn cho điện thoại. Điền các chỗ [ ... ]. */
 const PILOT_CONSENT = {
   v: "2026-12-24",
-  who: "[Họ tên người nghiên cứu], học viên cao học ngành Ngôn ngữ Anh, trường [Tên trường]",
-  contact: "[Số điện thoại / Zalo / email]",
-  deleteBy: "[tháng/năm xoá ghi âm]",
+  who: "Châu Trình Diệu Huy, học viên cao học ngành Ngôn ngữ Anh, Trường Đại học Ngoại ngữ – Tin học TP.HCM",
+  contact: "",   // để trống = không hiện dòng liên hệ
+  deleteBy: "tháng 12/2027",
   /* đoạn giới thiệu: {you} = "bạn" (người lớn) hoặc "con" (phụ huynh đọc) */
   intro: [
     ["Nghiên cứu là gì?", "Nghiên cứu nhỏ về việc học nói tiếng Anh qua trò chơi EnglishVerse. Mọi hoạt động làm trên điện thoại, trong khoảng 10 ngày."],
