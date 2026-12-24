@@ -75,7 +75,7 @@ function consent(s) {
   let who = "";
   const body = () => {
     const you = who === "minor" ? "con" : "bạn";
-    return `<div class="cs">${C.intro.map(([h, t]) => `<h3>${esc(fill(h, you))}</h3><p>${esc(fill(t, you))}</p>`).join("")}${/^\[/.test(C.who) ? "" : `<p class="mut">Người nghiên cứu: ${esc(C.who)}</p>`}${/^\[/.test(C.contact) ? "" : `<p class="mut">Liên hệ: ${esc(C.contact)}</p>`}</div>` +
+    return `<div class="cs">${C.intro.map(([h, t]) => `<h3>${esc(fill(h, you))}</h3><p>${esc(fill(t, you))}</p>`).join("")}${/^\[/.test(C.who) ? "" : `<p class="mut">Người nghiên cứu: ${esc(C.who)}</p>`}${!C.contact || /^\[/.test(C.contact) ? "" : `<p class="mut">Liên hệ: ${esc(C.contact)}</p>`}</div>` +
       (who === "adult" ? `<label class="ck"><input type="checkbox" id="c1"><span><b>${esc(C.adultOk)}</b></span></label>`
       : `<label class="ck"><input type="checkbox" id="c1"><span><b>${esc(C.parentOk)}</b></span></label>
          <input class="name" id="gName" maxlength="60" placeholder="Họ tên bố / mẹ / người giám hộ" autocomplete="name">
