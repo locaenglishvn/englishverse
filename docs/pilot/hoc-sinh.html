@@ -19,7 +19,7 @@ p{margin:6px 0} .mut{color:var(--mut);font-size:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
 input{width:100%;font:700 20px system-ui;padding:11px;border-radius:10px;border:2px solid var(--gold);background:#0b1024;color:#fff;text-align:center;letter-spacing:.08em;text-transform:uppercase}
 .btn{display:block;text-align:center;text-decoration:none;border:0;border-radius:12px;padding:13px 18px;font:700 17px system-ui;background:var(--pri);color:#fff;cursor:pointer;width:100%;margin-top:10px}
-.btn.alt{background:#2b355f}
+.btn.alt{background:#2b355f} .btn:disabled{opacity:.4;cursor:default}
 .msg{min-height:22px;color:var(--bad);font-size:14px;margin-top:8px}
 .step{display:flex;gap:12px;align-items:flex-start}
 .step .n{flex:0 0 42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 20px system-ui;background:#2b355f}
@@ -32,6 +32,7 @@ input{width:100%;font:700 20px system-ui;padding:11px;border-radius:10px;border:
 .who{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0} .who button{flex:1 1 140px;border:2px solid var(--line);background:#0b1024;color:var(--ink);border-radius:12px;padding:12px;font:600 15px system-ui;cursor:pointer} .who button.on{border-color:var(--gold);background:#2b2a12}
 .cs h3{font-size:15px;margin:10px 0 2px;color:var(--gold)} .cs p{font-size:15px;margin:0 0 4px}
 input.name{text-transform:none;letter-spacing:0;font:500 17px system-ui;border-color:var(--line);text-align:left}
+.bf{display:flex;gap:10px;align-items:flex-start;background:rgba(255,212,59,.08);border-left:4px solid var(--gold);border-radius:10px;padding:10px 12px;margin:10px 0}.bf span{font-size:26px;line-height:1.2}.bf p{margin:0;font-size:16.5px;line-height:1.45}
 </style>
 </head>
 <body>
@@ -102,6 +103,23 @@ function consent(s) {
   };
   render();
 }
+/* 24/12: lần đầu bấm "Vào game": màn hướng dẫn ngắn (in đậm + giọng đọc tiếng Việt audio/huong-dan-game.mp3), nghe xong mới vào game. */
+function gameBrief(code, href) {
+  const bf = (i, t) => `<div class="bf"><span>${i}</span><p>${t}</p></div>`;
+  V.innerHTML = `<div class="card"><h2>🎮 Trước khi vào game</h2>
+    ${bf("🎖️", "Làm theo <b>ô nhiệm vụ màu xanh</b> ở góc trái màn hình. Không biết đi đâu: bấm ô đó → <b>🧭 Guide me</b>, rồi <b>đi theo mũi tên</b> trên đầu nhân vật.")}
+    ${bf("🎤", "Khi cần nói: <b>giữ nút micro, nói to rõ, rồi thả tay</b>. Game cần em <b>nói thật</b>, cứ mạnh dạn. <b>Nói sai không sao</b>, thử lại.")}
+    ${bf("⚔️", "Đánh quái: <b>giữ nút chiêu và đọc câu trên thẻ</b>.")}
+    ${bf("⏱️", "Mục tiêu: <b>Lv.5 trong 2 ngày</b>. Chơi mấy lần cũng được, <b>game tự lưu</b>.")}
+    ${bf("🔕", "<b>Tắt chế độ im lặng</b>, <b>cho phép micro</b>, ngồi chỗ yên tĩnh.")}
+    <button class="btn alt" id="gbPlay">🔊 Nghe lại hướng dẫn</button><button class="btn" id="gbGo" disabled>▶ Vào game</button><div class="mut" id="gbHint" style="text-align:center;margin-top:6px">🔊 Em nghe hướng dẫn hết nhé…</div></div>`;
+  const au = new Audio("audio/huong-dan-game.mp3"), open = () => { $("gbGo").disabled = false; $("gbHint").textContent = ""; };
+  const t = setTimeout(open, 36000);
+  au.onended = () => { clearTimeout(t); open(); };
+  const play = () => { au.currentTime = 0; au.play().catch(() => { clearTimeout(t); setTimeout(open, 8000); }); };
+  $("gbPlay").onclick = play; play();
+  $("gbGo").onclick = () => { au.pause(); localStorage.setItem("evpt_gb_" + code, "1"); location.href = href; };
+}
 function draw(s) {
   const code = s.code; localStorage.setItem("evpt_code", code);
   if (needConsent(s)) return consent(s);
@@ -129,6 +147,7 @@ function draw(s) {
   if (G && preDone && postDone) steps.push(`<div class="card"><p>🎉 Em đã làm xong tất cả. Cảm ơn em! Em vẫn có thể vào game chơi tiếp.</p></div>`);
   V.innerHTML = `<div class="top"><span>Mã: <b style="color:var(--ink)">${esc(code)}</b></span><span><button id="re">🔄 Cập nhật</button> <button id="out">Đổi mã</button></span></div><div style="height:10px"></div>${steps.join("")}${TIPS}`;
   $("re").onclick = () => load(code);
+  V.querySelectorAll('a[href*="index.html"]').forEach(a => a.onclick = e => { if (localStorage.getItem("evpt_gb_" + code)) return; e.preventDefault(); gameBrief(code, a.href); });
   $("out").onclick = () => { localStorage.removeItem("evpt_code"); history.replaceState(null, "", location.pathname); Q.delete("c"); ask(); };
 }
 const first = (Q.get("c") || localStorage.getItem("evpt_code") || "").trim().toUpperCase();
