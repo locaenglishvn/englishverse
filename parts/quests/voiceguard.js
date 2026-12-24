@@ -175,18 +175,19 @@ const VG = (function () {
         b.onclick = () => { speak(t); if (ok) { b.classList.add("ok"); setTimeout(() => pass("tap"), 700); } else { b.classList.add("no"); tries++; } }; $("vgCh").appendChild(b); }); };
     micFor(c, alts => Math.max(...alts.map(h => match(c.w, h))) >= 0.6, () => pass("voice"), choose, n => { tries = n; }, h => heard.push(h));
   }
-  /* nút mic chung: ok(alts) → đúng? · 2 lần chưa được / không có mic / bấm "Choose instead" → chọn bằng tay */
+  /* nút mic chung: ok(alts) → đúng? · không có mic / bị chặn micro → chọn bằng tay.
+     24/12 (chủ dự án: "sợ bé lách, không nói mà chọn cho xong"): bỏ nút "Choose instead" có sẵn từ đầu. Chỉ hiện phần chọn khi
+     đã NÓI THẬT 2 lần mà máy chưa khớp (máy nghe được chữ), hoặc 4 lần bấm mic (phòng micro / mạng hỏng), hoặc máy không có micro. */
   function micFor(c, ok, pass, choose, setTries, keep) {
-    let n = 0; const row = $("vgRow");
-    const ci = document.createElement("button"); ci.className = "ev-btn alt"; ci.textContent = "⌨️ Choose instead"; ci.onclick = () => { ci.remove(); log("vg_choose", { id: idOf(c) }); choose(); }; row.appendChild(ci);
-    if (typeof SR === "undefined" || !SR) { $("vgMic").style.display = "none"; $("vgFb").textContent = "No microphone here."; ci.remove(); choose(); return; }
+    let n = 0, said = 0;
+    if (typeof SR === "undefined" || !SR) { $("vgMic").style.display = "none"; $("vgFb").textContent = "No microphone here."; log("vg_choose", { id: idOf(c), why: "nosr" }); choose(); return; }
     holdMic($("vgMic"), t => $("vgFb").textContent = "🎙️ " + t, (alts, conf, err) => {
-      if (typeof MIC_DENIED === "function" && MIC_DENIED(err)) { $("vgFb").textContent = "Chưa có quyền micro."; ci.remove(); choose(); return; }
+      if (typeof MIC_DENIED === "function" && MIC_DENIED(err)) { $("vgFb").textContent = "Chưa có quyền micro."; log("vg_choose", { id: idOf(c), why: "denied" }); choose(); return; }
       if (alts.length) keep(alts[0]);
       if (alts.length && ok(alts)) { if (typeof spokeOk === "function") spokeOk(); pass(); return; }
-      n++; setTries(n);
-      $("vgFb").innerHTML = alts.length ? "🙂 I heard “" + esc(alts[0]) + "”. Listen 🔊 and try again." : "I didn't hear you. Speak louder." + (err ? " <span style='opacity:.5;font-size:11px'>(" + esc(err) + ")</span>" : "");   // 17/12: mã lỗi nhỏ để chẩn đoán từ ảnh chụp
-      if (n >= 2) { ci.remove(); choose(); }
+      n++; if (alts.length) said++; setTries(n);
+      $("vgFb").innerHTML = alts.length ? "🙂 I heard “" + esc(alts[0]) + "”. Listen 🔊 and try again." : "I didn't hear you. Hold 🎤, speak louder, then let go." + (err ? " <span style='opacity:.5;font-size:11px'>(" + esc(err) + ")</span>" : "");   // 17/12: mã lỗi nhỏ để chẩn đoán từ ảnh chụp
+      if (said >= 2 || n >= 4) { log("vg_choose", { id: idOf(c), why: said >= 2 ? "tried" : "silent", n, said }); choose(); }
     });
   }
   function outro() {
