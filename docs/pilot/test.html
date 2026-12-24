@@ -88,7 +88,7 @@ body:not(.admin) .adm{display:none!important}
       <div class="row" style="margin-top:12px"><select id="xlsT" style="flex:1 1 200px"><option value="">Tải lại Excel của giáo viên…</option></select><button class="btn alt" id="xlsGo">⬇️ Tải Excel</button></div>
     </div>
     <div class="card">
-      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Danh sách</h2><div class="row"><select id="rT" style="width:auto"><option value="">Mọi giáo viên</option></select><button class="btn alt adm" id="openC">▶ Mở game cho nhóm C</button><button class="btn alt adm" id="closeC">⏸ Khoá game nhóm C</button><button class="btn alt" id="reload">🔄</button></div></div>
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Danh sách</h2><div class="row"><select id="rT" style="width:auto"><option value="">Mọi giáo viên</option></select><button class="btn red adm" id="delSel" disabled>🗑 Xoá mã đã chọn (0)</button><button class="btn alt adm" id="openC">▶ Mở game cho nhóm C</button><button class="btn alt adm" id="closeC">⏸ Khoá game nhóm C</button><button class="btn alt" id="reload">🔄</button></div></div>
       <div id="edit"></div>
       <div class="tbl" id="roster" style="margin-top:8px"><span class="mut">Kết nối máy chủ để xem.</span></div>
     </div>
@@ -321,12 +321,15 @@ function drawRoster() {
   if (!DB) return;
   if (!DB.codes.length) { $("roster").innerHTML = '<span class="mut">Chưa có mã nào – tạo ở trên.</span>'; return; }
   const want = $("rT").value, CS = DB.codes.filter(c => !want || tName(c.note) === want);
-  $("roster").innerHTML = `<table><tr><th>Mã</th><th>Nhóm</th><th>Ghi chú</th><th>Hồ sơ</th><th>Game</th>${Object.keys(TESTS).map(t => `<th>${TESTS[t]}</th>`).join("")}<th></th></tr>${CS.map(c => {
+  $("roster").innerHTML = `<table><tr><th class="adm"><input type="checkbox" id="selAll" title="Chọn tất cả mã đang hiện (dùng kèm ô lọc giáo viên)"></th><th>Mã</th><th>Nhóm</th><th>Ghi chú</th><th>Hồ sơ</th><th>Game</th>${Object.keys(TESTS).map(t => `<th>${TESTS[t]}</th>`).join("")}<th></th></tr>${CS.map(c => {
     const g = gameOf(c.code), s = g && g.data.summary;
     const game = !c.play ? "🔒 khoá" : s ? `Lv.${s.final_level} · ${s.active_min}′ · VG ${s.vg_done ? "✅" : (g.data.ev ? "" : "") + "…"}<br><span class="mut">${new Date(g.updated_at).toLocaleString().slice(0, 17)}</span>` : "chưa vào";
     const tc = t => { const i = takeInfo(c.code, t); if (!i) return "—"; const m = i.t.mode === "live" ? "1:1" : "🎙" + i.ans + "/24", mm = takeMeta(c.code, t);
       return `${m}${i.t.finished_at ? " ✓" : " …"}${mm.place ? " " + PLACES[mm.place].split(" ")[0] : ""}${tInfo(c.code, t).s1 ? ` <span title="đã làm phiếu hỏi trải nghiệm">📝</span>` : ""}${mm.flags ? ` <span class="warn" title="câu bị đánh dấu: rời trang hoặc nghĩ > ${THINK_MAX}s">⚠️${mm.flags}</span>` : ""}<br><span class="mut">chấm ${i.sc}/24</span> <button class="btn alt adm" data-reopen="${esc(c.code)}|${t}" title="Cho làm lại">↺</button>`; };
-    return `<tr><td><b>${esc(c.code)}</b></td><td>${esc(c.grp)}${+c.xp !== 1 ? " ×" + c.xp : ""}${c.gate === false ? ` <span title="đã mở khoá thứ tự làm bài">🔓</span>` : ""}</td><td>${esc(c.note)}</td><td>${esc(profTxt(c.profile))}${consentTxt(c.consent)}</td><td>${game}</td>${Object.keys(TESTS).map(t => `<td>${tc(t)}</td>`).join("")}<td style="white-space:nowrap"><button class="btn alt" data-link="${esc(c.code)}" title="Chép link riêng của học sinh (đã kèm mã)">🔗</button> <button class="btn alt adm" data-edit="${esc(c.code)}">✏️</button></td></tr>`; }).join("")}</table>`;
+    return `<tr><td class="adm"><input type="checkbox" data-sel="${esc(c.code)}"></td><td><b>${esc(c.code)}</b></td><td>${esc(c.grp)}${+c.xp !== 1 ? " ×" + c.xp : ""}${c.gate === false ? ` <span title="đã mở khoá thứ tự làm bài">🔓</span>` : ""}</td><td>${esc(c.note)}</td><td>${esc(profTxt(c.profile))}${consentTxt(c.consent)}</td><td>${game}</td>${Object.keys(TESTS).map(t => `<td>${tc(t)}</td>`).join("")}<td style="white-space:nowrap"><button class="btn alt" data-link="${esc(c.code)}" title="Chép link riêng của học sinh (đã kèm mã)">🔗</button> <button class="btn alt adm" data-edit="${esc(c.code)}">✏️</button></td></tr>`; }).join("")}</table>`;
+  const selN = () => { const n = $("roster").querySelectorAll("[data-sel]:checked").length; $("delSel").textContent = "🗑 Xoá mã đã chọn (" + n + ")"; $("delSel").disabled = !n; };
+  $("selAll").onchange = () => { $("roster").querySelectorAll("[data-sel]").forEach(x => x.checked = $("selAll").checked); selN(); };
+  $("roster").querySelectorAll("[data-sel]").forEach(x => x.onchange = selN); selN();
   $("roster").querySelectorAll("[data-edit]").forEach(b => b.onclick = () => editCode(b.dataset.edit));
   $("roster").querySelectorAll("[data-link]").forEach(b => b.onclick = async () => { const u = HUB_URL + "?c=" + encodeURIComponent(b.dataset.link);
     try { await navigator.clipboard.writeText(u); b.textContent = "✅"; setTimeout(() => b.textContent = "🔗", 1500); } catch (e) { prompt("Chép link này gửi học sinh:", u); } });
@@ -358,6 +361,15 @@ async function playC(on) { if (!DB) return; if (!confirm((on ? "MỞ" : "KHOÁ")
 $("openC").onclick = () => playC(true); $("closeC").onclick = () => playC(false);
 $("reload").onclick = async () => { await refresh(); drawRoster(); };
 $("rT").onchange = drawRoster;
+/* 24/12: xoá hàng loạt (chủ dự án tạo nhầm tên cho nhiều mã) – tick các dòng hoặc "chọn tất cả" sau khi lọc theo giáo viên, gõ XOA để xác nhận */
+$("delSel").onclick = async () => {
+  const L = [...$("roster").querySelectorAll("[data-sel]:checked")].map(x => x.dataset.sel); if (!L.length) return;
+  const used = L.filter(c => gameOf(c) || DB.takes.some(t => t.code === c)).length;
+  if (prompt(`XOÁ ${L.length} mã cùng MỌI dữ liệu game, bài làm, điểm của các mã này.` + (used ? `\n⚠️ ${used} mã trong số này ĐÃ CÓ dữ liệu (đã vào game / làm bài).` : "") + `\nGõ XOA để xác nhận:`) !== "XOA") return;
+  const b = $("delSel"); b.disabled = true; let ok = 0;
+  for (const code of L) { b.textContent = `Đang xoá ${ok + 1}/${L.length}…`; const r = await admin("pilot_admin_set", { p_code: code, p_patch: { delete: true } }); if (r.ok && !r.err && r.val && r.val.deleted) ok++; }
+  await refresh(); drawRoster(); alert(`Đã xoá ${ok}/${L.length} mã.`);
+};
 
 /* ---------- tab CHẤM BÀI NỘP ---------- */
 const hash = s => { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
