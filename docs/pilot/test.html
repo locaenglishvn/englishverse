@@ -289,7 +289,7 @@ $("xlsGo").onclick = () => $("xlsT").value ? excelFor($("xlsT").value) : alert("
 const linkOf = code => HUB_URL + "?c=" + encodeURIComponent(code);
 function zalo(c) {   // tin nhắn GV gửi riêng từng em qua Zalo
   const head = `Chào em! Đây là bài học tiếng Anh EnglishVerse của em.\n👉 Bấm link (mở bằng Safari hoặc Chrome): ${linkOf(c.code)}\n🔑 Mã của em: ${c.code} (giữ riêng, không gửi bạn)\nEm làm lần lượt theo các bước trên trang:\n`;
-  const tail = `\nGame và bài làm tự lưu theo mã: thoát ra, vào lại hay đổi máy đều làm tiếp được. Có gì khó em nhắn thầy/cô nhé!`;
+  const tail = `\n💡 Bài nói có nhiều từ khó, dành cho nhiều lứa tuổi. Em chưa học là bình thường: câu nào không biết thì bấm “Em không biết” để qua câu sau, không bị trừ điểm.\nGame và bài làm tự lưu theo mã: thoát ra, vào lại hay đổi máy đều làm tiếp được. Có gì khó em nhắn thầy/cô nhé!`;
   return head + (c.grp === "G"
     ? `1️⃣ Bài nói TRƯỚC (khoảng 8 phút, chỗ yên tĩnh).\n2️⃣ Chơi game tới Lv.5, nhận huy hiệu Voice Guard. Em cố gắng xong trong 2 ngày.\n3️⃣ Bài nói SAU.`
     : `1️⃣ Bài nói TRƯỚC ngay hôm nay (khoảng 8 phút, chỗ yên tĩnh).\n2️⃣ Bài nói SAU: làm sau 2 ngày, thầy/cô sẽ nhắc em.\n3️⃣ Sau đó game sẽ mở cho em chơi.`) + tail;
@@ -298,7 +298,7 @@ const GV_MSG = `Chào thầy/cô, em gửi file danh sách mã học sinh cho ch
 1. Mỗi em 1 dòng. Thầy/cô chép ô “Tin nhắn Zalo” của dòng đó, gửi riêng cho 1 em (tin nhắn đã có link + mã của em).
 2. Gửi cho em nào thì điền tên em đó vào cột “Tên học sinh” cùng dòng.
 3. Gửi xong hết, thầy/cô gửi lại file đã điền tên cho em.
-Thầy/cô chỉ cần dặn các em: làm theo thứ tự trên trang, chơi game tới Lv.5 trong 2 ngày. Mấy hôm sau em sẽ gửi link trang chấm bài.`;
+Thầy/cô chỉ cần dặn các em: làm theo thứ tự trên trang, chơi game tới Lv.5 trong 2 ngày. Bài nói có nhiều từ khó cho nhiều lứa tuổi: không biết thì bấm “Em không biết”, không sao cả. Mấy hôm sau em sẽ gửi link trang chấm bài.`;
 if ($("gvMsg")) $("gvMsg").textContent = GV_MSG;
 async function excelFor(t) {
   const L = DB.codes.filter(c => tName(c.note) === t).sort((a, b) => (+String(a.note).split("#")[1] || 0) - (+String(b.note).split("#")[1] || 0));

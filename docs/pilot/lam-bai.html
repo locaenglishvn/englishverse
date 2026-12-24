@@ -36,6 +36,7 @@ label{display:block;font-weight:600;font-size:15px;margin:12px 0 5px}
 .model{background:#0d3b30;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:15px}
 .hide{display:none!important}
 .opts.sc button{flex:1 1 0;padding:12px 0;font-size:18px} .sq{border-top:1px solid var(--line)} .sl{min-height:18px;text-align:center}
+.bf{display:flex;gap:10px;align-items:flex-start;background:rgba(255,212,59,.08);border-left:4px solid var(--gold,#ffd43b);border-radius:10px;padding:10px 12px;margin:10px 0}.bf span{font-size:26px;line-height:1.2}.bf p{margin:0;font-size:16.5px;line-height:1.45}
 </style>
 </head>
 <body>
@@ -184,9 +185,27 @@ function micCheck() {
     () => { dropMic(); $("msg").textContent = "⚠️ Bản ghi bị lỗi – em bấm 🎙 thử lại nhé."; }),
     () => { $("msg").textContent = "Không mở được micro. Em cho phép trình duyệt dùng micro (biểu tượng 🔒 / ⓘ cạnh địa chỉ web) rồi tải lại trang."; },
     () => { $("msg").textContent = "⚠️ Chưa thu được tiếng. Em kiểm tra micro không bị che, rồi bấm 🎙 thử lại."; });
-  $("again").onclick = micCheck; $("ok").onclick = () => { seq = buildSeq(); k = 0; while (k < seq.length && seq[k].id && DONE.has(seq[k].id)) k++; show(); };
+  $("again").onclick = micCheck; $("ok").onclick = () => brief(() => { seq = buildSeq(); k = 0; while (k < seq.length && seq[k].id && DONE.has(seq[k].id)) k++; show(); });
 }
 /* nút ghi âm: bấm bắt đầu, bấm lại (hoặc hết 12 giây) thì dừng */
+/* 24/12 (chủ dự án: học sinh vào bài thấy nhiều từ lạ, tưởng mình làm sai, bực rồi thoát ra đòi làm lại):
+   màn "Đọc kỹ trước khi làm" ngay trước câu đầu: ý chính in đậm + tự đọc to bằng giọng tiếng Việt (audio/huong-dan-bai-noi.mp3).
+   Nút bắt đầu chỉ mở sau khi nghe xong (mất tiếng / không phát được thì mở sau 30 giây). */
+function brief(next) {
+  V.innerHTML = `<div class="card"><h2>📢 Đọc kỹ trước khi làm</h2>
+    <div class="bf"><span>🧩</span><p>Bài có <b>từ dễ lẫn từ khó</b>, cho nhiều lứa tuổi. <b>Có nhiều từ em chưa học là BÌNH THƯỜNG.</b></p></div>
+    <div class="bf"><span>🙋</span><p>Câu nào không biết, em bấm <b>“Em không biết ▶”</b> để qua câu sau. <b>Không bị trừ điểm.</b></p></div>
+    <div class="bf"><span>🎯</span><p>Bài <b>không tính điểm học tập</b>, chỉ giúp thầy/cô biết em đang học tới đâu.</p></div>
+    <div class="bf"><span>😌</span><p>Em cứ bình tĩnh, <b>nói được bao nhiêu thì nói bấy nhiêu</b>. Không cần làm lại.</p></div>
+    <button class="btn alt" id="bfPlay">🔊 Nghe lại hướng dẫn</button>
+    <button class="btn" id="bfGo" disabled>Em hiểu rồi, bắt đầu ▶</button><div class="mut" id="bfHint" style="text-align:center;margin-top:6px">🔊 Em nghe hướng dẫn hết nhé…</div></div>`;
+  const au = new Audio("audio/huong-dan-bai-noi.mp3"), open = () => { $("bfGo").disabled = false; $("bfHint").textContent = ""; };
+  const t = setTimeout(open, 30000);
+  au.onended = () => { clearTimeout(t); open(); };
+  const play = () => { au.currentTime = 0; au.play().catch(() => { clearTimeout(t); setTimeout(open, 8000); }); };
+  $("bfPlay").onclick = play; play();
+  $("bfGo").onclick = () => { au.pause(); meta({ brief: Date.now() }); next(); };
+}
 function recBtn(btn, hint, onDone, onFail, onBad) {
   let rec = null, chunks = [], timer = null, t0 = 0;
   btn.onclick = async () => {
