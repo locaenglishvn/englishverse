@@ -13,9 +13,9 @@ async function pilotRpc(fn, args) {   // → { ok, val } · { err: "noserver" | 
 const PILOT_TESTS = { pre: "Trước (pretest)", post: "Sau (posttest)", delayed: "Trì hoãn (delayed)" };
 /* Hồ sơ người tham gia (học sinh tự điền ở bài pretest; giáo viên sửa ở trang giáo viên) */
 const PILOT_PROFILE = [
-  { k: "age", label: "Em bao nhiêu tuổi?", type: "num", min: 6, max: 25 },
+  { k: "age", label: "Em bao nhiêu tuổi?", type: "num", min: 6, max: 99 },
   { k: "gender", label: "Giới tính", type: "pick", opts: [["F", "Nữ"], ["M", "Nam"], ["O", "Khác"], ["N", "Không muốn trả lời"]] },
-  { k: "grade", label: "Em đang học lớp mấy?", type: "num", min: 1, max: 12 },
+  { k: "grade", label: "Em đang học lớp mấy? (đã đi làm / không đi học: ghi 0)", type: "num", min: 0, max: 12 },
   { k: "years", label: "Em đã học tiếng Anh được mấy năm?", type: "num", min: 0, max: 15 },
   { k: "extra", label: "Em có học tiếng Anh thêm ngoài giờ ở trường không (trung tâm, gia sư, app…)?", type: "pick", opts: [["Y", "Có"], ["N", "Không"]] },
   { k: "games", label: "Em chơi game trên điện thoại bao lâu mỗi tuần?", type: "pick", opts: [["0", "Hầu như không"], ["1", "Dưới 2 giờ"], ["2", "2–5 giờ"], ["3", "Trên 5 giờ"]] }

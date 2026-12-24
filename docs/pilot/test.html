@@ -315,6 +315,7 @@ function takeInfo(code, test) {
   const ans = DB.answers.filter(a => a.code === code && a.test === test).length, sc = new Set(DB.scores.filter(s => s.code === code && s.test === test).map(s => s.item)).size;
   return { t, ans, sc };
 }
+const consentTxt = k => !k ? "" : k.ok ? `<br><span class="ok" title="đồng ý lúc ${esc(k.at || "")} · bản ${esc(k.v || "")}">✅ đồng ý${k.who === "minor" ? " (PH: " + esc(k.guardian || "") + ")" : " (người lớn)"}</span>` : `<br><span class="warn">✋ không đồng ý</span>`;   // 24/12 (pilot-update-4.sql)
 const profTxt = p => !p || !Object.keys(p).length ? "—" : [p.age ? p.age + "t" : "", { F: "Nữ", M: "Nam", O: "Khác", N: "—" }[p.gender] || "", p.grade ? "L" + p.grade : "", p.years != null ? p.years + " năm TA" : ""].filter(Boolean).join(" · ");
 function drawRoster() {
   if (!DB) return;
@@ -325,7 +326,7 @@ function drawRoster() {
     const game = !c.play ? "🔒 khoá" : s ? `Lv.${s.final_level} · ${s.active_min}′ · VG ${s.vg_done ? "✅" : (g.data.ev ? "" : "") + "…"}<br><span class="mut">${new Date(g.updated_at).toLocaleString().slice(0, 17)}</span>` : "chưa vào";
     const tc = t => { const i = takeInfo(c.code, t); if (!i) return "—"; const m = i.t.mode === "live" ? "1:1" : "🎙" + i.ans + "/24", mm = takeMeta(c.code, t);
       return `${m}${i.t.finished_at ? " ✓" : " …"}${mm.place ? " " + PLACES[mm.place].split(" ")[0] : ""}${tInfo(c.code, t).s1 ? ` <span title="đã làm phiếu hỏi trải nghiệm">📝</span>` : ""}${mm.flags ? ` <span class="warn" title="câu bị đánh dấu: rời trang hoặc nghĩ > ${THINK_MAX}s">⚠️${mm.flags}</span>` : ""}<br><span class="mut">chấm ${i.sc}/24</span> <button class="btn alt adm" data-reopen="${esc(c.code)}|${t}" title="Cho làm lại">↺</button>`; };
-    return `<tr><td><b>${esc(c.code)}</b></td><td>${esc(c.grp)}${+c.xp !== 1 ? " ×" + c.xp : ""}${c.gate === false ? ` <span title="đã mở khoá thứ tự làm bài">🔓</span>` : ""}</td><td>${esc(c.note)}</td><td>${esc(profTxt(c.profile))}</td><td>${game}</td>${Object.keys(TESTS).map(t => `<td>${tc(t)}</td>`).join("")}<td style="white-space:nowrap"><button class="btn alt" data-link="${esc(c.code)}" title="Chép link riêng của học sinh (đã kèm mã)">🔗</button> <button class="btn alt adm" data-edit="${esc(c.code)}">✏️</button></td></tr>`; }).join("")}</table>`;
+    return `<tr><td><b>${esc(c.code)}</b></td><td>${esc(c.grp)}${+c.xp !== 1 ? " ×" + c.xp : ""}${c.gate === false ? ` <span title="đã mở khoá thứ tự làm bài">🔓</span>` : ""}</td><td>${esc(c.note)}</td><td>${esc(profTxt(c.profile))}${consentTxt(c.consent)}</td><td>${game}</td>${Object.keys(TESTS).map(t => `<td>${tc(t)}</td>`).join("")}<td style="white-space:nowrap"><button class="btn alt" data-link="${esc(c.code)}" title="Chép link riêng của học sinh (đã kèm mã)">🔗</button> <button class="btn alt adm" data-edit="${esc(c.code)}">✏️</button></td></tr>`; }).join("")}</table>`;
   $("roster").querySelectorAll("[data-edit]").forEach(b => b.onclick = () => editCode(b.dataset.edit));
   $("roster").querySelectorAll("[data-link]").forEach(b => b.onclick = async () => { const u = HUB_URL + "?c=" + encodeURIComponent(b.dataset.link);
     try { await navigator.clipboard.writeText(u); b.textContent = "✅"; setTimeout(() => b.textContent = "🔗", 1500); } catch (e) { prompt("Chép link này gửi học sinh:", u); } });
