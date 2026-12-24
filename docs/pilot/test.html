@@ -55,7 +55,7 @@ td .btn{padding:4px 9px;font-size:13px}
 .gi.done{background:linear-gradient(90deg,#e6fcf5,transparent 40%)}
 .stat td,.stat th{text-align:center}
 .slip{display:inline-block;width:48%;border:1px dashed #999;padding:8px;margin:4px 0;font-size:13px;vertical-align:top}
-/* 23/12: phần của CHỦ DỰ ÁN (tạo mã, sửa mã, mở game nhóm C, tải dữ liệu) chỉ hiện khi mở trang bằng …/test.html?admin=1 (máy đó nhớ luôn). Giáo viên chỉ thấy chấm bài + theo dõi. */
+/* 23/12: phần của CHỦ DỰ ÁN (tạo mã, sửa mã, mở game nhóm C, tải dữ liệu) chỉ hiện khi link có đuôi …/test.html?admin=1. Giáo viên chỉ thấy chấm bài + theo dõi. */
 body:not(.admin) .adm{display:none!important}
 .msg{white-space:pre-wrap;background:#f8f9fc;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px}
 </style>
@@ -222,7 +222,8 @@ document.querySelectorAll("nav button").forEach(b => b.onclick = () => tab(b.dat
 $("rubric").innerHTML = PILOT_TEST.sections.map(s => `<p><b>Phần ${s.id} · ${esc(s.name)}</b><br>2 = ${esc(s.rule2)}<br>1 = ${esc(s.rule1)}<br>0 = ${esc(s.rule0)}</p>`).join("");
 const BASE = location.href.replace(/[?#].*$/, "").replace(/[^/]*$/, ""), GAME_URL = new URL("../../index.html", BASE).href, TAKE_URL = BASE + "lam-bai.html", HUB_URL = BASE + "hoc-sinh.html";
 $("lnkHub").textContent = HUB_URL;
-const ADMIN = (() => { const q = new URLSearchParams(location.search).get("admin"); if (q === "1") localStorage.setItem("evpt_admin", "1"); if (q === "0") localStorage.removeItem("evpt_admin"); return localStorage.getItem("evpt_admin") === "1"; })();
+localStorage.removeItem("evpt_admin");   // 24/12: không nhớ chế độ chủ dự án trên máy nữa (chủ dự án mở link thường cũng phải thấy đúng giao diện giáo viên)
+const ADMIN = new URLSearchParams(location.search).get("admin") === "1";
 document.body.classList.toggle("admin", ADMIN);
 
 /* ---------- kết nối máy chủ ---------- */
