@@ -59,3 +59,4 @@ Khôi phục: `git revert <mã merge lỗi>` (gỡ 1 đợt) hoặc đưa `main`
 | 2026-12-01 | `5ed8127` | Mốc trước đợt 3 phiên 01/12 (giao diện, Go go, 2.5D vòng 2, Green Garden, Zoo, Aquarium, Nature Center) | ✅ |
 | 2026-12-02 | `5224656` | Mốc trước khi gộp đợt 4 phiên 01/12 (Công xưởng cơ khí, World Food Expo, Heart & Mind Center, rào cây Green Garden / Zoo, bản đồ từ trên trời, Go go ×10) | ✅ |
 | 2026-12-18 | `6644f59` | Mốc trước khi gộp phiên 18/12 (NPC trong nhà dựng khi vào phòng, Commander Vy + Mr. Huy + 7 quái Việt Tripo) – pilot đang chạy bản này | ✅ |
+| 2026-12-24 | `438a6e1` | Mốc trước khi gộp phiên 23/12 (sửa lỗi pilot về Lv.1, trang giáo viên gọn + Excel mã, bỏ Later nhiệm vụ Voice Guard, mũi tên chỉ đường mới, prompt poster + video intro) – pilot đang chạy bản này | ✅ |

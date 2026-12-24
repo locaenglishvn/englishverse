@@ -1659,7 +1659,7 @@ function savePos() {   // 15/12: nhớ chỗ đang đứng ngoài trời (thành
   if (!POS_READY || room || maze || typeof player === "undefined" || !player.visible) return;
   save.pos = { x: Math.round(player.position.x * 10) / 10, z: Math.round(player.position.z * 10) / 10, t: Date.now() };
 }
-function saveNow() { savePos(); save.xp = score; try { localStorage.setItem("ev_save", JSON.stringify(save)); } catch (e) {} }
+function saveNow() { if (window.EV_NOSAVE) return; savePos(); save.xp = score; try { localStorage.setItem("ev_save", JSON.stringify(save)); } catch (e) {} }
 function addCoins(n) { save.coins += n; saveNow(); renderHud(); }
 function useEnergy(n) { save.energy = Math.max(0, save.energy - n); saveNow(); renderHud(); }
 const isPoisoned = () => Date.now() < save.poisonUntil;
@@ -1790,8 +1790,11 @@ function targets() {
   return npcs.concat(PLACES, spots, city);   // địa điểm thành phố: dẫn tới trước cửa
 }
 let goal = null;   // nơi người chơi đang được dẫn tới
-const arrow = new THREE.Mesh(new THREE.ConeGeometry(0.35, 1, 12), new THREE.MeshBasicMaterial({ color: 0xffd43b }));
-arrow.geometry.rotateX(Math.PI / 2);   // mũi nhọn chỉ về phía trước
+/* 23/12 (chủ dự án: "cone vàng khó nhìn, khó hiểu"): mũi tên chỉ đường = hình mũi tên phẳng MÀU TỐI viền trắng, nằm ngang trên đầu,
+   luôn vẽ đè lên trên (không bị đầu / tường che). arrowMesh chỉ về +Z → lookAt quay đúng hướng đích. */
+const arrow = new THREE.Group();
+{ const e = arrowMesh(0.82, 0xffffff), f = arrowMesh(0.66, 0x15203f); f.position.y = 0.02;
+  [e, f].forEach((m, i) => { m.material.depthTest = false; m.material.transparent = true; m.renderOrder = 20 + i; arrow.add(m); }); }
 arrow.visible = false; scene.add(arrow);
 function waypoint() { return goal; }   // (mọi đích đều ở ngoài phố; nhà thì dẫn tới cửa)
 function directions() {
@@ -1854,8 +1857,9 @@ function updateGuide(dt, t) {
     return;
   }
   arrow.visible = true;
-  arrow.position.set(p.x, 2.4 + Math.sin(t * 4) * 0.1, p.z);
-  arrow.lookAt(w.x, 2.4, w.z);
+  arrow.position.set(p.x, 2.7 + Math.sin(t * 4) * 0.08, p.z);
+  arrow.lookAt(w.x, arrow.position.y, w.z);
+  arrow.translateZ(0.35 + Math.sin(t * 5) * 0.12);   // nhích tới nhích lui theo hướng cần đi
   if ((guideTick += dt) > 1) { guideTick = 0; $("guide").textContent = "🧭 " + directions(); }   // cập nhật chữ, không đọc lại
 }
 
