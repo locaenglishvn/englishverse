@@ -292,7 +292,7 @@ function zalo(c) {   // tin nhắn GV gửi riêng từng em qua Zalo
   const tail = `\n💡 Bài nói có nhiều từ khó, dành cho nhiều lứa tuổi. Em chưa học là bình thường: câu nào không biết thì bấm “Em không biết” để qua câu sau, không bị trừ điểm.\nGame và bài làm tự lưu theo mã: thoát ra, vào lại hay đổi máy đều làm tiếp được. Có gì khó em nhắn thầy/cô nhé!`;
   return head + (c.grp === "G"
     ? `1️⃣ Bài nói TRƯỚC (khoảng 8 phút, chỗ yên tĩnh).\n2️⃣ Chơi game tới Lv.5, nhận huy hiệu Voice Guard. Em cố gắng xong trong 2 ngày.\n3️⃣ Bài nói SAU.`
-    : `1️⃣ Bài nói TRƯỚC ngay hôm nay (khoảng 8 phút, chỗ yên tĩnh).\n2️⃣ Bài nói SAU: làm sau 2 ngày, thầy/cô sẽ nhắc em.\n3️⃣ Sau đó game sẽ mở cho em chơi.`) + tail;
+    : `1️⃣ Bài nói TRƯỚC ngay hôm nay (khoảng 8 phút, chỗ yên tĩnh).\n2️⃣ Bài nói SAU: mở sau 2 ngày (trang tự mở, thầy/cô sẽ nhắc em).\n3️⃣ Sau đó game sẽ mở cho em chơi.`) + tail;
 }
 const GV_MSG = `Chào thầy/cô, em gửi file danh sách mã học sinh cho chương trình thử nghiệm EnglishVerse ạ.
 1. Mỗi em 1 dòng. Thầy/cô chép ô “Tin nhắn Zalo” của dòng đó, gửi riêng cho 1 em (tin nhắn đã có link + mã của em).
@@ -315,6 +315,10 @@ function takeInfo(code, test) {
   const ans = DB.answers.filter(a => a.code === code && a.test === test).length, sc = new Set(DB.scores.filter(s => s.code === code && s.test === test).map(s => s.item)).size;
   return { t, ans, sc };
 }
+const early = (c, t) => {   // 27/12: nhóm C làm bài SAU chưa đủ 2 ngày sau khi nộp bài TRƯỚC → trả về khoảng cách (vd. "5 giờ")
+  if (c.grp !== "C" || t !== "post") return ""; const pre = DB.takes.find(x => x.code === c.code && x.test === "pre"), post = DB.takes.find(x => x.code === c.code && x.test === "post");
+  if (!pre || !pre.finished_at || !post) return ""; const h = (new Date(post.started_at) - new Date(pre.finished_at)) / 36e5;
+  return h < 47 ? (h < 1 ? Math.max(0, Math.round(h * 60)) + " phút" : Math.round(h) + " giờ") : ""; };
 const consentTxt = k => !k ? "" : k.ok ? `<br><span class="ok" title="đồng ý lúc ${esc(k.at || "")} · bản ${esc(k.v || "")}">✅ đồng ý${k.who === "minor" ? " (PH: " + esc(k.guardian || "") + ")" : " (người lớn)"}</span>` : `<br><span class="warn">✋ không đồng ý</span>`;   // 24/12 (pilot-update-4.sql)
 const profTxt = p => !p || !Object.keys(p).length ? "—" : [p.age ? p.age + "t" : "", { F: "Nữ", M: "Nam", O: "Khác", N: "—" }[p.gender] || "", p.grade ? "L" + p.grade : "", p.years != null ? p.years + " năm TA" : ""].filter(Boolean).join(" · ");
 function drawRoster() {
@@ -325,7 +329,7 @@ function drawRoster() {
     const g = gameOf(c.code), s = g && g.data.summary;
     const game = !c.play ? "🔒 khoá" : s ? `Lv.${s.final_level} · ${s.active_min}′ · VG ${s.vg_done ? "✅" : (g.data.ev ? "" : "") + "…"}<br><span class="mut">${new Date(g.updated_at).toLocaleString().slice(0, 17)}</span>` : "chưa vào";
     const tc = t => { const i = takeInfo(c.code, t); if (!i) return "—"; const m = i.t.mode === "live" ? "1:1" : "🎙" + i.ans + "/24", mm = takeMeta(c.code, t);
-      return `${m}${i.t.finished_at ? " ✓" : " …"}${mm.place ? " " + PLACES[mm.place].split(" ")[0] : ""}${tInfo(c.code, t).s1 ? ` <span title="đã làm phiếu hỏi trải nghiệm">📝</span>` : ""}${mm.flags ? ` <span class="warn" title="câu bị đánh dấu: rời trang hoặc nghĩ > ${THINK_MAX}s">⚠️${mm.flags}</span>` : ""}<br><span class="mut">chấm ${i.sc}/24</span> <button class="btn alt adm" data-reopen="${esc(c.code)}|${t}" title="Cho làm lại">↺</button>`; };
+      return `${m}${i.t.finished_at ? " ✓" : " …"}${mm.place ? " " + PLACES[mm.place].split(" ")[0] : ""}${tInfo(c.code, t).s1 ? ` <span title="đã làm phiếu hỏi trải nghiệm">📝</span>` : ""}${mm.flags ? ` <span class="warn" title="câu bị đánh dấu: rời trang hoặc nghĩ > ${THINK_MAX}s">⚠️${mm.flags}</span>` : ""}${early(c, t) ? ` <span class="warn" title="Nhóm C làm bài SAU chưa đủ 2 ngày sau bài TRƯỚC (lỗi trước 27/12). Bấm ↺ để cho làm lại sau.">⏩ sớm ${early(c, t)}</span>` : ""}<br><span class="mut">chấm ${i.sc}/24</span> <button class="btn alt adm" data-reopen="${esc(c.code)}|${t}" title="Cho làm lại">↺</button>`; };
     return `<tr><td class="adm"><input type="checkbox" data-sel="${esc(c.code)}"></td><td><b>${esc(c.code)}</b></td><td>${esc(c.grp)}${+c.xp !== 1 ? " ×" + c.xp : ""}${c.gate === false ? ` <span title="đã mở khoá thứ tự làm bài">🔓</span>` : ""}</td><td>${esc(c.note)}</td><td>${esc(profTxt(c.profile))}${consentTxt(c.consent)}</td><td>${game}</td>${Object.keys(TESTS).map(t => `<td>${tc(t)}</td>`).join("")}<td style="white-space:nowrap"><button class="btn alt" data-link="${esc(c.code)}" title="Chép link riêng của học sinh (đã kèm mã)">🔗</button> <button class="btn alt adm" data-edit="${esc(c.code)}">✏️</button></td></tr>`; }).join("")}</table>`;
   const selN = () => { const n = $("roster").querySelectorAll("[data-sel]:checked").length; $("delSel").textContent = "🗑 Xoá mã đã chọn (" + n + ")"; $("delSel").disabled = !n; };
   $("selAll").onchange = () => { $("roster").querySelectorAll("[data-sel]").forEach(x => x.checked = $("selAll").checked); selN(); };

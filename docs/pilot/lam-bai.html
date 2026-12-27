@@ -78,7 +78,7 @@ function start() {
     if (!r.ok) { $("msg").textContent = r.msg; return; }
     if (!r.val) { $("msg").textContent = "Mã chưa đúng, em kiểm tra lại nhé."; return; }
     if (r.val.blocked) { localStorage.setItem("evpt_code", r.val.code);   // 17/12: làm đúng thứ tự TRƯỚC → game → SAU (docs/setup/pilot-update-3.sql)
-      const W = { pre: "Em cần làm <b>bài nói TRƯỚC</b> trước đã.", game: "Em cần <b>chơi game tới Lv.5</b> và nhận huy hiệu Voice Guard trước đã.", post: "Em cần làm <b>bài nói SAU</b> trước đã." };
+      const W = { pre: "Em cần làm <b>bài nói TRƯỚC</b> trước đã.", game: "Em cần <b>chơi game tới Lv.5</b> và nhận huy hiệu Voice Guard trước đã.", post: "Em cần làm <b>bài nói SAU</b> trước đã.", wait: "Bài nói SAU mở <b>2 ngày sau bài nói TRƯỚC</b>" + (r.val.open_at ? " (vào " + new Date(r.val.open_at).toLocaleDateString("vi-VN") + " lúc " + new Date(r.val.open_at).toTimeString().slice(0, 5) + ")" : "") + ". Em quay lại lúc đó nhé." };
       V.innerHTML = `<div class="card"><h2>🔒 Chưa tới bài này</h2><p>${W[r.val.blocked] || ""}</p><a class="btn" style="text-align:center;text-decoration:none" href="hoc-sinh.html?c=${encodeURIComponent(r.val.code)}">▶ Xem em cần làm gì</a></div>`; return; }
     if (r.val.mode !== "self") { $("msg").textContent = "Bài này thầy/cô đã chấm trực tiếp với em rồi."; return; }
     if (r.val.finished) { V.innerHTML = `<div class="card"><h2>✅ Em đã nộp bài này rồi</h2><p>Cảm ơn em! Nếu cần làm lại, em báo thầy/cô nhé.</p><a class="btn" style="display:block;text-align:center;text-decoration:none" href="hoc-sinh.html?c=${encodeURIComponent(r.val.code)}">▶ Bước tiếp theo</a></div>`; return; }
