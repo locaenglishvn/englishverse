@@ -125,7 +125,9 @@ function draw(s) {
   if (needConsent(s)) return consent(s);
   const c = encodeURIComponent(code), free = s.old || s.gate === false, G = s.grp !== "C";
   const preDone = s.pre === "done", postDone = s.post === "done";
-  const gameOpen = free || (s.play && preDone), postOpen = free || (preDone && (G ? s.vg_done : true));
+  const wait = !free && !G && preDone && +s.post_wait > 0;   // 27/12: nhóm C chờ 2 ngày sau bài TRƯỚC (máy chủ tính, docs/setup/pilot-update-5.sql)
+  const openAt = s.post_open ? new Date(s.post_open) : new Date(Date.now() + (+s.post_wait || 0) * 1000), when = openAt.toLocaleDateString("vi-VN", { weekday: "long", day: "2-digit", month: "2-digit" }) + " lúc " + openAt.toTimeString().slice(0, 5);
+  const gameOpen = free || (s.play && preDone), postOpen = free || (preDone && (G ? s.vg_done : !wait));
   const row = (n, state, title, st, btn) => `<div class="card step ${state}"><div class="n">${state === "done" ? "✓" : state === "lock" ? "🔒" : n}</div><div class="b"><h2>${title}</h2><div class="st">${st}</div>${btn || ""}</div></div>`;
   const go = (href, t, alt) => `<a class="btn${alt ? " alt" : ""}" href="${href}">${t}</a>`;
   const steps = [];
@@ -140,7 +142,7 @@ function draw(s) {
     steps.push(row(2, !gameOpen ? "lock" : gDone ? "done" : "now", "🎮 Chơi game EnglishVerse", st, gameOpen ? go("../../index.html?c=" + c, gDone ? "▶ Vào game chơi tiếp" : "▶ Vào game", gDone) : ""));
   } else steps.push(row(2, "lock", "🎮 Chơi game EnglishVerse", "Game mở cho em sau bài nói SAU. Thầy/cô sẽ báo em.", ""));
   // ③ bài nói SAU
-  const postSt = postDone ? "Đã nộp. Cảm ơn em!" : !postOpen ? (!preDone ? "Làm bài nói TRƯỚC trước đã." : "Chơi game tới Lv.5 và nhận huy hiệu Voice Guard trước đã.")
+  const postSt = postDone ? "Đã nộp. Cảm ơn em!" : !postOpen ? (!preDone ? "Làm bài nói TRƯỚC trước đã." : wait ? "⏳ Bài này mở vào " + when + " (2 ngày sau bài nói TRƯỚC). Em quay lại link này lúc đó nhé." : "Chơi game tới Lv.5 và nhận huy hiệu Voice Guard trước đã.")
     : s.post === "doing" ? "Em đang làm dở – bấm để làm tiếp." : "Khoảng 8 phút" + (G ? " + vài câu hỏi về game." : ".") + " Làm khi thầy/cô báo.";
   steps.push(row(3, postDone && !s.old ? "done" : postOpen ? "now" : "lock", "🎙️ Bài nói SAU", postSt, postOpen && !(postDone && !s.old) ? go("lam-bai.html?t=post&c=" + c, s.post === "doing" ? "▶ Làm tiếp" : "▶ Làm bài nói sau") : ""));
   if (!G && s.play && postDone) steps.push(`<div class="card"><p>🎉 Game đã mở cho em! Bấm bước ② để chơi.</p></div>`);
