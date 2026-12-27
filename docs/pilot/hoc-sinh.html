@@ -142,13 +142,16 @@ function draw(s) {
     steps.push(row(2, !gameOpen ? "lock" : gDone ? "done" : "now", "🎮 Chơi game EnglishVerse", st, gameOpen ? go("../../index.html?c=" + c, gDone ? "▶ Vào game chơi tiếp" : "▶ Vào game", gDone) : ""));
   } else steps.push(row(2, "lock", "🎮 Chơi game EnglishVerse", "Game mở cho em sau bài nói SAU. Thầy/cô sẽ báo em.", ""));
   // ③ bài nói SAU
-  const postSt = postDone ? "Đã nộp. Cảm ơn em!" : !postOpen ? (!preDone ? "Làm bài nói TRƯỚC trước đã." : wait ? "⏳ Bài này mở vào " + when + " (2 ngày sau bài nói TRƯỚC). Em quay lại link này lúc đó nhé." : "Chơi game tới Lv.5 và nhận huy hiệu Voice Guard trước đã.")
-    : s.post === "doing" ? "Em đang làm dở – bấm để làm tiếp." : "Khoảng 8 phút" + (G ? " + vài câu hỏi về game." : ".") + " Làm khi thầy/cô báo.";
+  const left = () => { const m = Math.max(1, Math.ceil(((s.post_open ? new Date(s.post_open) - Date.now() : (+s.post_wait || 0) * 1000)) / 60000)), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60);
+    return (d ? d + " ngày " : "") + (d || h ? h + " giờ" : m + " phút"); };
+  const postSt = postDone ? "Đã nộp. Cảm ơn em!" : !postOpen ? (!preDone ? (G ? "Làm bài nói TRƯỚC trước đã." : "Bài này mở <b>2 ngày sau</b> khi em nộp bài nói TRƯỚC.") : wait ? "⏳ Còn <b id='left'>" + left() + "</b> nữa là làm được.<br>Bài mở vào <b>" + when + "</b> (2 ngày sau bài nói TRƯỚC). Em quay lại link này lúc đó nhé." : "Chơi game tới Lv.5 và nhận huy hiệu Voice Guard trước đã.")
+    : s.post === "doing" ? "Em đang làm dở – bấm để làm tiếp." : "Khoảng 8 phút" + (G ? " + vài câu hỏi về game." : ". <b>Đã đủ 2 ngày, em làm được rồi!</b>");
   steps.push(row(3, postDone && !s.old ? "done" : postOpen ? "now" : "lock", "🎙️ Bài nói SAU", postSt, postOpen && !(postDone && !s.old) ? go("lam-bai.html?t=post&c=" + c, s.post === "doing" ? "▶ Làm tiếp" : "▶ Làm bài nói sau") : ""));
   if (!G && s.play && postDone) steps.push(`<div class="card"><p>🎉 Game đã mở cho em! Bấm bước ② để chơi.</p></div>`);
   if (G && preDone && postDone) steps.push(`<div class="card"><p>🎉 Em đã làm xong tất cả. Cảm ơn em! Em vẫn có thể vào game chơi tiếp.</p></div>`);
   V.innerHTML = `<div class="top"><span>Mã: <b style="color:var(--ink)">${esc(code)}</b></span><span><button id="re">🔄 Cập nhật</button> <button id="out">Đổi mã</button></span></div><div style="height:10px"></div>${steps.join("")}${TIPS}`;
   $("re").onclick = () => load(code);
+  clearInterval(window.leftT); if ($("left")) window.leftT = setInterval(() => { if (!$("left")) return clearInterval(window.leftT); if ((s.post_open ? new Date(s.post_open) - Date.now() : 1) <= 0) { clearInterval(window.leftT); load(code); } else $("left").textContent = left(); }, 30000);
   V.querySelectorAll('a[href*="index.html"]').forEach(a => a.onclick = e => { if (localStorage.getItem("evpt_gb_" + code)) return; e.preventDefault(); gameBrief(code, a.href); });
   $("out").onclick = () => { localStorage.removeItem("evpt_code"); history.replaceState(null, "", location.pathname); Q.delete("c"); ask(); };
 }
