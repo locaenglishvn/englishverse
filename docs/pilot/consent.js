@@ -2,8 +2,8 @@
    Chủ dự án SỬA NỘI DUNG Ở ĐÂY (không đụng code). Đổi nội dung đáng kể thì tăng v → bản lưu ghi rõ người tham gia đã đồng ý với bản nào.
    Lấy từ docs/pilot/Phieu-dong-y-phu-huynh.docx, rút gọn cho điện thoại. Điền các chỗ [ ... ]. */
 const PILOT_CONSENT = {
-  v: "2026-12-24",
-  who: "Châu Trình Diệu Huy, học viên cao học ngành Ngôn ngữ Anh, Trường Đại học Ngoại ngữ – Tin học TP.HCM",
+  v: "2026-12-28",
+  who: "Châu Trình Diệu Huy, học viên cao học ngành Ngôn ngữ Anh, Trường Đại học Ngoại ngữ – Tin học TP.HCM. Giáo viên phối hợp: cô Phạm Ngọc Hoàng Viên, cô Ngô Thị Kiều Anh",
   contact: "",   // để trống = không hiện dòng liên hệ
   deleteBy: "tháng 12/2027",
   /* đoạn giới thiệu: {you} = "bạn" (người lớn) hoặc "con" (phụ huynh đọc) */
